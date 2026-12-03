@@ -50,9 +50,9 @@
   "title": "AF and DF: two classical relays, no parameters",
   "eyebrow": "01 · RELAY ARCHITECTURES · 1/7",
   "lines": [
-   "Let's start with the two classical relays, which have no parameters at all.",
-   "AF takes the symbol after the division by the channel coefficient, and forwards it as it is, noise included. It only multiplies the whole block by one gain, so that the average power is 1. The problem is that the deep fades set this gain.",
-   "DF decides, for each symbol separately, which QPSK point is nearest, and transmits it clean. There is no error-correcting code here, so an error on the first hop reaches the destination."
+   "Let me start with the two classical relays; neither has any parameters.",
+   "AF takes the zero-forced sample, the received signal divided by the first-hop channel, and forwards it as it is, noise included. It only scales the whole 5,000-symbol block by one gain, so that the average power is one. Under Rayleigh fading the expected value of one over the channel power is infinite, so a few deep fades set that gain, and the result depends on the block length.",
+   "DF decides, symbol by symbol, which Gray-QPSK point is nearest, and sends a clean copy. There is no channel code here, so an error on the first hop goes straight to the destination. That is why the two-hop error probability is 2P times 1 minus P."
   ]
  },
  {
@@ -60,9 +60,10 @@
   "title": "MLP: 169 parameters over a 5-sample window",
   "eyebrow": "01 · RELAY ARCHITECTURES · 2/7",
   "lines": [
-   "The MLP is the simplest network: a window of 5 samples, a hidden layer of 24 neurons with ReLU, and one output with tanh. 169 parameters in total.",
-   "It sees the current sample and two neighbours on each side, and returns a soft estimate of the symbol. The same weights are used for the real part and for the imaginary part.",
-   "The idea is close to the function tanh of y over sigma squared, which is the optimal estimator for a BPSK symbol in white noise. The network itself does not get the channel strength."
+   "The MLP is the simplest learned relay: a window of five samples from one axis, a hidden layer of 24 ReLU units, and one tanh output. 169 parameters in total.",
+   "It sees the current sample and two neighbours on each side, and outputs a soft estimate of the transmitted plus or minus one. The same network is applied to the in-phase and the quadrature parts separately.",
+   "The motivation is the posterior mean for BPSK in Gaussian noise, tanh of y over sigma squared, which is a soft threshold. The network approximates that shape. It does not receive the channel gain itself, although the zero-forcing front end before it uses h one.",
+   "It was trained once, with mean squared error on 25,000 samples at 5, 10 and 15 dB, on BPSK over white noise, and then used unchanged on QPSK with Rayleigh fading."
   ]
  },
  {
@@ -70,9 +71,10 @@
   "title": "Hybrid: the MLP below a 5 dB switch, DF above it",
   "eyebrow": "01 · RELAY ARCHITECTURES · 3/7",
   "lines": [
-   "The hybrid combines the two worlds. For each block and each axis, it estimates the SNR from the received power.",
-   "Below a fixed threshold of 5 dB it uses its own MLP, trained at 2, 4 and 6 dB. Above the threshold it switches to DF.",
-   "This estimate is not the true SNR under fading, so in practice the switch happens between 6 and 8 dB."
+   "The hybrid combines the learned relay and DF.",
+   "For each block and each axis it estimates the SNR from the received power, gamma hat equals one over the received power minus one, and compares it with a fixed threshold of 5 dB. Below the threshold it uses its own MLP, trained separately at 2, 4 and 6 dB. Above it, it uses DF.",
+   "The idea came from Hypotheses 1 and 2: learning was expected to help at low SNR, and DF to win at high SNR.",
+   "One caveat: this estimate is not the operating Rayleigh SNR, so in practice the switch happens between 6 and 8 dB, not at 5."
   ]
  },
  {
@@ -80,9 +82,10 @@
   "title": "VAE: 1,777 parameters and an 8-number latent",
   "eyebrow": "01 · RELAY ARCHITECTURES · 4/7",
   "lines": [
-   "The VAE is a generative model, with 1,777 parameters and a window of 7 samples.",
-   "The encoder compresses the window, through 32 and 16 neurons, into a description of 8 numbers: a mean and a variance. The decoder turns this description, through 16 and 32 neurons, back into an estimate of the symbol.",
-   "In training it samples from the description, and in use it takes the mean. Beta is 0.1, so the emphasis is on accurate reconstruction."
+   "The VAE is a generative relay, with 1,777 parameters and a window of seven samples.",
+   "The encoder maps the window, through 32 and 16 units, to a mean and a variance for a latent code of eight numbers. The decoder maps that code, through 16 and 32 units, back to one estimate of the symbol.",
+   "During training it samples the latent code; at inference it decodes the mean, so the relay is deterministic.",
+   "The loss is the reconstruction error plus beta times the KL term, with beta equal to 0.1, which favours accurate reconstruction over a tidy latent space."
   ]
  },
  {
@@ -90,9 +93,10 @@
   "title": "Transformer: attention over 11 samples, past and future",
   "eyebrow": "01 · RELAY ARCHITECTURES · 5/7",
   "lines": [
-   "The Transformer sees a window of 11 samples, both past and future.",
-   "Each sample becomes a vector of 32 numbers, with a position encoding. Then there are two attention layers with 4 heads, and a layer of 64 neurons. At the end, the position in the centre is passed through an output layer.",
-   "The original sample is added back to the output, so the network learns a correction. 17,697 parameters in total."
+   "The Transformer sees a window of eleven samples, both past and future.",
+   "Each sample is projected to a vector of 32 numbers and given a sinusoidal position. Two encoder layers follow, each with four-head self-attention and a feedforward layer of width 64, with residual connections and layer normalization.",
+   "The centre position is read out through 32, 16 and 1 units with tanh, and the raw centre sample is added back, so the network learns a correction to it. 17,697 parameters in total.",
+   "Attention is unmasked, so unlike the two Mamba relays it can use future samples."
   ]
  },
  {
@@ -100,9 +104,10 @@
   "title": "Simplified Mamba-S6: a causal scan that sees 6 of 11 samples",
   "eyebrow": "01 · RELAY ARCHITECTURES · 6/7",
   "lines": [
-   "Mamba is a state model: it goes through the samples in order, and updates an internal memory of 16 numbers.",
-   "There are two blocks. Each block has a normalization, an expansion from 32 to 64, a selective scan, and a contraction back to 32 with a skip connection.",
-   "The scan only goes forward, and I read it at the centre of the window, so it sees only 6 of the 11 samples, and none from the future. This is a simplified version, without the convolution and without the gate of the original model. 24,001 parameters."
+   "Mamba is a state-space model: it scans the samples in order and keeps an internal state of sixteen numbers, updated with input-dependent transitions. That is what selective means.",
+   "There are two blocks, each with layer normalization, an expansion from 32 to 64 with SiLU, the selective scan, and a contraction back to 32 with a residual connection.",
+   "The scan is causal and I read it at the centre of the window, so it uses only six of the eleven samples, and none from the future.",
+   "This is a simplified version: it has neither the depthwise convolution nor the gating branch of the reference design, and an unused C projection is still counted in its 24,001 parameters."
   ]
  },
  {
@@ -110,9 +115,10 @@
   "title": "Simplified Mamba-2 SSD: the same scan, in gated chunks",
   "eyebrow": "01 · RELAY ARCHITECTURES · 7/7",
   "lines": [
-   "Mamba-2 does a similar scan, but in chunks of 8 samples, and passes the state from chunk to chunk.",
-   "Each block also has a gate: the output of the scan is multiplied by a sigmoid, and then contracted back to 32. Here too there is no convolution, and the gate is simpler than in the original.",
-   "It also sees only 6 of the 11 samples. 26,179 parameters, the most of all the relays."
+   "Mamba-2 replaces the sequential scan with a chunked one. Inside each chunk of eight samples it applies a lower-triangular causal kernel, and it carries the state from chunk to chunk.",
+   "Each block has two branches: the SSD layer on a SiLU expansion, and a sigmoid gate. Their product is contracted back to 32 and added to the residual.",
+   "Like Mamba-S6, it is read at the centre, so it uses six of the eleven samples. With 26,179 parameters it is the largest relay.",
+   "It is also simplified: there is no depthwise convolution, and a sigmoid gate replaces the normalized SiLU gate. A starts at log of 1 to 16, and gradients are clipped at norm 1."
   ]
  },
  {
@@ -154,10 +160,9 @@
   "title": "Window length matters more than model size",
   "eyebrow": "02 · SIZE AND ARCHITECTURE · H3, H4",
   "lines": [
-   "I also asked: does a bigger model help or hurt?",
-   "Hypothesis 3 did not hold. The error does not go up as the model grows. And I don't claim overfitting, because I didn't measure the gap between training and test.",
-   "So what does matter? The graph shows it. On a memoryless channel, a wider window doesn't help. On a channel with echo, going from a window of one symbol to a window of 7 improves things by more than 8 dB. On simple channels 4 parameters were enough, and on channels with echo it took 73 to 145.",
-   "Hypothesis 4 did not hold either. At equal size, the differences at low SNR remain. And at high SNR, the gap is smaller than the difference you get from simply training the same model twice."
+   "I also asked whether a bigger model helps or hurts. Hypothesis 3 did not hold: the error does not go up as the model grows. I don't claim overfitting, because I didn't measure the gap between training and test.",
+   "What does matter is the window, and the figure shows it. On memoryless channels a wider window doesn't help, since there is nothing to learn from the neighbours. On channels with a three-tap echo, going from a window of one symbol to seven gains more than 8 dB, because the window has to cover the echo. The smallest models I tested were enough: 4 parameters on memoryless channels, 73 to 145 with echo.",
+   "Hypothesis 4 did not hold across SNR either. At about 3,000 parameters the relative spread between models falls from 17.4% at 0 dB to 4.1% at 20 dB. At high SNR that gap is smaller than the difference between two training runs of the same Transformer, so I can't call it real, or say it vanished."
   ]
  },
  {
