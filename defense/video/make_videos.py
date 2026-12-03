@@ -86,7 +86,7 @@ RULES = [
 #    placeholders before the request and restored after it; results are cached in cache/.
 NAKDAN = 'https://nakdan-u1-0.loadbalancer.dicta.org.il/api'
 NAMES = {'גיל צוקרמן': 'QNAMEA', 'אנטולי חינה': 'QNAMEB'}
-PRE = [('למילה ״שמימשתי״', 'למילה ״מימשתי״'), ('שמימשתי', 'שאני מימשתי'), ('ד״ר', 'דוקטור')]
+PRE = [('שימו לב למילה ״שמימשתי״.', 'שימו לב לניסוח: ״השיטות שבניתי״.'), ('שמימשתי', 'שאני בניתי'), ('ד״ר', 'דוקטור')]
 OVERRIDE = {a: b for a, b in PRON if ' ' not in a and '־' not in a and '״' not in a and a != 'שמימשתי'}
 
 def nakdan(text, cache):
@@ -106,7 +106,16 @@ def nakdan(text, cache):
         json.dump(data, open(p, 'w', encoding='utf-8'), ensure_ascii=False)
     return json.load(open(p, encoding='utf-8'))
 
-def vocalize(t, cache):
+ACR_HE = [
+    (r'Es/N0', 'אִי אֶס חֶלְקֵי אֶן אֶפֶס'), (r'\|h\|', 'הָעֵרֶךְ הַמֻּחְלָט שֶׁל אֵייץ׳'), (r'cGAN', 'סִי גָאן'),
+    (r'\bMMSE\b', 'אֶם אֶם אֶס אִי'), (r'\bQPSK\b', 'קְיוּ פִּי אֶס קֵיי'), (r'\bBPSK\b', 'בִּי פִּי אֶס קֵיי'),
+    (r'\bDFE\b', 'דִי אֶף אִי'), (r'\bMLP\b', 'אֶם אֶל פִּי'), (r'\bSNR\b', 'אֶס אֶן אָר'), (r'\bBER\b', 'בִּי אִי אָר'),
+    (r'\bVAE\b', 'וִי אֵיי אִי'), (r'\bCMA\b', 'סִי אֶם אֵיי'), (r'\bAF\b', 'אֵיי אֶף'), (r'\bDF\b', 'דִי אֶף'),
+    (r'\bReLU\b', 'רֶלוּ'), (r'\btanh\b', 'טַנְגֶּנְס הִיפֶּרְבּוֹלִי'), (r'\b2P\b', '2 פִּי'), (r'\bP\b', 'פִּי'), (r'\bp\b', 'פִּי'),
+    (r'\bt\b', 'טִי'), (r'\by\b', 'וַאי'), (r'σ', 'סִיגְמָא'), (r'β', 'בֵּטָא'),
+]
+
+def vocalize(t, cache, acronyms='latin'):
     for a, b in PRE: t = t.replace(a, b)
     for a, b in NAMES.items(): t = t.replace(a, b)
     out = []
@@ -119,6 +128,9 @@ def vocalize(t, cache):
         out.append(o.replace('|', '').replace('ֽ', ''))
     t = ''.join(out)
     for a, b in NAMES.items(): t = t.replace(b, a)
+    if acronyms == 'hebrew':
+        for a, b in ACR_HE:
+            t = re.sub(a, b, t, flags=re.ASCII) if a.startswith(r'\b') else re.sub(a, b, t)
     for a, b in RULES:
         t = re.sub(a, b, t, flags=re.ASCII) if a.startswith(r'\b') else re.sub(a, b, t)
     return t
@@ -309,14 +321,22 @@ def main():
         return
     data = json.load(open(os.path.join(HERE, L['notes']), encoding='utf-8'))
     cache_dir = os.path.join(HERE, 'cache'); os.makedirs(cache_dir, exist_ok=True)
-    speak = say_en if a.lang == 'en' else (say if a.diction == 'basic' else (lambda t: vocalize(t, cache_dir)))
+    acr = 'hebrew' if a.style else 'latin'
+    speak = say_en if a.lang == 'en' else (say if a.diction == 'basic' else (lambda t: vocalize(t, cache_dir, acr)))
+    use_ssml, pitch, rate = False, 0.0, a.rate
+    if a.style:
+        S = STYLES[a.style]; ckw = {k: S[k] for k in ('shape', 'rise', 'drop', 'tail_rate', 'comma_break')}
+        base = speak; speak = lambda t: contour(base(t), **ckw)
+        use_ssml, pitch, rate = True, S['pitch'], S['rate']
+        global GAP_SENT, GAP_LINE
+        GAP_SENT, GAP_LINE = S['gap_sent'], S['gap_line']
     vid = [('language=' + L['sub']) if x == 'language=heb' else x for x in VIDEO]
     out = os.path.join(HERE, L['out'] if a.backend == 'google' else 'test-out')
     cache = os.path.join(HERE, 'cache'); tmp = os.path.join(out, 'tmp')
     for d in (out, cache, tmp, os.path.join(out, 'clips')): os.makedirs(d, exist_ok=True)
     if a.backend == 'google':
         voice = a.voice or pick_voice(list_voices(L['code'])); print('voice:', voice)
-        tts = lambda text: tts_google(text, voice, a.rate, cache, L['code'])
+        tts = lambda text: tts_google(text, voice, rate, cache, L['code'], ssml=use_ssml, pitch=pitch)
     else:
         voice, tts = 'silent-test', tts_silent
     only = set(a.only.split(',')) if a.only else None
