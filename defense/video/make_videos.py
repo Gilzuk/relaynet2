@@ -150,6 +150,7 @@ def main():
     ap.add_argument('--voice'); ap.add_argument('--rate', type=float, default=1.0)
     ap.add_argument('--only', help='comma-separated slide ids')
     ap.add_argument('--list-voices', action='store_true')
+    ap.add_argument('--page-only', action='store_true', help='rewrite out/index.html from cached audio, no video encoding')
     a = ap.parse_args()
     if a.list_voices:
         for v in list_voices(): print(v['name'], v.get('ssmlGender'), v.get('naturalSampleRateHertz'))
@@ -169,6 +170,8 @@ def main():
     for n, s in enumerate(data, 1):
         if only and s['id'] not in only: continue
         pcm, subs, dur = build_slide_audio(s, tts)
+        if a.page_only:
+            built.append((n, s, subs, dur)); continue
         base = os.path.join(tmp, s['id'])
         write_wav(base + '.wav', pcm)
         open(base + '.srt', 'w', encoding='utf-8').write(srt(subs))
@@ -179,12 +182,14 @@ def main():
                '-metadata', f'title={n}. {HE.get(s["id"], s["id"])}', clip)
         built.append((n, s, subs, dur))
         print(f'{n:02} {s["id"]:14} {dur:6.1f}s  {len(subs)} sentences')
-    if only: return
+    if only and not a.page_only: return
     manifest = {'voice': voice, 'date': __import__('datetime').date.today().isoformat(), 'clips': [
         {'n': n, 'id': s['id'], 'he': HE.get(s['id'], s['id']), 'en': s['title'], 'dur': round(dur, 2), 'backup': n > main_end + 1,
-         'file': f'clips/{n:02}-{s["id"]}.mp4', 'vtt': f'clips/{n:02}-{s["id"]}.vtt'} for n, s, subs, dur in built]}
+         'file': f'clips/{n:02}-{s["id"]}.mp4', 'cues': [[round(x, 2), round(y, 2), txt] for x, y, txt in subs]}
+        for n, s, subs, dur in built]}
     page = open(TEMPLATE, encoding='utf-8').read().replace('__MANIFEST__', json.dumps(manifest, ensure_ascii=False).replace('</', '<\\/'))
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page)
+    if a.page_only: return
     for name, part in (('defense-talk', [b for b in built if b[0] <= main_end + 1]),
                        ('defense-backup', [b for b in built if b[0] > main_end + 1])):
         # One audio track, one subtitle track, an image list with per-slide durations, and chapters.

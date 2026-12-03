@@ -54,22 +54,26 @@ button { font: inherit; }
 .item .d { font-family: var(--f-mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .total { margin: 4px 10px 8px; font-size: 14px; color: var(--muted); }
 .note { font-size: 14px; color: var(--muted); max-width: 80ch; }
+.caption { min-height: 3.4em; padding: 10px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--rule); font-size: 19px; line-height: 1.6; color: var(--ink); }
+.caption:empty::before { content: '\00a0'; }
 </style>
 
 <div class="wrap" dir="rtl" lang="he">
   <header>
     <p class="eyebrow">הרצאת ההגנה · <bdi dir="ltr">M.Sc.</bdi> · אוניברסיטת תל אביב</p>
     <h1>המצגת עם קריינות</h1>
-    <p class="lede">כל שקף כסרטון קצר, עם ההערות שלו בקול. אפשר לצפות ברצף, כמו בהרצאה, או לבחור שקף מהרשימה. הכתוביות בעברית נדלקות ונכבות מכפתור הכתוביות של הנגן.</p>
+    <p class="lede">כל שקף כסרטון קצר, עם ההערות שלו בקול. אפשר לצפות ברצף, כמו בהרצאה, או לבחור שקף מהרשימה. מתחת לנגן מופיע המשפט שנאמר כרגע.</p>
   </header>
   <div class="grid">
     <section class="player" aria-label="הנגן">
       <video id="v" controls playsinline preload="metadata"></video>
+      <p class="caption" id="cap" aria-live="off"></p>
       <div class="now"><span class="num" id="num"></span><span class="he" id="he"></span><bdi class="num" dir="ltr" id="en"></bdi></div>
       <div class="controls">
         <button class="btn" id="prev" type="button">→ הקודם</button>
         <button class="btn" id="next" type="button">הבא ←</button>
         <label class="check"><input type="checkbox" id="auto" checked>המשך אוטומטית לשקף הבא</label>
+        <label class="check"><input type="checkbox" id="subs" checked>כתוביות</label>
       </div>
     </section>
     <nav class="list" id="list" aria-label="סדר השקפים"></nav>
@@ -103,11 +107,7 @@ button { font: inherit; }
   function load(i, play) {
     if (i < 0 || i >= clips.length) return;
     cur = i; var c = clips[i];
-    v.innerHTML = '';
-    var t = document.createElement('track');
-    t.kind = 'subtitles'; t.srclang = 'he'; t.label = 'עברית'; t.src = c.vtt; t['default'] = true;
-    v.appendChild(t);
-    v.src = c.file; v.load();
+    v.src = c.file; v.load(); showCue();
     document.getElementById('num').textContent = c.n + ' / ' + clips.length;
     document.getElementById('he').textContent = c.he;
     document.getElementById('en').textContent = c.en;
@@ -115,6 +115,15 @@ button { font: inherit; }
     if (location.hash.slice(1) !== c.id) { try { location.replace('#' + c.id); } catch (e) {} }
     if (play) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   }
+  var cap = document.getElementById('cap'), subs = document.getElementById('subs');
+  function showCue() {
+    var c = clips[cur], t = v.currentTime || 0, txt = '';
+    if (subs.checked) for (var k = 0; k < c.cues.length; k++) { if (t >= c.cues[k][0] - 0.05 && t <= c.cues[k][1] + 0.3) { txt = c.cues[k][2]; break; } }
+    if (cap.textContent !== txt) cap.textContent = txt;
+  }
+  v.addEventListener('timeupdate', showCue);
+  v.addEventListener('seeked', showCue);
+  subs.addEventListener('change', showCue);
   v.addEventListener('ended', function () {
     if (document.getElementById('auto').checked && cur + 1 < clips.length && cur + 1 !== mainEnd) load(cur + 1, true);
   });
