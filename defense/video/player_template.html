@@ -67,7 +67,7 @@ button { font: inherit; }
   <div class="grid">
     <section class="player" aria-label="הנגן">
       <video id="v" controls playsinline preload="metadata"></video>
-      <p class="caption" id="cap" aria-live="off"></p>
+      <p class="caption" id="cap" dir="auto" aria-live="off"></p>
       <div class="now"><span class="num" id="num"></span><span class="he" id="he"></span><bdi class="num" dir="ltr" id="en"></bdi></div>
       <div class="controls">
         <button class="btn" id="prev" type="button">→ הקודם</button>
@@ -103,7 +103,8 @@ button { font: inherit; }
     b.addEventListener('click', function () { load(i, true); });
     list.appendChild(b);
   });
-  document.getElementById('note').textContent = 'הקול: ' + M.voice + ' (Google Cloud Text-to-Speech), מתוך הערות הדובר של המצגת. ראשי תיבות נשלחו לקול בתעתיק עברי. נוצר ב־' + M.date + '.';
+  document.getElementById('note').textContent = M.note + ' נוצר ב־' + M.date + '.';
+  if (M.lang === 'en') { document.getElementById('cap').lang = 'en'; document.querySelector('h1').textContent = 'המצגת עם קריינות באנגלית'; }
   function load(i, play) {
     if (i < 0 || i >= clips.length) return;
     cur = i; var c = clips[i];

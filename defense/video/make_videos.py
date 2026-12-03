@@ -17,8 +17,9 @@ environment variable instead, set GOOGLE_TTS_API_KEY.
   python3 make_videos.py --list-voices
   python3 make_videos.py [--voice he-IL-...] [--rate 1.0] [--only isi,cost]
   python3 make_videos.py --backend silent      # pipeline test only: silent audio, writes to test-out/
+  python3 make_videos.py --lang en             # English narration from notes_en.json, writes to out-en/
 """
-import argparse, base64, hashlib, io, json, os, re, ssl, subprocess, sys, urllib.request, urllib.error, wave
+import argparse, base64, hashlib, io, json, os, re, ssl, subprocess, sys, time, urllib.request, urllib.error, wave
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NOTES = os.path.join(HERE, 'notes.json')
@@ -79,6 +80,25 @@ RULES = [
     (r'\bdB\b', 'דציבל'), (r'\b2P\b', '2 פִּי'), (r'\bP\b', 'פִּי'), (r'\bp\b', 'פִּי'), (r'\bt\b', 'טִי'),
     (r'ד״ר', 'דוקטור'), (r'־(?=\d)', '-'), (r'־', ''), ('‏', ''),
 ]
+# English narration: letters spelled out so the voice says S N R, not "snur".
+RULES_EN = [
+    (r'ViterbiNet', 'Viterbi Net'), (r'cGAN', 'C GAN'), (r'Es/N0', 'E s over N zero'), (r'\b2P\b', '2 P'),
+    (r'\bMMSE\b', 'M M S E'), (r'\bQPSK\b', 'Q P S K'), (r'\bBPSK\b', 'B P S K'), (r'\bDFE\b', 'D F E'),
+    (r'\bMLP\b', 'M L P'), (r'\bSNR\b', 'S N R'), (r'\bBER\b', 'B E R'), (r'\bVAE\b', 'V A E'),
+    (r'\bCMA\b', 'C M A'), (r'\bAF\b', 'A F'), (r'\bDF\b', 'D F'), (r'\bdB\b', 'decibels'),
+]
+def say_en(t):
+    for a, b in RULES_EN:
+        t = re.sub(a, b, t)
+    return t
+
+LANGS = {
+    'he': {'notes': 'notes.json', 'code': 'he-IL', 'out': 'out', 'sub': 'heb',
+           'note': 'הקול: {voice} (Google Cloud Text-to-Speech), מתוך הערות הדובר של המצגת. ראשי תיבות ומילים דו־משמעיות נשלחו לקול בתעתיק או בניקוד.'},
+    'en': {'notes': 'notes_en.json', 'code': 'en-US', 'out': 'out-en', 'sub': 'eng',
+           'note': 'הקול: {voice} (Google Cloud Text-to-Speech). הקריינות באנגלית היא תרגום של הערות הדובר בעברית.'},
+}
+
 def say(t):
     for rx, b in _PRON:
         t = rx.sub(b, t)
@@ -91,6 +111,8 @@ def split_sents(line):
     for i, c in enumerate(line):
         cur += c
         if c in '.?!' and (i + 1 == len(line) or line[i + 1].isspace()):
+            if c == '.' and re.search(r'(?:^|\s)(?:Dr|Mr|Ms|Prof|vs|e\.g|i\.e)\.$', cur):
+                continue                      # an abbreviation, not the end of a sentence
             out.append(cur.strip()); cur = ''
     if cur.strip(): out.append(cur.strip())
     return out
@@ -104,14 +126,20 @@ def _req(method, path, body=None):
     key = os.environ.get('GOOGLE_TTS_API_KEY', 'proxy-injected')
     req = urllib.request.Request(API + path, method=method, data=json.dumps(body).encode() if body else None,
                                  headers={'Content-Type': 'application/json; charset=utf-8', 'x-goog-api-key': key})
-    try:
-        with urllib.request.urlopen(req, context=_ctx(), timeout=60) as r:
-            return json.load(r)
-    except urllib.error.HTTPError as e:
-        sys.exit(f'Google TTS {e.code}: {e.read().decode(errors="replace")[:800]}')
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, context=_ctx(), timeout=60) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and attempt < 4:
+                time.sleep(2 ** attempt); continue
+            sys.exit(f'Google TTS {e.code}: {e.read().decode(errors="replace")[:800]}')
+        except (urllib.error.URLError, ConnectionError, TimeoutError, OSError) as e:
+            if attempt == 4: raise
+            print(f'  network error ({type(e).__name__}), retrying', file=sys.stderr); time.sleep(2 ** attempt)
 
-def list_voices():
-    return _req('GET', '/voices?languageCode=he-IL').get('voices', [])
+def list_voices(code='he-IL'):
+    return _req('GET', f'/voices?languageCode={code}').get('voices', [])
 
 def pick_voice(voices):
     male = [v for v in voices if v.get('ssmlGender') == 'MALE']
@@ -121,13 +149,13 @@ def pick_voice(voices):
     if voices: return voices[0]['name']
     sys.exit('No he-IL voices returned by the API.')
 
-def tts_google(text, voice, rate, cache):
+def tts_google(text, voice, rate, cache, code='he-IL'):
     h = hashlib.sha256(f'{voice}|{rate}|{text}'.encode()).hexdigest()[:24]
     p = os.path.join(cache, h + '.wav')
     if not os.path.exists(p):
         cfg = {'audioEncoding': 'LINEAR16', 'sampleRateHertz': RATE_HZ}
         if rate != 1.0: cfg['speakingRate'] = rate
-        r = _req('POST', '/text:synthesize', {'input': {'text': text}, 'voice': {'languageCode': 'he-IL', 'name': voice}, 'audioConfig': cfg})
+        r = _req('POST', '/text:synthesize', {'input': {'text': text}, 'voice': {'languageCode': code, 'name': voice}, 'audioConfig': cfg})
         with open(p, 'wb') as f: f.write(base64.b64decode(r['audioContent']))
     return read_pcm(p)
 
@@ -152,7 +180,7 @@ def ts(sec):
 # ---------- build ----------
 LEAD, TAIL, GAP_SENT, GAP_LINE = 0.8, 1.2, 0.35, 0.75
 
-def build_slide_audio(slide, tts):
+def build_slide_audio(slide, tts, say=say):
     pcm, subs, t = bytearray(silence(LEAD)), [], LEAD
     for li, line in enumerate(slide['lines']):
         sents = split_sents(line)
@@ -171,7 +199,8 @@ def vtt(subs):
     return 'WEBVTT\n\n' + ''.join(f'{ts(a).replace(",", ".")} --> {ts(b).replace(",", ".")}\n{txt}\n\n' for a, b, txt in subs)
 
 def srt(subs, off=0.0):
-    return ''.join(f'{i}\n{ts(a + off)} --> {ts(b + off)}\n‫{txt}‬\n\n' for i, (a, b, txt) in enumerate(subs, 1))
+    rtl = lambda t: ('\u202b' + t + '\u202c') if any('\u05d0' <= ch <= '\u05ea' for ch in t) else t
+    return ''.join(f'{i}\n{ts(a + off)} --> {ts(b + off)}\n{rtl(txt)}\n\n' for i, (a, b, txt) in enumerate(subs, 1))
 
 VIDEO = ['-c:v', 'libx264', '-preset', 'medium', '-tune', 'stillimage', '-crf', '20', '-pix_fmt', 'yuv420p', '-r', '5',
          '-c:a', 'aac', '-b:a', '80k', '-ac', '1', '-c:s', 'mov_text', '-metadata:s:s:0', 'language=heb', '-movflags', '+faststart']
@@ -183,17 +212,21 @@ def main():
     ap.add_argument('--only', help='comma-separated slide ids')
     ap.add_argument('--list-voices', action='store_true')
     ap.add_argument('--page-only', action='store_true', help='rewrite out/index.html from cached audio, no video encoding')
+    ap.add_argument('--lang', choices=sorted(LANGS), default='he')
     a = ap.parse_args()
+    L = LANGS[a.lang]
     if a.list_voices:
-        for v in list_voices(): print(v['name'], v.get('ssmlGender'), v.get('naturalSampleRateHertz'))
+        for v in list_voices(L['code']): print(v['name'], v.get('ssmlGender'), v.get('naturalSampleRateHertz'))
         return
-    data = json.load(open(NOTES, encoding='utf-8'))
-    out = os.path.join(HERE, 'out' if a.backend == 'google' else 'test-out')
+    data = json.load(open(os.path.join(HERE, L['notes']), encoding='utf-8'))
+    speak = say_en if a.lang == 'en' else say
+    vid = [('language=' + L['sub']) if x == 'language=heb' else x for x in VIDEO]
+    out = os.path.join(HERE, L['out'] if a.backend == 'google' else 'test-out')
     cache = os.path.join(HERE, 'cache'); tmp = os.path.join(out, 'tmp')
     for d in (out, cache, tmp, os.path.join(out, 'clips')): os.makedirs(d, exist_ok=True)
     if a.backend == 'google':
-        voice = a.voice or pick_voice(list_voices()); print('voice:', voice)
-        tts = lambda text: tts_google(text, voice, a.rate, cache)
+        voice = a.voice or pick_voice(list_voices(L['code'])); print('voice:', voice)
+        tts = lambda text: tts_google(text, voice, a.rate, cache, L['code'])
     else:
         voice, tts = 'silent-test', tts_silent
     only = set(a.only.split(',')) if a.only else None
@@ -201,7 +234,7 @@ def main():
     built = []
     for n, s in enumerate(data, 1):
         if only and s['id'] not in only: continue
-        pcm, subs, dur = build_slide_audio(s, tts)
+        pcm, subs, dur = build_slide_audio(s, tts, speak)
         if a.page_only:
             built.append((n, s, subs, dur)); continue
         base = os.path.join(tmp, s['id'])
@@ -210,16 +243,19 @@ def main():
         clip = os.path.join(out, 'clips', f'{n:02}-{s["id"]}.mp4')
         open(clip[:-4] + '.vtt', 'w', encoding='utf-8').write(vtt(subs))
         ffmpeg('-loop', '1', '-framerate', '5', '-i', os.path.join(PNG, s['id'] + '.png'), '-i', base + '.wav', '-i', base + '.srt',
-               '-map', '0:v', '-map', '1:a', '-map', '2:s', '-t', f'{dur:.3f}', *VIDEO,
+               '-map', '0:v', '-map', '1:a', '-map', '2:s', '-t', f'{dur:.3f}', *vid,
                '-metadata', f'title={n}. {HE.get(s["id"], s["id"])}', clip)
         built.append((n, s, subs, dur))
         print(f'{n:02} {s["id"]:14} {dur:6.1f}s  {len(subs)} sentences')
     if only and not a.page_only: return
-    manifest = {'voice': voice, 'date': __import__('datetime').date.today().isoformat(), 'clips': [
+    manifest = {'voice': voice, 'lang': a.lang, 'note': L['note'].format(voice=voice),
+                'date': __import__('datetime').date.today().isoformat(), 'clips': [
         {'n': n, 'id': s['id'], 'he': HE.get(s['id'], s['id']), 'en': s['title'], 'dur': round(dur, 2), 'backup': n > main_end + 1,
          'file': f'clips/{n:02}-{s["id"]}.mp4', 'cues': [[round(x, 2), round(y, 2), txt] for x, y, txt in subs]}
         for n, s, subs, dur in built]}
     page = open(TEMPLATE, encoding='utf-8').read().replace('__MANIFEST__', json.dumps(manifest, ensure_ascii=False).replace('</', '<\\/'))
+    if a.lang == 'en':
+        page = page.replace('<title>RelayNet Defense Narrated</title>', '<title>RelayNet Defense in English</title>', 1)
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page)
     if a.page_only: return
     for name, part in (('defense-talk', [b for b in built if b[0] <= main_end + 1]),
@@ -244,7 +280,7 @@ def main():
         ffmpeg('-f', 'concat', '-safe', '0', '-i', os.path.join(tmp, name + '.txt'), '-i', os.path.join(tmp, name + '.wav'),
                '-i', os.path.join(tmp, name + '.srt'), '-i', os.path.join(tmp, name + '.meta'),
                '-map', '0:v', '-map', '1:a', '-map', '2:s', '-map_metadata', '3', '-map_chapters', '3', '-t', f'{t:.3f}',
-               *VIDEO, os.path.join(out, name + '.mp4'))
+               *vid, os.path.join(out, name + '.mp4'))
         mb = os.path.getsize(os.path.join(out, name + '.mp4')) / 1e6
         print(f'{name}: {t / 60:.1f} min, {len(part)} slides, {mb:.1f} MB' + ('  (over 15 MB: too big to publish as one artifact file)' if mb > 15 else ''))
 
