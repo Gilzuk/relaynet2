@@ -10,6 +10,14 @@ notes (`notes.json`), and `make_videos.py`, which narrates the notes with Google
 git-ignored `out/`). Needs `GOOGLE_TTS_API_KEY` or a network secret for
 texttospeech.googleapis.com. No thesis source, result or figure is touched; no PDF rebuild.
 
+Later the same day: the deck gained 7 relay-architecture slides (31 in total; facts from
+relaynet2-thesis 1d78b86 §4.2/Table 4.2), every deck and notes number was checked against that
+thesis PDF, and the coded slide now shows the exact Table 5.4 values. Hebrew narration is
+`--voice he-IL-Wavenet-B --style author`: full Dicta niqqud with term overrides, acronyms in
+Hebrew letters, pace/pitch/pauses calibrated to the author's own reading (analyze_voice.py),
+checked by Whisper (eval_diction.py: CER 5.4% vs 8.0% for the earlier Charon voice). English
+narration stays en-US-Chirp3-HD-Charon. BER gaps are spoken in percent.
+
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
 
