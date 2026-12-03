@@ -4,7 +4,7 @@
   "title": "Deep Learning Architectures for Two-Hop Relay Communication",
   "eyebrow": "M.SC. THESIS DEFENSE · TEL AVIV UNIVERSITY",
   "lines": [
-   "Good morning, everyone. I'm Gil Zukerman, and I'll present my thesis, which I did under the supervision of Dr. Anatoly Khina.",
+   "Good morning, everyone. My name is Gil Zukerman, and I'll present my thesis, which I did under the supervision of Dr. Anatoly Khina.",
    "My question is: when is it really worth putting a small neural network in a relay instead of a classical method, and how does that depend on what the relay knows about the channel and on the amount of computation?",
    "The talk is built like this: first a basic comparison, then the main part, channels with memory and with partial information, then cost and coding, and at the end what the work shows and what it does not show."
   ]
@@ -73,9 +73,9 @@
   "eyebrow": "02 · CANONICAL COMPARISON · H1, H2",
   "lines": [
    "This is the result of the basic comparison.",
-   "The simple networks, the MLP, the hybrid and the VAE, stay close to DF. The gap is up to 0.004, and none of them is significantly better than it.",
+   "The simple networks, the MLP, the hybrid and the VAE, stay close to DF. The gap is less than half a percent, and none of them is significantly better than it.",
    "By the way, the DF I measured sits on the theoretical formula, within 3.6 percent. That's how I checked that the simulator is calibrated.",
-   "Hypothesis 1 held, but we have to be fair about the size. The AF I implemented is weak, because under fading its power is infinite on average. Against a standard AF, the MLP's advantage at 0 dB is only 0.003 to 0.007.",
+   "Hypothesis 1 held, but we have to be fair about the size. The AF I implemented is weak, because under fading its power is infinite on average. Against a standard AF, the MLP's advantage at 0 dB is only 0.3 to 0.7 percent.",
    "And from 6 dB up, DF is at least as good as any network, without a single parameter. There is nothing here that is unique to learning. The networks simply do roughly what DF does."
   ]
  },
@@ -215,7 +215,7 @@
   "lines": [
    "If someone asks whether I beat a method that was too weak: partly yes, and I wrote that in the thesis.",
    "The AF I implemented divides by the channel coefficient and normalizes a whole block. But the expectation of 1 over the magnitude of h squared is infinite. So the deep fades set the gain, and the BER depends on the block length: between 0.387 and 0.413.",
-   "That's why I added a standard AF. With variable gain it reaches 0.342, and with fixed gain 0.338. Against it, the MLP's advantage is only 0.003 to 0.007. The 0.003 is barely outside the confidence interval, and that confidence interval does not include the variance between training runs."
+   "That's why I added a standard AF. With variable gain it reaches 0.342, and with fixed gain 0.338. Against it, the MLP's advantage is only 0.3 to 0.7 percent. The 0.3 percent is barely outside the confidence interval, and that confidence interval does not include the variance between training runs."
   ]
  },
  {

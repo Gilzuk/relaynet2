@@ -77,6 +77,49 @@ RULES = [
     (r'\bGray\b', 'גריי'), (r'cGAN', 'C-GAN'), (r'Es/N0', 'E s חֶלְקֵי N אפס'), (r'\|h\|', 'הערך המוחלט של h'),
     (r'\bdB\b', 'דציבל'), (r'\b2P\b', '2 P'), (r'ד״ר', 'דוקטור'), (r'־', '-'), ('‏', ''),
 ]
+# 3) Full vocalization (niqqud) of every Hebrew word by Dicta's Nakdan, so the voice does not
+#    have to guess. Dicta is right on everyday words but not on some technical terms (it reads
+#    הגבר as ha-gever), so the PRON forms above override it word by word. Names are replaced by
+#    placeholders before the request and restored after it; results are cached in cache/.
+NAKDAN = 'https://nakdan-u1-0.loadbalancer.dicta.org.il/api'
+NAMES = {'גיל צוקרמן': 'QNAMEA', 'אנטולי חינה': 'QNAMEB'}
+PRE = [('למילה ״שמימשתי״', 'למילה ״מימשתי״'), ('שמימשתי', 'שאני מימשתי'), ('ד״ר', 'דוקטור')]
+OVERRIDE = {a: b for a, b in PRON if ' ' not in a and '־' not in a and '״' not in a and a != 'שמימשתי'}
+
+def nakdan(text, cache):
+    h = hashlib.sha256(('nakdan|' + text).encode()).hexdigest()[:24]
+    p = os.path.join(cache, 'nakdan-' + h + '.json')
+    if not os.path.exists(p):
+        body = {'task': 'nakdan', 'data': text, 'genre': 'modern', 'addmorph': False, 'keepqq': True,
+                'nodageshdefmem': False, 'patachma': False, 'keepmetagim': False}
+        req = urllib.request.Request(NAKDAN, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'})
+        for attempt in range(5):
+            try:
+                with urllib.request.urlopen(req, context=_ctx(), timeout=60) as r:
+                    data = json.load(r); break
+            except (urllib.error.URLError, ConnectionError, TimeoutError, OSError):
+                if attempt == 4: raise
+                time.sleep(2 ** attempt)
+        json.dump(data, open(p, 'w', encoding='utf-8'), ensure_ascii=False)
+    return json.load(open(p, encoding='utf-8'))
+
+def vocalize(t, cache):
+    for a, b in PRE: t = t.replace(a, b)
+    for a, b in NAMES.items(): t = t.replace(a, b)
+    out = []
+    for w in nakdan(t, cache):
+        word = w.get('word', '')
+        if word in OVERRIDE: out.append(OVERRIDE[word]); continue
+        opts = w.get('options') or []
+        if w.get('sep') or not opts: out.append(word); continue
+        o = opts[0][0] if isinstance(opts[0], list) else opts[0]
+        out.append(o.replace('|', '').replace('ֽ', ''))
+    t = ''.join(out)
+    for a, b in NAMES.items(): t = t.replace(b, a)
+    for a, b in RULES:
+        t = re.sub(a, b, t, flags=re.ASCII) if a.startswith(r'\b') else re.sub(a, b, t)
+    return t
+
 # English narration: letters spelled out so the voice says S N R, not "snur".
 RULES_EN = [
     (r'ViterbiNet', 'Viterbi Net'), (r'cGAN', 'C GAN'), (r'Es/N0', 'E s over N zero'), (r'\b2P\b', '2 P'),
@@ -210,13 +253,15 @@ def main():
     ap.add_argument('--list-voices', action='store_true')
     ap.add_argument('--page-only', action='store_true', help='rewrite out/index.html from cached audio, no video encoding')
     ap.add_argument('--lang', choices=sorted(LANGS), default='he')
+    ap.add_argument('--diction', choices=['full', 'basic'], default='full', help='Hebrew: full Dicta niqqud (default) or vowel marks on listed words only')
     a = ap.parse_args()
     L = LANGS[a.lang]
     if a.list_voices:
         for v in list_voices(L['code']): print(v['name'], v.get('ssmlGender'), v.get('naturalSampleRateHertz'))
         return
     data = json.load(open(os.path.join(HERE, L['notes']), encoding='utf-8'))
-    speak = say_en if a.lang == 'en' else say
+    cache_dir = os.path.join(HERE, 'cache'); os.makedirs(cache_dir, exist_ok=True)
+    speak = say_en if a.lang == 'en' else (say if a.diction == 'basic' else (lambda t: vocalize(t, cache_dir)))
     vid = [('language=' + L['sub']) if x == 'language=heb' else x for x in VIDEO]
     out = os.path.join(HERE, L['out'] if a.backend == 'google' else 'test-out')
     cache = os.path.join(HERE, 'cache'); tmp = os.path.join(out, 'tmp')
