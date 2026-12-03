@@ -326,7 +326,7 @@ def main():
     use_ssml, pitch, rate = False, 0.0, a.rate
     if a.style:
         S = STYLES[a.style]; ckw = {k: S[k] for k in ('shape', 'rise', 'drop', 'tail_rate', 'comma_break')}
-        base = speak; speak = lambda t: contour(base(t), **ckw)
+        speak0 = speak; speak = lambda t: contour(speak0(t), **ckw)
         use_ssml, pitch, rate = True, S['pitch'], S['rate']
         global GAP_SENT, GAP_LINE
         GAP_SENT, GAP_LINE = S['gap_sent'], S['gap_line']
