@@ -128,15 +128,29 @@ def vocalize(t, cache):
 def _esc(t):
     return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
-def contour(t, shape='tail', drop='-2st', tail_rate='92%', lift='+1st'):
+def contour(t, shape='tail', drop='-2st', tail_rate='92%', lift='+1st', rise='+2st'):
     t = t.strip()
     words = t.split(' ')
-    if t.endswith('?') or len(words) < 4 or shape == 'flat':
+    if shape == 'flat' or len(words) < 4 or (t.endswith('?') and shape != 'phrase'):
         return f'<speak>{_esc(t)}</speak>'
     if shape == 'tail':
         n = min(3, max(2, len(words) // 4))
         head, tail = ' '.join(words[:-n]), ' '.join(words[-n:])
         return f'<speak>{_esc(head)} <prosody pitch="{drop}" rate="{tail_rate}">{_esc(tail)}</prosody></speak>'
+    if shape == 'phrase':                                 # rise before each pause, fall at the sentence end
+        clauses = re.split(r'(?<=[,:;])\s+', t)
+        out = []
+        for j, cl in enumerate(clauses):
+            w = cl.split(' ')
+            last = j == len(clauses) - 1
+            n = min(2 if not last else 3, len(w))
+            head, tl = ' '.join(w[:-n]), ' '.join(w[-n:])
+            if last and t.endswith('?'):
+                out.append(_esc(cl)); continue
+            pr = (f'<prosody pitch="{drop}" rate="{tail_rate}">{_esc(tl)}</prosody>' if last
+                  else f'<prosody pitch="{rise}">{_esc(tl)}</prosody>')
+            out.append((_esc(head) + ' ' if head else '') + pr)
+        return '<speak>' + ' '.join(out) + '</speak>'
     k = max(1, len(words) // 3)                           # 'arc': a little higher, level, then falling
     a, b, c = ' '.join(words[:k]), ' '.join(words[k:-k]), ' '.join(words[-k:])
     return (f'<speak><prosody pitch="{lift}">{_esc(a)}</prosody> {_esc(b)} '
