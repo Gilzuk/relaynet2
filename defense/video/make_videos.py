@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Narrated slide videos for the RelayNet defense deck.
+
+Reads the deck's speaker notes (notes.json, extracted from the Slides artifact) and the rendered
+slides (slides/<id>.png, 1920x1080), synthesizes each sentence with Google Cloud Text-to-Speech
+(he-IL), and builds, under out/ (git-ignored):
+  clips/NN-<id>.mp4 + .vtt     one clip per slide (slide image + narration; Hebrew subtitles)
+  defense-talk.mp4             slides 1..20 (the talk) in one file, with chapter markers
+  defense-backup.mp4           the four backup slides
+  index.html                   player page (from player_template.html) listing the clips
+Audio for every sentence is cached by (voice, rate, text), so re-runs never re-bill a sentence.
+
+The API key is never handled here: the session's network proxy injects it for
+texttospeech.googleapis.com (a placeholder header is sent and replaced). If the key lives in an
+environment variable instead, set GOOGLE_TTS_API_KEY.
+
+  python3 make_videos.py --list-voices
+  python3 make_videos.py [--voice he-IL-...] [--rate 1.0] [--only isi,cost]
+  python3 make_videos.py --backend silent      # pipeline test only: silent audio, writes to test-out/
+"""
+import argparse, base64, hashlib, io, json, os, re, ssl, subprocess, sys, urllib.request, urllib.error, wave
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+NOTES = os.path.join(HERE, 'notes.json')
+PNG = os.path.join(HERE, 'slides')
+TEMPLATE = os.path.join(HERE, 'player_template.html')
+API = 'https://texttospeech.googleapis.com/v1'
+RATE_HZ = 24000
+
+HE = {
+    'cover': 'שער', 'question': 'שאלת המחקר', 'system': 'מודל המערכת', 'relays': 'שמונת הממסרים',
+    'hypotheses': 'חמש ההשערות', 'd-canonical': 'פתיח: ההשוואה הבסיסית', 'canonical': 'תוצאות ההשוואה הבסיסית',
+    'size': 'גודל המודל מול אורך החלון', 'd-memory': 'פתיח: ערוצים עם זיכרון', 'isi': 'ערוץ עם הד קבוע',
+    'baselines': 'MMSE ומודלים רציפים', 'pilots': 'תקציב הפיילוטים', 'd-cost': 'פתיח: עלות וקידוד',
+    'cost': 'עלות חישוב ועיכוב', 'coded': 'המחקר עם הקוד', 'd-conclusions': 'פתיח: מסקנות',
+    'verdicts': 'מה יצא מההשערות', 'contribution': 'התרומה', 'limits': 'המגבלות', 'close': 'סיכום ותודה',
+    'b-af': 'גיבוי: למה ה־AF חלש', 'b-df': 'גיבוי: הנוסחה של DF', 'b-stats': 'גיבוי: איך מדווחת אי־ודאות',
+    'b-reruns': 'גיבוי: הרצות חוזרות',
+}
+
+# Same speech-only transliterations as the rehearsal page: the text on screen is unchanged.
+RULES = [
+    (r'ViterbiNet', 'ויטרבי נט'), (r'Viterbi', 'ויטרבי'), (r'Mamba', 'מאמבה'), (r'Transformer', 'טרנספורמר'),
+    (r'Rayleigh', 'ריילי'), (r'Wilcoxon', 'וילקוקסון'), (r'overfitting', 'אוֹבֶרפיטינג'), (r'\bseed\b', 'סיד'),
+    (r'cGAN', 'סִי גָאן'), (r'\bGray\b', 'גריי'), (r'Es/N0', 'אִי אֶס חלקי אֶן אפס'), (r'\|h\|', 'הערך המוחלט של אייץ׳'),
+    (r'\bMMSE\b', 'אֶם אֶם אֶס אִי'), (r'\bQPSK\b', 'קְיוּ פִּי אֶס קֵיי'), (r'\bBPSK\b', 'בִּי פִּי אֶס קֵיי'),
+    (r'\bDFE\b', 'דִי אֶף אִי'), (r'\bMLP\b', 'אֶם אֶל פִּי'), (r'\bSNR\b', 'אֶס אֶן אָר'), (r'\bBER\b', 'בִּי אִי אָר'),
+    (r'\bVAE\b', 'וִי אֵיי אִי'), (r'\bCMA\b', 'סִי אֶם אֵיי'), (r'\bAF\b', 'אֵיי אֶף'), (r'\bDF\b', 'דִי אֶף'),
+    (r'\bdB\b', 'דציבל'), (r'\b2P\b', '2 פִּי'), (r'\bP\b', 'פִּי'), (r'\bp\b', 'פִּי'), (r'\bt\b', 'טִי'),
+    (r'ד״ר', 'דוקטור'), (r'־(?=\d)', '-'), (r'־', ''), ('‏', ''),
+]
+def say(t):
+    for a, b in RULES:
+        t = re.sub(a, b, t, flags=re.ASCII) if a.startswith(r'\b') else re.sub(a, b, t)
+    return t
+
+def split_sents(line):
+    out, cur = [], ''
+    for i, c in enumerate(line):
+        cur += c
+        if c in '.?!' and (i + 1 == len(line) or line[i + 1].isspace()):
+            out.append(cur.strip()); cur = ''
+    if cur.strip(): out.append(cur.strip())
+    return out
+
+# ---------- TTS backends ----------
+def _ctx():
+    ca = '/root/.ccr/ca-bundle.crt'
+    return ssl.create_default_context(cafile=ca) if os.path.exists(ca) else ssl.create_default_context()
+
+def _req(method, path, body=None):
+    key = os.environ.get('GOOGLE_TTS_API_KEY', 'proxy-injected')
+    req = urllib.request.Request(API + path, method=method, data=json.dumps(body).encode() if body else None,
+                                 headers={'Content-Type': 'application/json; charset=utf-8', 'x-goog-api-key': key})
+    try:
+        with urllib.request.urlopen(req, context=_ctx(), timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        sys.exit(f'Google TTS {e.code}: {e.read().decode(errors="replace")[:800]}')
+
+def list_voices():
+    return _req('GET', '/voices?languageCode=he-IL').get('voices', [])
+
+def pick_voice(voices):
+    male = [v for v in voices if v.get('ssmlGender') == 'MALE']
+    for pat in ('Chirp3-HD-Charon', 'Chirp3-HD-Orus', 'Chirp3-HD', 'Chirp-HD', 'Neural2', 'Wavenet', 'Standard'):
+        hit = [v['name'] for v in male if pat in v['name']]
+        if hit: return sorted(hit)[0]
+    if voices: return voices[0]['name']
+    sys.exit('No he-IL voices returned by the API.')
+
+def tts_google(text, voice, rate, cache):
+    h = hashlib.sha256(f'{voice}|{rate}|{text}'.encode()).hexdigest()[:24]
+    p = os.path.join(cache, h + '.wav')
+    if not os.path.exists(p):
+        cfg = {'audioEncoding': 'LINEAR16', 'sampleRateHertz': RATE_HZ}
+        if rate != 1.0: cfg['speakingRate'] = rate
+        r = _req('POST', '/text:synthesize', {'input': {'text': text}, 'voice': {'languageCode': 'he-IL', 'name': voice}, 'audioConfig': cfg})
+        with open(p, 'wb') as f: f.write(base64.b64decode(r['audioContent']))
+    return read_pcm(p)
+
+def tts_silent(text, *_):
+    return b'\x00\x00' * int(RATE_HZ * max(1.0, len(text) / 13.0))   # ~13 chars/s, test only
+
+def read_pcm(p):
+    with wave.open(p, 'rb') as w:
+        assert w.getnchannels() == 1 and w.getsampwidth() == 2, p
+        if w.getframerate() != RATE_HZ: sys.exit(f'unexpected rate {w.getframerate()} in {p}')
+        return w.readframes(w.getnframes())
+
+def silence(sec): return b'\x00\x00' * int(RATE_HZ * sec)
+def write_wav(p, pcm):
+    with wave.open(p, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE_HZ); w.writeframes(pcm)
+
+def ts(sec):
+    ms = int(round(sec * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
+    return f'{h:02}:{m:02}:{s:02},{ms:03}'
+
+# ---------- build ----------
+LEAD, TAIL, GAP_SENT, GAP_LINE = 0.8, 1.2, 0.35, 0.75
+
+def build_slide_audio(slide, tts):
+    pcm, subs, t = bytearray(silence(LEAD)), [], LEAD
+    for li, line in enumerate(slide['lines']):
+        sents = split_sents(line)
+        for si, s in enumerate(sents):
+            a = tts(say(s))
+            d = len(a) / 2 / RATE_HZ
+            subs.append((t, t + d, s)); pcm += a; t += d
+            gap = GAP_SENT if si < len(sents) - 1 else (GAP_LINE if li < len(slide['lines']) - 1 else TAIL)
+            pcm += silence(gap); t += gap
+    return bytes(pcm), subs, t
+
+def ffmpeg(*args):
+    subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', *args], check=True)
+
+def vtt(subs):
+    return 'WEBVTT\n\n' + ''.join(f'{ts(a).replace(",", ".")} --> {ts(b).replace(",", ".")}\n{txt}\n\n' for a, b, txt in subs)
+
+def srt(subs, off=0.0):
+    return ''.join(f'{i}\n{ts(a + off)} --> {ts(b + off)}\n‫{txt}‬\n\n' for i, (a, b, txt) in enumerate(subs, 1))
+
+VIDEO = ['-c:v', 'libx264', '-preset', 'medium', '-tune', 'stillimage', '-crf', '20', '-pix_fmt', 'yuv420p', '-r', '5',
+         '-c:a', 'aac', '-b:a', '80k', '-ac', '1', '-c:s', 'mov_text', '-metadata:s:s:0', 'language=heb', '-movflags', '+faststart']
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--backend', choices=['google', 'silent'], default='google')
+    ap.add_argument('--voice'); ap.add_argument('--rate', type=float, default=1.0)
+    ap.add_argument('--only', help='comma-separated slide ids')
+    ap.add_argument('--list-voices', action='store_true')
+    a = ap.parse_args()
+    if a.list_voices:
+        for v in list_voices(): print(v['name'], v.get('ssmlGender'), v.get('naturalSampleRateHertz'))
+        return
+    data = json.load(open(NOTES, encoding='utf-8'))
+    out = os.path.join(HERE, 'out' if a.backend == 'google' else 'test-out')
+    cache = os.path.join(HERE, 'cache'); tmp = os.path.join(out, 'tmp')
+    for d in (out, cache, tmp, os.path.join(out, 'clips')): os.makedirs(d, exist_ok=True)
+    if a.backend == 'google':
+        voice = a.voice or pick_voice(list_voices()); print('voice:', voice)
+        tts = lambda text: tts_google(text, voice, a.rate, cache)
+    else:
+        voice, tts = 'silent-test', tts_silent
+    only = set(a.only.split(',')) if a.only else None
+    main_end = [s['id'] for s in data].index('close')
+    built = []
+    for n, s in enumerate(data, 1):
+        if only and s['id'] not in only: continue
+        pcm, subs, dur = build_slide_audio(s, tts)
+        base = os.path.join(tmp, s['id'])
+        write_wav(base + '.wav', pcm)
+        open(base + '.srt', 'w', encoding='utf-8').write(srt(subs))
+        clip = os.path.join(out, 'clips', f'{n:02}-{s["id"]}.mp4')
+        open(clip[:-4] + '.vtt', 'w', encoding='utf-8').write(vtt(subs))
+        ffmpeg('-loop', '1', '-framerate', '5', '-i', os.path.join(PNG, s['id'] + '.png'), '-i', base + '.wav', '-i', base + '.srt',
+               '-map', '0:v', '-map', '1:a', '-map', '2:s', '-t', f'{dur:.3f}', *VIDEO,
+               '-metadata', f'title={n}. {HE.get(s["id"], s["id"])}', clip)
+        built.append((n, s, subs, dur))
+        print(f'{n:02} {s["id"]:14} {dur:6.1f}s  {len(subs)} sentences')
+    if only: return
+    manifest = {'voice': voice, 'date': __import__('datetime').date.today().isoformat(), 'clips': [
+        {'n': n, 'id': s['id'], 'he': HE.get(s['id'], s['id']), 'en': s['title'], 'dur': round(dur, 2), 'backup': n > main_end + 1,
+         'file': f'clips/{n:02}-{s["id"]}.mp4', 'vtt': f'clips/{n:02}-{s["id"]}.vtt'} for n, s, subs, dur in built]}
+    page = open(TEMPLATE, encoding='utf-8').read().replace('__MANIFEST__', json.dumps(manifest, ensure_ascii=False).replace('</', '<\\/'))
+    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page)
+    for name, part in (('defense-talk', [b for b in built if b[0] <= main_end + 1]),
+                       ('defense-backup', [b for b in built if b[0] > main_end + 1])):
+        # One audio track, one subtitle track, an image list with per-slide durations, and chapters.
+        pcm, subs_all, images, chapters, t = bytearray(), [], [], [], 0.0
+        for n, s, subs, dur in part:
+            pcm += read_pcm(os.path.join(tmp, s['id'] + '.wav'))
+            subs_all += [(x + t, y + t, txt) for x, y, txt in subs]
+            images.append((os.path.join(PNG, s['id'] + '.png'), dur))
+            chapters.append((t, t + dur, f'{n}. {HE.get(s["id"], s["id"])}'))
+            t += dur
+        write_wav(os.path.join(tmp, name + '.wav'), bytes(pcm))
+        open(os.path.join(tmp, name + '.srt'), 'w', encoding='utf-8').write(srt(subs_all))
+        with open(os.path.join(tmp, name + '.txt'), 'w') as f:
+            for p, d in images: f.write(f"file '{p}'\nduration {d:.3f}\n")
+            f.write(f"file '{images[-1][0]}'\n")
+        with open(os.path.join(tmp, name + '.meta'), 'w', encoding='utf-8') as f:
+            f.write(';FFMETADATA1\ntitle=RelayNet defense\n')
+            for x, y, title in chapters:
+                f.write(f'[CHAPTER]\nTIMEBASE=1/1000\nSTART={int(x * 1000)}\nEND={int(y * 1000)}\ntitle={title}\n')
+        ffmpeg('-f', 'concat', '-safe', '0', '-i', os.path.join(tmp, name + '.txt'), '-i', os.path.join(tmp, name + '.wav'),
+               '-i', os.path.join(tmp, name + '.srt'), '-i', os.path.join(tmp, name + '.meta'),
+               '-map', '0:v', '-map', '1:a', '-map', '2:s', '-map_metadata', '3', '-map_chapters', '3', '-t', f'{t:.3f}',
+               *VIDEO, os.path.join(out, name + '.mp4'))
+        mb = os.path.getsize(os.path.join(out, name + '.mp4')) / 1e6
+        print(f'{name}: {t / 60:.1f} min, {len(part)} slides, {mb:.1f} MB' + ('  (over 15 MB: too big to publish as one artifact file)' if mb > 15 else ''))
+
+if __name__ == '__main__':
+    main()

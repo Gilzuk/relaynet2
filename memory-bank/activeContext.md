@@ -1,8 +1,17 @@
 # Active Context (update this file first, every session)
 
-_Last updated: 2026-09-03_
+_Last updated: 2026-12-03_
 
-### Latest (2026-09-03): first-error bit budget unified to one adaptive rule
+### Latest (2026-12-03): narrated defense-slide videos (presentation material only)
+
+New `defense/video/`: the oral-defense deck's 24 slides rendered to PNG, their Hebrew speaker
+notes (`notes.json`), and `make_videos.py`, which narrates the notes with Google Cloud TTS
+(he-IL) and builds per-slide clips, the full 20-slide talk and a backup reel (output in
+git-ignored `out/`). Needs `GOOGLE_TTS_API_KEY` or a network secret for
+texttospeech.googleapis.com. No thesis source, result or figure is touched; no PDF rebuild.
+
+### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
+
 
 `e6_sim_ported.py`'s per-SNR cap split (`FIRST_ERROR_MAX_BITS_BY_SNR`: 1G at
 16 dB, 10G at 18/20 dB) is gone. Every first-error SNR now stops at the
