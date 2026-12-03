@@ -123,6 +123,25 @@ def vocalize(t, cache):
         t = re.sub(a, b, t, flags=re.ASCII) if a.startswith(r'\b') else re.sub(a, b, t)
     return t
 
+# 4) Falling pitch toward the end of each sentence, the way a person reads aloud (SSML prosody;
+#    WaveNet and Standard voices honour it, Chirp voices do not take SSML). Questions keep their rise.
+def _esc(t):
+    return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+def contour(t, shape='tail', drop='-2st', tail_rate='92%', lift='+1st'):
+    t = t.strip()
+    words = t.split(' ')
+    if t.endswith('?') or len(words) < 4 or shape == 'flat':
+        return f'<speak>{_esc(t)}</speak>'
+    if shape == 'tail':
+        n = min(3, max(2, len(words) // 4))
+        head, tail = ' '.join(words[:-n]), ' '.join(words[-n:])
+        return f'<speak>{_esc(head)} <prosody pitch="{drop}" rate="{tail_rate}">{_esc(tail)}</prosody></speak>'
+    k = max(1, len(words) // 3)                           # 'arc': a little higher, level, then falling
+    a, b, c = ' '.join(words[:k]), ' '.join(words[k:-k]), ' '.join(words[-k:])
+    return (f'<speak><prosody pitch="{lift}">{_esc(a)}</prosody> {_esc(b)} '
+            f'<prosody pitch="{drop}" rate="{tail_rate}">{_esc(c)}</prosody></speak>')
+
 # English narration: letters spelled out so the voice says S N R, not "snur".
 RULES_EN = [
     (r'ViterbiNet', 'Viterbi Net'), (r'cGAN', 'C GAN'), (r'Es/N0', 'E s over N zero'), (r'\b2P\b', '2 P'),
@@ -192,13 +211,15 @@ def pick_voice(voices):
     if voices: return voices[0]['name']
     sys.exit('No he-IL voices returned by the API.')
 
-def tts_google(text, voice, rate, cache, code='he-IL'):
-    h = hashlib.sha256(f'{voice}|{rate}|{text}'.encode()).hexdigest()[:24]
+def tts_google(text, voice, rate, cache, code='he-IL', ssml=False):
+    key = f'{voice}|{rate}|ssml|{text}' if ssml else f'{voice}|{rate}|{text}'
+    h = hashlib.sha256(key.encode()).hexdigest()[:24]
     p = os.path.join(cache, h + '.wav')
     if not os.path.exists(p):
         cfg = {'audioEncoding': 'LINEAR16', 'sampleRateHertz': RATE_HZ}
         if rate != 1.0: cfg['speakingRate'] = rate
-        r = _req('POST', '/text:synthesize', {'input': {'text': text}, 'voice': {'languageCode': code, 'name': voice}, 'audioConfig': cfg})
+        inp = {'ssml': text} if ssml else {'text': text}
+        r = _req('POST', '/text:synthesize', {'input': inp, 'voice': {'languageCode': code, 'name': voice}, 'audioConfig': cfg})
         with open(p, 'wb') as f: f.write(base64.b64decode(r['audioContent']))
     return read_pcm(p)
 
