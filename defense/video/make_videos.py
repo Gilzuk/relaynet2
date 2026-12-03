@@ -128,7 +128,7 @@ def vocalize(t, cache):
 def _esc(t):
     return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
-def contour(t, shape='tail', drop='-2st', tail_rate='92%', lift='+1st', rise='+2st'):
+def contour(t, shape='tail', drop='-2st', tail_rate='92%', lift='+1st', rise='+2st', comma_break=0):
     t = t.strip()
     words = t.split(' ')
     if shape == 'flat' or len(words) < 4 or (t.endswith('?') and shape != 'phrase'):
@@ -148,13 +148,21 @@ def contour(t, shape='tail', drop='-2st', tail_rate='92%', lift='+1st', rise='+2
             if last and t.endswith('?'):
                 out.append(_esc(cl)); continue
             pr = (f'<prosody pitch="{drop}" rate="{tail_rate}">{_esc(tl)}</prosody>' if last
-                  else f'<prosody pitch="{rise}">{_esc(tl)}</prosody>')
+                  else f'<prosody pitch="{rise}">{_esc(tl)}</prosody>' + (f'<break time="{comma_break}ms"/>' if comma_break else ''))
             out.append((_esc(head) + ' ' if head else '') + pr)
         return '<speak>' + ' '.join(out) + '</speak>'
     k = max(1, len(words) // 3)                           # 'arc': a little higher, level, then falling
     a, b, c = ' '.join(words[:k]), ' '.join(words[k:-k]), ' '.join(words[-k:])
     return (f'<speak><prosody pitch="{lift}">{_esc(a)}</prosody> {_esc(b)} '
             f'<prosody pitch="{drop}" rate="{tail_rate}">{_esc(c)}</prosody></speak>')
+
+# 5) Reading style measured from the author's own reading of the calibration passage
+#    (analyze_voice.py, 2026-12-03): 3.7 semitones lower and about 20% faster than WaveNet-B,
+#    level (not falling) before commas, little extra fall at sentence ends, ~310 ms comma pauses.
+STYLES = {
+    'author': dict(pitch=-3.7, rate=1.2, shape='phrase', rise='+2.2st', drop='+0st', tail_rate='100%', comma_break=260,
+                   gap_sent=0.30, gap_line=0.55),
+}
 
 # English narration: letters spelled out so the voice says S N R, not "snur".
 RULES_EN = [
@@ -225,13 +233,14 @@ def pick_voice(voices):
     if voices: return voices[0]['name']
     sys.exit('No he-IL voices returned by the API.')
 
-def tts_google(text, voice, rate, cache, code='he-IL', ssml=False):
-    key = f'{voice}|{rate}|ssml|{text}' if ssml else f'{voice}|{rate}|{text}'
+def tts_google(text, voice, rate, cache, code='he-IL', ssml=False, pitch=0.0):
+    key = (f'{voice}|{rate}|ssml|{text}' if ssml else f'{voice}|{rate}|{text}') + (f'|p{pitch}' if pitch else '')
     h = hashlib.sha256(key.encode()).hexdigest()[:24]
     p = os.path.join(cache, h + '.wav')
     if not os.path.exists(p):
         cfg = {'audioEncoding': 'LINEAR16', 'sampleRateHertz': RATE_HZ}
         if rate != 1.0: cfg['speakingRate'] = rate
+        if pitch: cfg['pitch'] = pitch
         inp = {'ssml': text} if ssml else {'text': text}
         r = _req('POST', '/text:synthesize', {'input': inp, 'voice': {'languageCode': code, 'name': voice}, 'audioConfig': cfg})
         with open(p, 'wb') as f: f.write(base64.b64decode(r['audioContent']))
@@ -291,6 +300,7 @@ def main():
     ap.add_argument('--list-voices', action='store_true')
     ap.add_argument('--page-only', action='store_true', help='rewrite out/index.html from cached audio, no video encoding')
     ap.add_argument('--lang', choices=sorted(LANGS), default='he')
+    ap.add_argument('--style', choices=sorted(STYLES), help='SSML reading style for WaveNet/Standard voices')
     ap.add_argument('--diction', choices=['full', 'basic'], default='full', help='Hebrew: full Dicta niqqud (default) or vowel marks on listed words only')
     a = ap.parse_args()
     L = LANGS[a.lang]
