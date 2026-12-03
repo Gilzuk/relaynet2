@@ -69,16 +69,13 @@ PRON = [
 _HEB = 'ְ-ׇא-ת'
 _PRON = [(re.compile(f'(?<![{_HEB}])' + re.escape(a) + f'(?![{_HEB}])'), b) for a, b in PRON]
 
-# 2) Acronyms and Latin names in Hebrew letters, so they sound the way people say them.
+# 2) Acronyms stay in English letters (a listening test preferred "AF" to any Hebrew spelling),
+#    with a hyphen after a Hebrew prefix (ה-MLP). Latin names are spelled in Hebrew.
 RULES = [
     (r'ViterbiNet', 'ויטרבי נט'), (r'Viterbi', 'ויטרבי'), (r'Mamba', 'מאמבה'), (r'Transformer', 'טרנספורמר'),
     (r'Rayleigh', 'ריילי'), (r'Wilcoxon', 'וילקוקסון'), (r'overfitting', 'אוֹבֶרפיטינג'), (r'\bseed\b', 'סיד'),
-    (r'cGAN', 'סִי גָאן'), (r'\bGray\b', 'גריי'), (r'Es/N0', 'אִי אֶס חֶלְקֵי אֶן אפס'), (r'\|h\|', 'הערך המוחלט של אייץ׳'),
-    (r'\bMMSE\b', 'אֶם אֶם אֶס אִי'), (r'\bQPSK\b', 'קְיוּ פִּי אֶס קֵיי'), (r'\bBPSK\b', 'בִּי פִּי אֶס קֵיי'),
-    (r'\bDFE\b', 'דִי אֶף אִי'), (r'\bMLP\b', 'אֶם אֶל פִּי'), (r'\bSNR\b', 'אֶס אֶן אָר'), (r'\bBER\b', 'בִּי אִי אָר'),
-    (r'\bVAE\b', 'וִי אֵיי אִי'), (r'\bCMA\b', 'סִי אֶם אֵיי'), (r'\bAF\b', 'אֵיי אֶף'), (r'\bDF\b', 'דִי אֶף'),
-    (r'\bdB\b', 'דציבל'), (r'\b2P\b', '2 פִּי'), (r'\bP\b', 'פִּי'), (r'\bp\b', 'פִּי'), (r'\bt\b', 'טִי'),
-    (r'ד״ר', 'דוקטור'), (r'־(?=\d)', '-'), (r'־', ''), ('‏', ''),
+    (r'\bGray\b', 'גריי'), (r'cGAN', 'C-GAN'), (r'Es/N0', 'E s חֶלְקֵי N אפס'), (r'\|h\|', 'הערך המוחלט של h'),
+    (r'\bdB\b', 'דציבל'), (r'\b2P\b', '2 P'), (r'ד״ר', 'דוקטור'), (r'־', '-'), ('‏', ''),
 ]
 # English narration: letters spelled out so the voice says S N R, not "snur".
 RULES_EN = [
