@@ -46,6 +46,76 @@
   ]
  },
  {
+  "id": "arch-classical",
+  "title": "AF and DF: two classical relays, no parameters",
+  "eyebrow": "01 · RELAY ARCHITECTURES · 1/7",
+  "lines": [
+   "Let's start with the two classical relays, which have no parameters at all.",
+   "AF takes the symbol after the division by the channel coefficient, and forwards it as it is, noise included. It only multiplies the whole block by one gain, so that the average power is 1. The problem is that the deep fades set this gain.",
+   "DF decides, for each symbol separately, which QPSK point is nearest, and transmits it clean. There is no error-correcting code here, so an error on the first hop reaches the destination."
+  ]
+ },
+ {
+  "id": "arch-mlp",
+  "title": "MLP: 169 parameters over a 5-sample window",
+  "eyebrow": "01 · RELAY ARCHITECTURES · 2/7",
+  "lines": [
+   "The MLP is the simplest network: a window of 5 samples, a hidden layer of 24 neurons with ReLU, and one output with tanh. 169 parameters in total.",
+   "It sees the current sample and two neighbours on each side, and returns a soft estimate of the symbol. The same weights are used for the real part and for the imaginary part.",
+   "The idea is close to the function tanh of y over sigma squared, which is the optimal estimator for a BPSK symbol in white noise. The network itself does not get the channel strength."
+  ]
+ },
+ {
+  "id": "arch-hybrid",
+  "title": "Hybrid: the MLP below a 5 dB switch, DF above it",
+  "eyebrow": "01 · RELAY ARCHITECTURES · 3/7",
+  "lines": [
+   "The hybrid combines the two worlds. For each block and each axis, it estimates the SNR from the received power.",
+   "Below a fixed threshold of 5 dB it uses its own MLP, trained at 2, 4 and 6 dB. Above the threshold it switches to DF.",
+   "This estimate is not the true SNR under fading, so in practice the switch happens between 6 and 8 dB."
+  ]
+ },
+ {
+  "id": "arch-vae",
+  "title": "VAE: 1,777 parameters and an 8-number latent",
+  "eyebrow": "01 · RELAY ARCHITECTURES · 4/7",
+  "lines": [
+   "The VAE is a generative model, with 1,777 parameters and a window of 7 samples.",
+   "The encoder compresses the window, through 32 and 16 neurons, into a description of 8 numbers: a mean and a variance. The decoder turns this description, through 16 and 32 neurons, back into an estimate of the symbol.",
+   "In training it samples from the description, and in use it takes the mean. Beta is 0.1, so the emphasis is on accurate reconstruction."
+  ]
+ },
+ {
+  "id": "arch-transformer",
+  "title": "Transformer: attention over 11 samples, past and future",
+  "eyebrow": "01 · RELAY ARCHITECTURES · 5/7",
+  "lines": [
+   "The Transformer sees a window of 11 samples, both past and future.",
+   "Each sample becomes a vector of 32 numbers, with a position encoding. Then there are two attention layers with 4 heads, and a layer of 64 neurons. At the end, the position in the centre is passed through an output layer.",
+   "The original sample is added back to the output, so the network learns a correction. 17,697 parameters in total."
+  ]
+ },
+ {
+  "id": "arch-mamba-s6",
+  "title": "Simplified Mamba-S6: a causal scan that sees 6 of 11 samples",
+  "eyebrow": "01 · RELAY ARCHITECTURES · 6/7",
+  "lines": [
+   "Mamba is a state model: it goes through the samples in order, and updates an internal memory of 16 numbers.",
+   "There are two blocks. Each block has a normalization, an expansion from 32 to 64, a selective scan, and a contraction back to 32 with a skip connection.",
+   "The scan only goes forward, and I read it at the centre of the window, so it sees only 6 of the 11 samples, and none from the future. This is a simplified version, without the convolution and without the gate of the original model. 24,001 parameters."
+  ]
+ },
+ {
+  "id": "arch-mamba2",
+  "title": "Simplified Mamba-2 SSD: the same scan, in gated chunks",
+  "eyebrow": "01 · RELAY ARCHITECTURES · 7/7",
+  "lines": [
+   "Mamba-2 does a similar scan, but in chunks of 8 samples, and passes the state from chunk to chunk.",
+   "Each block also has a gate: the output of the scan is multiplied by a sigmoid, and then contracted back to 32. Here too there is no convolution, and the gate is simpler than in the original.",
+   "It also sees only 6 of the 11 samples. 26,179 parameters, the most of all the relays."
+  ]
+ },
+ {
   "id": "hypotheses",
   "title": "Five hypotheses, stated before the results",
   "eyebrow": "01 · HYPOTHESES AND OBJECTIVES",

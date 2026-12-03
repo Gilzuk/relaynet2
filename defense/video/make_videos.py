@@ -35,6 +35,9 @@ HE = {
     'baselines': 'MMSE ומודלים רציפים', 'pilots': 'תקציב הפיילוטים', 'd-cost': 'פתיח: עלות וקידוד',
     'cost': 'עלות חישוב ועיכוב', 'coded': 'המחקר עם הקוד', 'd-conclusions': 'פתיח: מסקנות',
     'verdicts': 'מה יצא מההשערות', 'contribution': 'התרומה', 'limits': 'המגבלות', 'close': 'סיכום ותודה',
+    'arch-classical': 'ארכיטקטורה: AF ו־DF', 'arch-mlp': 'ארכיטקטורה: MLP', 'arch-hybrid': 'ארכיטקטורה: היברידי',
+    'arch-vae': 'ארכיטקטורה: VAE', 'arch-transformer': 'ארכיטקטורה: Transformer', 'arch-mamba-s6': 'ארכיטקטורה: Mamba-S6',
+    'arch-mamba2': 'ארכיטקטורה: Mamba-2',
     'b-af': 'גיבוי: למה ה־AF חלש', 'b-df': 'גיבוי: הנוסחה של DF', 'b-stats': 'גיבוי: איך מדווחת אי־ודאות',
     'b-reruns': 'גיבוי: הרצות חוזרות',
 }
