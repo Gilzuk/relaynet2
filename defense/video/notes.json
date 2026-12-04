@@ -116,6 +116,17 @@
   ]
  },
  {
+  "id": "hyperparams",
+  "title": "Training settings of every learned relay, as run",
+  "eyebrow": "01 · RELAY ARCHITECTURES · HYPERPARAMETERS",
+  "lines": [
+   "הטבלה הזו מרכזת את ההיפר־פרמטרים של כל הממסרים הנלמדים, כמו שהורצו בפועל. זו טבלה 4.2 בעבודה.",
+   "כולם אומנו 100 אפוקים, על BPSK ברעש לבן, עם Adam ושגיאה ריבועית ממוצעת. ל־VAE יש גם איבר KL עם β שווה 0.1.",
+   "ה־MLP וההיברידי משתמשים בקצב למידה של 10 בחזקת מינוס 2 ובאצווה של 32, ושומרים את האפוק האחרון. ה־VAE והמודלים הרציפים משתמשים ב־10 בחזקת מינוס 3 ובאצווה של 64.",
+   "המודלים הרציפים מפרישים 15 אחוז מהחלונות לבדיקה, ושומרים את האפוק עם ההפסד הנמוך ביותר. רק Mamba-2 חותך את הגרדיאנט."
+  ]
+ },
+ {
   "id": "hypotheses",
   "title": "Five hypotheses, stated before the results",
   "eyebrow": "01 · HYPOTHESES AND OBJECTIVES",

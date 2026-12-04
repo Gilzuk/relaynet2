@@ -122,6 +122,17 @@
   ]
  },
  {
+  "id": "hyperparams",
+  "title": "Training settings of every learned relay, as run",
+  "eyebrow": "01 · RELAY ARCHITECTURES · HYPERPARAMETERS",
+  "lines": [
+   "This table collects the hyperparameters of every learned relay, as they were actually run. It is Table 4.2 in the thesis.",
+   "All of them were trained for 100 epochs on BPSK in white noise, with Adam and mean squared error. The VAE adds a KL term with beta equal to 0.1.",
+   "The MLP and the hybrid use a learning rate of 10 to the minus 2 with batches of 32, and keep the final epoch. The VAE and the sequence models use 10 to the minus 3 with batches of 64.",
+   "The sequence models hold out 15 percent of their windows and keep the epoch with the lowest training loss. Only Mamba-2 clips the gradient."
+  ]
+ },
+ {
   "id": "hypotheses",
   "title": "Five hypotheses, stated before the results",
   "eyebrow": "01 · HYPOTHESES AND OBJECTIVES",
