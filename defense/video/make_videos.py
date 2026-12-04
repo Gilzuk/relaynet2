@@ -19,11 +19,12 @@ environment variable instead, set GOOGLE_TTS_API_KEY.
   python3 make_videos.py --backend silent      # pipeline test only: silent audio, writes to test-out/
   python3 make_videos.py --lang en             # English narration from notes_en.json, writes to out-en/
 
-Hebrew narration chosen by the author (2026-12-04): "option 5" of the diction test, i.e. WaveNet-B with
-full niqqud at normal pitch and pace, plain text (no SSML). The calibrated --style author (3.7 semitones
-lower, SSML contour) sounded metallic and is no longer used. Kept from the Whisper measurement:
-acronyms in Hebrew letters (WaveNet reads "AF" as the word אף) and the PRE rewrites.
-  python3 make_videos.py --voice he-IL-Wavenet-B --acronyms hebrew
+Hebrew narration chosen by the author (2026-12-04): version 3 of the diction test, i.e. WaveNet-D
+(male) with full niqqud at normal pitch and pace, plain text (no SSML). The calibrated --style author
+(WaveNet-B 3.7 semitones lower, SSML contour) sounded metallic and is no longer used. Kept from the
+Whisper measurement on WaveNet-B: acronyms in Hebrew letters (WaveNet read "AF" as the word אף) and
+the PRE rewrites.
+  python3 make_videos.py --voice he-IL-Wavenet-D --acronyms hebrew
 """
 import argparse, base64, hashlib, io, json, os, re, ssl, subprocess, sys, time, urllib.request, urllib.error, wave
 

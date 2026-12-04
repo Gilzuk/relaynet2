@@ -43,9 +43,10 @@ earlier thesis versions and was removed for page budget in 014ffd5 (2026-08-21, 
 weights, and the log's own BER summary is the older AWGN evaluation. The slides' "no train/test
 gap measured" stays correct for the submitted thesis.
 
-Hebrew narration setting changed at the author's request (2026-12-04): back to "option 5" of the
-diction test, `--voice he-IL-Wavenet-B --acronyms hebrew` (full niqqud, normal pitch and pace, no
-SSML). The calibrated `--style author` sounded metallic and is retired; the Hebrew page still has
+Hebrew narration setting changed at the author's request (2026-12-04): first back to "option 5"
+of the diction test (WaveNet-B), then the author chose version 3: `--voice he-IL-Wavenet-D --acronyms
+hebrew` (full niqqud, normal pitch and pace, no SSML). The calibrated `--style author` sounded metallic
+and is retired; the Hebrew page still has
 the calibrated recording until the next recording run. Recording stays paused until the author
 says they have finished editing; at that point record English (Charon) and Hebrew (option 5).
 
