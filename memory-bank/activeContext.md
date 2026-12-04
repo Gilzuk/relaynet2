@@ -1,6 +1,6 @@
 # Active Context (update this file first, every session)
 
-_Last updated: 2026-12-03_
+_Last updated: 2026-12-04_
 
 ### Latest (2026-12-03): narrated defense-slide videos (presentation material only)
 
@@ -17,6 +17,16 @@ thesis PDF, and the coded slide now shows the exact Table 5.4 values. Hebrew nar
 Hebrew letters, pace/pitch/pauses calibrated to the author's own reading (analyze_voice.py),
 checked by Whisper (eval_diction.py: CER 5.4% vs 8.0% for the earlier Charon voice). English
 narration stays en-US-Chirp3-HD-Charon. BER gaps are spoken in percent.
+
+2026-12-04: the deck is now 38 slides. Added since: hyperparameter table (Table 4.2), data sets
+and training runs, training data and recorded training results (results/transformer_instability.json),
+two ViterbiNet slides (vnet-position after `question`, vnet-evidence after `verdicts`), a backup
+slide of likely machine-learning questions (`b-ml`) and a references slide (`refs`, last: 22 of the
+thesis's 52 entries, numbered as in its bibliography, titles checked against relaynet2-thesis
+1d78b86). Their PNGs and notes are in `defense/video/`. **Narration is paused at the author's
+request until they finish editing the deck**; the English video page still has the 31-slide
+version. Before re-recording, read the live deck's slides for the author's edits first. The
+author chose English narration only.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 

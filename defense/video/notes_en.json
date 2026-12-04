@@ -388,5 +388,13 @@
   "lines": [
    "Backup slide for questions from a machine-learning researcher. The short answer is next to each question; questions 1, 4 and 9 are the ones to prepare best."
   ]
+ },
+ {
+  "id": "refs",
+  "title": "Sources the slides rely on",
+  "eyebrow": "REFERENCES",
+  "lines": [
+   "The references slide. The numbers match the thesis bibliography, which has 52 entries; these are the ones the slides rely on."
+  ]
  }
 ]

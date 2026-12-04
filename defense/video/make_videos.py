@@ -39,7 +39,7 @@ HE = {
     'arch-vae': 'ארכיטקטורה: VAE', 'arch-transformer': 'ארכיטקטורה: Transformer', 'arch-mamba-s6': 'ארכיטקטורה: Mamba-S6',
     'arch-mamba2': 'ארכיטקטורה: Mamba-2', 'hyperparams': 'היפר־פרמטרים של כל הרשתות', 'datasets': 'סטים של נתונים ומספר אימונים', 'training': 'על מה אומנו ותוצאות האימון',
     'b-af': 'גיבוי: למה ה־AF חלש', 'b-df': 'גיבוי: הנוסחה של DF', 'b-stats': 'גיבוי: איך מדווחת אי־ודאות',
-    'b-reruns': 'גיבוי: הרצות חוזרות', 'b-ml': 'גיבוי: שאלות של חוקר בינה מלאכותית',
+    'b-reruns': 'גיבוי: הרצות חוזרות', 'b-ml': 'גיבוי: שאלות של חוקר בינה מלאכותית', 'refs': 'מקורות',
 }
 
 # Speech-only text. The subtitles keep the notes as written.
