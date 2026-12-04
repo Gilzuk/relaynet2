@@ -24,6 +24,16 @@
   ]
  },
  {
+  "id": "vnet-position",
+  "title": "Closest prior work: ViterbiNet keeps the trellis, my relays have none",
+  "eyebrow": "01 · RELATED WORK",
+  "lines": [
+   "The closest prior work is ViterbiNet. It is a receiver for sequence detection: it keeps the Viterbi recursion and learns the likelihoods inside it from data. That makes it robust to channel uncertainty, while it keeps the trellis cost. It is compared with Viterbi under perfect and uncertain channel knowledge.",
+   "My setting is different. The learned map sits at a relay, its output is power-normalized and sent over a second noisy hop, so what counts is the bit error rate at the destination, not at the relay. And my learned relays have no trellis at all: they are sliding-window maps.",
+   "What I add is a measured comparison, not a new principle: several architecture families under declared parameter budgets, resources counted as decision delay and multiplications per symbol, and on the ISI channel a scalar MAP relay that separates the gain of a better per-symbol rule from the gain that needs temporal context."
+  ]
+ },
+ {
   "id": "system",
   "title": "Two hops, one half-duplex relay, no direct link",
   "eyebrow": "01 · SYSTEM MODEL",
@@ -285,6 +295,18 @@
    "So what came out of the hypotheses, according to Table 8.1?",
    "Hypothesis 1 held, but the advantage over a standard AF is small. Hypothesis 2 held in the sense of parity: no network beat DF. Hypotheses 3 and 4 did not hold, and I kept them exactly as I stated them in advance.",
    "And Hypothesis 5 held in the configurations I tested. But I base it on the comparison with detectors that know the channel model, not on AF and DF."
+  ]
+ },
+ {
+  "id": "vnet-evidence",
+  "title": "What these results say about keeping the trellis",
+  "eyebrow": "05 · CONCLUSIONS · RELATION TO VITERBINET",
+  "lines": [
+   "What do my results say about keeping the trellis?",
+   "With the channel known, the Viterbi detector stays ahead of the windowed MLP: 0.26 dB at a target of one error in ten bits, and 2.53 dB at one in ten thousand. Where the model is right, the trellis wins.",
+   "With the channel estimated from pilots, LS plus Viterbi wins from 20 pilots up. At 5 pilots the MLP leads. That is exactly the limited-information regime ViterbiNet addresses.",
+   "And in arithmetic, the factorized Viterbi detector is cheaper than the relay up to six taps.",
+   "My reading: these results are consistent with keeping the recursion and learning its likelihoods from data, but they do not test it. I did not run ViterbiNet itself. The natural next experiment is ViterbiNet at the relay, under the same pilot budgets and with the same information."
   ]
  },
  {

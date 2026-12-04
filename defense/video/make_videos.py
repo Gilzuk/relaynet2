@@ -29,7 +29,7 @@ API = 'https://texttospeech.googleapis.com/v1'
 RATE_HZ = 24000
 
 HE = {
-    'cover': 'שער', 'question': 'שאלת המחקר', 'system': 'מודל המערכת', 'relays': 'שמונת הממסרים',
+    'cover': 'שער', 'question': 'שאלת המחקר', 'vnet-position': 'העבודה הקרובה: ViterbiNet', 'vnet-evidence': 'מה התוצאות אומרות על ViterbiNet', 'system': 'מודל המערכת', 'relays': 'שמונת הממסרים',
     'hypotheses': 'חמש ההשערות', 'd-canonical': 'פתיח: ההשוואה הבסיסית', 'canonical': 'תוצאות ההשוואה הבסיסית',
     'size': 'גודל המודל מול אורך החלון', 'd-memory': 'פתיח: ערוצים עם זיכרון', 'isi': 'ערוץ עם הד קבוע',
     'baselines': 'MMSE ומודלים רציפים', 'pilots': 'תקציב הפיילוטים', 'd-cost': 'פתיח: עלות וקידוד',
