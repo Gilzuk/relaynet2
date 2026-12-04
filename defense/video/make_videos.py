@@ -18,6 +18,12 @@ environment variable instead, set GOOGLE_TTS_API_KEY.
   python3 make_videos.py [--voice he-IL-...] [--rate 1.0] [--only isi,cost]
   python3 make_videos.py --backend silent      # pipeline test only: silent audio, writes to test-out/
   python3 make_videos.py --lang en             # English narration from notes_en.json, writes to out-en/
+
+Hebrew narration chosen by the author (2026-12-04): "option 5" of the diction test, i.e. WaveNet-B with
+full niqqud at normal pitch and pace, plain text (no SSML). The calibrated --style author (3.7 semitones
+lower, SSML contour) sounded metallic and is no longer used. Kept from the Whisper measurement:
+acronyms in Hebrew letters (WaveNet reads "AF" as the word אף) and the PRE rewrites.
+  python3 make_videos.py --voice he-IL-Wavenet-B --acronyms hebrew
 """
 import argparse, base64, hashlib, io, json, os, re, ssl, subprocess, sys, time, urllib.request, urllib.error, wave
 
@@ -314,6 +320,8 @@ def main():
     ap.add_argument('--lang', choices=sorted(LANGS), default='he')
     ap.add_argument('--style', choices=sorted(STYLES), help='SSML reading style for WaveNet/Standard voices')
     ap.add_argument('--diction', choices=['full', 'basic'], default='full', help='Hebrew: full Dicta niqqud (default) or vowel marks on listed words only')
+    ap.add_argument('--acronyms', choices=['latin', 'hebrew'],
+                    help='Hebrew: acronyms as written (AF) or in Hebrew letters (אֵיי אֶף); default hebrew with --style, else latin')
     a = ap.parse_args()
     L = LANGS[a.lang]
     if a.list_voices:
@@ -321,7 +329,7 @@ def main():
         return
     data = json.load(open(os.path.join(HERE, L['notes']), encoding='utf-8'))
     cache_dir = os.path.join(HERE, 'cache'); os.makedirs(cache_dir, exist_ok=True)
-    acr = 'hebrew' if a.style else 'latin'
+    acr = a.acronyms or ('hebrew' if a.style else 'latin')
     speak = say_en if a.lang == 'en' else (say if a.diction == 'basic' else (lambda t: vocalize(t, cache_dir, acr)))
     use_ssml, pitch, rate = False, 0.0, a.rate
     if a.style:
