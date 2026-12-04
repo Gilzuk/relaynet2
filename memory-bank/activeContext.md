@@ -34,6 +34,15 @@ output only, no train/test gap, cGAN not evaluated, no online adaptation; §2.2.
 §7.1.4, §7.3–7.5), and the training slide now cites §9.2.2 for the per-epoch losses and original
 checkpoints missing from the archive (it wrongly cited §7.1.4).
 
+Defense Q&A fact: a train-vs-validation accuracy log does exist, outside the submitted thesis:
+`results/all_relays_16class/training_log.json` (16-QAM, 2026-03-24, AWGN-era run; Mamba-2 16-class
+train 91.56% vs val 80.13% at epoch 200, the others within ~1 point). The 16-QAM study was in
+earlier thesis versions and was removed for page budget in 014ffd5 (2026-08-21, RERUN_CHANGELOG
+"Scope reduction toward a 120-page budget"). Its table24 was re-measured on Rayleigh in d90cbbf
+(2026-08-18) from cached weights; nothing in the repo ties the logged training runs to those
+weights, and the log's own BER summary is the older AWGN evaluation. The slides' "no train/test
+gap measured" stays correct for the submitted thesis.
+
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
 
