@@ -50,6 +50,12 @@ and is retired; the Hebrew page still has
 the calibrated recording until the next recording run. Recording stays paused until the author
 says they have finished editing; at that point record English (Charon) and Hebrew (option 5).
 
+Recorded 2026-12-04 after the author said they had finished (the live deck had no edits of
+theirs; all 38 slide files matched the last publish). English page CnDu3ckrKj9yFTY7sgYfrE v4 and
+Hebrew page 6nM9jvrfzerJKSux1oYpeT v5 now hold 38 clips each. Talk (32 slides): English 24.4 min,
+Hebrew 22.9 min; backup reel (6 slides): 3.4 / 3.7 min. Slide PNGs re-rendered in deck order
+(single-slide renders had page number 1).
+
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
 
