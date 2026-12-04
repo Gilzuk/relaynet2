@@ -145,6 +145,17 @@
   ]
  },
  {
+  "id": "training",
+  "title": "What they were trained on, and how training went",
+  "eyebrow": "01 · RELAY ARCHITECTURES · TRAINING",
+  "lines": [
+   "What were the networks trained on? BPSK in white noise, without fading, at 5, 10 and 15 dB. The input is a window of noisy samples from one axis, and the target is the transmitted centre symbol, plus or minus one. Then they ran unchanged on QPSK with Rayleigh fading.",
+   "What about the training results? For the relays of the basic comparison, the loss and accuracy during training were not kept, so I judge them only by their bit error rate on the test set.",
+   "The results that were recorded come from the equal-size study: eight initializations of the Transformer and four of Mamba-S6. Their accuracy on the held-out windows is about 99.7 to 99.9 percent for all of them.",
+   "And the important point: one Transformer initialization ended with a training loss about 12 times higher, yet its accuracy is almost the same as the others. The failure shows only at high SNR. So training accuracy is not enough to spot a failed run."
+  ]
+ },
+ {
   "id": "hypotheses",
   "title": "Five hypotheses, stated before the results",
   "eyebrow": "01 · HYPOTHESES AND OBJECTIVES",
