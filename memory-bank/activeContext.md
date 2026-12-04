@@ -28,6 +28,12 @@ request until they finish editing the deck**; the English video page still has t
 version. Before re-recording, read the live deck's slides for the author's edits first. The
 author chose English narration only.
 
+Same day: the `limits` slide gained a "Not tested" column (Hop-1-only training of the learned
+relays, fixed destination, ViterbiNet/estimate-and-forward not run, BCJR control at the relay
+output only, no train/test gap, cGAN not evaluated, no online adaptation; §2.2.4, §4.1.5, §6.2.3,
+§7.1.4, §7.3–7.5), and the training slide now cites §9.2.2 for the per-epoch losses and original
+checkpoints missing from the archive (it wrongly cited §7.1.4).
+
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
 

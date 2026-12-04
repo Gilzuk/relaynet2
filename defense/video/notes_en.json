@@ -160,7 +160,7 @@
   "eyebrow": "01 · RELAY ARCHITECTURES · TRAINING",
   "lines": [
    "What were the networks trained on? BPSK in white noise, without fading, at 5, 10 and 15 dB. The input is a window of noisy samples from one axis, and the target is the transmitted centre symbol, plus or minus one. Then they ran unchanged on QPSK with Rayleigh fading.",
-   "What about the training results? For the relays of the basic comparison, the loss and accuracy during training were not kept, so I judge them only by their bit error rate on the test set.",
+   "What about the training results? For the relays of the basic comparison, the training loss per epoch and the original trained models were not kept in the archive, so I judge them only by their bit error rate on the test set.",
    "The results that were recorded come from the equal-size study: eight initializations of the Transformer and four of Mamba-S6. Their accuracy on the held-out windows is about 99.7 to 99.9 percent for all of them.",
    "And the important point: one Transformer initialization ended with a training loss about 12 times higher, yet its accuracy is almost the same as the others. The failure shows only at high SNR. So training accuracy is not enough to spot a failed run."
   ]
@@ -327,7 +327,8 @@
   "lines": [
    "These are the limitations, from Section 7.4.",
    "One relay, and channel memory of up to seven taps. Training on BPSK. Only three training runs, and tests without correction for multiple comparisons. I did not test DFE, or Viterbi with fewer states. And in the coded study, the decoder got information that the network did not get.",
-   "If I were to continue, I would start with two things: give both sides exactly the same information, and build an optimal reference point for the whole chain."
+   "And what I did not test: I did not train through the second hop. Every learned relay was trained on the first hop alone, but measured at the destination. The destination is fixed, not learned. I did not run ViterbiNet at the relay, or estimate-and-forward as a baseline. The BCJR control measures only at the relay output. I did not measure a gap between training and test, so I do not claim overfitting. And the cGAN was implemented but not evaluated.",
+   "If I were to continue, I would start with two things: give both sides exactly the same information, and build an optimal reference point for the whole chain. After that, training through the second hop, and ViterbiNet at the relay."
   ]
  },
  {
