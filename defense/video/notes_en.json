@@ -358,5 +358,13 @@
    "So I reran with the same budgets, and I present these as additional training runs, not as a reproduction.",
    "Some numbers moved. For example, the Mamba spread between runs was above 3.28 dB, and now it is 0.97. But no conclusion changed. And with the same seed on the same machine, you get exactly the same result."
   ]
+ },
+ {
+  "id": "b-ml",
+  "title": "Likely machine-learning questions, short answers",
+  "eyebrow": "BACKUP · QUESTIONS FROM AN ML RESEARCHER",
+  "lines": [
+   "Backup slide for questions from a machine-learning researcher. The short answer is next to each question; questions 1, 4 and 9 are the ones to prepare best."
+  ]
  }
 ]
