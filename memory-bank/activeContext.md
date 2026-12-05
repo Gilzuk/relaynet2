@@ -68,6 +68,9 @@ fading, sequence models, error floor). `notes.json` and the deck's Hebrew note b
 words). The Hebrew voice says the English terms from Hebrew-letter spellings (`TERMS_HE` in
 make_videos.py). Slide 2 now also shows the research question in Hebrew, worded as in
 relaynet2-thesis `chapters/hebrew_abstract.tex` line 7; the deck gained the Frank Ruhl Libre face.
+Recorded: Hebrew talk 26.7 min (was 22.9; the architecture-slide notes now carry the detail the
+English ones had), backup 3.7 min, Hebrew page v7; English rebuilt for the new slide 2 (24.2 min),
+English page v6.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
