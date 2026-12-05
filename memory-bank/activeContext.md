@@ -58,7 +58,7 @@ Hebrew 22.9 min; backup reel (6 slides): 3.4 / 3.7 min. Slide PNGs re-rendered i
 
 English narration rewritten as an English talk (2026-12-05), at the author's request ("recreated,
 not translated from Hebrew"): `notes_en.json` and the deck's ENGLISH note blocks now hold the same
-native-English text (3,903 words, down from 4,109); facts and numbers unchanged from the audited
+native-English text (3,903 words, down from 4,109; recorded: talk 24.2 min, backup 3.3 min, page v5); facts and numbers unchanged from the audited
 notes, "If asked" cues kept in the deck only. Hebrew notes untouched. "מידע חלקי" now reads חֶלְקִי
 via a phrase rule (PHRASES in make_videos.py).
 
