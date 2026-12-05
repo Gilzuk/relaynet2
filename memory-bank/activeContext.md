@@ -108,9 +108,13 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   (defense/pptx/build_pptx.py) because npm installs are blocked here. Passes the ISO 29500 PML schema
   check and renders in LibreOffice.
 - Not yet redone: the narrated videos still use the v44 images and the earlier narration (notes.json).
-- Open question to the author: their viewer may not show the notes panel's per-line direction.
-  Speaker notes are plain text, and the viewer's textarea (dir=auto, unicode-bidi: plaintext) aligns
-  each line by its own script in Chromium. That could not be checked in WebKit here.
+- Notes line breaks must be written as `<br>` inside `<aside>`. That is how the Slides editor itself
+  saves them (`notes.replace(/\n/g,"<br>")`); its inline parser collapses literal newlines. With
+  literal newlines every note became one right-to-left paragraph, with the English glued on and
+  right-aligned. With `<br>`, the panel's textarea (dir=auto, unicode-bidi: plaintext) sets each line's
+  direction: Hebrew right, English left. Checked in the real viewer. Deck v51 (all 38 slides). The
+  author's own slide 3 line-break edit (v48–50) changed only whitespace, so it is superseded with no
+  wording lost.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
