@@ -127,6 +127,85 @@ ACR_HE = [
     (r'\bt\b', 'טִי'), (r'\by\b', 'וַאי'), (r'σ', 'סִיגְמָא'), (r'β', 'בֵּטָא'),
 ]
 
+# 2c) English terms kept in English in the Hebrew notes (author's choice, 2026-12-05), said by the
+#     Hebrew voice from Hebrew letters with English pronunciation. Longest first.
+TERMS_HE = [
+    ('depthwise convolution', 'דֶפְּת׳וַויְז קוֹנְבוֹלוּשֶׁן'),
+    ('residual connections', 'רֶזִידְיוּאַל קוֹנֶקְשֶׁנְס'),
+    ('positional encoding', 'פּוֹזִישֶׁנַל אֶנְקוֹדִינְג'),
+    ('residual connection', 'רֶזִידְיוּאַל קוֹנֶקְשֶׁן'),
+    ('layer normalization', 'לֵייֶר נוֹרְמָלַיזֵיישֶׁן'),
+    ('state-space model', 'סְטֵייט סְפֵּייס מוֹדֶל'),
+    ('channel magnitude', 'צֶ׳נֶל מֶגְנִיטְיוּד'),
+    ('gradient clipping', 'גְרֵיידְיֶנְט קְלִיפִּינְג'),
+    ('held-out windows', 'הֶלְד אָאוּט וִינְדוֹאוּז'),
+    ('temporal context', 'טֶמְפּוֹרַל קוֹנְטֶקְסְט'),
+    ('sequence models', 'סִיקְוֶונְס מוֹדֶלְס'),
+    ('scalar MAP rule', 'סְקֵיילַר מָאפּ רוּל'),
+    ('matched decoder', 'מֶצ׳ְט דִיקוֹדֶר'),
+    ('Rayleigh fading', 'רֵיילִי פֵיידִינְג'),
+    ('crossover point', 'קְרוֹסְאוֹבֶר פּוֹיְנְט'),
+    ('blind equalizer', 'בְּלַיינְד אִיקְוָולַייזֶר'),
+    ('sequence model', 'סִיקְוֶונְס מוֹדֶל'),
+    ('sliding window', 'סְלַיידִינְג וִינְדוֹ'),
+    ('posterior mean', 'פּוֹסְטִירְיוֹר מִין'),
+    ('selective scan', 'סֶלֶקְטִיב סְקֶן'),
+    ('reduced-state', 'רִידְיוּסְד סְטֵייט'),
+    ('soft estimate', 'סוֹפְט אֶסְטִימֵייט'),
+    ('least squares', 'לִיסְט סְקְוֶוירְס'),
+    ('learned maps', 'לֶרְנְד מֶפְּס'),
+    ('latent space', 'לֵייטֶנְט סְפֵּייס'),
+    ('learned map', 'לֶרְנְד מֶפּ'),
+    ('lower bound', 'לוֹאֶר בָּאוּנְד'),
+    ('error floor', 'אֶרוֹר פְלוֹר'),
+    ('latent code', 'לֵייטֶנְט קוֹד'),
+    ('likelihoods', 'לַייקְלִיהוּדְס'),
+    ('reliability', 'רִילַייַאבִּילִיטִי'),
+    ('half-duplex', 'הַאף דוּפְּלֶקְס'),
+    ('feedforward', 'פִיד פוֹרְוַורְד'),
+    ('Monte Carlo', 'מוֹנְטֶה קַרְלוֹ'),
+    ('deep fades', 'דִיפּ פֵיידְס'),
+    ('size sweep', 'סַייז סְוִויפּ'),
+    ('projection', 'פְּרוֹגֶ׳קְשֶׁן'),
+    ('quadrature', 'קְוָודְרָטְשֶׁר'),
+    ('scalar MAP', 'סְקֵיילַר מָאפּ'),
+    ('equalizer', 'אִיקְוָולַייזֶר'),
+    ('recursion', 'רִיקֶרְשֶׁן'),
+    ('attention', 'אֶטֶנְשֶׁן'),
+    ('expansion', 'אֶקְסְפֶּנְשֶׁן'),
+    ('estimator', 'אֶסְטִימֵייטוֹר'),
+    ('selective', 'סֶלֶקְטִיב'),
+    ('hold out', 'הוֹלְד אָאוּט'),
+    ('in-phase', 'אִין פֵייז'),
+    ('trellis', 'טְרֶלִיס'),
+    ('encoder', 'אֶנְקוֹדֶר'),
+    ('decoder', 'דִיקוֹדֶר'),
+    ('control', 'קוֹנְטְרוֹל'),
+    ('penalty', 'פֶּנַלְטִי'),
+    ('sigmoid', 'סִיגְמוֹאִיד'),
+    ('linear', 'לִינְיָאר'),
+    ('fading', 'פֵיידִינְג'),
+    ('trials', 'טְרַייאַלְס'),
+    ('bounds', 'בָּאוּנְדְס'),
+    ('kernel', 'קֶרְנֶל'),
+    ('heads', 'הֶדְס'),
+    ('state', 'סְטֵייט'),
+    ('batch', 'בֶּאצ׳'),
+    ('seeds', 'סִידְס'),
+    ('trial', 'טְרַייאַל'),
+    ('gate', 'גֵייט'),
+    ('loss', 'לוֹס'),
+    ('MLSE', 'אֶם אֶל אֶס אִי'),
+    ('scan', 'סְקֶן'),
+    ('residual', 'רֶזִידְיוּאַל'),
+    ('SiLU', 'סִילוּ'),
+    ('MSE', 'אֶם אֶס אִי'),
+    ('SSD', 'אֶס אֶס דִי'),
+    ('C', 'סִי'),
+    ('A', 'אֵיי'),
+]
+_TERMS = [(re.compile(r'(?<![A-Za-z])' + re.escape(a) + r'(?![A-Za-z])'), b) for a, b in TERMS_HE]
+
 def vocalize(t, cache, acronyms='latin'):
     for a, b in PRE: t = t.replace(a, b)
     for a, b in NAMES.items(): t = t.replace(a, b)
@@ -143,6 +222,7 @@ def vocalize(t, cache, acronyms='latin'):
     for a, b in NAMES.items(): t = t.replace(b, a)
     for q, v in PHRASES.values(): t = t.replace(q, v)
     if acronyms == 'hebrew':
+        for rx, b in _TERMS: t = rx.sub(b, t)
         for a, b in ACR_HE:
             t = re.sub(a, b, t, flags=re.ASCII) if a.startswith(r'\b') else re.sub(a, b, t)
     for a, b in RULES:

@@ -62,6 +62,13 @@ native-English text (3,903 words, down from 4,109; recorded: talk 24.2 min, back
 notes, "If asked" cues kept in the deck only. Hebrew notes untouched. "מידע חלקי" now reads חֶלְקִי
 via a phrase rule (PHRASES in make_videos.py).
 
+Hebrew notes rewritten as natural spoken Hebrew (2026-12-05), author's request: professional terms
+kept in English (author chose "E" for all 37 flagged terms; e.g. likelihoods, trellis, loss, batch,
+fading, sequence models, error floor). `notes.json` and the deck's Hebrew note blocks match (3,240
+words). The Hebrew voice says the English terms from Hebrew-letter spellings (`TERMS_HE` in
+make_videos.py). Slide 2 now also shows the research question in Hebrew, worded as in
+relaynet2-thesis `chapters/hebrew_abstract.tex` line 7; the deck gained the Frank Ruhl Libre face.
+
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
 
