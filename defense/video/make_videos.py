@@ -18,6 +18,12 @@ environment variable instead, set GOOGLE_TTS_API_KEY.
   python3 make_videos.py [--voice he-IL-...] [--rate 1.0] [--only isi,cost]
   python3 make_videos.py --backend silent      # pipeline test only: silent audio, writes to test-out/
   python3 make_videos.py --lang en             # English narration from notes_en.json, writes to out-en/
+  python3 make_videos.py --backend elevenlabs --list-models   # ElevenLabs models and their languages
+  python3 make_videos.py --backend elevenlabs --list-voices   # voices in the ElevenLabs account
+  python3 make_videos.py --backend elevenlabs --voice <voice_id> [--model eleven_v3] [--lang en]
+                                               # ElevenLabs narration, writes to out-elevenlabs/ (out-en-elevenlabs/)
+ElevenLabs: the key is never handled here either. The proxy injects it for api.elevenlabs.io (header
+xi-api-key, saved as a network secret on the environment); ELEVENLABS_API_KEY is the fallback.
 
 Hebrew narration chosen by the author (2026-12-04): version 3 of the diction test, i.e. WaveNet-D
 (male) with full niqqud at normal pitch and pace, plain text (no SSML). The calibrated --style author
@@ -287,9 +293,9 @@ def say_en(t):
 
 LANGS = {
     'he': {'notes': 'notes.json', 'code': 'he-IL', 'out': 'out', 'sub': 'heb',
-           'note': 'הקול: {voice} (Google Cloud Text-to-Speech), מתוך הערות הדובר של המצגת. ראשי תיבות ומילים דו־משמעיות נשלחו לקול בתעתיק או בניקוד.'},
+           'note': 'הקול: {voice} ({engine}), מתוך הערות הדובר של המצגת. ראשי תיבות ומילים דו־משמעיות נשלחו לקול בתעתיק או בניקוד.'},
     'en': {'notes': 'notes_en.json', 'code': 'en-US', 'out': 'out-en', 'sub': 'eng',
-           'note': 'הקול: {voice} (Google Cloud Text-to-Speech). הקריינות באנגלית נכתבה באנגלית עבור השקפים, ואינה תרגום של ההערות בעברית.'},
+           'note': 'הקול: {voice} ({engine}). הקריינות באנגלית נכתבה באנגלית עבור השקפים, ואינה תרגום של ההערות בעברית.'},
 }
 
 def say(t):
@@ -358,6 +364,65 @@ def tts_google(text, voice, rate, cache, code='he-IL', ssml=False, pitch=0.0):
 def tts_silent(text, *_):
     return b'\x00\x00' * int(RATE_HZ * max(1.0, len(text) / 13.0))   # ~13 chars/s, test only
 
+# ---------- ElevenLabs ----------
+EL_API = 'https://api.elevenlabs.io'
+EL_MODELS = ('eleven_v3', 'eleven_multilingual_v2', 'eleven_flash_v2_5', 'eleven_turbo_v2_5')   # preference order
+
+class ELError(Exception):
+    def __init__(self, code, text): super().__init__(f'ElevenLabs {code}: {text[:800]}'); self.code, self.text = code, text
+
+def _el(method, path, body=None):
+    key = os.environ.get('ELEVENLABS_API_KEY', 'proxy-injected')
+    headers = {'xi-api-key': key}
+    if body is not None: headers['Content-Type'] = 'application/json'
+    req = urllib.request.Request(EL_API + path, method=method, headers=headers,
+                                 data=json.dumps(body).encode() if body is not None else None)
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, context=_ctx(), timeout=120) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and attempt < 4:
+                time.sleep(2 ** (attempt + 1)); continue
+            raise ELError(e.code, e.read().decode(errors='replace'))
+        except (urllib.error.URLError, ConnectionError, TimeoutError, OSError) as e:
+            if attempt == 4: raise
+            print(f'  network error ({type(e).__name__}), retrying', file=sys.stderr); time.sleep(2 ** attempt)
+
+def el_models():
+    return [m for m in json.loads(_el('GET', '/v1/models')) if m.get('can_do_text_to_speech')]
+
+def el_pick_model(lang):
+    models = {m['model_id']: m for m in el_models()}
+    for mid in EL_MODELS:
+        if mid in models and any(l.get('language_id') == lang for l in models[mid].get('languages', [])):
+            return mid
+    sys.exit(f'No ElevenLabs text-to-speech model in this account lists language "{lang}"; see --list-models.')
+
+def el_voices():
+    return json.loads(_el('GET', '/v1/voices')).get('voices', [])
+
+def el_pick_voice():
+    vs = el_voices()
+    male = [v for v in vs if (v.get('labels') or {}).get('gender') == 'male']
+    if male or vs: return (male or vs)[0]['voice_id']
+    sys.exit('No voices in the ElevenLabs account.')
+
+def tts_elevenlabs(text, voice, model, cache, lang):
+    """One sentence as 24 kHz 16-bit mono PCM, cached by (model, voice, language, text)."""
+    h = hashlib.sha256(f'el|{model}|{voice}|{lang}|{text}'.encode()).hexdigest()[:24]
+    p = os.path.join(cache, 'el-' + h + '.wav')
+    if not os.path.exists(p):
+        path = f'/v1/text-to-speech/{voice}?output_format=pcm_{RATE_HZ}'
+        body = {'text': text, 'model_id': model, 'language_code': lang}
+        try:
+            pcm = _el('POST', path, body)
+        except ELError as e:
+            if e.code not in (400, 422) or 'language' not in e.text.lower(): sys.exit(str(e))
+            body.pop('language_code'); pcm = _el('POST', path, body)   # model takes no language_code
+        write_wav(p, pcm)
+    return read_pcm(p)
+
 def read_pcm(p):
     with wave.open(p, 'rb') as w:
         assert w.getnchannels() == 1 and w.getsampwidth() == 2, p
@@ -403,7 +468,9 @@ VIDEO = ['-c:v', 'libx264', '-preset', 'medium', '-tune', 'stillimage', '-crf', 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--backend', choices=['google', 'silent'], default='google')
+    ap.add_argument('--backend', choices=['google', 'elevenlabs', 'silent'], default='google')
+    ap.add_argument('--model', help='ElevenLabs model id; default: the first of ' + ', '.join(EL_MODELS) + ' that lists the language')
+    ap.add_argument('--list-models', action='store_true', help='ElevenLabs: text-to-speech models and their languages')
     ap.add_argument('--voice'); ap.add_argument('--rate', type=float, default=1.0)
     ap.add_argument('--only', help='comma-separated slide ids')
     ap.add_argument('--list-voices', action='store_true')
@@ -415,7 +482,18 @@ def main():
                     help='Hebrew: acronyms as written (AF) or in Hebrew letters (אֵיי אֶף); default hebrew with --style, else latin')
     a = ap.parse_args()
     L = LANGS[a.lang]
+    el_lang = L['code'].split('-')[0]
+    if a.backend == 'elevenlabs' and a.list_models:
+        for m in el_models():
+            langs = [l.get('language_id') for l in m.get('languages', [])]
+            print(m['model_id'], '|', m.get('name'), '|', ('HAS ' if el_lang in langs else 'no ') + el_lang, '|', ' '.join(langs))
+        return
     if a.list_voices:
+        if a.backend == 'elevenlabs':
+            for v in el_voices():
+                lab = v.get('labels') or {}
+                print(v['voice_id'], '|', v.get('name'), '|', v.get('category'), '|', lab.get('gender'), lab.get('accent'), lab.get('language') or '')
+            return
         for v in list_voices(L['code']): print(v['name'], v.get('ssmlGender'), v.get('naturalSampleRateHertz'))
         return
     data = json.load(open(os.path.join(HERE, L['notes']), encoding='utf-8'))
@@ -430,14 +508,22 @@ def main():
         global GAP_SENT, GAP_LINE
         GAP_SENT, GAP_LINE = S['gap_sent'], S['gap_line']
     vid = [('language=' + L['sub']) if x == 'language=heb' else x for x in VIDEO]
-    out = os.path.join(HERE, L['out'] if a.backend == 'google' else 'test-out')
+    out = os.path.join(HERE, {'google': L['out'], 'elevenlabs': L['out'] + '-elevenlabs'}.get(a.backend, 'test-out'))
     cache = os.path.join(HERE, 'cache'); tmp = os.path.join(out, 'tmp')
     for d in (out, cache, tmp, os.path.join(out, 'clips')): os.makedirs(d, exist_ok=True)
     if a.backend == 'google':
         voice = a.voice or pick_voice(list_voices(L['code'])); print('voice:', voice)
         tts = lambda text: tts_google(text, voice, rate, cache, L['code'], ssml=use_ssml, pitch=pitch)
+        engine = 'Google Cloud Text-to-Speech'
+    elif a.backend == 'elevenlabs':
+        if use_ssml: sys.exit('--style uses SSML, which the ElevenLabs backend does not take.')
+        model = a.model or el_pick_model(el_lang)
+        voice = a.voice or el_pick_voice(); print('voice:', voice, '| model:', model)
+        tts = lambda text: tts_elevenlabs(text, voice, model, cache, el_lang)
+        engine = f'ElevenLabs, {model}'
     else:
-        voice, tts = 'silent-test', tts_silent
+        voice, tts, engine = 'silent-test', tts_silent, 'silent test'
+
     only = set(a.only.split(',')) if a.only else None
     main_end = [s['id'] for s in data].index('close')
     built = []
@@ -457,7 +543,7 @@ def main():
         built.append((n, s, subs, dur))
         print(f'{n:02} {s["id"]:14} {dur:6.1f}s  {len(subs)} sentences')
     if only and not a.page_only: return
-    manifest = {'voice': voice, 'lang': a.lang, 'note': L['note'].format(voice=voice),
+    manifest = {'voice': voice, 'lang': a.lang, 'note': L['note'].format(voice=voice, engine=engine),
                 'date': __import__('datetime').date.today().isoformat(), 'clips': [
         {'n': n, 'id': s['id'], 'he': HE.get(s['id'], s['id']), 'en': s['title'], 'dur': round(dur, 2), 'backup': n > main_end + 1,
          'file': f'clips/{n:02}-{s["id"]}.mp4', 'cues': [[round(x, 2), round(y, 2), txt] for x, y, txt in subs]}
@@ -494,4 +580,9 @@ def main():
         print(f'{name}: {t / 60:.1f} min, {len(part)} slides, {mb:.1f} MB' + ('  (over 15 MB: too big to publish as one artifact file)' if mb > 15 else ''))
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except ELError as e:
+        hint = ('\nNo ElevenLabs key reached the API: add a network secret for api.elevenlabs.io (header xi-api-key) '
+                'in the environment settings, or set ELEVENLABS_API_KEY.') if e.code in (401, 403) else ''
+        sys.exit(str(e) + hint)

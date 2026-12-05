@@ -171,6 +171,13 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   bold, "- " as a bullet. XSD-valid; notes pages checked in LibreOffice. Slides 7, 8 and 23 have notes
   at the 4,000-character cap; slide 23's end mid-word. defense/video/slides/*.png still hold the old
   38-slide renders (the video re-recording is on hold).
+- ElevenLabs: defense/video/make_videos.py has `--backend elevenlabs` (plus --list-models, --list-voices,
+  --model); cache files el-<hash>.wav, output out-elevenlabs/ / out-en-elevenlabs/. The key could not be
+  saved from this session (request_credential refused: session too long); the author must add a network
+  secret for api.elevenlabs.io, header xi-api-key, on the "Test" environment. Probe without a key returns
+  401 (host reachable). Not yet run with a real voice; Hebrew model support to be checked with
+  --list-models. notes.json / notes_en.json are still the 38-slide notes. Re-recording still awaits the
+  author's go-ahead.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 

@@ -31,3 +31,27 @@ does not pay for it again.
 
 Acronyms are sent to the voice in Hebrew transliteration (MLP → "אֶם אֶל פִּי"). The rules
 are the same as on the rehearsal page. The subtitles keep the original text.
+
+## ElevenLabs voices
+
+`--backend elevenlabs` uses the ElevenLabs text-to-speech API instead of Google. The key is never
+in the code or the repo: it is a network secret on the cloud environment for `api.elevenlabs.io`
+(header `xi-api-key`), which the session's proxy injects. `ELEVENLABS_API_KEY` is the fallback.
+
+```bash
+python3 make_videos.py --backend elevenlabs --list-models            # which models list Hebrew ("HAS he")
+python3 make_videos.py --backend elevenlabs --list-voices            # voice ids in the account
+python3 make_videos.py --backend elevenlabs --voice <voice_id> --only question   # one-slide test
+python3 make_videos.py --backend elevenlabs --voice <voice_id> --lang en
+```
+
+Without `--model`, the first of `eleven_v3`, `eleven_multilingual_v2`, `eleven_flash_v2_5`,
+`eleven_turbo_v2_5` whose language list includes the narration language is used. Audio comes back
+as 24 kHz PCM, the pipeline's own format, and each sentence is cached as `cache/el-<hash>.wav` by
+(model, voice, language, text). Output goes to `out-elevenlabs/` or `out-en-elevenlabs/`
+(git-ignored), so the Google clips are kept. `--style` (SSML) is Google-only. Whether full Dicta
+niqqud (`--diction full`, the default) or plain text (`--diction basic`) reads better with an
+ElevenLabs Hebrew voice has not been tested yet.
+
+`notes.json` and `notes_en.json` still hold the 38-slide notes from before the deck was reordered;
+they need refreshing from the current 40-slide deck before a full re-recording.

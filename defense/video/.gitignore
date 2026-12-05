@@ -3,3 +3,5 @@ test-out/
 cache/
 out-en/
 calib/
+out-elevenlabs/
+out-en-elevenlabs/
