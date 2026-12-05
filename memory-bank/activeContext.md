@@ -190,6 +190,10 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   blocked by the session's safety classifier. Account: free tier, 10,000 credits/month, about 3,679 left.
   A full Hebrew narration of the current notes needs about 71k (slides 1-34) to 77k (all 40) credits per
   take (niqqud adds about 65%), so a paid plan; the author has not yet heard the test or approved more.
+  The author then allowed the download: defense/video/out-elevenlabs/test/question-take{1,2}.mp3
+  (git-ignored; 26.1 s and 27.9 s) were sent to them. Whisper medium: WER 0.185, CER 0.047 for both takes
+  (earlier Google voices on a different passage: CER 0.067-0.08). "שיושמו" is heard as "שיוסמו", which is
+  the correct sin pronunciation; take 1 "לתכנן" was heard as "לתחמן", take 2 "ביצעתי" as "מצאתי".
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
