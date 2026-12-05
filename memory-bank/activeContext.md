@@ -146,6 +146,9 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   (defense/deck-tools/gen_cost_figs.py). In the left card, the crossover chart (2^(L+1) against 208,
   L* = log2 208 − 1 ≈ 6.70) replaces the big-number line. In the right column, the window-11 relay
   network (22 → 8 → 4, 176 + 32 = 208 MACs). Tables at 22px; all 38 slides still fit.
+- v192: new slide `b-vnet-questions` ("ViterbiNet: likely examiner questions", 9 Q&As, from the author's
+  image) inserted after slide 19 (d-memory divider), so it precedes the ViterbiNet slide (fa0b6cea, now 21).
+  It has no speaker notes yet. 39 slides; all fit.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
