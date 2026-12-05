@@ -121,6 +121,9 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   Mamba-S6 0.13%–0.24%. Footnote "does not match"; card "nearly the same held-out error". The notes
   now give both, error ~0.1–0.3% and accuracy 99.7–99.9%. Slide 37 (b-ml, Q2) still quotes held-out
   accuracy 99.7–99.9%, unchanged.
+- Slide 2 (author's request, v54): the Hebrew research question now reads "שיושמו" (was "שמומשו"), and the
+  notes say "שיושמו" (was "שמימשתי"). The word and "implemented" in the English quote are emphasized
+  (bold, var(--orange)).
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
