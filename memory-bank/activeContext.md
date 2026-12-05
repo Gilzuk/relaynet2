@@ -72,6 +72,11 @@ Recorded: Hebrew talk 26.7 min (was 22.9; the architecture-slide notes now carry
 English ones had), backup 3.7 min, Hebrew page v7; English rebuilt for the new slide 2 (24.2 min),
 English page v6.
 
+Every slide now carries its main claim in Hebrew under the English title (author's request,
+2026-12-05; terms in English as chosen). The cover uses the thesis's own Hebrew title (main.tex
+line 446). Four architecture diagrams were shrunk about 4% and the VAE slide's right column
+tightened so all 38 slides still clear the footer. Deck v42.
+
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
 
