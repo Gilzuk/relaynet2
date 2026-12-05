@@ -153,6 +153,17 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   item 1 still says destination BER "equals the relay's own error rate only for hard-output relays".
   Per thesis §4.2 (Eq. hard-relay-composition, P_b = p1 + p2 − 2p1p2) it only increases with it;
   the author's own notes flag this as an error.
+- v210: new slide `b-coded-questions` ("Matched metrics: likely examiner questions", 9 Q&As from the
+  author's text on the coded-forwarding / matched-metric correction) inserted right after `coded`, so it is
+  slide 28 of 40. Left card: the metric and the fix (Q1–4); right card: result and fairness (Q5–8); orange
+  card: Q9 (coded Mamba not rerun). Footer links §5.5.1 (p068 excerpt) and Table 5.4 (p069). Notes: the
+  author's Hebrew answers condensed, then English (3,061 of 4,000 characters), formulas wrapped in LRM.
+  Every claim was checked against thesis §5.5.1 and agrees; "pp. 55–57" are printed page numbers (PDF
+  68–70). Full text and check table: defense/coded_metric_examiner_qa.md. Builders:
+  defense/deck-tools/coded_q_slide.py, coded_q_notes.py. The author's text suggested a hidden slide; it
+  was added visible (hidden slides are skipped in presentation), and can be hidden on request. The
+  page save between the read (version 1796484168-514f) and this publish touched only other slide files: deck.json was
+  unchanged since it was read, and the server's slide files match the 40-slide order exactly.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
