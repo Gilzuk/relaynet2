@@ -95,6 +95,9 @@ NAKDAN = 'https://nakdan-u1-0.loadbalancer.dicta.org.il/api'
 NAMES = {'גיל צוקרמן': 'QNAMEA', 'אנטולי חינה': 'QNAMEB'}
 PRE = [('שימו לב למילה ״שמימשתי״.', 'שימו לב לניסוח: ״השיטות שבניתי״.'), ('שמימשתי', 'שאני בניתי'), ('ד״ר', 'דוקטור')]
 OVERRIDE = {a: b for a, b in PRON if ' ' not in a and '־' not in a and '״' not in a and a != 'שמימשתי'}
+# Phrases whose reading depends on context: 'חלקי' after 'מידע' is the adjective חֶלְקִי (partial),
+# not חֶלְקֵי (divided by), which the word override above gives. Hidden from Dicta like the names.
+PHRASES = {'מידע חלקי': ('QPHRASEA', 'מֵידָע חֶלְקִי')}
 
 def nakdan(text, cache):
     h = hashlib.sha256(('nakdan|' + text).encode()).hexdigest()[:24]
@@ -127,6 +130,7 @@ ACR_HE = [
 def vocalize(t, cache, acronyms='latin'):
     for a, b in PRE: t = t.replace(a, b)
     for a, b in NAMES.items(): t = t.replace(a, b)
+    for a, (q, _) in PHRASES.items(): t = t.replace(a, q)
     out = []
     for w in nakdan(t, cache):
         word = w.get('word', '')
@@ -137,6 +141,7 @@ def vocalize(t, cache, acronyms='latin'):
         out.append(o.replace('|', '').replace('ֽ', ''))
     t = ''.join(out)
     for a, b in NAMES.items(): t = t.replace(b, a)
+    for q, v in PHRASES.values(): t = t.replace(q, v)
     if acronyms == 'hebrew':
         for a, b in ACR_HE:
             t = re.sub(a, b, t, flags=re.ASCII) if a.startswith(r'\b') else re.sub(a, b, t)
