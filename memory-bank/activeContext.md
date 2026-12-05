@@ -178,6 +178,10 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   401 (host reachable). Not yet run with a real voice; Hebrew model support to be checked with
   --list-models. notes.json / notes_en.json are still the 38-slide notes. Re-recording still awaits the
   author's go-ahead.
+  Author's rule (2026-12-05): ElevenLabs Hebrew must use full niqqud on every word and English words in
+  Hebrew pronunciation (no English accent). Enforced in make_videos.py (strict mode: --acronyms hebrew,
+  VOC_HE, NAMES_VOC, vocalized one-letter prefixes) with a pre-synthesis diction check
+  (--check-diction); the current notes.json passes with no leftovers.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 

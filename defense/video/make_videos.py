@@ -213,7 +213,28 @@ TERMS_HE = [
 ]
 _TERMS = [(re.compile(r'(?<![A-Za-z])' + re.escape(a) + r'(?![A-Za-z])'), b) for a, b in TERMS_HE]
 
-def vocalize(t, cache, acronyms='latin'):
+# 2d) Strict diction (ElevenLabs, Hebrew): every word vocalized, every English word in Hebrew letters.
+#     Names restored after Dicta get fixed vowel marks, and the Latin names that RULES would otherwise
+#     turn into bare Hebrew letters after the niqqud step get vocalized forms here first.
+NAMES_VOC = {'QNAMEA': 'גִּיל צוּקֶרְמָן', 'QNAMEB': 'אָנָטוֹלִי חִינָה'}
+VOC_HE = [
+    (r'ViterbiNet', 'וִיטֶרְבִּי נֶט'), (r'Viterbi', 'וִיטֶרְבִּי'), (r'Mamba', 'מָאמְבָּה'),
+    (r'Transformer', 'טְרַנְסְפוֹרְמֶר'), (r'Rayleigh', 'רֵיילִי'), (r'Wilcoxon', 'וִילְקוֹקְסוֹן'),
+    (r'overfitting', 'אוֹבֶרְפִיטִינְג'), (r'\bseed\b', 'סִיד'), (r'\bGray\b', 'גְרֵיי'), (r'\bdB\b', 'דֶצִיבֶּל'),
+]
+PREFIX_VOC = {'ה': 'הַ', 'ב': 'בְּ', 'ו': 'וְ', 'ל': 'לְ', 'מ': 'מֵ', 'ש': 'שֶׁ', 'כ': 'כְּ'}
+_PREFIX = re.compile('(?<![\u05b0-\u05c7\u05d0-\u05ea])([הבולמשכ])[-\u05be]\\s*(?=[\u05d0-\u05eaA-Za-z0-9])')
+_NIQQUD = re.compile('[\u05b0-\u05bc\u05c1\u05c2\u05c7]')
+
+def diction_leftovers(t):
+    """What a Hebrew voice would not read the author's way: Latin-letter words (English accent)
+    and Hebrew words with no vowel marks."""
+    latin = re.findall(r'[A-Za-z][A-Za-z0-9\-]*', t)
+    bare = [w for w in re.findall('[\u05b0-\u05c7\u05d0-\u05ea\u05f3\u05f4\u0027]+', t)
+            if re.search('[\u05d0-\u05ea]', w) and not _NIQQUD.search(w)]
+    return latin, bare
+
+def vocalize(t, cache, acronyms='latin', strict=False):
     for a, b in PRE: t = t.replace(a, b)
     for a, b in NAMES.items(): t = t.replace(a, b)
     for a, (q, _) in PHRASES.items(): t = t.replace(a, q)
@@ -226,14 +247,21 @@ def vocalize(t, cache, acronyms='latin'):
         o = opts[0][0] if isinstance(opts[0], list) else opts[0]
         out.append(o.replace('|', '').replace('ֽ', ''))
     t = ''.join(out)
+    if strict:
+        for q, v in NAMES_VOC.items(): t = t.replace(q, v)
     for a, b in NAMES.items(): t = t.replace(b, a)
     for q, v in PHRASES.values(): t = t.replace(q, v)
     if acronyms == 'hebrew':
         for rx, b in _TERMS: t = rx.sub(b, t)
         for a, b in ACR_HE:
             t = re.sub(a, b, t, flags=re.ASCII) if a.startswith(r'\b') else re.sub(a, b, t)
+    if strict:
+        for a, b in VOC_HE:
+            t = re.sub(a, b, t, flags=re.ASCII) if a.startswith(r'\b') else re.sub(a, b, t)
     for a, b in RULES:
         t = re.sub(a, b, t, flags=re.ASCII) if a.startswith(r'\b') else re.sub(a, b, t)
+    if strict:   # a one-letter prefix before a term (ה־MLP, ב־SNR) gets its vowel, so it is not read as a letter name
+        t = _PREFIX.sub(lambda m: PREFIX_VOC[m.group(1)], t)
     return t
 
 # 4) Falling pitch toward the end of each sentence, the way a person reads aloud (SSML prosody;
@@ -471,6 +499,8 @@ def main():
     ap.add_argument('--backend', choices=['google', 'elevenlabs', 'silent'], default='google')
     ap.add_argument('--model', help='ElevenLabs model id; default: the first of ' + ', '.join(EL_MODELS) + ' that lists the language')
     ap.add_argument('--list-models', action='store_true', help='ElevenLabs: text-to-speech models and their languages')
+    ap.add_argument('--check-diction', action='store_true', help='list words that would not be read as vocalized Hebrew, then stop (no TTS)')
+    ap.add_argument('--allow-leftovers', action='store_true', help='ElevenLabs Hebrew: synthesize even if the diction check finds leftovers')
     ap.add_argument('--voice'); ap.add_argument('--rate', type=float, default=1.0)
     ap.add_argument('--only', help='comma-separated slide ids')
     ap.add_argument('--list-voices', action='store_true')
@@ -499,7 +529,35 @@ def main():
     data = json.load(open(os.path.join(HERE, L['notes']), encoding='utf-8'))
     cache_dir = os.path.join(HERE, 'cache'); os.makedirs(cache_dir, exist_ok=True)
     acr = a.acronyms or ('hebrew' if a.style else 'latin')
-    speak = say_en if a.lang == 'en' else (say if a.diction == 'basic' else (lambda t: vocalize(t, cache_dir, acr)))
+    strict = a.backend == 'elevenlabs' and a.lang == 'he'
+    if strict:
+        # The author's diction, fixed for ElevenLabs: full Dicta niqqud on every word, English terms and
+        # acronyms in vocalized Hebrew letters, so the voice reads them without an English accent.
+        if a.diction == 'basic' or a.acronyms == 'latin':
+            sys.exit('ElevenLabs Hebrew narration always uses full niqqud and Hebrew-letter English terms.')
+        acr = 'hebrew'
+    speak = say_en if a.lang == 'en' else (say if a.diction == 'basic' else (lambda t: vocalize(t, cache_dir, acr, strict=strict)))
+    if strict or a.check_diction:
+        # Before any paid request: every sentence as it will be sent, and anything left that is not
+        # vocalized Hebrew. Dicta results are cached, so this pass is free after the first run.
+        only0 = set(a.only.split(',')) if a.only else None
+        left = {}
+        for s0 in data:
+            if only0 and s0['id'] not in only0: continue
+            for line in s0['lines']:
+                for sent in split_sents(line):
+                    lat, bare = diction_leftovers(speak(sent))
+                    for w in lat: left.setdefault(('latin', w), set()).add(s0['id'])
+                    for w in bare: left.setdefault(('bare', w), set()).add(s0['id'])
+        if left:
+            print('Diction check: words a Hebrew voice would not read with niqqud / Hebrew pronunciation:')
+            for (kind, w), ids in sorted(left.items()):
+                print(f'  {"Latin letters (English accent)" if kind == "latin" else "no vowel marks"}: {w}   [{", ".join(sorted(ids))}]')
+            if a.check_diction or not a.allow_leftovers:
+                sys.exit('Add these to TERMS_HE / ACR_HE / VOC_HE / PRON (or pass --allow-leftovers) before synthesizing.')
+        else:
+            print('Diction check: every word is vocalized Hebrew.')
+            if a.check_diction: return
     use_ssml, pitch, rate = False, 0.0, a.rate
     if a.style:
         S = STYLES[a.style]; ckw = {k: S[k] for k in ('shape', 'rise', 'drop', 'tail_rate', 'comma_break')}

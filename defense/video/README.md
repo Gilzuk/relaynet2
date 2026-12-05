@@ -49,9 +49,20 @@ Without `--model`, the first of `eleven_v3`, `eleven_multilingual_v2`, `eleven_f
 `eleven_turbo_v2_5` whose language list includes the narration language is used. Audio comes back
 as 24 kHz PCM, the pipeline's own format, and each sentence is cached as `cache/el-<hash>.wav` by
 (model, voice, language, text). Output goes to `out-elevenlabs/` or `out-en-elevenlabs/`
-(git-ignored), so the Google clips are kept. `--style` (SSML) is Google-only. Whether full Dicta
-niqqud (`--diction full`, the default) or plain text (`--diction basic`) reads better with an
-ElevenLabs Hebrew voice has not been tested yet.
+(git-ignored), so the Google clips are kept. `--style` (SSML) is Google-only.
+
+Hebrew with ElevenLabs always uses the author's diction, and the script refuses `--diction basic`
+or `--acronyms latin` there:
+
+- every Hebrew word is vocalized by Dicta's Nakdan, with the author's PRON overrides;
+- every English word and acronym is sent in vocalized Hebrew letters (TERMS_HE, ACR_HE, VOC_HE), so
+  the voice says it the Israeli way, with no English accent;
+- the names hidden from Dicta come back with fixed vowel marks (NAMES_VOC), and a one-letter prefix
+  before a term (ה־MLP, ב־SNR) gets its vowel, so it is not read as a letter name.
+
+Before any paid request the script checks every sentence it is about to send. If any word still has
+Latin letters or no vowel marks, it lists them with their slides and stops. `--check-diction` runs
+only this check (no TTS). On the current notes it finds none. Numbers stay as digits.
 
 `notes.json` and `notes_en.json` still hold the 38-slide notes from before the deck was reordered;
 they need refreshing from the current 40-slide deck before a full re-recording.
