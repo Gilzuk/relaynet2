@@ -77,6 +77,13 @@ Every slide now carries its main claim in Hebrew under the English title (author
 line 446). Four architecture diagrams were shrunk about 4% and the VAE slide's right column
 tightened so all 38 slides still clear the footer. Deck v42.
 
+Author's wording pass on the Hebrew notes (2026-12-05, deck v43), wording only: "הנתונים (לא) תמכו
+בהשערה X", "לא התקבלה הכרעה ברורה", ISI instead of "הד", and the author's listed phrasings for slides
+2, 3, 16, 18, 19, 21-23, 28-31, 36. Numbers on every slide checked identical before/after. One request
+not applied: restating H2 as "DF at least as good as every learned relay" would change the
+hypothesis as posed (§3.3: lowest BER, outperforming all); the note states it as posed instead.
+Hebrew claim lines on the slides are now right-aligned.
+
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
 
