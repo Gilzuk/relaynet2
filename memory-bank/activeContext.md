@@ -148,7 +148,11 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   network (22 → 8 → 4, 176 + 32 = 208 MACs). Tables at 22px; all 38 slides still fit.
 - v192: new slide `b-vnet-questions` ("ViterbiNet: likely examiner questions", 9 Q&As, from the author's
   image) inserted after slide 19 (d-memory divider), so it precedes the ViterbiNet slide (fa0b6cea, now 21).
-  It has no speaker notes yet. 39 slides; all fit.
+  v195: its notes are a condensed bilingual version of the author's examiner Q&A (3,888 of the 4,000
+  characters allowed); the full text is in defense/viterbinet_examiner_qa.md. Open point: slide fa0b6cea
+  item 1 still says destination BER "equals the relay's own error rate only for hard-output relays".
+  Per thesis §4.2 (Eq. hard-relay-composition, P_b = p1 + p2 − 2p1p2) it only increases with it;
+  the author's own notes flag this as an error.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
