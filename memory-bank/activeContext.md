@@ -115,6 +115,12 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   direction: Hebrew right, English left. Checked in the real viewer. Deck v51 (all 38 slides). The
   author's own slide 3 line-break edit (v48–50) changed only whitespace, so it is superseded with no
   wording lost.
+- Slide 15 (author's requests, v52–v53): final training loss in scientific notation, (1.8–2.3) × 10⁻³,
+  2.56 × 10⁻², (2.1–2.4) × 10⁻³. "Held-out accuracy" became "Held-out error" = 1 − final_val_acc
+  from results/transformer_instability.json: Transformer seeds 1–7 0.08%–0.29%, seed 0 0.29%,
+  Mamba-S6 0.13%–0.24%. Footnote "does not match"; card "nearly the same held-out error". The notes
+  now give both, error ~0.1–0.3% and accuracy 99.7–99.9%. Slide 37 (b-ml, Q2) still quotes held-out
+  accuracy 99.7–99.9%, unchanged.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 

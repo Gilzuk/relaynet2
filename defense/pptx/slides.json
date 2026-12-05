@@ -253,13 +253,13 @@
   "he": [
    "על מה הרשתות אומנו? על חלונות של דגימות רועשות מציר אחד: BPSK ברעש לבן, בלי fading, ב־5, 10 ו־15 dB. המטרה היא הסימבול שנשלח במרכז החלון, פלוס או מינוס 1. אחר כך הן הופעלו בלי שינוי על QPSK עם Rayleigh fading, על כל ציר בנפרד.",
    "לממסרים של ההשוואה הבסיסית, ה־loss לאורך האימון והמודלים המקוריים לא נשמרו בארכיון. לכן אני שופט אותם רק לפי ה־BER על סט הבדיקה, ולא נמדד אצלם פער בין אימון לבדיקה.",
-   "רישומי אימון יש מהמחקר של התקציב השווה: שמונה seeds של Transformer וארבעה של Mamba-S6. הדיוק על ה־held-out windows הוא בערך בין 99.7 ל־99.9 אחוז, בכולם.",
+   "רישומי אימון יש מהמחקר של התקציב השווה: שמונה seeds של Transformer וארבעה של Mamba-S6. השגיאה על ה־held-out windows היא בערך בין 0.1 ל־0.3 אחוז בכולם, כלומר דיוק של 99.7 עד 99.9 אחוז.",
    "והנקודה החשובה בשקף: seed אחד של ה־Transformer סיים עם loss גבוה פי 12 בערך מהאחרים, אבל עם כמעט אותו דיוק. הכישלון שלו מופיע רק כשה־SNR עולה. מכאן מגיעה המסקנה שהדיוק באימון לבדו לא מספיק כדי לזהות ריצה שנכשלה."
   ],
   "en": [
    "What were the networks trained on? Windows of noisy samples from one axis: BPSK in white noise, without fading, at 5, 10 and 15 dB, with the transmitted centre symbol, plus or minus one, as the target. They were then applied unchanged to QPSK with Rayleigh fading.",
    "For the canonical relays, the per-epoch losses and the original trained models were not archived, so they are judged on test bit error rate alone.",
-   "Training records do exist for the equal-budget study: eight Transformer initializations and four of Mamba-S6. Held-out accuracy is between about 99.7 and 99.9 percent for all of them.",
+   "Training records do exist for the equal-budget study: eight Transformer initializations and four of Mamba-S6. Held-out error is between about 0.1 and 0.3 percent for all of them, an accuracy of 99.7 to 99.9 percent.",
    "The key point is one Transformer run that ended with roughly twelve times the training loss of the others, at almost the same accuracy. It fails only at high SNR. So training accuracy alone cannot flag a failed run.",
    "If asked whether training loss predicts the penalty: three of these penalties are lower bounds, so a correlation that treats them as exact is not supported, and the thesis does not claim one."
   ]
