@@ -124,6 +124,15 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
 - Slide 2 (author's request, v54): the Hebrew research question now reads "שיושמו" (was "שמומשו"), and the
   notes say "שיושמו" (was "שמימשתי"). The word and "implemented" in the English quote are emphasized
   (bold, var(--orange)).
+- Thesis links (v130): Safari ignores `thesis.pdf#page=N`; the viewer itself passes the full URL (it opens
+  links with a temporary <a target=_blank>). All 139 links now open 4-page excerpts that start at the
+  page: relaynet2-thesis branch claude/defense-pdf-excerpts, commit 020c04a, folder defense-excerpts/,
+  pNNN.pdf = thesis pages NNN..NNN+3. Made with pdftocairo: pdfseparate output was 4 MB per file;
+  pdftocairo gives 11 MB for all 54. Renders were checked against the thesis; the first-page text matches
+  apart from the mapping of a few math glyphs. That branch must stay: the links pin its commit.
+  A Claude-hosted viewer was not possible: artifact pages do not see their URL hash or query.
+  The author edited 10 slides in the viewer after v54 (notes rewritten; arch-hybrid re-saved flat).
+  The relink was applied on top of the live files, so nothing of the author's was lost.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 

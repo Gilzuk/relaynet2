@@ -132,7 +132,7 @@ for k, s in enumerate(S, 1):
         links_total += 1
     z.writestr(f'ppt/slides/slide{k}.xml', XML + f'<p:sld {NS}><p:cSld><p:spTree>{GRP}{"".join(shapes)}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>')
     z.writestr(f'ppt/slides/_rels/slide{k}.xml.rels', rels(rl))
-    z.writestr(f'ppt/notesSlides/notesSlide{k}.xml', notes_xml(s['he'] + ['', 'ENGLISH:'] + s['en']))
+    z.writestr(f'ppt/notesSlides/notesSlide{k}.xml', notes_xml(s['lines'] if 'lines' in s else s['he'] + ['', 'ENGLISH:'] + s['en']))
     z.writestr(f'ppt/notesSlides/_rels/notesSlide{k}.xml.rels', rels([('rId1', 'notesMaster', '../notesMasters/notesMaster1.xml', False), ('rId2', 'slide', f'../slides/slide{k}.xml', False)]))
     ct.append(f'<Override PartName="/ppt/slides/slide{k}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>')
     ct.append(f'<Override PartName="/ppt/notesSlides/notesSlide{k}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml"/>')
