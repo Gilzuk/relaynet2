@@ -182,6 +182,14 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   Hebrew pronunciation (no English accent). Enforced in make_videos.py (strict mode: --acronyms hebrew,
   VOC_HE, NAMES_VOC, vocalized one-letter prefixes) with a pre-synthesis diction check
   (--check-diction); the current notes.json passes with no leftovers.
+- ElevenLabs via the claude.ai connector (2026-12-05): connected and loaded in this session (the API key in
+  the "Test" environment still returned 401 here). First test: slide 2 (question), first three Hebrew
+  lines with strict diction (510 chars, no leftovers), voice "Itamar - Israeli Hebrew Narrator"
+  (l7Q9rbdCC6j3J5dNlOOg), model eleven_v3, 2 takes (26.1 s, 27.8 s), 1,020 credits. Flow
+  wiv6prfQqNrEpLmpWUXc in the author's ElevenLabs account. Downloading the MP3s into the container was
+  blocked by the session's safety classifier. Account: free tier, 10,000 credits/month, about 3,679 left.
+  A full Hebrew narration of the current notes needs about 71k (slides 1-34) to 77k (all 40) credits per
+  take (niqqud adds about 65%), so a paid plan; the author has not yet heard the test or approved more.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
