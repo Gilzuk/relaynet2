@@ -138,6 +138,14 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   and v157 dropped slide 21's whole <aside>; it was restored byte-for-byte from v130. After that, all
   38 slides had notes. Many notes are now the author's own rewrites (markdown-style). The repo's
   PowerPoint and practice text predate the reorder.
+- v167: slide 21 Hebrew title line is now the author's: "ניצול ההקשר הזמני מבטל את רצפת השגיאות, אך פער
+  הביצועים ביחס ל־MLSE נותר". Its notes are at the 4,000-character cap and end mid-sentence. The
+  presenter speaker-notes window takes its direction from the Claude UI language (body dir=rtl), so
+  English lines are right-aligned there; only the editor's notes textarea aligns per line.
+- v188: slide 25 has two figures from the author's drawings, redrawn as SVG in the deck palette
+  (defense/deck-tools/gen_cost_figs.py). In the left card, the crossover chart (2^(L+1) against 208,
+  L* = log2 208 − 1 ≈ 6.70) replaces the big-number line. In the right column, the window-11 relay
+  network (22 → 8 → 4, 176 + 32 = 208 MACs). Tables at 22px; all 38 slides still fit.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
