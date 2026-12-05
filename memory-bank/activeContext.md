@@ -164,6 +164,13 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   was added visible (hidden slides are skipped in presentation), and can be hidden on request. The
   page save between the read (version 1796484168-514f) and this publish touched only other slide files: deck.json was
   unchanged since it was read, and the server's slide files match the 40-slide order exactly.
+- PowerPoint and practice text rebuilt from deck v210 (40 slides, 6 sections, 141 thesis links):
+  defense/RelayNet_Defense.pptx, defense/speaker_notes_he.md, defense/pptx/{slides.json, links.json,
+  build_pptx.py}. Notes are the deck's notes as they stand (mostly the author's own rewrites).
+  build_pptx.py now renders the author's markdown-style notes: "### **x**" as a bold line, "**x**" as
+  bold, "- " as a bullet. XSD-valid; notes pages checked in LibreOffice. Slides 7, 8 and 23 have notes
+  at the 4,000-character cap; slide 23's end mid-word. defense/video/slides/*.png still hold the old
+  38-slide renders (the video re-recording is on hold).
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 

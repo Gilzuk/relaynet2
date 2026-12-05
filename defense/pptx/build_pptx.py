@@ -72,13 +72,35 @@ def is_he(t):
     return any('֐' <= c <= '׿' for c in t)
 
 
+CS_AR = '<a:cs typeface="Arial"/>'
+
+
+def runs(t, lang, cs):
+    """The author's notes use markdown-style **bold**: each ** toggles bold, the markers themselves are dropped."""
+    out, bold = [], False
+    for k, part in enumerate(t.split('**')):
+        if k:
+            bold = not bold
+        if part:
+            b = ' b="1"' if bold else ''
+            alt = ' altLang="en-US"' if lang == 'he-IL' else ''
+            out.append(f'<a:r><a:rPr lang="{lang}"{alt} sz="1150"{b} dirty="0">{cs}</a:rPr><a:t>{escape(part)}</a:t></a:r>')
+    return ''.join(out)
+
+
 def para(t):
-    t = escape(t)
+    heading = t.lstrip().startswith('#')
+    if heading:                       # "### **Title**" -> a bold title line
+        t = t.lstrip().lstrip('#').strip()
+        if '**' not in t:
+            t = f'**{t}**'
+    elif t.startswith('- '):          # "- item" -> a bullet character
+        t = '• ' + t[2:]
     if is_he(t):
-        return f'<a:p><a:pPr algn="r" rtl="1"/><a:r><a:rPr lang="he-IL" altLang="en-US" sz="1150" dirty="0"><a:cs typeface="Arial"/></a:rPr><a:t>{t}</a:t></a:r></a:p>'
+        return f'<a:p><a:pPr algn="r" rtl="1"/>{runs(t, "he-IL", CS_AR)}</a:p>'
     if not t:
         return '<a:p><a:pPr algn="l" rtl="0"/><a:endParaRPr lang="en-US" sz="1150" dirty="0"/></a:p>'
-    return f'<a:p><a:pPr algn="l" rtl="0"/><a:r><a:rPr lang="en-US" sz="1150" dirty="0"/><a:t>{t}</a:t></a:r></a:p>'
+    return f'<a:p><a:pPr algn="l" rtl="0"/>{runs(t, "en-US", "")}</a:p>'
 
 
 def notes_xml(lines):

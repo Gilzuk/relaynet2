@@ -34,24 +34,6 @@
    "h": 28
   }
  ],
- "vnet-position": [
-  {
-   "href": "https://cdn.jsdelivr.net/gh/Gilzuk/relaynet2-thesis@020c04a42fd1f05ee2c52b9317c09af39cfc3ef2/defense-excerpts/p022.pdf",
-   "text": "§2.2.4",
-   "x": 128,
-   "y": 987.203125,
-   "w": 66.59375,
-   "h": 28
-  },
-  {
-   "href": "https://cdn.jsdelivr.net/gh/Gilzuk/relaynet2-thesis@020c04a42fd1f05ee2c52b9317c09af39cfc3ef2/defense-excerpts/p034.pdf",
-   "text": "Table 3.2",
-   "x": 206.078125,
-   "y": 987.203125,
-   "w": 101.65625,
-   "h": 28
-  }
- ],
  "system": [
   {
    "href": "https://cdn.jsdelivr.net/gh/Gilzuk/relaynet2-thesis@020c04a42fd1f05ee2c52b9317c09af39cfc3ef2/defense-excerpts/p039.pdf",
@@ -678,12 +660,31 @@
    "h": 28
   }
  ],
+ "b-vnet-questions": [],
+ "fa0b6cea": [
+  {
+   "href": "https://cdn.jsdelivr.net/gh/Gilzuk/relaynet2-thesis@020c04a42fd1f05ee2c52b9317c09af39cfc3ef2/defense-excerpts/p022.pdf",
+   "text": "§2.2.4",
+   "x": 128,
+   "y": 987.203125,
+   "w": 66.59375,
+   "h": 28
+  },
+  {
+   "href": "https://cdn.jsdelivr.net/gh/Gilzuk/relaynet2-thesis@020c04a42fd1f05ee2c52b9317c09af39cfc3ef2/defense-excerpts/p034.pdf",
+   "text": "Table 3.2",
+   "x": 206.078125,
+   "y": 987.203125,
+   "w": 101.65625,
+   "h": 28
+  }
+ ],
  "isi": [
   {
    "href": "https://cdn.jsdelivr.net/gh/Gilzuk/relaynet2-thesis@020c04a42fd1f05ee2c52b9317c09af39cfc3ef2/defense-excerpts/p085.pdf",
    "text": "Fig. 6.2",
    "x": 150,
-   "y": 904.296875,
+   "y": 970.296875,
    "w": 81.296875,
    "h": 28
   },
@@ -792,6 +793,24 @@
   }
  ],
  "coded": [
+  {
+   "href": "https://cdn.jsdelivr.net/gh/Gilzuk/relaynet2-thesis@020c04a42fd1f05ee2c52b9317c09af39cfc3ef2/defense-excerpts/p068.pdf",
+   "text": "§5.5.1",
+   "x": 128,
+   "y": 987.203125,
+   "w": 63.09375,
+   "h": 28
+  },
+  {
+   "href": "https://cdn.jsdelivr.net/gh/Gilzuk/relaynet2-thesis@020c04a42fd1f05ee2c52b9317c09af39cfc3ef2/defense-excerpts/p069.pdf",
+   "text": "Table 5.4",
+   "x": 202.578125,
+   "y": 987.203125,
+   "w": 102.0625,
+   "h": 28
+  }
+ ],
+ "b-coded-questions": [
   {
    "href": "https://cdn.jsdelivr.net/gh/Gilzuk/relaynet2-thesis@020c04a42fd1f05ee2c52b9317c09af39cfc3ef2/defense-excerpts/p068.pdf",
    "text": "§5.5.1",
