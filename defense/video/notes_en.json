@@ -4,9 +4,9 @@
   "title": "Deep Learning Architectures for Two-Hop Relay Communication",
   "eyebrow": "M.SC. THESIS DEFENSE · TEL AVIV UNIVERSITY",
   "lines": [
-   "Good morning, everyone. My name is Gil Zukerman, and I'll present my thesis, which I did under the supervision of Dr. Anatoly Khina.",
-   "My question is: when is it really worth putting a small neural network in a relay instead of a classical method, and how does that depend on what the relay knows about the channel and on the amount of computation?",
-   "The talk is built like this: first a basic comparison, then the main part, channels with memory and with partial information, then cost and coding, and at the end what the work shows and what it does not show."
+   "Good morning, everyone. My name is Gil Zukerman, and I'm presenting my M.Sc. thesis, supervised by Dr. Anatoly Khina.",
+   "The thesis asks a practical question: when does a small neural network at a relay actually beat the classical methods, and how does the answer depend on what the relay knows about the channel, and on how much computation it can afford?",
+   "I'll start with a controlled comparison on a memoryless channel. Then comes the main part, channels with memory and limited channel information. After that I'll look at cost and coding, and I'll close with what the evidence supports and where it stops."
   ]
  },
  {
@@ -14,13 +14,13 @@
   "title": "question",
   "eyebrow": "01 · RESEARCH QUESTION",
   "lines": [
-   "This is the research question, exactly as it is written in the abstract.",
-   "Notice the word \"implemented\". All my claims are about the methods I actually ran, not about every classical method one could think of.",
-   "To answer it, I ran three groups of experiments.",
-   "The first, in Chapter 5, is the basic comparison: a memoryless channel, eight relays, and only the relay changes. This is the only experiment that is truly controlled, and it tests Hypotheses 1 to 4.",
-   "The second, in Chapter 6, is the main contribution: channels with echo, with distortion, and with partial information. Here I compare the network with classical detectors that know the channel model. That is Hypothesis 5.",
-   "And the third is a supplementary study on coding, computation and delay.",
-   "I want to say this up front: these are three separate studies, not one big experiment. So each result has to be read in its own context."
+   "Here is the research question, as it appears in the abstract.",
+   "The word \"implemented\" matters. Every claim I make is about the methods I actually ran, not about every classical method one could design.",
+   "I answer it with three groups of experiments.",
+   "Chapter 5 is the canonical comparison: a memoryless fading channel and eight relays, where only the relay changes. It is the one fully controlled experiment, and it tests Hypotheses 1 to 4.",
+   "Chapter 6 is the principal contribution. The channel has memory, distortion, or limited channel information, and the learned relays face model-based detectors. That is Hypothesis 5.",
+   "The third group is supplementary: coding, arithmetic and decision delay.",
+   "These are separate studies, not one ablation, so each result should be read in its own setting."
   ]
  },
  {
@@ -28,9 +28,9 @@
   "title": "Closest prior work: ViterbiNet keeps the trellis, my relays have none",
   "eyebrow": "01 · RELATED WORK",
   "lines": [
-   "The closest prior work is ViterbiNet. It is a receiver for sequence detection: it keeps the Viterbi recursion and learns the likelihoods inside it from data. That makes it robust to channel uncertainty, while it keeps the trellis cost. It is compared with Viterbi under perfect and uncertain channel knowledge.",
-   "My setting is different. The learned map sits at a relay, its output is power-normalized and sent over a second noisy hop, so what counts is the bit error rate at the destination, not at the relay. And my learned relays have no trellis at all: they are sliding-window maps.",
-   "What I add is a measured comparison, not a new principle: several architecture families under declared parameter budgets, resources counted as decision delay and multiplications per symbol, and on the ISI channel a scalar MAP relay that separates the gain of a better per-symbol rule from the gain that needs temporal context."
+   "The closest prior work is ViterbiNet. It is a receiver for sequence detection that keeps the Viterbi recursion and learns the likelihoods inside it from data. That makes it robust to channel uncertainty, while it keeps the cost of the trellis.",
+   "My setting differs in two ways. First, the learned map sits at a relay. Its output is power-normalized and sent over a second noisy hop, so the objective is the bit error rate at the destination, which equals the relay's own error rate only when the relay makes hard decisions. Second, my learned relays have no trellis at all. They are sliding-window maps.",
+   "So the contribution is a measured comparison, not a new principle: several architecture families under declared parameter budgets, cost counted as decision delay and multiplications per symbol, and on the ISI channel, a scalar MAP relay that separates what a better per-symbol rule buys from what needs temporal context."
   ]
  },
  {
@@ -38,10 +38,10 @@
   "title": "Two hops, one half-duplex relay, no direct link",
   "eyebrow": "01 · SYSTEM MODEL",
   "lines": [
-   "This is the system model. There is a source, a relay and a destination, and there is no direct link between the source and the destination. The relay can't receive and transmit at the same time, so the transmission is split into two time slots.",
-   "What does the relay do? It divides what it received by the channel coefficient, applies the relay function, and normalizes the power before it transmits. The destination also divides by the channel coefficient, and picks the nearest symbol.",
-   "In the basic comparison the modulation is uncoded QPSK, the fading is Rayleigh and changes every symbol, and the SNR is the same on both hops. The only thing that changes is the relay.",
-   "One more thing that will come back later: the networks process the real part and the imaginary part separately, they don't see the channel strength, and they were trained on BPSK in white noise, not on this channel. Because of the normalization their power is doubled, but the noise on the second hop is calibrated to the measured power, so the SNR is the same for all of them."
+   "The system has a source, one half-duplex relay and a destination, with no direct link. The relay listens in one time slot and transmits in the next.",
+   "The relay zero-forces what it receives, dividing by the first-hop channel, applies its relay function, and normalizes the block power before transmitting. The destination zero-forces as well and picks the nearest symbol.",
+   "In the canonical setup the signal is uncoded Gray-coded QPSK, Rayleigh fading is redrawn every symbol on both hops, and both hops have the same SNR. Only the relay function changes.",
+   "One detail to keep in mind: the learned relays process the in-phase and quadrature parts separately, never see the channel magnitude, and were trained on BPSK in white noise, not on this channel. Each axis is normalized to unit power, and the second-hop noise is set from the measured power, so every relay operates at the same SNR."
   ]
  },
  {
@@ -49,10 +49,10 @@
   "title": "From zero parameters to 26,179",
   "eyebrow": "01 · THE EIGHT RELAYS COMPARED",
   "lines": [
-   "These are the eight relays.",
-   "Two classical ones, with no parameters at all. AF simply amplifies and forwards everything, including the noise. DF decides which symbol was sent, and transmits a clean copy.",
-   "And six learned ones: a small MLP, with 169 parameters, that sees a window of 5 symbols. A hybrid relay, which uses the network when the SNR is low and switches to DF when it is high. A VAE, a Transformer, and two simplified versions of Mamba, which see only 6 of the 11 symbols in the window.",
-   "All of them were trained once, on BPSK in white noise, and ran unchanged. There was also a ninth relay, a cGAN, which I implemented but did not evaluate."
+   "These are the eight relays, from zero parameters to about twenty-six thousand.",
+   "Two are classical and have no parameters. Amplify-and-forward passes the signal on, noise included. Decode-and-forward decides which symbol was sent and transmits a clean copy.",
+   "Six are learned: a 169-parameter MLP with a five-sample window; a hybrid that runs its own MLP at low SNR and switches to DF at high SNR; a variational autoencoder; a Transformer; and simplified versions of Mamba and Mamba-2, which use only six of the eleven samples in their window.",
+   "Each learned relay was trained once, on BPSK in white noise, and then used unchanged. A ninth relay, a conditional GAN, was implemented but not evaluated."
   ]
  },
  {
@@ -60,9 +60,9 @@
   "title": "AF and DF: two classical relays, no parameters",
   "eyebrow": "01 · RELAY ARCHITECTURES · 1/7",
   "lines": [
-   "Let me start with the two classical relays; neither has any parameters.",
-   "AF takes the zero-forced sample, the received signal divided by the first-hop channel, and forwards it as it is, noise included. It only scales the whole 5,000-symbol block by one gain, so that the average power is one. Under Rayleigh fading the expected value of one over the channel power is infinite, so a few deep fades set that gain, and the result depends on the block length.",
-   "DF decides, symbol by symbol, which Gray-QPSK point is nearest, and sends a clean copy. There is no channel code here, so an error on the first hop goes straight to the destination. That is why the two-hop error probability is 2P times 1 minus P."
+   "First, the two classical relays. Neither has parameters, and both work on one zero-forced sample at a time.",
+   "AF forwards that sample as it is, noise included, and scales the whole 5,000-symbol block to unit average power. Under Rayleigh fading, one over the channel power has an infinite mean, so a few deep fades set that gain, and the result depends on the block length.",
+   "DF picks the nearest Gray-QPSK point and sends it clean. With no channel code, a first-hop error goes straight through to the destination, which is why the two-hop error probability is two P times one minus P."
   ]
  },
  {
@@ -70,10 +70,10 @@
   "title": "MLP: 169 parameters over a 5-sample window",
   "eyebrow": "01 · RELAY ARCHITECTURES · 2/7",
   "lines": [
-   "The MLP is the simplest learned relay: a window of five samples from one axis, a hidden layer of 24 ReLU units, and one tanh output. 169 parameters in total.",
-   "It sees the current sample and two neighbours on each side, and outputs a soft estimate of the transmitted plus or minus one. The same network is applied to the in-phase and the quadrature parts separately.",
-   "The motivation is the posterior mean for BPSK in Gaussian noise, tanh of y over sigma squared, which is a soft threshold. The network approximates that shape. It does not receive the channel gain itself, although the zero-forcing front end before it uses h one.",
-   "It was trained once, with mean squared error on 25,000 samples at 5, 10 and 15 dB, on BPSK over white noise, and then used unchanged on QPSK with Rayleigh fading."
+   "The MLP is the simplest learned relay: five samples from one axis in, a hidden layer of 24 ReLU units, and a single hyperbolic-tangent output. That is 169 parameters in all.",
+   "It looks at the current sample and two neighbours on each side, and outputs a soft estimate of the transmitted plus or minus one. The same weights serve the in-phase and quadrature axes.",
+   "The motivation is the posterior mean for BPSK in Gaussian noise, the hyperbolic tangent of y over sigma squared, which is a soft threshold, and the network learns that kind of shape. It never receives the channel gain, although the zero-forcing front end before it does use h one.",
+   "It was trained once with mean squared error, on 25,000 samples at 5, 10 and 15 dB, and then applied unchanged to QPSK with Rayleigh fading."
   ]
  },
  {
@@ -81,9 +81,9 @@
   "title": "Hybrid: the MLP below a 5 dB switch, DF above it",
   "eyebrow": "01 · RELAY ARCHITECTURES · 3/7",
   "lines": [
-   "The hybrid combines the learned relay and DF.",
-   "For each block and each axis it estimates the SNR from the received power, gamma hat equals one over the received power minus one, and compares it with a fixed threshold of 5 dB. Below the threshold it uses its own MLP, trained separately at 2, 4 and 6 dB. Above it, it uses DF.",
-   "The idea came from Hypotheses 1 and 2: learning was expected to help at low SNR, and DF to win at high SNR.",
+   "The hybrid combines a learned relay with DF.",
+   "For each block and each axis, it estimates the SNR from the received power: assuming unit signal power, it treats the power above one as noise, so the estimate is one over that excess. It compares this estimate with a fixed 5 dB threshold. Below it, the relay runs its own MLP, trained at 2, 4 and 6 dB. Above it, the relay falls back to DF.",
+   "The design follows Hypotheses 1 and 2: learning was expected to help at low SNR, and DF to win at high SNR.",
    "One caveat: this estimate is not the operating Rayleigh SNR, so in practice the switch happens between 6 and 8 dB, not at 5."
   ]
  },
@@ -92,10 +92,10 @@
   "title": "VAE: 1,777 parameters and an 8-number latent",
   "eyebrow": "01 · RELAY ARCHITECTURES · 4/7",
   "lines": [
-   "The VAE is a generative relay, with 1,777 parameters and a window of seven samples.",
-   "The encoder maps the window, through 32 and 16 units, to a mean and a variance for a latent code of eight numbers. The decoder maps that code, through 16 and 32 units, back to one estimate of the symbol.",
-   "During training it samples the latent code; at inference it decodes the mean, so the relay is deterministic.",
-   "The loss is the reconstruction error plus beta times the KL term, with beta equal to 0.1, which favours accurate reconstruction over a tidy latent space."
+   "The VAE is the generative relay, with 1,777 parameters and a seven-sample window.",
+   "The encoder maps the window, through 32 and 16 units, to the mean and variance of an eight-number latent code. The decoder maps that code back, through 16 and 32 units, to a single estimate of the symbol.",
+   "In training it samples the latent code; at inference it decodes the mean, so the relay is deterministic.",
+   "The loss is the reconstruction error plus beta times the KL term, with beta set to 0.1, which favours accurate reconstruction over a tidy latent space."
   ]
  },
  {
@@ -103,10 +103,10 @@
   "title": "Transformer: attention over 11 samples, past and future",
   "eyebrow": "01 · RELAY ARCHITECTURES · 5/7",
   "lines": [
-   "The Transformer sees a window of eleven samples, both past and future.",
-   "Each sample is projected to a vector of 32 numbers and given a sinusoidal position. Two encoder layers follow, each with four-head self-attention and a feedforward layer of width 64, with residual connections and layer normalization.",
-   "The centre position is read out through 32, 16 and 1 units with tanh, and the raw centre sample is added back, so the network learns a correction to it. 17,697 parameters in total.",
-   "Attention is unmasked, so unlike the two Mamba relays it can use future samples."
+   "The Transformer looks at eleven samples, past and future.",
+   "Each sample is projected to a 32-dimensional vector with a sinusoidal position encoding. Two encoder layers follow, each with four-head self-attention and a feedforward layer of width 64, with residual connections and layer normalization.",
+   "The centre position is read out through 32, 16 and one unit with a hyperbolic tangent, and the raw centre sample is added back, so the network learns a correction to it. That comes to 17,697 parameters.",
+   "Attention is unmasked, so unlike the two Mamba relays, it can use future samples."
   ]
  },
  {
@@ -114,10 +114,10 @@
   "title": "Simplified Mamba-S6: a causal scan that sees 6 of 11 samples",
   "eyebrow": "01 · RELAY ARCHITECTURES · 6/7",
   "lines": [
-   "Mamba is a state-space model: it scans the samples in order and keeps an internal state of sixteen numbers, updated with input-dependent transitions. That is what selective means.",
-   "There are two blocks, each with layer normalization, an expansion from 32 to 64 with SiLU, the selective scan, and a contraction back to 32 with a residual connection.",
-   "The scan is causal and I read it at the centre of the window, so it uses only six of the eleven samples, and none from the future.",
-   "This is a simplified version: it has neither the depthwise convolution nor the gating branch of the reference design, and an unused C projection is still counted in its 24,001 parameters."
+   "Mamba is a state-space model. It scans the samples in order and keeps a sixteen-number state, updated with input-dependent transitions; that input dependence is what \"selective\" means.",
+   "There are two blocks. Each has layer normalization, an expansion from 32 to 64 with a SiLU, the selective scan, and a projection back to 32 with a residual connection.",
+   "The scan is causal and I read it at the centre of the window, so it uses six of the eleven samples and nothing from the future.",
+   "This is a simplified version: it has no depthwise convolution and no gating branch, and an unused C projection is still counted in its 24,001 parameters."
   ]
  },
  {
@@ -125,10 +125,10 @@
   "title": "Simplified Mamba-2 SSD: the same scan, in gated chunks",
   "eyebrow": "01 · RELAY ARCHITECTURES · 7/7",
   "lines": [
-   "Mamba-2 replaces the sequential scan with a chunked one. Inside each chunk of eight samples it applies a lower-triangular causal kernel, and it carries the state from chunk to chunk.",
-   "Each block has two branches: the SSD layer on a SiLU expansion, and a sigmoid gate. Their product is contracted back to 32 and added to the residual.",
-   "Like Mamba-S6, it is read at the centre, so it uses six of the eleven samples. With 26,179 parameters it is the largest relay.",
-   "It is also simplified: there is no depthwise convolution, and a sigmoid gate replaces the normalized SiLU gate. A starts at log of 1 to 16, and gradients are clipped at norm 1."
+   "Mamba-2 replaces the sequential scan with a chunked one. Inside each chunk of eight samples it applies a causal, lower-triangular kernel, and it carries the state from one chunk to the next.",
+   "Each block has two branches, the SSD layer on a SiLU expansion and a sigmoid gate. Their product is projected back to 32 and added to the residual.",
+   "Like Mamba-S6, it is read at the centre, so it uses six of the eleven samples. At 26,179 parameters, it is the largest relay.",
+   "It is simplified too: there is no depthwise convolution, and a sigmoid gate replaces the normalized SiLU gate. The A parameters start at the log of one through sixteen, and gradients are clipped at norm one."
   ]
  },
  {
@@ -136,10 +136,10 @@
   "title": "Training settings of every learned relay, as run",
   "eyebrow": "01 · RELAY ARCHITECTURES · HYPERPARAMETERS",
   "lines": [
-   "This table collects the hyperparameters of every learned relay, as they were actually run. It is Table 4.2 in the thesis.",
-   "All of them were trained for 100 epochs on BPSK in white noise, with Adam and mean squared error. The VAE adds a KL term with beta equal to 0.1.",
-   "The MLP and the hybrid use a learning rate of 10 to the minus 2 with batches of 32, and keep the final epoch. The VAE and the sequence models use 10 to the minus 3 with batches of 64.",
-   "The sequence models hold out 15 percent of their windows and keep the epoch with the lowest training loss. Only Mamba-2 clips the gradient."
+   "This table, Table 4.2 in the thesis, lists the training settings of every learned relay exactly as run.",
+   "All of them trained for 100 epochs on BPSK in white noise, using Adam and mean squared error; the VAE adds a KL term with beta of 0.1.",
+   "The MLP and the hybrid use a learning rate of ten to the minus two with batches of 32, and keep the final epoch. The VAE and the sequence models use ten to the minus three with batches of 64.",
+   "The sequence models hold out fifteen percent of their windows and keep the weights from the last epoch that improved on the best training loss. Only Mamba-2 clips its gradients."
   ]
  },
  {
@@ -147,11 +147,11 @@
   "title": "Data sets and training runs",
   "eyebrow": "01 · RELAY ARCHITECTURES · DATA AND RUNS",
   "lines": [
-   "Here are the data sets: how many samples each one had, and how many times each network was trained.",
-   "The MLP and the hybrid were trained on 25,000 samples, the VAE and the sequence models on 50,000, a third at each training SNR. Only the sequence models hold out 15 percent, that is 7,495 windows, for checking.",
-   "The test set is the same for all of them: 11 SNR points, each with 10 trials of 10,000 bits. That is 1.1 million bits per relay.",
-   "In the basic comparison each network was trained once. Later I trained each one once more with the same budget, and for the MLP I also ran two training runs with the same seed, which came out identical.",
-   "The other studies used more runs: three initializations for each of the 148 configurations in the size sweep, and three per model and per channel on the channels with memory, 36 in all."
+   "This slide covers the training data, and how many times each model was trained.",
+   "The MLP and the hybrid trained on 25,000 samples, and the VAE and the sequence models on 50,000, split evenly across the training SNRs. Only the sequence models hold out fifteen percent, 7,495 windows, to report accuracy.",
+   "Every relay is tested on the same set: 11 SNR points, each with 10 trials of 10,000 bits, so 1.1 million bits per relay.",
+   "In the canonical comparison each network was trained once. I later retrained each one with the same budget, and for the MLP I also ran two training runs with the same seed, which gave identical results.",
+   "The other studies used more runs: three initializations for each of the 148 configurations in the size sweep, and three per model and channel on the channels with memory, 36 in all."
   ]
  },
  {
@@ -159,10 +159,10 @@
   "title": "What they were trained on, and how training went",
   "eyebrow": "01 · RELAY ARCHITECTURES · TRAINING",
   "lines": [
-   "What were the networks trained on? BPSK in white noise, without fading, at 5, 10 and 15 dB. The input is a window of noisy samples from one axis, and the target is the transmitted centre symbol, plus or minus one. Then they ran unchanged on QPSK with Rayleigh fading.",
-   "What about the training results? For the relays of the basic comparison, the training loss per epoch and the original trained models were not kept in the archive, so I judge them only by their bit error rate on the test set.",
-   "The results that were recorded come from the equal-size study: eight initializations of the Transformer and four of Mamba-S6. Their accuracy on the held-out windows is about 99.7 to 99.9 percent for all of them.",
-   "And the important point: one Transformer initialization ended with a training loss about 12 times higher, yet its accuracy is almost the same as the others. The failure shows only at high SNR. So training accuracy is not enough to spot a failed run."
+   "What were the networks trained on? Windows of noisy samples from one axis: BPSK in white noise, without fading, at 5, 10 and 15 dB, with the transmitted centre symbol, plus or minus one, as the target. They were then applied unchanged to QPSK with Rayleigh fading.",
+   "For the canonical relays, the per-epoch losses and the original trained models were not archived, so they are judged on test bit error rate alone.",
+   "Training records do exist for the equal-budget study: eight Transformer initializations and four of Mamba-S6. Held-out accuracy is between about 99.7 and 99.9 percent for all of them.",
+   "The key point is one Transformer run that ended with roughly twelve times the training loss of the others, at almost the same accuracy. It fails only at high SNR. So training accuracy alone cannot flag a failed run."
   ]
  },
  {
@@ -170,13 +170,13 @@
   "title": "Five hypotheses, stated before the results",
   "eyebrow": "01 · HYPOTHESES AND OBJECTIVES",
   "lines": [
-   "Before running anything, I stated five hypotheses.",
-   "The first: a learned relay will be better than AF when the SNR is low.",
-   "The second: from 6 dB and up, DF will be the best.",
-   "The third: there is an optimal model size, and beyond it performance degrades.",
-   "The fourth: if all the models have the same size, about 3,000 parameters, the differences between them will disappear.",
-   "And the fifth, the central one: when a memoryless relay fails because of echo or distortion, a network with a window will fix it.",
-   "I'll say right away that two of them did not hold. And about the fifth: against AF and DF it is true almost by the choice of channel. So the real evidence for it is the comparison with classical detectors that know the channel model."
+   "Before running the experiments, I stated five hypotheses.",
+   "One: some learned relays beat AF at low SNR.",
+   "Two: from 6 dB up, DF has the lowest error rate.",
+   "Three: the error rate has a minimum at some intermediate model size, so a bigger model eventually does worse.",
+   "Four: at an equal budget of about 3,000 parameters, the differences between architectures become negligible.",
+   "And five, the central one: where memoryless relays fail, because of memory or biased distortion, a small windowed MLP mitigates the problem without per-block channel knowledge.",
+   "Two of these did not hold, and I'll say so when we get there. As for the fifth: against AF and DF it holds almost by the choice of channel, so the real test is the comparison with model-based detectors."
   ]
  },
  {
@@ -184,7 +184,7 @@
   "title": "The canonical comparison",
   "eyebrow": "02",
   "lines": [
-   "Let's start with the basic comparison. Here everything is fixed except the relay, and this is the only controlled experiment in the work."
+   "Let's begin with the canonical comparison. Everything is fixed except the relay, which makes this the only fully controlled experiment in the thesis."
   ]
  },
  {
@@ -192,11 +192,11 @@
   "title": "Learned relays track DF; they beat only the weak AF",
   "eyebrow": "02 · CANONICAL COMPARISON · H1, H2",
   "lines": [
-   "This is the result of the basic comparison.",
-   "The simple networks, the MLP, the hybrid and the VAE, stay close to DF. The gap is less than half a percent, and none of them is significantly better than it.",
-   "By the way, the DF I measured sits on the theoretical formula, within 3.6 percent. That's how I checked that the simulator is calibrated.",
-   "Hypothesis 1 held, but we have to be fair about the size. The AF I implemented is weak, because under fading its power is infinite on average. Against a standard AF, the MLP's advantage at 0 dB is only 0.3 to 0.7 percent.",
-   "And from 6 dB up, DF is at least as good as any network, without a single parameter. There is nothing here that is unique to learning. The networks simply do roughly what DF does."
+   "Here is the canonical result.",
+   "The simple learned relays, the MLP, the hybrid and the VAE, track DF closely. They stay within half a percentage point of it, and paired tests never show any of them to be better.",
+   "As a sanity check, the measured DF matches its closed-form two-hop expression within 3.6 percent, which tells me the simulator is calibrated.",
+   "Hypothesis 1 holds, but the size of the win needs context. The AF I implemented is weak, because under fading the zero-forced sample has infinite mean power. Against a conventional AF, the MLP's margin at 0 dB is only 0.3 to 0.7 percentage points.",
+   "And from 6 dB up, DF matches or beats every learned relay with zero parameters. Nothing here is unique to learning; the networks essentially reproduce what DF does."
   ]
  },
  {
@@ -204,9 +204,9 @@
   "title": "Window length matters more than model size",
   "eyebrow": "02 · SIZE AND ARCHITECTURE · H3, H4",
   "lines": [
-   "I also asked whether a bigger model helps or hurts. Hypothesis 3 did not hold: the error does not go up as the model grows. I don't claim overfitting, because I didn't measure the gap between training and test.",
-   "What does matter is the window, and the figure shows it. On memoryless channels a wider window doesn't help, since there is nothing to learn from the neighbours. On channels with a three-tap echo, going from a window of one symbol to seven gains more than 8 dB, because the window has to cover the echo. The smallest models I tested were enough: 4 parameters on memoryless channels, 73 to 145 with echo.",
-   "Hypothesis 4 did not hold across SNR either. At about 3,000 parameters the relative spread between models falls from 17.4% at 0 dB to 4.1% at 20 dB. At high SNR that gap is smaller than the difference between two training runs of the same Transformer, so I can't call it real, or say it vanished."
+   "Does a bigger model help or hurt? Hypothesis 3 is not supported: I found no robust rise in error as capacity grows. And since I did not measure a train/test gap, I make no claim about overfitting.",
+   "What does matter is the window, and that is what this figure shows. On memoryless channels a wider window adds nothing, because the neighbouring samples carry no information about the current symbol. On three-tap channels, widening the window from one sample to seven gains more than 8 dB, because the window has to cover the echo. Very small models were enough: 4 parameters on the memoryless channels, and 73 to 145 on the three-tap ones.",
+   "Hypothesis 4 does not hold across SNR either. At about 3,000 parameters, the relative spread between models falls from 17.4 percent at 0 dB to 4.1 percent at 20 dB. But at high SNR that spread is smaller than the run-to-run variation of a single Transformer, so I can't say the differences are real, or that they vanish."
   ]
  },
  {
@@ -214,7 +214,7 @@
   "title": "Channels with memory and limited information",
   "eyebrow": "03",
   "lines": [
-   "Now to the main part. Here the channel has memory, nonlinear distortion, or unknown coefficients. And the important comparison is not against AF and DF, but against classical detectors that know the channel model."
+   "Now the main part. The channel has memory, nonlinear distortion, or coefficients the relay is not told. The comparison that matters here is not against AF and DF, but against classical detectors that know the channel model."
   ]
  },
  {
@@ -222,10 +222,10 @@
   "title": "A window removes the floor; MLSE stays ahead",
   "eyebrow": "03 · CHANNEL WITH MEMORY · H5",
   "lines": [
-   "This is a channel with a fixed echo of three taps. The echo here is stronger than the symbol itself, so AF and DF get stuck on a floor of 25 percent errors. I also showed this analytically.",
-   "The MLP, with 170 parameters, breaks the floor. At 8 dB it reaches 0.0065, and I verified it down to 1.2 times 10 to the minus 7, at 16 dB.",
-   "But Viterbi that knows the echo is still better. And the gap grows as the target gets stricter: 0.26 dB at a target of one error in ten bits, and 2.53 dB at a target of one error in ten thousand.",
-   "Two things are important to say. The MLP was trained on exactly the same filter. And a smart threshold without a window does break the floor, but it stays far behind. In other words, what does the work is the window."
+   "This channel has a fixed three-tap echo. The interfering taps together outweigh the current symbol, so AF and zero-threshold DF hit an exact error floor of 25 percent: one sign pattern in four flips the decision.",
+   "A 170-parameter MLP removes the floor. It reaches 0.0065 at 8 dB, and I validated it down to 1.2 times ten to the minus seven at 16 dB.",
+   "But Viterbi with the true taps stays ahead, and the gap grows as the target tightens: 0.26 dB at one error in ten bits, up to 2.53 dB at one in ten thousand.",
+   "Two caveats. The MLP was trained on exactly this filter. And a scalar MAP rule, with no window, also breaks the floor but stays far behind. What does the work is the window."
   ]
  },
  {
@@ -233,10 +233,10 @@
   "title": "Linear MMSE trails; sequence models do not help",
   "eyebrow": "03 · STRONGER BASELINES",
   "lines": [
-   "I also tested against stronger classical methods.",
-   "On the left: a linear MMSE filter, with up to 11 taps, that knows exactly what the echo is. It still trails the learned relay, by 1.8 to 2.3 dB. Here I took the best of three runs, so it is a bit optimistic. In the median run the gap is 1.4 to 2.3.",
-   "On the right: when all the models have the same size, the MLP is the best on all three channels. I'm not saying the architecture doesn't matter. I'm saying that none of the sequence models I tested beat it.",
-   "Bottom line, on channels with echo: Viterbi first, then the learned relay, and then MMSE."
+   "I also tested stronger classical baselines.",
+   "On the left is a linear MMSE equalizer with up to eleven taps that is given the exact channel. The learned relay still beats it, by 1.8 to 2.3 dB. That uses the best of three runs, so it is slightly optimistic; with the median run the lead is 1.4 to 2.3 dB.",
+   "On the right, all models have the same budget of about 3,000 parameters, and the MLP comes out best on all three channels. I'm not claiming that architecture doesn't matter, only that none of the sequence models I tested beat the MLP.",
+   "So on the ISI channels the order is: matched MLSE first, then the learned relay, then the best linear MMSE equalizer."
   ]
  },
  {
@@ -244,10 +244,10 @@
   "title": "The ordering reverses only when pilots run out",
   "eyebrow": "03 · LIMITED CHANNEL INFORMATION · H5, O1",
   "lines": [
-   "Here the classical receiver has to learn the channel from pilots, that is, from symbols that are known in advance.",
-   "At 10 dB, with 20 pilots or more, Viterbi with pilots is better than the MLP. At 10 pilots it is not resolved. And at 5 pilots the MLP is already better.",
-   "And with no pilots at all, the MLP is better than CMA, which is a blind equalizer, from 0 to 12 dB. From 14 dB up it is not resolved.",
-   "And I point out three caveats myself. This is one SNR and one estimator. The receiver assumes a linear model, and the channel is nonlinear. And the MLP knows the channel family from its training."
+   "Here the classical receiver has to estimate the channel from pilots, symbols known in advance.",
+   "At 10 dB, with 20 or more pilots per block, least-squares estimation followed by Viterbi beats the MLP. At 10 pilots the difference is not resolved, and at 5 pilots the MLP is ahead.",
+   "With no pilots at all, the MLP beats CMA, a blind equalizer, from 0 to 12 dB. From 14 dB up the difference is not resolved.",
+   "There are three caveats I'd raise myself. This is one SNR and one estimator. The receiver assumes a linear model, while the channel is nonlinear. And the MLP brings knowledge of the channel family from its training."
   ]
  },
  {
@@ -255,7 +255,7 @@
   "title": "Cost and coding",
   "eyebrow": "04",
   "lines": [
-   "Now two supplementary studies: first, how much this costs in computation and in delay, and then what happens when there is an error-correcting code."
+   "Next, two supplementary studies: what each approach costs in arithmetic and delay, and what changes when there is an error-correcting code."
   ]
  },
  {
@@ -263,10 +263,10 @@
   "title": "Done efficiently, MLSE is cheaper up to six taps",
   "eyebrow": "04 · ARITHMETIC AND DELAY · O2",
   "lines": [
-   "What does it cost? The relay here needs 208 multiplications per symbol.",
-   "Viterbi, when you factor it properly into two parts, needs 16 multiplications with three taps, and 256 with seven. So up to six taps Viterbi is cheaper, and the crossover point is 6.70. I checked the factorization on 264 thousand symbols.",
-   "And in delay too: Viterbi waiting two symbols is more accurate than the network, which waits five.",
-   "And importantly: these are counts on paper, not measurements on hardware."
+   "The relay here costs 208 multiplications per symbol.",
+   "Viterbi, factorized properly into its in-phase and quadrature parts, needs 16 multiplications at three taps and 256 at seven. So it is cheaper up to six taps, with the crossover at 6.70. I verified the factorization on 264 thousand symbols.",
+   "Delay tells the same story: Viterbi with a decision delay of two symbols is more accurate than the windowed MLPs, even those that wait five or ten symbols.",
+   "These are analytical counts, not runtime or hardware measurements."
   ]
  },
  {
@@ -274,9 +274,9 @@
   "title": "With matched metrics, decoding at the relay wins",
   "eyebrow": "04 · CODED FORWARDING · SUPPLEMENTARY",
   "lines": [
-   "In the coded study there is a correction that I want to present.",
-   "The original decoder did not use the reliability of each symbol, and there the learned relay looked better. When you give the decoder the reliability, what's called a matched decoder, the picture reverses: decoding at the relay wins in every trial and at every SNR. At 20 dB it is 3 errors against 2,667.",
-   "And I'm careful with the wording. I reran only the two MLP versions, not Mamba. And the comparison is not completely fair either: the decoder got the channel strength, and the networks did not."
+   "In the coded study there is a correction I want to show you.",
+   "The original destination decoder did not weight symbols by their reliability, and under that metric the learned relay looked better. With matched metrics that do use the reliability, the picture reverses: decoding at the relay wins in every trial at every SNR. At 20 dB, that is 3 bit errors against 2,667.",
+   "Two qualifications. I reran only the two MLP read-outs, not the coded Mamba relay. And the comparison is not entirely even: the matched decoder gets the channel magnitude, which the learned relays never see."
   ]
  },
  {
@@ -284,7 +284,7 @@
   "title": "Conclusions",
   "eyebrow": "05",
   "lines": [
-   "And finally: what came out of the hypotheses, what exactly the contribution is, and what the limitations are."
+   "Finally: how the hypotheses came out, what exactly the contribution is, and where the limits are."
   ]
  },
  {
@@ -292,9 +292,9 @@
   "title": "Two supported, two not, one supported within scope",
   "eyebrow": "05 · OUTCOMES",
   "lines": [
-   "So what came out of the hypotheses, according to Table 8.1?",
-   "Hypothesis 1 held, but the advantage over a standard AF is small. Hypothesis 2 held in the sense of parity: no network beat DF. Hypotheses 3 and 4 did not hold, and I kept them exactly as I stated them in advance.",
-   "And Hypothesis 5 held in the configurations I tested. But I base it on the comparison with detectors that know the channel model, not on AF and DF."
+   "Here is how the hypotheses came out, as summarized in Table 8.1.",
+   "Hypothesis 1 holds, but the margin over a conventional AF is small. Hypothesis 2 holds as parity: no learned relay beat DF. Hypotheses 3 and 4 are not supported, and I have kept them exactly as I stated them beforehand.",
+   "Hypothesis 5 holds within the configurations I tested, and I rest it on the comparison with model-based detectors, not on AF and DF."
   ]
  },
  {
@@ -302,11 +302,11 @@
   "title": "What these results say about keeping the trellis",
   "eyebrow": "05 · CONCLUSIONS · RELATION TO VITERBINET",
   "lines": [
-   "What do my results say about keeping the trellis?",
-   "With the channel known, the Viterbi detector stays ahead of the windowed MLP: 0.26 dB at a target of one error in ten bits, and 2.53 dB at one in ten thousand. Where the model is right, the trellis wins.",
-   "With the channel estimated from pilots, LS plus Viterbi wins from 20 pilots up. At 5 pilots the MLP leads. That is exactly the limited-information regime ViterbiNet addresses.",
-   "And in arithmetic, the factorized Viterbi detector is cheaper than the relay up to six taps.",
-   "My reading: these results are consistent with keeping the recursion and learning its likelihoods from data, but they do not test it. I did not run ViterbiNet itself. The natural next experiment is ViterbiNet at the relay, under the same pilot budgets and with the same information."
+   "What do these results say about keeping the trellis?",
+   "With the channel known, Viterbi stays ahead of the windowed MLP: by 0.26 dB at one error in ten bits, and by 2.53 dB at one in ten thousand. When the model is right, the trellis wins.",
+   "With the channel estimated from pilots, least squares plus Viterbi wins from 20 pilots up, and the MLP leads at 5. That is exactly the limited-information regime ViterbiNet targets.",
+   "And in arithmetic, factorized Viterbi is cheaper than the relay up to six taps.",
+   "My reading is that this is consistent with keeping the recursion and learning its likelihoods from data, but my results do not test that. I did not run ViterbiNet itself. The natural next experiment is ViterbiNet at the relay, with the same pilot budgets and the same channel information."
   ]
  },
  {
@@ -314,10 +314,10 @@
   "title": "Bounded comparisons, not a general boundary",
   "eyebrow": "05 · PRINCIPAL CONTRIBUTION · CHAPTER 6",
   "lines": [
-   "So what is the contribution, stated precisely?",
-   "Chapter 6 is a collection of separate comparisons, each one within its own bounds. When the channel is known, Viterbi leads, and the gap grows as the target gets stricter. The ordering reverses only when information is missing: at 5 pilots at 10 dB, and against one implementation of CMA up to 12 dB.",
-   "I don't claim that I found a general boundary. And the network does not work without knowledge either. It brings the channel family with it from training.",
-   "The principle itself is known, for example from ViterbiNet. What I add is measuring it in a two-hop relay, against matched classical methods, with statistical tests, bounds and reruns."
+   "So, stated precisely, what is the contribution?",
+   "Chapter 6 is a set of separate, bounded comparisons. With the channel known, matched Viterbi leads, and its lead grows as the target tightens. The ordering flips only when information runs short: at 5 pilots at 10 dB, and against one CMA implementation up to 12 dB.",
+   "I don't claim a general boundary, and the network is not knowledge-free either: it brings the channel family with it from training.",
+   "The principle is already known, from ViterbiNet among others. What is new is measuring it in a two-hop relay, against matched classical detectors, with paired tests, bounds and reruns."
   ]
  },
  {
@@ -325,10 +325,10 @@
   "title": "What the evidence does not cover",
   "eyebrow": "05 · LIMITATIONS AND FUTURE WORK",
   "lines": [
-   "These are the limitations, from Section 7.4.",
-   "One relay, and channel memory of up to seven taps. Training on BPSK. Only three training runs, and tests without correction for multiple comparisons. I did not test DFE, or Viterbi with fewer states. And in the coded study, the decoder got information that the network did not get.",
-   "And what I did not test: I did not train through the second hop. Every learned relay was trained on the first hop alone, but measured at the destination. The destination is fixed, not learned. I did not run ViterbiNet at the relay, or estimate-and-forward as a baseline. The BCJR control measures only at the relay output. I did not measure a gap between training and test, so I do not claim overfitting. And the cGAN was implemented but not evaluated.",
-   "If I were to continue, I would start with two things: give both sides exactly the same information, and build an optimal reference point for the whole chain. After that, training through the second hop, and ViterbiNet at the relay."
+   "Here is what the evidence does not cover.",
+   "First, the limitations. One relay with no direct link, and channel memory only up to seven taps. The canonical relays were trained on BPSK and never given the channel magnitude. The studies use three seeds, the tables report the best of three, and the tests are not corrected for multiple comparisons. I did not test decision-feedback or reduced-state Viterbi, and in the coded study the decoder received information the networks did not.",
+   "Second, what I did not test. Training through the second hop: the learned relays are trained on the first hop alone, but measured at the destination. A learned or jointly designed destination. ViterbiNet at the relay, or estimate-and-forward as a baseline. The destination error rate for the BCJR control, which is measured at the relay output only. A train/test gap, so overfitting is not established. The cGAN, which I implemented but did not evaluate. And online adaptation, or channel families outside training.",
+   "If I continued, I would start by giving both sides exactly the same information, and by building an optimal reference for the whole chain. After that would come training through the second hop, and ViterbiNet at the relay."
   ]
  },
  {
@@ -336,8 +336,8 @@
   "title": "close",
   "eyebrow": "SUMMARY",
   "lines": [
-   "To sum up, in one sentence: when there is a correct model of the channel, classical detection wins, and it is also cheaper. The network helped only in the settings I tested where information about the channel was missing.",
-   "Thank you very much. I'd be happy to take your questions."
+   "To sum up in one sentence: when you have the right channel model, classical detection wins, and it costs less. A small learned relay helped only in the specific information-poor settings I tested.",
+   "Thank you. I'm happy to take your questions."
   ]
  },
  {
@@ -345,9 +345,9 @@
   "title": "Why the implemented AF is weak",
   "eyebrow": "BACKUP · THE AF BASELINE",
   "lines": [
-   "If someone asks whether I beat a method that was too weak: partly yes, and I wrote that in the thesis.",
-   "The AF I implemented divides by the channel coefficient and normalizes a whole block. But the expectation of 1 over the magnitude of h squared is infinite. So the deep fades set the gain, and the BER depends on the block length: between 0.387 and 0.413.",
-   "That's why I added a standard AF. With variable gain it reaches 0.342, and with fixed gain 0.338. Against it, the MLP's advantage is only 0.3 to 0.7 percent. The 0.3 percent is barely outside the confidence interval, and that confidence interval does not include the variance between training runs."
+   "This backup slide answers a fair question: did I beat a baseline that was too weak? Partly, yes, and the thesis says so.",
+   "The implemented AF zero-forces and then normalizes a whole block. But the mean of one over the channel power is infinite, so the deepest fades set the gain, and the error rate depends on the block length, from 0.387 to 0.413.",
+   "That is why I added conventional AF. With variable gain it reaches 0.342 at 0 dB, and with fixed gain 0.338. Against these, the MLP's margin is only 0.3 to 0.7 percentage points. The 0.3-point margin sits just outside the Monte Carlo interval, and that interval does not include the variation between training runs."
   ]
  },
  {
@@ -355,10 +355,10 @@
   "title": "The two-hop DF closed form",
   "eyebrow": "BACKUP · CALIBRATION",
   "lines": [
-   "If I'm asked for a derivation on the board: QPSK with Gray coding is really two BPSK channels.",
-   "For one bit in Rayleigh fading, the error probability is one half, times 1 minus the square root of gamma over 1 plus gamma. Gamma is the SNR per bit, that is, half of Es/N0.",
-   "Over two hops, a bit comes out wrong only if exactly one hop flipped it. So we get 2P times 1 minus P.",
-   "At 0 dB that is 0.3333, and at 20 dB it is 0.0098. The measurement sits on the formula, within 3.6 percent."
+   "This backup slide derives the DF closed form. Gray-coded QPSK is two independent BPSK channels.",
+   "For one bit under Rayleigh fading, the error probability is one half, times one minus the square root of gamma over one plus gamma, where gamma is the SNR per bit, half of Es/N0.",
+   "Over two hops, a bit is wrong only if exactly one hop flips it, which gives two P times one minus P.",
+   "That is 0.3333 at 0 dB and 0.0098 at 20 dB, and the measured DF matches within 3.6 percent."
   ]
  },
  {
@@ -366,10 +366,10 @@
   "title": "How uncertainty is reported",
   "eyebrow": "BACKUP · STATISTICS",
   "lines": [
-   "Every point in the basic comparison is 10 trials of 10,000 bits.",
-   "The paired comparisons are a two-sided Wilcoxon test on the error counts, without correction for multiple comparisons. And importantly: not rejecting does not mean that the methods are equal.",
-   "With 10 pairs, the smallest p you can get is 2 over 2 to the power of 10, about 0.002.",
-   "When there are three training runs, I use a t confidence interval, with the factor 4.303. And when a relay does not reach a target, I record a lower bound and do not drop the target. In the past, when such targets were dropped, a weak Mamba looked good: its penalty was 4.69 dB, and after the correction it is above 9.11."
+   "Every point in the canonical comparison is 10 trials of 10,000 bits.",
+   "Paired comparisons use a two-sided Wilcoxon signed-rank test on the error counts, with no correction for multiple comparisons. Failing to reject does not mean that two methods are equal.",
+   "With ten pairs, the smallest attainable p-value is two over two to the tenth, about 0.002.",
+   "With three training seeds I use a t-interval, with a factor of 4.303. And when a relay misses a target, I report a lower bound rather than dropping the target. When such targets used to be dropped, a weak Mamba relay looked good: its penalty read 4.69 dB, and after the correction it is above 9.11."
   ]
  },
  {
@@ -377,9 +377,9 @@
   "title": "What reran exactly, and what moved",
   "eyebrow": "BACKUP · REPRODUCIBILITY",
   "lines": [
-   "If someone asks whether Table 5.2 can be reproduced: the classical columns can, bit for bit. The learned ones cannot, because the original weights and the state of the random number generator were not saved.",
-   "So I reran with the same budgets, and I present these as additional training runs, not as a reproduction.",
-   "Some numbers moved. For example, the Mamba spread between runs was above 3.28 dB, and now it is 0.97. But no conclusion changed. And with the same seed on the same machine, you get exactly the same result."
+   "Can Table 5.2 be reproduced? The classical columns can, bit for bit. The learned ones cannot, because the original weights and random-number-generator states were not saved.",
+   "So I retrained with the same budgets, and I present these as new training runs, not as a replay.",
+   "Some numbers moved. For example, the Mamba-2 seed spread on the QPSK ISI channel went from above 3.28 dB to 0.97. But no conclusion changed, and with the same seed on the same machine the results are identical."
   ]
  },
  {
@@ -387,7 +387,7 @@
   "title": "Likely machine-learning questions, short answers",
   "eyebrow": "BACKUP · QUESTIONS FROM AN ML RESEARCHER",
   "lines": [
-   "Backup slide for questions from a machine-learning researcher. The short answer is next to each question; questions 1, 4 and 9 are the ones to prepare best."
+   "This backup slide collects likely machine-learning questions, each with a short answer. Questions 1, 4 and 9 are the ones to prepare best."
   ]
  },
  {
@@ -395,7 +395,7 @@
   "title": "Sources the slides rely on",
   "eyebrow": "REFERENCES",
   "lines": [
-   "The references slide. The numbers match the thesis bibliography, which has 52 entries; these are the ones the slides rely on."
+   "These are the references the slides rely on, numbered as in the thesis bibliography, which has 52 entries."
   ]
  }
 ]

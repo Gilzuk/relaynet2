@@ -196,6 +196,8 @@ RULES_EN = [
     (r'\bMMSE\b', 'M M S E'), (r'\bQPSK\b', 'Q P S K'), (r'\bBPSK\b', 'B P S K'), (r'\bDFE\b', 'D F E'),
     (r'\bMLP\b', 'M L P'), (r'\bSNR\b', 'S N R'), (r'\bBER\b', 'B E R'), (r'\bVAE\b', 'V A E'),
     (r'\bCMA\b', 'C M A'), (r'\bAF\b', 'A F'), (r'\bDF\b', 'D F'), (r'\bdB\b', 'decibels'),
+    (r'\bMLSE\b', 'M L S E'), (r'\bBCJR\b', 'B C J R'), (r'\bISI\b', 'I S I'), (r'\bKL\b', 'K L'),
+    (r'\bSSD\b', 'S S D'), (r'\bS6\b', 'S six'), (r'\bSiLU\b', 'silu'), (r'\bReLU\b', 'relu'),
 ]
 def say_en(t):
     for a, b in RULES_EN:
@@ -206,7 +208,7 @@ LANGS = {
     'he': {'notes': 'notes.json', 'code': 'he-IL', 'out': 'out', 'sub': 'heb',
            'note': 'הקול: {voice} (Google Cloud Text-to-Speech), מתוך הערות הדובר של המצגת. ראשי תיבות ומילים דו־משמעיות נשלחו לקול בתעתיק או בניקוד.'},
     'en': {'notes': 'notes_en.json', 'code': 'en-US', 'out': 'out-en', 'sub': 'eng',
-           'note': 'הקול: {voice} (Google Cloud Text-to-Speech). הקריינות באנגלית היא תרגום של הערות הדובר בעברית.'},
+           'note': 'הקול: {voice} (Google Cloud Text-to-Speech). הקריינות באנגלית נכתבה באנגלית עבור השקפים, ואינה תרגום של ההערות בעברית.'},
 }
 
 def say(t):

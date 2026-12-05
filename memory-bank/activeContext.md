@@ -56,6 +56,12 @@ Hebrew page 6nM9jvrfzerJKSux1oYpeT v5 now hold 38 clips each. Talk (32 slides): 
 Hebrew 22.9 min; backup reel (6 slides): 3.4 / 3.7 min. Slide PNGs re-rendered in deck order
 (single-slide renders had page number 1).
 
+English narration rewritten as an English talk (2026-12-05), at the author's request ("recreated,
+not translated from Hebrew"): `notes_en.json` and the deck's ENGLISH note blocks now hold the same
+native-English text (3,903 words, down from 4,109); facts and numbers unchanged from the audited
+notes, "If asked" cues kept in the deck only. Hebrew notes untouched. "מידע חלקי" now reads חֶלְקִי
+via a phrase rule (PHRASES in make_videos.py).
+
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
 
