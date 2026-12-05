@@ -1,0 +1,626 @@
+[
+ {
+  "id": "cover",
+  "section": "Problem, system, relays",
+  "title": "Deep Learning Architectures for Two-Hop Relay Communication",
+  "he": [
+   "בוקר טוב לכולם, ותודה שבאתם. שמי גיל צוקרמן, ואני אציג את עבודת התזה שלי, שנעשתה בהנחיית ד״ר אנטולי חינה.",
+   "העבודה עוסקת בשאלה מעשית: מתי באמת שווה לשים רשת נוירונים קטנה בממסר, במקום שיטה קלאסית? ואיך התשובה תלויה במה שהממסר יודע על הערוץ, ובכמה חישוב הוא יכול להרשות לעצמו?",
+   "מבנה ההרצאה עוקב אחרי השאלה הזו. אתחיל בהשוואה מבוקרת על ערוץ בלי זיכרון, שבה הדבר היחיד שמשתנה הוא הממסר. משם אעבור לחלק המרכזי: ערוצים עם זיכרון, ומצבים שבהם יש רק מידע חלקי על הערוץ. אחר כך אדבר על עלות החישוב ועל קידוד, ואסיים במה שהעבודה מראה, ואיפה זה נגמר."
+  ],
+  "en": [
+   "Good morning, everyone. My name is Gil Zukerman, and I'm presenting my M.Sc. thesis, supervised by Dr. Anatoly Khina.",
+   "The thesis asks a practical question: when does a small neural network at a relay actually beat the classical methods, and how does the answer depend on what the relay knows about the channel, and on how much computation it can afford?",
+   "I'll start with a controlled comparison on a memoryless channel. Then comes the main part, channels with memory and limited channel information. After that I'll look at cost and coding, and I'll close with what the evidence supports and where it stops."
+  ]
+ },
+ {
+  "id": "question",
+  "section": null,
+  "title": "Research question",
+  "he": [
+   "זו שאלת המחקר, בניסוח שמופיע בתקציר: מתי ממסר נלמד קטן משפר את קווי הבסיס הקלאסיים שמימשתי, ואיך ההשוואה תלויה במידע על הערוץ ובעלות החישוב.",
+   "הנקודה החשובה בניסוח היא המילה ״שמימשתי״. כל הטענות שאציג הן על השיטות שהרצתי בפועל, ולא על כל שיטה קלאסית שאפשר לתכנן.",
+   "כדי לענות על השאלה, ביצעתי שלוש קבוצות של ניסויים. הראשונה, בפרק 5, היא ההשוואה הבסיסית: ערוץ בלי זיכרון ושמונה ממסרים, כשרק הממסר משתנה. זה הניסוי היחיד שמבוקר עד הסוף, והוא בודק את השערות 1 עד 4. השנייה, בפרק 6, היא התרומה המרכזית: לערוץ יש זיכרון, עיוות או מידע חלקי, והממסרים הנלמדים עומדים מול גלאים שמכירים את מודל הערוץ. זו השערה 5. הקבוצה השלישית היא מחקר משלים על קידוד, כמות חישוב ועיכוב החלטה.",
+   "חשוב לי להדגיש כבר בהתחלה: אלה שלושה מחקרים נפרדים, ולא ניסוי אחד גדול. לכן צריך לקרוא כל תוצאה בהקשר של הניסוי שממנו היא הגיעה."
+  ],
+  "en": [
+   "Here is the research question, as it appears in the abstract.",
+   "The word \"implemented\" matters. Every claim I make is about the methods I actually ran, not about every classical method one could design.",
+   "I answer it with three groups of experiments.",
+   "Chapter 5 is the canonical comparison: a memoryless fading channel and eight relays, where only the relay changes. It is the one fully controlled experiment, and it tests Hypotheses 1 to 4.",
+   "Chapter 6 is the principal contribution. The channel has memory, distortion, or limited channel information, and the learned relays face model-based detectors. That is Hypothesis 5.",
+   "The third group is supplementary: coding, arithmetic and decision delay.",
+   "These are separate studies, not one ablation, so each result should be read in its own setting."
+  ]
+ },
+ {
+  "id": "vnet-position",
+  "section": null,
+  "title": "Closest prior work: ViterbiNet keeps the trellis, the relays here have none",
+  "he": [
+   "העבודה הקרובה ביותר לשלי היא ViterbiNet. זה מקלט לגילוי רצפים, שמשאיר את ה־Viterbi recursion כמו שהיא, ולומד מהנתונים את ה־likelihoods שבתוכה. כך הוא עמיד לאי־ודאות בערוץ, אבל ממשיך לשלם את המחיר של ה־trellis.",
+   "ההשוואה בשקף מראה שני הבדלים. הראשון: אצלי ה־learned map יושב בממסר ולא במקלט. היציאה שלו מנורמלת בהספק ועוברת עוד הופ רועש, ולכן מה שקובע הוא ה־BER ביעד. ה־BER הזה שווה לשגיאה של הממסר עצמו רק כשהממסר מקבל החלטות קשות. השני: לממסרים הנלמדים שלי אין trellis בכלל. הם learned maps שפועלים על sliding window.",
+   "מכאן גם ההגדרה של מה שהעבודה מוסיפה: לא עיקרון חדש, אלא השוואה מדודה. כמה משפחות של ארכיטקטורות תחת תקציבי פרמטרים מוצהרים, עלות שנספרת בעיכוב החלטה ובהכפלות לסימבול, ובערוץ ה־ISI, ממסר scalar MAP שמפריד בין מה שנותן כלל החלטה טוב יותר לכל סימבול, לבין מה שדורש temporal context."
+  ],
+  "en": [
+   "The closest prior work is ViterbiNet. It is a receiver for sequence detection that keeps the Viterbi recursion and learns the likelihoods inside it from data. That makes it robust to channel uncertainty, while it keeps the cost of the trellis.",
+   "My setting differs in two ways. First, the learned map sits at a relay. Its output is power-normalized and sent over a second noisy hop, so the objective is the bit error rate at the destination, which equals the relay's own error rate only when the relay makes hard decisions. Second, my learned relays have no trellis at all. They are sliding-window maps.",
+   "So the contribution is a measured comparison, not a new principle: several architecture families under declared parameter budgets, cost counted as decision delay and multiplications per symbol, and on the ISI channel, a scalar MAP relay that separates what a better per-symbol rule buys from what needs temporal context.",
+   "If asked why ViterbiNet is not a baseline: it was outside the scope I set, which compares windowed learned relays with classical detectors. It is the natural next baseline, and the conclusions slide says what I would test."
+  ]
+ },
+ {
+  "id": "system",
+  "section": null,
+  "title": "Two hops, one half-duplex relay, no direct link",
+  "he": [
+   "זה מודל המערכת: מקור, ממסר אחד ויעד, בלי קו ישיר בין המקור ליעד. הממסר הוא half-duplex, כלומר הוא לא יכול לקלוט ולשדר באותו זמן, ולכן השידור מתחלק לשני חריצי זמן.",
+   "בממסר יש שלושה שלבים. קודם הוא מחלק את מה שקיבל במקדם הערוץ של ההופ הראשון. אחר כך הוא מפעיל את פונקציית הממסר, שהיא AF, DF או ממסר נלמד. ולבסוף הוא מנרמל את ההספק של הבלוק לפני השידור. היעד עושה את אותה חלוקה, ובוחר את הסימבול הקרוב ביותר.",
+   "בהשוואה הבסיסית האות הוא QPSK עם קוד Gray, בלי קוד לתיקון שגיאות. ה־fading הוא Rayleigh ומוגרל מחדש בכל סימבול בשני ההופים, וה־SNR זהה בשניהם. הדבר היחיד שמשתנה הוא הממסר.",
+   "ופרט שכדאי לזכור: הממסרים הנלמדים מעבדים את ה־in-phase ואת ה־quadrature בנפרד, הם לא רואים את ה־channel magnitude, והם אומנו על BPSK ברעש לבן, ולא על הערוץ הזה. כל ציר מנורמל להספק 1, והרעש בהופ השני נקבע לפי ההספק שנמדד, כך שכל הממסרים עובדים באותו SNR."
+  ],
+  "en": [
+   "The system has a source, one half-duplex relay and a destination, with no direct link. The relay listens in one time slot and transmits in the next.",
+   "The relay zero-forces what it receives, dividing by the first-hop channel, applies its relay function, and normalizes the block power before transmitting. The destination zero-forces as well and picks the nearest symbol.",
+   "In the canonical setup the signal is uncoded Gray-coded QPSK, Rayleigh fading is redrawn every symbol on both hops, and both hops have the same SNR. Only the relay function changes.",
+   "One detail to keep in mind: the learned relays process the in-phase and quadrature parts separately, never see the channel magnitude, and were trained on BPSK in white noise, not on this channel. Each axis is normalized to unit power, and the second-hop noise is set from the measured power, so every relay operates at the same SNR."
+  ]
+ },
+ {
+  "id": "relays",
+  "section": null,
+  "title": "From zero parameters to 26,179",
+  "he": [
+   "אלה שמונת הממסרים שהשוויתי, מאפס פרמטרים ועד 26,179.",
+   "שניים קלאסיים, בלי פרמטרים בכלל. AF מעביר את האות הלאה, כולל הרעש. DF מחליט איזה סימבול נשלח, ומשדר עותק נקי שלו.",
+   "ושישה נלמדים. MLP של 169 פרמטרים עם חלון של חמש דגימות. ממסר היברידי, שמפעיל MLP משלו ב־SNR נמוך ועובר ל־DF ב־SNR גבוה. VAE, שהוא הממסר הגנרטיבי. Transformer. ושתי גרסאות מפושטות של Mamba ושל Mamba-2, שמשתמשות רק בשש מתוך 11 הדגימות שבחלון.",
+   "הנקודה החשובה בתחתית הטבלה: כל ממסר נלמד אומן פעם אחת, על BPSK ברעש לבן, עם MSE ו־100 אפוקים, ואחר כך הופעל בלי שום שינוי. היה גם ממסר תשיעי, cGAN, שמימשתי אבל לא הערכתי."
+  ],
+  "en": [
+   "These are the eight relays, from zero parameters to about twenty-six thousand.",
+   "Two are classical and have no parameters. Amplify-and-forward passes the signal on, noise included. Decode-and-forward decides which symbol was sent and transmits a clean copy.",
+   "Six are learned: a 169-parameter MLP with a five-sample window; a hybrid that runs its own MLP at low SNR and switches to DF at high SNR; a variational autoencoder; a Transformer; and simplified versions of Mamba and Mamba-2, which use only six of the eleven samples in their window.",
+   "Each learned relay was trained once, on BPSK in white noise, and then used unchanged. A ninth relay, a conditional GAN, was implemented but not evaluated."
+  ]
+ },
+ {
+  "id": "arch-classical",
+  "section": null,
+  "title": "AF and DF: two classical relays, no parameters",
+  "he": [
+   "נתחיל בשני הממסרים הקלאסיים. לאף אחד מהם אין פרמטרים, ושניהם עובדים על דגימה אחת בכל פעם, אחרי החלוקה במקדם הערוץ.",
+   "AF מעביר את הדגימה כמו שהיא, עם הרעש, ורק מכפיל את כל הבלוק של 5,000 סימבולים בהגבר אחד, כך שההספק הממוצע יהיה 1. זו משוואה 4.8 בכרטיס. כדי להבין למה זה בעייתי, צריך לזכור שתחת Rayleigh fading, התוחלת של אחד חלקי הספק הערוץ אינסופית. כלומר, כמה deep fades בודדים מנפחים את ההספק של הבלוק וקובעים את ההגבר, והתוצאה תלויה באורך הבלוק.",
+   "DF בוחר את נקודת ה־QPSK הקרובה ביותר, ומשדר אותה נקייה. אין כאן קוד לתיקון שגיאות, ולכן טעות בהופ הראשון עוברת ישר ליעד. מכאן משוואה 2.4: ביט יוצא שגוי כשבדיוק הופ אחד הופך אותו, וכשהסתברות השגיאה זהה בשני ההופים, זה 2P כפול 1 פחות P."
+  ],
+  "en": [
+   "First, the two classical relays. Neither has parameters, and both work on one zero-forced sample at a time.",
+   "AF forwards that sample as it is, noise included, and scales the whole 5,000-symbol block to unit average power. Under Rayleigh fading, one over the channel power has an infinite mean, so a few deep fades set that gain, and the result depends on the block length.",
+   "DF picks the nearest Gray-QPSK point and sends it clean. With no channel code, a first-hop error goes straight through to the destination, which is why the two-hop error probability is two P times one minus P.",
+   "If asked whether AF was too weak: partly yes. I also ran conventional fixed-gain and variable-gain AF, and the MLP's margin over them is only 0.3 to 0.7 percent."
+  ]
+ },
+ {
+  "id": "arch-mlp",
+  "section": null,
+  "title": "MLP: 169 parameters over a 5-sample window",
+  "he": [
+   "ה־MLP הוא הממסר הנלמד הפשוט ביותר: חמש דגימות מציר אחד בכניסה, שכבה נסתרת של 24 נוירונים עם ReLU, ויציאה אחת עם tanh. בסך הכול 169 פרמטרים, וזו משוואה 2.9 בכרטיס.",
+   "הרשת מסתכלת על הדגימה הנוכחית ועל שתי שכנות מכל צד, ומוציאה soft estimate של הסימבול שנשלח, פלוס או מינוס 1. אותן משקולות משמשות ל־in-phase ול־quadrature, וזה מה שמשוואה 4.16 מראה.",
+   "כדי להבין מה הרשת לומדת, כדאי לחשוב על ה־posterior mean של BPSK ברעש גאוסי: tanh של y חלקי σ בריבוע. זה סף רך, שהולך ומתחדד ככל שהרעש קטן. הרשת לומדת צורה מהסוג הזה. היא לא מקבלת את ה־channel magnitude, אבל החלוקה במקדם הערוץ, שקורית לפניה, כן משתמשת בו.",
+   "היא אומנה פעם אחת עם MSE, משוואה 2.8, על 25,000 דגימות ב־5, 10 ו־15 dB, ואחר כך הופעלה בלי שינוי על QPSK עם Rayleigh fading."
+  ],
+  "en": [
+   "The MLP is the simplest learned relay: five samples from one axis in, a hidden layer of 24 ReLU units, and a single hyperbolic-tangent output. That is 169 parameters in all.",
+   "It looks at the current sample and two neighbours on each side, and outputs a soft estimate of the transmitted plus or minus one. The same weights serve the in-phase and quadrature axes.",
+   "The motivation is the posterior mean for BPSK in Gaussian noise, the hyperbolic tangent of y over sigma squared, which is a soft threshold, and the network learns that kind of shape. It never receives the channel gain, although the zero-forcing front end before it does use h one.",
+   "It was trained once with mean squared error, on 25,000 samples at 5, 10 and 15 dB, and then applied unchanged to QPSK with Rayleigh fading.",
+   "If asked why it is so small: the size study showed that the window length, not the number of parameters, is what matters."
+  ]
+ },
+ {
+  "id": "arch-hybrid",
+  "section": null,
+  "title": "Hybrid: the MLP below a 5 dB switch, DF above it",
+  "he": [
+   "הממסר ההיברידי משלב ממסר נלמד עם DF.",
+   "לכל בלוק ולכל ציר בנפרד, הוא משערך את ה־SNR מההספק שהתקבל. ההנחה היא שהספק האות הוא 1, ולכן כל מה שמעל 1 נחשב רעש, וה־SNR המשוערך הוא אחד חלקי העודף הזה. זו הנוסחה הראשונה בכרטיס. אם השערוך נמוך מסף קבוע של 5 dB, הממסר מפעיל MLP משלו, באותה ארכיטקטורה של 169 פרמטרים, שאומן ב־2, 4 ו־6 dB. מעל הסף הוא עובר ל־DF. את הסף קבעתי מראש, ולא התאמתי אותו לנתונים.",
+   "הרעיון נובע ישירות מהשערות 1 ו־2: ציפיתי שהלמידה תעזור ב־SNR נמוך, ושה־DF ינצח ב־SNR גבוה. אם זה נכון, אף משפחה לא מתאימה לכל התחום, ומתג יכול לבחור ביניהן.",
+   "והסתייגות אחת חשובה: השערוך הזה אינו ה־SNR האמיתי בערוץ ה־fading, ולכן בפועל המעבר קורה בין 6 ל־8 dB, ולא ב־5."
+  ],
+  "en": [
+   "The hybrid combines a learned relay with DF.",
+   "For each block and each axis, it estimates the SNR from the received power: assuming unit signal power, it treats the power above one as noise, so the estimate is one over that excess. It compares this estimate with a fixed 5 dB threshold. Below it, the relay runs its own MLP, trained at 2, 4 and 6 dB. Above it, the relay falls back to DF.",
+   "The design follows Hypotheses 1 and 2: learning was expected to help at low SNR, and DF to win at high SNR.",
+   "One caveat: this estimate is not the operating Rayleigh SNR, so in practice the switch happens between 6 and 8 dB, not at 5.",
+   "If asked: the threshold was fixed in advance, not fitted to the data."
+  ]
+ },
+ {
+  "id": "arch-vae",
+  "section": null,
+  "title": "VAE: 1,777 parameters and an 8-number latent",
+  "he": [
+   "ה־VAE הוא הממסר הגנרטיבי, עם 1,777 פרמטרים וחלון של שבע דגימות.",
+   "ה־encoder מעביר את החלון דרך שכבות של 32 ו־16 נוירונים, לממוצע ולשונות של latent code בן שמונה מספרים. ה־decoder לוקח את הקוד הזה, ומחזיר דרך 16 ו־32 נוירונים הערכה אחת של הסימבול. במילים אחרות, הרשת לומדת תיאור קומפקטי של החלון הרועש, ובונה ממנו מחדש את הסימבול הנקי.",
+   "המשוואות בכרטיס הן משוואות 2.11, 2.12 ו־2.14 מהעבודה: ה־ELBO, ה־loss של ה־VAE, וה־reparameterization. באימון הרשת דוגמת את ה־latent code, ובשימוש היא לוקחת את הממוצע, כך שהממסר דטרמיניסטי.",
+   "ה־loss הוא שגיאת השחזור ועוד β כפול איבר ה־KL, עם β של 0.1. המשמעות היא שהדגש הוא על שחזור מדויק, ולא על latent space מסודר."
+  ],
+  "en": [
+   "The VAE is the generative relay, with 1,777 parameters and a seven-sample window.",
+   "The encoder maps the window, through 32 and 16 units, to the mean and variance of an eight-number latent code. The decoder maps that code back, through 16 and 32 units, to a single estimate of the symbol.",
+   "In training it samples the latent code; at inference it decodes the mean, so the relay is deterministic.",
+   "The loss is the reconstruction error plus beta times the KL term, with beta set to 0.1, which favours accurate reconstruction over a tidy latent space.",
+   "If asked why a generative model: to test whether learning the distribution of the noisy window helps. In the canonical study it stayed close to DF, like the MLP."
+  ]
+ },
+ {
+  "id": "arch-transformer",
+  "section": null,
+  "title": "Transformer: attention over 11 samples, past and future",
+  "he": [
+   "ה־Transformer רואה 11 דגימות, גם מהעבר וגם מהעתיד.",
+   "כל דגימה הופכת לווקטור של 32 מספרים, עם positional encoding. אחר כך יש שתי שכבות encoder, בכל אחת attention עם ארבעה heads ושכבת feedforward ברוחב 64, עם residual connections ו־layer normalization. העבודה לא משחזרת את המשוואות של ה־attention, ולכן הן מופיעות בכרטיס כפי שהוגדרו במקור 27, וה־read-out כפי שהוא ממומש בקוד.",
+   "מהמיקום שבמרכז לוקחים את הפלט דרך 32, 16 ונוירון אחד עם tanh, ומוסיפים בחזרה את הדגימה המקורית. הנקודה החשובה היא שכך הרשת לומדת תיקון לדגימה, ולא את הסימבול מאפס. בסך הכול 17,697 פרמטרים.",
+   "ה־attention כאן בלי מסכה. לכן, בניגוד לשני ממסרי ה־Mamba, ה־Transformer יכול להשתמש בדגימות מהעתיד."
+  ],
+  "en": [
+   "The Transformer looks at eleven samples, past and future.",
+   "Each sample is projected to a 32-dimensional vector with a sinusoidal position encoding. Two encoder layers follow, each with four-head self-attention and a feedforward layer of width 64, with residual connections and layer normalization.",
+   "The centre position is read out through 32, 16 and one unit with a hyperbolic tangent, and the raw centre sample is added back, so the network learns a correction to it. That comes to 17,697 parameters.",
+   "Attention is unmasked, so unlike the two Mamba relays, it can use future samples.",
+   "If asked how it did: at low SNR it trailed the simple relays in the canonical comparison, and on the channels with memory, at equal size, it did not beat the MLP."
+  ]
+ },
+ {
+  "id": "arch-mamba-s6",
+  "section": null,
+  "title": "Simplified Mamba-S6: a causal scan that sees 6 of 11 samples",
+  "he": [
+   "Mamba הוא state-space model. הוא עובר על הדגימות לפי הסדר, ומחזיק state של 16 מספרים שמתעדכן מדגימה לדגימה. המעברים תלויים בכניסה, וזה מה שנקרא selective.",
+   "יש שני בלוקים. בכל אחד יש layer normalization, expansion מ־32 ל־64 עם SiLU, ה־selective scan, ו־projection חזרה ל־32 עם residual connection.",
+   "העבודה מתארת את ה־scan במילים ולא במשוואות, ולכן המשוואות בכרטיס הן כפי שהן ממומשות בקוד. מה שרואים בהן: הדיסקרטיזציה תלויה בכניסה, ה־state מתעדכן ברקורסיה, והיציאה היא העתקה לינארית של ה־state ועוד skip.",
+   "ה־scan הולך רק קדימה, ואני קורא אותו במרכז החלון. לכן הוא משתמש רק בשש מתוך 11 הדגימות, ואף אחת מהן לא מהעתיד. זו גם גרסה מפושטת: אין בה depthwise convolution ואין gate, וה־projection של C, שלא נמצא בשימוש, עדיין נספר ב־24,001 הפרמטרים שלה."
+  ],
+  "en": [
+   "Mamba is a state-space model. It scans the samples in order and keeps a sixteen-number state, updated with input-dependent transitions; that input dependence is what \"selective\" means.",
+   "There are two blocks. Each has layer normalization, an expansion from 32 to 64 with a SiLU, the selective scan, and a projection back to 32 with a residual connection.",
+   "The scan is causal and I read it at the centre of the window, so it uses six of the eleven samples and nothing from the future.",
+   "This is a simplified version: it has no depthwise convolution and no gating branch, and an unused C projection is still counted in its 24,001 parameters.",
+   "If asked: its read-out and skip connection are the same as the Transformer's."
+  ]
+ },
+ {
+  "id": "arch-mamba2",
+  "section": null,
+  "title": "Simplified Mamba-2 SSD: the same scan, in gated chunks",
+  "he": [
+   "Mamba-2 מחליף את ה־scan הסדרתי ב־scan שעובד בחלקים. בתוך כל חלק של שמונה דגימות הוא מפעיל kernel סיבתי, משולש תחתון, ואת ה־state הוא מעביר מחלק לחלק. זו המשוואה הראשונה בכרטיס: המטריצה M מתאפסת מעל האלכסון, ולכן כל יציאה תלויה רק בדגימה הנוכחית ובדגימות שלפניה.",
+   "בכל בלוק יש שני ענפים: שכבת ה־SSD על expansion עם SiLU, ו־gate עם sigmoid. המכפלה שלהם עוברת projection חזרה ל־32, ומתווספת ל־residual. גם כאן המשוואות הן כפי שהן ממומשות בקוד.",
+   "כמו Mamba-S6, גם הוא נקרא במרכז החלון, ומשתמש בשש מתוך 11 הדגימות. עם 26,179 פרמטרים, הוא הממסר הגדול ביותר.",
+   "גם הוא מפושט: אין depthwise convolution, וה־gate הוא sigmoid במקום ה־SiLU המנורמל של המקור. הפרמטרים A מאותחלים ללוג של 1 עד 16, ויש gradient clipping בנורמה 1."
+  ],
+  "en": [
+   "Mamba-2 replaces the sequential scan with a chunked one. Inside each chunk of eight samples it applies a causal, lower-triangular kernel, and it carries the state from one chunk to the next.",
+   "Each block has two branches, the SSD layer on a SiLU expansion and a sigmoid gate. Their product is projected back to 32 and added to the residual.",
+   "Like Mamba-S6, it is read at the centre, so it uses six of the eleven samples. At 26,179 parameters, it is the largest relay.",
+   "It is simplified too: there is no depthwise convolution, and a sigmoid gate replaces the normalized SiLU gate. The A parameters start at the log of one through sixteen, and gradients are clipped at norm one.",
+   "If asked: in the reruns its seed spread on the ISI channel fell from above 3.28 dB to 0.97 dB, and no conclusion changed."
+  ]
+ },
+ {
+  "id": "hyperparams",
+  "section": null,
+  "title": "Training settings of every learned relay, as run",
+  "he": [
+   "הטבלה הזו היא טבלה 4.2 בעבודה, והיא מרכזת את הגדרות האימון של כל ממסר נלמד, בדיוק כמו שהורצו.",
+   "המשותף לכולם: 100 אפוקים על BPSK ברעש לבן, עם Adam ועם MSE, בלי scheduler. ל־VAE יש בנוסף איבר KL עם β של 0.1.",
+   "ההבדלים הם בעיקר בין שתי קבוצות. ה־MLP וההיברידי עובדים עם קצב למידה של 10 בחזקת מינוס 2 ו־batch של 32, ושומרים את האפוק האחרון. ה־VAE וה־sequence models עובדים עם 10 בחזקת מינוס 3 ו־batch של 64. ה־sequence models עושים hold out ל־15 אחוז מהחלונות, ושומרים את המשקולות מהאפוק האחרון שבו ה־loss השתפר על הטוב ביותר עד אז. רק Mamba-2 משתמש ב־gradient clipping.",
+   "וחשוב להבהיר: אלה ההגדרות כפי שהורצו, ולכן הטענות בעבודה הן על המודלים שמומשו, ולא על הארכיטקטורות באופן כללי."
+  ],
+  "en": [
+   "This table, Table 4.2 in the thesis, lists the training settings of every learned relay exactly as run.",
+   "All of them trained for 100 epochs on BPSK in white noise, using Adam and mean squared error; the VAE adds a KL term with beta of 0.1.",
+   "The MLP and the hybrid use a learning rate of ten to the minus two with batches of 32, and keep the final epoch. The VAE and the sequence models use ten to the minus three with batches of 64.",
+   "The sequence models hold out fifteen percent of their windows and keep the weights from the last epoch that improved on the best training loss. Only Mamba-2 clips its gradients.",
+   "If asked whether the settings were tuned per model: the thesis reports them as run. The training SNR grid was a design choice, with no single-SNR ablation."
+  ]
+ },
+ {
+  "id": "datasets",
+  "section": null,
+  "title": "Data sets and training runs",
+  "he": [
+   "השקף הזה מראה על כמה נתונים אומן כל מודל, וכמה פעמים.",
+   "ה־MLP וההיברידי אומנו על 25,000 דגימות, וה־VAE וה־sequence models על 50,000, בחלוקה שווה בין רמות ה־SNR של האימון. רק ה־sequence models עושים hold out ל־15 אחוז, כלומר 7,495 חלונות, כדי לדווח על דיוק.",
+   "סט הבדיקה זהה לכל הממסרים: 11 נקודות SNR, ובכל אחת 10 trials של 10,000 ביטים. כלומר מיליון ומאה אלף ביטים לכל ממסר, עם אותם seeds לכולם, כך שאפשר להשוות ביניהם בזוגות.",
+   "בהשוואה הבסיסית כל רשת אומנה פעם אחת. אחר כך אימנתי כל אחת שוב עם אותו תקציב, ול־MLP הרצתי גם שני אימונים עם אותו seed, והתוצאות יצאו זהות.",
+   "במחקרים האחרים היו יותר הרצות: ב־size sweep שלושה seeds לכל אחת מ־148 התצורות, ובערוצים עם זיכרון שלושה לכל מודל ולכל ערוץ, 36 בסך הכול."
+  ],
+  "en": [
+   "This slide covers the training data, and how many times each model was trained.",
+   "The MLP and the hybrid trained on 25,000 samples, and the VAE and the sequence models on 50,000, split evenly across the training SNRs. Only the sequence models hold out fifteen percent, 7,495 windows, to report accuracy.",
+   "Every relay is tested on the same set: 11 SNR points, each with 10 trials of 10,000 bits, so 1.1 million bits per relay.",
+   "In the canonical comparison each network was trained once. I later retrained each one with the same budget, and for the MLP I also ran two training runs with the same seed, which gave identical results.",
+   "The other studies used more runs: three initializations for each of the 148 configurations in the size sweep, and three per model and channel on the channels with memory, 36 in all.",
+   "If asked why only one training run in the basic comparison: that is a stated limitation. The intervals there do not include retraining variance, which is why I added the reruns and the three-seed studies."
+  ]
+ },
+ {
+  "id": "training",
+  "section": null,
+  "title": "What they were trained on, and how training went",
+  "he": [
+   "על מה הרשתות אומנו? על חלונות של דגימות רועשות מציר אחד: BPSK ברעש לבן, בלי fading, ב־5, 10 ו־15 dB. המטרה היא הסימבול שנשלח במרכז החלון, פלוס או מינוס 1. אחר כך הן הופעלו בלי שינוי על QPSK עם Rayleigh fading, על כל ציר בנפרד.",
+   "לממסרים של ההשוואה הבסיסית, ה־loss לאורך האימון והמודלים המקוריים לא נשמרו בארכיון. לכן אני שופט אותם רק לפי ה־BER על סט הבדיקה, ולא נמדד אצלם פער בין אימון לבדיקה.",
+   "רישומי אימון יש מהמחקר של התקציב השווה: שמונה seeds של Transformer וארבעה של Mamba-S6. הדיוק על ה־held-out windows הוא בערך בין 99.7 ל־99.9 אחוז, בכולם.",
+   "והנקודה החשובה בשקף: seed אחד של ה־Transformer סיים עם loss גבוה פי 12 בערך מהאחרים, אבל עם כמעט אותו דיוק. הכישלון שלו מופיע רק כשה־SNR עולה. מכאן מגיעה המסקנה שהדיוק באימון לבדו לא מספיק כדי לזהות ריצה שנכשלה."
+  ],
+  "en": [
+   "What were the networks trained on? Windows of noisy samples from one axis: BPSK in white noise, without fading, at 5, 10 and 15 dB, with the transmitted centre symbol, plus or minus one, as the target. They were then applied unchanged to QPSK with Rayleigh fading.",
+   "For the canonical relays, the per-epoch losses and the original trained models were not archived, so they are judged on test bit error rate alone.",
+   "Training records do exist for the equal-budget study: eight Transformer initializations and four of Mamba-S6. Held-out accuracy is between about 99.7 and 99.9 percent for all of them.",
+   "The key point is one Transformer run that ended with roughly twelve times the training loss of the others, at almost the same accuracy. It fails only at high SNR. So training accuracy alone cannot flag a failed run.",
+   "If asked whether training loss predicts the penalty: three of these penalties are lower bounds, so a correlation that treats them as exact is not supported, and the thesis does not claim one."
+  ]
+ },
+ {
+  "id": "hypotheses",
+  "section": null,
+  "title": "Five hypotheses, stated before the results",
+  "he": [
+   "לפני שהרצתי את הניסויים, ניסחתי חמש השערות, והן מופיעות כאן כמו שנוסחו בעבודה.",
+   "הראשונה: ב־SNR נמוך, בין 0 ל־4 dB, חלק מהממסרים הנלמדים ישיגו BER נמוך יותר מ־AF. השנייה: מ־6 dB ומעלה, ל־DF יהיה ה־BER הנמוך ביותר, והוא יעקוף את כל הממסרים הנלמדים.",
+   "השלישית: ל־BER יש מינימום בגודל מודל כלשהו, כך שמודל גדול מדי יהיה בסוף גרוע יותר. הרביעית: כשלכל המודלים יש אותו תקציב, בערך 3,000 פרמטרים, ההבדלים בין הארכיטקטורות ייעשו זניחים.",
+   "והחמישית, המרכזית: איפה שממסר בלי זיכרון נכשל, בגלל זיכרון בערוץ או עיוות מוטה, MLP קטן עם חלון ימתן את הפגיעה, בלי ידע על הערוץ בכל בלוק.",
+   "אגיד כבר עכשיו שהנתונים לא תמכו בשתיים מהן. ולגבי החמישית: מול AF ו־DF היא נכונה כמעט מעצם בחירת הערוץ, ולכן המבחן המשמעותי שלה הוא מול גלאים שמכירים את מודל הערוץ."
+  ],
+  "en": [
+   "Before running the experiments, I stated five hypotheses.",
+   "One: some learned relays beat AF at low SNR.",
+   "Two: from 6 dB up, DF has the lowest error rate.",
+   "Three: the error rate has a minimum at some intermediate model size, so a bigger model eventually does worse.",
+   "Four: at an equal budget of about 3,000 parameters, the differences between architectures become negligible.",
+   "And five, the central one: where memoryless relays fail, because of memory or biased distortion, a small windowed MLP mitigates the problem without per-block channel knowledge.",
+   "Two of these did not hold, and I'll say so when we get there. As for the fifth: against AF and DF it holds almost by the choice of channel, so the real test is the comparison with model-based detectors."
+  ]
+ },
+ {
+  "id": "d-canonical",
+  "section": "Canonical comparison",
+  "title": "The canonical comparison",
+  "he": [
+   "נתחיל בהשוואה הבסיסית. השאלה כאן היא אם ממסרים נלמדים מנצחים את AF ואת DF, כשהערוץ בלי זיכרון והמקלטים מכירים אותו. הכול קבוע חוץ מהממסר, וזה הניסוי היחיד בעבודה שמבוקר עד הסוף. הוא בודק את השערות 1 עד 4."
+  ],
+  "en": [
+   "Let's begin with the canonical comparison. Everything is fixed except the relay, which makes this the only fully controlled experiment in the thesis."
+  ]
+ },
+ {
+  "id": "canonical",
+  "section": null,
+  "title": "Learned relays track DF; they beat only the weak AF",
+  "he": [
+   "זו התוצאה של ההשוואה הבסיסית.",
+   "מה שרואים כאן הוא שהממסרים הנלמדים הפשוטים, ה־MLP, ההיברידי וה־VAE, צמודים ל־DF. הם נשארים בטווח של 0.004 ממנו ב־BER, ובמבחנים המזווגים אף אחד מהם לא יוצא טוב ממנו. כדי להבין למה זה קורה: לכל ציר, הסימן של ה־posterior mean זהה להחלטת ה־MAP, ולכן רשת שלמדה היטב סף רך מקבלת בממסר את אותן החלטות כמו DF, ונבדלת רק בעוצמות שהיא מעבירה. זו פרשנות סבירה, ולא מנגנון שבודד בניסוי.",
+   "בדיקת שפיות: ה־DF שמדדתי תואם את הנוסחה הסגורה לשני הופים, בסטייה של עד 3.6 אחוז. כך אני יודע שהסימולטור מכויל.",
+   "הנתונים תמכו בהשערה 1, אבל חשוב להסתכל על גודל האפקט. ה־AF שמימשתי חלש, כי תחת fading לדגימה אחרי החלוקה יש הספק ממוצע אינסופי. מול AF רגיל, היתרון של ה־MLP ב־0 dB הוא רק 0.3 עד 0.7 נקודות אחוז.",
+   "ומ־6 dB ומעלה, DF טוב לפחות כמו כל ממסר נלמד, עם אפס פרמטרים. אין כאן שום דבר שייחודי ללמידה."
+  ],
+  "en": [
+   "Here is the canonical result.",
+   "The simple learned relays, the MLP, the hybrid and the VAE, track DF closely. They stay within half a percentage point of it, and paired tests never show any of them to be better.",
+   "As a sanity check, the measured DF matches its closed-form two-hop expression within 3.6 percent, which tells me the simulator is calibrated.",
+   "Hypothesis 1 holds, but the size of the win needs context. The AF I implemented is weak, because under fading the zero-forced sample has infinite mean power. Against a conventional AF, the MLP's margin at 0 dB is only 0.3 to 0.7 percentage points.",
+   "And from 6 dB up, DF matches or beats every learned relay with zero parameters. Nothing here is unique to learning; the networks essentially reproduce what DF does."
+  ]
+ },
+ {
+  "id": "size",
+  "section": null,
+  "title": "Window length matters more than model size",
+  "he": [
+   "האם מודל גדול יותר עוזר, או מזיק? הנתונים לא תמכו בהשערה 3: לא מצאתי עלייה עקבית ב־BER כשהמודל גדל. ומכיוון שלא מדדתי פער בין אימון לבדיקה, אני לא טוען ל־overfitting.",
+   "אז מה כן משפיע? החלון, וזה מה שהגרף מראה. בערוץ בלי זיכרון, חלון רחב לא מוסיף כלום, כי הדגימות השכנות לא אומרות דבר על הסימבול הנוכחי. בערוצים עם ISI של שלושה מקדמים, מעבר מחלון של דגימה אחת לחלון של שבע משפר ביותר מ־8 dB, כי החלון צריך לכסות את הזיכרון של הערוץ. ומודלים קטנים מאוד הספיקו: 4 פרמטרים בשלושה מהערוצים בלי זיכרון, ו־73 עד 145 בערוצים עם ISI.",
+   "גם להשערה 4 הנתונים לא תמכו לאורך כל תחום ה־SNR. בכ־3,000 פרמטרים, הפיזור היחסי בין המודלים יורד מ־17.4 אחוז ב־0 dB ל־4.1 אחוז ב־20 dB. אבל ב־SNR גבוה הפיזור הזה קטן מההבדל בין שני אימונים של אותו Transformer, ולכן אני לא יכול לומר שההבדלים אמיתיים, וגם לא שהם נעלמו."
+  ],
+  "en": [
+   "Does a bigger model help or hurt? Hypothesis 3 is not supported: I found no robust rise in error as capacity grows. And since I did not measure a train/test gap, I make no claim about overfitting.",
+   "What does matter is the window, and that is what this figure shows. On memoryless channels a wider window adds nothing, because the neighbouring samples carry no information about the current symbol. On three-tap channels, widening the window from one sample to seven gains more than 8 dB, because the window has to cover the echo. Very small models were enough: 4 parameters on the memoryless channels, and 73 to 145 on the three-tap ones.",
+   "Hypothesis 4 does not hold across SNR either. At about 3,000 parameters, the relative spread between models falls from 17.4 percent at 0 dB to 4.1 percent at 20 dB. But at high SNR that spread is smaller than the run-to-run variation of a single Transformer, so I can't say the differences are real, or that they vanish.",
+   "If asked whether the drop to 4.1% shows that size is the cause: no. Width, depth, state size, the context actually used and the optimizer settings also differ between the models."
+  ]
+ },
+ {
+  "id": "d-memory",
+  "section": "Memory and limited information",
+  "title": "Channels with memory and limited information",
+  "he": [
+   "ועכשיו לחלק המרכזי של העבודה. כאן לערוץ יש זיכרון, עיוות לא לינארי, או מקדמים שהממסר לא מכיר. הנקודה החשובה היא שההשוואה שקובעת כאן היא לא מול AF ו־DF, אלא מול גלאים קלאסיים שמכירים את מודל הערוץ. זו השערה 5, והתרומה המרכזית של העבודה."
+  ],
+  "en": [
+   "Now the main part. The channel has memory, nonlinear distortion, or coefficients the relay is not told. The comparison that matters here is not against AF and DF, but against classical detectors that know the channel model."
+  ]
+ },
+ {
+  "id": "isi",
+  "section": null,
+  "title": "A window removes the floor; MLSE stays ahead",
+  "he": [
+   "זה ערוץ עם ISI, כלומר ערוץ עם זיכרון: מסנן קבוע של שלושה מקדמים, שכל סימבול עובר דרכו.",
+   "כדי להבין למה AF ו־DF נכשלים כאן, נסתכל על המקדמים. המקדמים המפריעים ביחד, 0.910, חזקים יותר מהמקדם של הסימבול הנוכחי, 0.758. לכן כששני הסימבולים המפריעים הפוכים בסימן לסימבול הנוכחי, ההחלטה מתהפכת גם בלי רעש. זו תבנית סימנים אחת מתוך ארבע, ומכאן ה־error floor המדויק של 25 אחוז, של AF ושל DF עם סף אפס.",
+   "MLP של 170 פרמטרים יורד מתחת לרצפת השגיאות הזאת. ב־8 dB הוא מגיע ל־0.0065, ואימתתי אותו עד 1.2 כפול 10 בחזקת מינוס 7, ב־16 dB.",
+   "אבל Viterbi שמכיר את מודל הערוץ נשאר לפניו, והפער גדל ככל שהיעד מחמיר: 0.26 dB ביעד של שגיאה אחת לעשרה ביטים, ועד 2.53 dB ביעד של שגיאה אחת לעשרת אלפים.",
+   "שתי הסתייגויות. ה־MLP אומן בדיוק על המסנן הזה. ו־scalar MAP rule בלי חלון גם הוא יורד מתחת לרצפת השגיאות, אבל נשאר רחוק מאחור. מה שעושה את העבודה הוא החלון."
+  ],
+  "en": [
+   "This channel has a fixed three-tap echo. The interfering taps together outweigh the current symbol, so AF and zero-threshold DF hit an exact error floor of 25 percent: one sign pattern in four flips the decision.",
+   "A 170-parameter MLP removes the floor. It reaches 0.0065 at 8 dB, and I validated it down to 1.2 times ten to the minus seven at 16 dB.",
+   "But Viterbi with the true taps stays ahead, and the gap grows as the target tightens: 0.26 dB at one error in ten bits, up to 2.53 dB at one in ten thousand.",
+   "Two caveats. The MLP was trained on exactly this filter. And a scalar MAP rule, with no window, also breaks the floor but stays far behind. What does the work is the window."
+  ]
+ },
+ {
+  "id": "baselines",
+  "section": null,
+  "title": "Linear MMSE trails; sequence models do not help",
+  "he": [
+   "בדקתי את הממסר גם מול קווי בסיס קלאסיים חזקים יותר.",
+   "משמאל: linear MMSE equalizer עם עד 11 מקדמים, שמקבל את הערוץ המדויק. הממסר הנלמד עדיין עוקף אותו, ב־1.8 עד 2.3 dB. המספר הזה לקוח מהריצה הטובה מתוך שלוש, ולכן הוא מעט אופטימי. בריצה החציונית היתרון הוא 1.4 עד 2.3 dB.",
+   "מימין, לכל המודלים יש אותו תקציב, בערך 3,000 פרמטרים, וה־MLP יוצא הטוב ביותר בכל שלושת הערוצים. הסדר בין שלושת ה־sequence models לא הוכרע, וממסרי ה־Mamba המפושטים רואים רק שש מתוך 11 הדגימות. לכן אני לא מסיק מכאן שהארכיטקטורה אינה חשובה. אני אומר רק שבמסגרת המודלים שבדקתי, אף sequence model לא עקף את ה־MLP.",
+   "מכאן מגיעה המסקנה: בערוצי ISI הסדר הוא MLSE מותאם ראשון, אחריו הממסר הנלמד, ואחריו ה־linear MMSE equalizer הטוב ביותר."
+  ],
+  "en": [
+   "I also tested stronger classical baselines.",
+   "On the left is a linear MMSE equalizer with up to eleven taps that is given the exact channel. The learned relay still beats it, by 1.8 to 2.3 dB. That uses the best of three runs, so it is slightly optimistic; with the median run the lead is 1.4 to 2.3 dB.",
+   "On the right, all models have the same budget of about 3,000 parameters, and the MLP comes out best on all three channels. I'm not claiming that architecture doesn't matter, only that none of the sequence models I tested beat the MLP.",
+   "So on the ISI channels the order is: matched MLSE first, then the learned relay, then the best linear MMSE equalizer."
+  ]
+ },
+ {
+  "id": "pilots",
+  "section": null,
+  "title": "The ordering reverses only when pilots run out",
+  "he": [
+   "כאן המקלט הקלאסי כבר לא מקבל את הערוץ. הוא צריך לשערך אותו מפיילוטים, כלומר מסימבולים שידועים מראש, וה־MLP לא משתמש בפיילוטים בכלל.",
+   "מה שרואים בגרף הוא ה־BER של המטען ב־10 dB, כתלות במספר הפיילוטים בכל בלוק. כשיש 20 פיילוטים או יותר, שערוך least squares ואחריו Viterbi עוקפים את ה־MLP. ב־10 פיילוטים לא התקבלה הכרעה ברורה, וב־5 פיילוטים ה־BER של המקלט הקלאסי עולה ל־0.1235, וה־MLP כבר מקדים. העבודה לא מפרידה בין שונות השערוך לבין אי־התאמה של המודל כסיבה לכך.",
+   "ובלי פיילוטים בכלל, ה־MLP עוקף את CMA, שהוא blind equalizer, מ־0 עד 12 dB. מ־14 dB ומעלה לא התקבלה הכרעה מובהקת.",
+   "ויש שלוש הסתייגויות שאני מעלה בעצמי. זה SNR אחד ו־estimator אחד. המקלט מניח מודל לינארי, והערוץ לא לינארי. וה־MLP מביא איתו מהאימון ידע על משפחת הערוצים."
+  ],
+  "en": [
+   "Here the classical receiver has to estimate the channel from pilots, symbols known in advance.",
+   "At 10 dB, with 20 or more pilots per block, least-squares estimation followed by Viterbi beats the MLP. At 10 pilots the difference is not resolved, and at 5 pilots the MLP is ahead.",
+   "With no pilots at all, the MLP beats CMA, a blind equalizer, from 0 to 12 dB. From 14 dB up the difference is not resolved.",
+   "There are three caveats I'd raise myself. This is one SNR and one estimator. The receiver assumes a linear model, while the channel is nonlinear. And the MLP brings knowledge of the channel family from its training."
+  ]
+ },
+ {
+  "id": "d-cost",
+  "section": "Cost and coding",
+  "title": "Cost and coding",
+  "he": [
+   "עכשיו שני מחקרים משלימים. הראשון שואל כמה כל גישה עולה, בחישוב ובעיכוב. השני שואל מה משתנה כשיש קוד לתיקון שגיאות, וכשהממסר מפענח אותו. שניהם שייכים ליעד המחקר השני: אותה שאלה, תחת מגבלות של עיכוב ושל חישוב."
+  ],
+  "en": [
+   "Next, two supplementary studies: what each approach costs in arithmetic and delay, and what changes when there is an error-correcting code."
+  ]
+ },
+ {
+  "id": "cost",
+  "section": null,
+  "title": "Done efficiently, MLSE is cheaper up to six taps",
+  "he": [
+   "נתחיל בחישוב. הממסר כאן עולה 208 הכפלות לכל סימבול.",
+   "Viterbi, כשמפרקים אותו נכון ל־in-phase ול־quadrature, צריך 16 הכפלות בשלושה מקדמים, 64 בחמישה, ו־256 בשבעה. כדי להבין את הצורה הזו: העלות של ה־trellis המפורק גדלה פי שניים עם כל מקדם נוסף, ואילו העלות של הממסר קבועה. לכן עד שישה מקדמים Viterbi זול יותר, ונקודת ה־crossover היא 6.70. את הפירוק בדקתי על 264 אלף סימבולים.",
+   "גם בעיכוב התמונה דומה: Viterbi עם עיכוב החלטה של שני סימבולים מדויק יותר מממסרי ה־MLP עם החלון, גם מאלה שמחכים חמישה או עשרה סימבולים.",
+   "והנקודה החשובה: אלה ספירות אנליטיות, לא מדידות של זמן ריצה או של חומרה, ולכן לא הראיתי לממסר יתרון ב־latency."
+  ],
+  "en": [
+   "The relay here costs 208 multiplications per symbol.",
+   "Viterbi, factorized properly into its in-phase and quadrature parts, needs 16 multiplications at three taps and 256 at seven. So it is cheaper up to six taps, with the crossover at 6.70. I verified the factorization on 264 thousand symbols.",
+   "Delay tells the same story: Viterbi with a decision delay of two symbols is more accurate than the windowed MLPs, even those that wait five or ten symbols.",
+   "These are analytical counts, not runtime or hardware measurements."
+  ]
+ },
+ {
+  "id": "coded",
+  "section": null,
+  "title": "With matched metrics, decoding at the relay wins",
+  "he": [
+   "במחקר עם הקוד יש תיקון שחשוב לי להציג בעצמי.",
+   "המפענח המקורי ביעד לא שקלל את הסימבולים לפי ה־reliability שלהם, ותחת המטריקה הזו הממסר הנלמד נראה טוב יותר. כדי להבין למה זה משנה: אחרי החלוקה במקדם הערוץ, הרעש בכל סימבול שונה, וסימבול שעבר deep fade רועש הרבה יותר. matched decoder נותן לו משקל קטן יותר, לפי הספק הערוץ.",
+   "עם matched decoder התמונה מתהפכת: פענוח בממסר מנצח את שתי גרסאות ה־MLP בכל trial ובכל SNR. ב־20 dB זה 3 שגיאות ביט מול 2,667, מתוך שלושה מיליון ביטים.",
+   "שתי הסתייגויות. הרצתי מחדש רק את שתי גרסאות ה־MLP, ולא את ממסר ה־Mamba המקודד. וההשוואה גם לא לגמרי שוויונית: ה־matched decoder מקבל את ה־channel magnitude, והממסרים הנלמדים אף פעם לא רואים אותו."
+  ],
+  "en": [
+   "In the coded study there is a correction I want to show you.",
+   "The original destination decoder did not weight symbols by their reliability, and under that metric the learned relay looked better. With matched metrics that do use the reliability, the picture reverses: decoding at the relay wins in every trial at every SNR. At 20 dB, that is 3 bit errors against 2,667.",
+   "Two qualifications. I reran only the two MLP read-outs, not the coded Mamba relay. And the comparison is not entirely even: the matched decoder gets the channel magnitude, which the learned relays never see."
+  ]
+ },
+ {
+  "id": "d-conclusions",
+  "section": "Conclusions",
+  "title": "Conclusions",
+  "he": [
+   "ולסיום, שלושה דברים: איך יצאו ההשערות, מה בדיוק התרומה, ואיפה הגבולות של מה שהראיות מכסות."
+  ],
+  "en": [
+   "Finally: how the hypotheses came out, what exactly the contribution is, and where the limits are."
+  ]
+ },
+ {
+  "id": "verdicts",
+  "section": null,
+  "title": "Two supported, two not, one supported within scope",
+  "he": [
+   "כך יצאו ההשערות, לפי הסיכום בטבלה 8.1.",
+   "הנתונים תמכו בהשערה 1: הממסרים הנלמדים עוקפים את ה־AF שמימשתי בין 0 ל־4 dB. אבל מול AF רגיל היתרון הוא רק 0.003 עד 0.007, והממסרים מסוג feedforward צמודים ל־DF.",
+   "השערה 2 נתמכה במובן של שוויון: מ־6 dB ומעלה DF משתווה לכל ממסר נלמד או עוקף אותו, עם אפס פרמטרים, ואף רשת לא הצליחה לעקוף אותו באופן שאפשר לזהות.",
+   "הנתונים לא תמכו בהשערות 3 ו־4, והשארתי אותן בדיוק כמו שניסחתי אותן מראש. בהשערה 3 לא נמצאה עלייה עקבית ב־BER עם הגודל. בהשערה 4 ההבדלים ב־SNR נמוך נשארים, וההתכנסות ב־SNR גבוה היא בתוך הרעש שבין seeds.",
+   "והנתונים תמכו בהשערה 5 במסגרת התרחישים שנבדקו. אני מבסס אותה על ההשוואה לגלאים שמכירים את מודל הערוץ, ולא על AF ו־DF."
+  ],
+  "en": [
+   "Here is how the hypotheses came out, as summarized in Table 8.1.",
+   "Hypothesis 1 holds, but the margin over a conventional AF is small. Hypothesis 2 holds as parity: no learned relay beat DF. Hypotheses 3 and 4 are not supported, and I have kept them exactly as I stated them beforehand.",
+   "Hypothesis 5 holds within the configurations I tested, and I rest it on the comparison with model-based detectors, not on AF and DF."
+  ]
+ },
+ {
+  "id": "vnet-evidence",
+  "section": null,
+  "title": "What these results say about keeping the trellis",
+  "he": [
+   "מה התוצאות האלה אומרות על הרעיון לשמור את ה־trellis? השקף בוחן אותן משלוש זוויות: ערוץ ידוע, ערוץ שמשוערך מפיילוטים, וחישוב.",
+   "כשהערוץ ידוע, Viterbi נשאר לפני ה־MLP עם החלון: ב־0.26 dB ביעד של שגיאה אחת לעשרה ביטים, וב־2.53 dB ביעד של אחת לעשרת אלפים. כשהמודל נכון, ה־trellis מנצח.",
+   "כשהערוץ משוערך מפיילוטים, least squares עם Viterbi מנצח מ־20 פיילוטים ומעלה, וה־MLP מוביל ב־5. זה בדיוק תחום המידע החלקי ש־ViterbiNet מכוון אליו. ובחישוב, Viterbi מפורק זול יותר מהממסר עד שישה מקדמים.",
+   "המסקנה שאני לוקח מהתוצאות האלה היא שהן מתיישבות עם הרעיון לשמור את ה־recursion וללמוד מהנתונים את ה־likelihoods שבתוכה, אבל הן לא בודקות אותו. את ViterbiNet עצמו לא הרצתי. הניסוי המתבקש הבא הוא ViterbiNet בממסר, עם אותם תקציבי פיילוטים ועם אותו מידע על הערוץ."
+  ],
+  "en": [
+   "What do these results say about keeping the trellis?",
+   "With the channel known, Viterbi stays ahead of the windowed MLP: by 0.26 dB at one error in ten bits, and by 2.53 dB at one in ten thousand. When the model is right, the trellis wins.",
+   "With the channel estimated from pilots, least squares plus Viterbi wins from 20 pilots up, and the MLP leads at 5. That is exactly the limited-information regime ViterbiNet targets.",
+   "And in arithmetic, factorized Viterbi is cheaper than the relay up to six taps.",
+   "My reading is that this is consistent with keeping the recursion and learning its likelihoods from data, but my results do not test that. I did not run ViterbiNet itself. The natural next experiment is ViterbiNet at the relay, with the same pilot budgets and the same channel information.",
+   "If asked whether ViterbiNet would close the 5-pilot gap: I do not know; that is the experiment I would run first."
+  ]
+ },
+ {
+  "id": "contribution",
+  "section": null,
+  "title": "Bounded comparisons, not a general boundary",
+  "he": [
+   "אז מה התרומה, בניסוח מדויק?",
+   "פרק 6 הוא אוסף של השוואות נפרדות, כל אחת בגבולות שלה, בין ממסרים נלמדים קטנים שאומנו על משפחה של פגיעות בערוץ, לבין גלאים מבוססי מודל שמקבלים כמויות שונות של מידע על הערוץ. כשהערוץ ידוע, MLSE מותאם מוביל, והפער גדל ככל שהיעד מחמיר. התמונה משתנה רק במצבים שבהם אין מספיק מידע על הערוץ: ב־5 פיילוטים ב־10 dB, ומול מימוש אחד של CMA עד 12 dB.",
+   "אני לא טוען שהתוצאות האלה מגדירות גבול כללי, וגם הרשת לא עובדת בלי ידע: היא מביאה איתה מהאימון את משפחת הערוצים.",
+   "העיקרון עצמו מוכר, בין השאר מ־ViterbiNet. מה שחדש הוא המדידה שלו בממסר עם שני הופים, מול גלאים קלאסיים מותאמים, עם מבחנים מזווגים, bounds והרצות חוזרות."
+  ],
+  "en": [
+   "So, stated precisely, what is the contribution?",
+   "Chapter 6 is a set of separate, bounded comparisons. With the channel known, matched Viterbi leads, and its lead grows as the target tightens. The ordering flips only when information runs short: at 5 pilots at 10 dB, and against one CMA implementation up to 12 dB.",
+   "I don't claim a general boundary, and the network is not knowledge-free either: it brings the channel family with it from training.",
+   "The principle is already known, from ViterbiNet among others. What is new is measuring it in a two-hop relay, against matched classical detectors, with paired tests, bounds and reruns."
+  ]
+ },
+ {
+  "id": "limits",
+  "section": null,
+  "title": "What the evidence does not cover",
+  "he": [
+   "אלה הדברים שהראיות לא מכסות.",
+   "קודם המגבלות. ממסר אחד בלי קו ישיר, וזיכרון בערוץ רק עד שבעה מקדמים. הממסרים של ההשוואה הבסיסית אומנו על BPSK ולא קיבלו את ה־channel magnitude. המחקרים משתמשים בשלושה seeds, הטבלאות מראות את הטוב מתוך שלושה, והמבחנים בלי תיקון להשוואות מרובות. לא בדקתי DFE ולא reduced-state MLSE, ובמחקר עם הקוד המפענח קיבל מידע שהרשתות לא קיבלו.",
+   "ומה שלא נבדק. אימון דרך ההופ השני: הממסרים הנלמדים אומנו על ההופ הראשון בלבד, אבל נמדדו ביעד. יעד נלמד, או כזה שמתוכנן יחד עם הממסר. ViterbiNet בממסר, ו־estimate-and-forward כקו בסיס. ה־BER ביעד של ה־BCJR control, שנמדד רק במוצא הממסר. פער בין אימון לבדיקה, ולכן overfitting לא הוכח. ה־cGAN, שמימשתי אבל לא הערכתי. וגם לא הסתגלות תוך כדי פעולה, או משפחות ערוצים מחוץ לאימון.",
+   "אם אמשיך את המחקר, אתחיל בשני דברים: לתת לשני הצדדים בדיוק אותו מידע, ולבנות נקודת ייחוס אופטימלית לכל השרשרת. אחריהם, אימון דרך ההופ השני, ו־ViterbiNet בממסר."
+  ],
+  "en": [
+   "Here is what the evidence does not cover.",
+   "First, the limitations. One relay with no direct link, and channel memory only up to seven taps. The canonical relays were trained on BPSK and never given the channel magnitude. The studies use three seeds, the tables report the best of three, and the tests are not corrected for multiple comparisons. I did not test decision-feedback or reduced-state Viterbi, and in the coded study the decoder received information the networks did not.",
+   "Second, what I did not test. Training through the second hop: the learned relays are trained on the first hop alone, but measured at the destination. A learned or jointly designed destination. ViterbiNet at the relay, or estimate-and-forward as a baseline. The destination error rate for the BCJR control, which is measured at the relay output only. A train/test gap, so overfitting is not established. The cGAN, which I implemented but did not evaluate. And online adaptation, or channel families outside training.",
+   "If I continued, I would start by giving both sides exactly the same information, and by building an optimal reference for the whole chain. After that would come training through the second hop, and ViterbiNet at the relay."
+  ]
+ },
+ {
+  "id": "close",
+  "section": null,
+  "title": "close",
+  "he": [
+   "לסיכום, במשפט אחד: כשיש מודל נכון של הערוץ, הגילוי הקלאסי מנצח, והוא גם זול יותר. ממסר נלמד קטן עזר רק במצבים הספציפיים שבדקתי, שבהם חסר מידע על הערוץ.",
+   "זו התשובה לשאלה שפתחתי בה, בגבולות של הניסויים שהצגתי. התזה, הקוד והנתונים זמינים בקישורים שבשקף.",
+   "תודה רבה. אשמח לשאלות."
+  ],
+  "en": [
+   "To sum up in one sentence: when you have the right channel model, classical detection wins, and it costs less. A small learned relay helped only in the specific information-poor settings I tested.",
+   "Thank you. I'm happy to take your questions."
+  ]
+ },
+ {
+  "id": "b-af",
+  "section": "Backup",
+  "title": "Why the implemented AF is weak",
+  "he": [
+   "שקף הגיבוי הזה עונה על שאלה הוגנת: האם ניצחתי קו בסיס חלש מדי? התשובה היא שחלקית כן, וכתבתי את זה בעבודה.",
+   "ה־AF שמימשתי מחלק במקדם הערוץ, ואז מנרמל בלוק שלם. כדי להבין למה זה חלש: הספק הערוץ מתפלג אקספוננציאלית, ולכן התוחלת של אחד חלקי הספק הערוץ היא אינטגרל שמתבדר. ה־deep fades קובעים את ההגבר, וה־BER תלוי באורך הבלוק: בין 0.387 בבלוקים של 50 סימבולים, ל־0.413 בבלוקים של 50,000.",
+   "בגלל זה הוספתי AF רגיל. עם הגבר משתנה הוא מגיע ל־0.342 ב־0 dB, ועם הגבר קבוע ל־0.338. מולם, היתרון של ה־MLP הוא רק 0.3 עד 0.7 נקודות אחוז. היתרון של 0.3 נמצא ממש מחוץ לרווח הסמך של ה־Monte Carlo, ורווח הסמך הזה לא כולל את השונות בין אימונים."
+  ],
+  "en": [
+   "This backup slide answers a fair question: did I beat a baseline that was too weak? Partly, yes, and the thesis says so.",
+   "The implemented AF zero-forces and then normalizes a whole block. But the mean of one over the channel power is infinite, so the deepest fades set the gain, and the error rate depends on the block length, from 0.387 to 0.413.",
+   "That is why I added conventional AF. With variable gain it reaches 0.342 at 0 dB, and with fixed gain 0.338. Against these, the MLP's margin is only 0.3 to 0.7 percentage points. The 0.3-point margin sits just outside the Monte Carlo interval, and that interval does not include the variation between training runs."
+  ]
+ },
+ {
+  "id": "b-df",
+  "section": null,
+  "title": "The two-hop DF closed form",
+  "he": [
+   "שקף הגיבוי הזה גוזר את הנוסחה הסגורה של DF, שמשמשת לכיול הסימולטור. QPSK עם קוד Gray הוא בעצם שני ערוצי BPSK בלתי תלויים, ולכן אפשר לחשב לכל ביט בנפרד.",
+   "לביט אחד ב־Rayleigh fading, הסתברות השגיאה היא חצי, כפול 1 פחות שורש של גמא חלקי 1 ועוד גמא, כשגמא הוא ה־SNR לביט, כלומר חצי מ־Es/N0.",
+   "בשני הופים, ביט יוצא שגוי רק אם בדיוק הופ אחד הפך אותו, כי אם שני ההופים הופכים אותו, הוא חוזר להיות נכון. מזה מקבלים 2P כפול 1 פחות P.",
+   "זה 0.3333 ב־0 dB ו־0.0098 ב־20 dB, וה־DF שמדדתי מתאים לנוסחה בסטייה יחסית של עד 3.6 אחוז. זו בדיקת כיול לסימולטור, ולא הוכחה של כל תוצאה."
+  ],
+  "en": [
+   "This backup slide derives the DF closed form. Gray-coded QPSK is two independent BPSK channels.",
+   "For one bit under Rayleigh fading, the error probability is one half, times one minus the square root of gamma over one plus gamma, where gamma is the SNR per bit, half of Es/N0.",
+   "Over two hops, a bit is wrong only if exactly one hop flips it, which gives two P times one minus P.",
+   "That is 0.3333 at 0 dB and 0.0098 at 20 dB, and the measured DF matches within 3.6 percent."
+  ]
+ },
+ {
+  "id": "b-stats",
+  "section": null,
+  "title": "How uncertainty is reported",
+  "he": [
+   "השקף הזה מסביר איך דיווחתי על אי־הוודאות. כל נקודה בהשוואה הבסיסית היא 10 trials של 10,000 ביטים.",
+   "ההשוואות המזווגות הן מבחן Wilcoxon דו־צדדי על הפרשי מספרי השגיאות באותם trials, בלי תיקון להשוואות מרובות. והנקודה החשובה: אם לא דוחים, זה לא אומר ששתי השיטות שוות.",
+   "עם 10 זוגות, ה־p הקטן ביותר שאפשר לקבל הוא 2 חלקי 2 בחזקת 10, בערך 0.002. עם חמישה זוגות הוא 0.0625, ולכן חמישה זוגות לעולם לא יגיעו אל מתחת ל־0.05.",
+   "כשיש שלושה seeds אני משתמש ברווח סמך של t, עם מקדם 4.303, שהוא רחב בכוונה. וכשממסר לא מגיע ליעד, אני רושם lower bound, ולא מוחק את היעד. בעבר, כשיעדים כאלה נמחקו, ממסר Mamba חלש נראה טוב: ה־penalty שלו היה 4.69 dB, ואחרי התיקון הוא מעל 9.11."
+  ],
+  "en": [
+   "Every point in the canonical comparison is 10 trials of 10,000 bits.",
+   "Paired comparisons use a two-sided Wilcoxon signed-rank test on the error counts, with no correction for multiple comparisons. Failing to reject does not mean that two methods are equal.",
+   "With ten pairs, the smallest attainable p-value is two over two to the tenth, about 0.002.",
+   "With three training seeds I use a t-interval, with a factor of 4.303. And when a relay misses a target, I report a lower bound rather than dropping the target. When such targets used to be dropped, a weak Mamba relay looked good: its penalty read 4.69 dB, and after the correction it is above 9.11."
+  ]
+ },
+ {
+  "id": "b-reruns",
+  "section": null,
+  "title": "What reran exactly, and what moved",
+  "he": [
+   "האם אפשר לשחזר את טבלה 5.2? את העמודות הקלאסיות כן, ביט אחר ביט. את הנלמדות לא, כי המשקולות המקוריות ומצב מחולל המספרים האקראיים לא נשמרו.",
+   "לכן אימנתי מחדש עם אותם תקציבים, ואני מציג את זה כאימונים חדשים, ולא כשחזור.",
+   "חלק מהמספרים זזו. למשל, הפיזור בין ה־seeds של Mamba-2 בערוץ ה־QPSK עם ISI ירד מיותר מ־3.28 dB ל־0.97. הנקודה החשובה היא שאף מסקנה לא השתנתה, והסדר של הטוב מתוך שלושה נשמר בכל שלושת הערוצים. ועם אותו seed על אותה מכונה, שני אימוני MLP נתנו משקולות זהות ואת כל 110 ערכי ה־BER.",
+   "בנוסף, כל ערך בטבלאות נבדק מול הנתונים שנשמרו במאגר, ב־892 בדיקות, וכל ניסוי מקושר לסקריפט ול־commit שלו."
+  ],
+  "en": [
+   "Can Table 5.2 be reproduced? The classical columns can, bit for bit. The learned ones cannot, because the original weights and random-number-generator states were not saved.",
+   "So I retrained with the same budgets, and I present these as new training runs, not as a replay.",
+   "Some numbers moved. For example, the Mamba-2 seed spread on the QPSK ISI channel went from above 3.28 dB to 0.97. But no conclusion changed, and with the same seed on the same machine the results are identical."
+  ]
+ },
+ {
+  "id": "b-ml",
+  "section": null,
+  "title": "Likely machine-learning questions, short answers",
+  "he": [
+   "שקף הגיבוי הזה מרכז שאלות שחוקר בתחום למידת המכונה עשוי לשאול, עם תשובה קצרה לכל אחת. כדאי להתכונן במיוחד לשלוש מהן.",
+   "שאלה 1: למה האימון היה על BPSK ברעש לבן, והבדיקה על QPSK עם Rayleigh fading? זו החלטת תכנון: denoiser אחד לכל ציר, שלא תלוי בערוץ. כל ציר נושא פלוס או מינוס 1 חלקי שורש 2, כלומר הזזה של 3 dB, ולא נעשה ablation של SNR אימון יחיד.",
+   "שאלה 4: האם ה־hyperparameters כוונו לכל מודל? הם מדווחים כמו שהורצו, בטבלה 4.2, והטענות הן על המודלים שמומשו, ולא על הארכיטקטורות באופן כללי.",
+   "שאלה 9: למה לא לתת לרשת את ה־channel magnitude? זה פער ידוע: ה־zero forcing משתמש במקדם הערוץ, הרשת לא, וה־matched decoder קיבל את הספק הערוץ של ההופ הראשון. הצעד הבא הוא מידע שווה לשני הצדדים."
+  ],
+  "en": [
+   "This backup slide collects likely machine-learning questions, each with a short answer. Questions 1, 4 and 9 are the ones to prepare best."
+  ]
+ },
+ {
+  "id": "refs",
+  "section": null,
+  "title": "Sources the slides rely on",
+  "he": [
+   "אלה המקורות שהשקפים נשענים עליהם, מחולקים לפי נושא, במספור של רשימת המקורות בעבודה, שיש בה 52 מקורות. מקור 24, ViterbiNet, הוא העבודה הקרובה ביותר, כפי שהצגתי בתחילת ההרצאה."
+  ],
+  "en": [
+   "These are the references the slides rely on, numbered as in the thesis bibliography, which has 52 entries."
+  ]
+ }
+]

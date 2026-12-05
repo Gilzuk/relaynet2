@@ -89,6 +89,29 @@ run) plus inline direction:rtl; checked in the real Slides viewer. Slide text sw
 at the author's request ("my relays", "MY READING", "my own next steps", "I make no...",
 שלי/שמימשתי on the Hebrew lines). Speaker notes stay first person. Deck v44.
 
+2026-12-05, deck v45–v47 (presentation material only; no thesis number touched):
+- Equations on the 7 architecture slides, inside the WHAT IT DOES card, drawn as SVG text (MathJax
+  install was blocked). AF/DF, MLP, VAE use the thesis numbering (Eqs. 2.3, 2.4, 2.8, 2.9, 2.11,
+  2.12, 2.14, 4.8, 4.16). Hybrid uses §4.2. Transformer/Mamba-S6/Mamba-2 are tagged "code · §4.2"
+  (attention per [27]) because §2.4 does not reproduce them. Code note: Mamba-2's Ā is diagonal per
+  state dimension, while §2.4 describes SSD in general as scalar-identity.
+- 139 links from every visible thesis reference (§, Table, Fig., Eq., Appendix, Ch.) to the exact
+  page of thesis.pdf via jsDelivr, pinned to relaynet2-thesis 1d78b86.
+- Hebrew speaker notes rewritten for oral-defense practice: continuous paragraphs, 15–155 words per
+  slide, 4,190 in all. Additions are taken only from the slide or the thesis. No old number lost; every
+  new number is on the slide. Four fidelity tightenings: slide 16 "ימתן", slide 18 "בטווח 0.004" and
+  "נקודות אחוז", slide 19 "בשלושה מהערוצים". English sections and visible slides unchanged.
+  Source: defense/pptx/he_defense.py. Practice text: defense/speaker_notes_he.md. Checks:
+  defense/speaker_notes_validation.md.
+- defense/RelayNet_Defense.pptx: image-faithful (1920×1080 renders), clickable link areas, notes with
+  Hebrew paragraphs right-to-left and English left-to-right. Written with the standard library
+  (defense/pptx/build_pptx.py) because npm installs are blocked here. Passes the ISO 29500 PML schema
+  check and renders in LibreOffice.
+- Not yet redone: the narrated videos still use the v44 images and the earlier narration (notes.json).
+- Open question to the author: their viewer may not show the notes panel's per-line direction.
+  Speaker notes are plain text, and the viewer's textarea (dir=auto, unicode-bidi: plaintext) aligns
+  each line by its own script in Chromium. That could not be checked in WebKit here.
+
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
 
