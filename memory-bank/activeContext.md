@@ -133,6 +133,11 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   A Claude-hosted viewer was not possible: artifact pages do not see their URL hash or query.
   The author edited 10 slides in the viewer after v54 (notes rewritten; arch-hybrid re-saved flat).
   The relink was applied on top of the live files, so nothing of the author's was lost.
+- Deck v157: the author moved the ViterbiNet slide to after the d-memory divider; the editor saved it
+  as `fa0b6cea` (no `vnet-position` file any more), so ISI is now slide 21. An editor save between v130
+  and v157 dropped slide 21's whole <aside>; it was restored byte-for-byte from v130. After that, all
+  38 slides had notes. Many notes are now the author's own rewrites (markdown-style). The repo's
+  PowerPoint and practice text predate the reorder.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
