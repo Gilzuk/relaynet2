@@ -83,6 +83,11 @@ Author's wording pass on the Hebrew notes (2026-12-05, deck v43), wording only: 
 not applied: restating H2 as "DF at least as good as every learned relay" would change the
 hypothesis as posed (§3.3: lowest BER, outperforming all); the note states it as posed instead.
 Hebrew claim lines on the slides are now right-aligned.
+The live viewer scrambled mixed Hebrew/English claim lines (dir=rtl alone was not enough there), so
+each line now carries explicit Unicode isolates (RLI..PDI around the line, LRI..PDI around each Latin
+run) plus inline direction:rtl; checked in the real Slides viewer. Slide text switched to third person
+at the author's request ("my relays", "MY READING", "my own next steps", "I make no...",
+שלי/שמימשתי on the Hebrew lines). Speaker notes stay first person. Deck v44.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
