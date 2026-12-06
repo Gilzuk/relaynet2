@@ -670,6 +670,8 @@ def main():
     ap.add_argument('--list-voices', action='store_true')
     ap.add_argument('--page-only', action='store_true', help='rewrite out/index.html from cached audio, no video encoding')
     ap.add_argument('--lang', choices=sorted(LANGS), default='he')
+    ap.add_argument('--notes', help='narration file instead of the language default, e.g. notes_talk.json '
+                    '(notes_from_deck.py --talk); output goes to a folder named after it, e.g. out-elevenlabs-talk')
     ap.add_argument('--style', choices=sorted(STYLES), help='SSML reading style for WaveNet/Standard voices')
     ap.add_argument('--diction', choices=['full', 'basic', 'plain'],
                     help='Hebrew: full Dicta niqqud (default for Google), vowel marks on listed words only (basic), or basic with '
@@ -692,7 +694,7 @@ def main():
             return
         for v in list_voices(L['code']): print(v['name'], v.get('ssmlGender'), v.get('naturalSampleRateHertz'))
         return
-    data = json.load(open(os.path.join(HERE, L['notes']), encoding='utf-8'))
+    data = json.load(open(os.path.join(HERE, a.notes or L['notes']), encoding='utf-8'))
     cache_dir = os.path.join(HERE, 'cache'); os.makedirs(cache_dir, exist_ok=True)
     acr = a.acronyms or ('hebrew' if a.style else 'latin')
     # Strict diction: every English word in vocalized Hebrew letters, LaTeX read as speech, a diction check
@@ -741,7 +743,8 @@ def main():
         global GAP_SENT, GAP_LINE
         GAP_SENT, GAP_LINE = S['gap_sent'], S['gap_line']
     vid = [('language=' + L['sub']) if x == 'language=heb' else x for x in VIDEO]
-    out = os.path.join(HERE, {'google': L['out'], 'elevenlabs': L['out'] + '-elevenlabs'}.get(a.backend, 'test-out'))
+    out = os.path.join(HERE, {'google': L['out'], 'elevenlabs': L['out'] + '-elevenlabs'}.get(a.backend, 'test-out')
+                       + ('-' + os.path.splitext(os.path.basename(a.notes))[0].replace('notes_', '') if a.notes else ''))
     cache = os.path.join(HERE, 'cache'); tmp = os.path.join(out, 'tmp')
     for d in (out, cache, tmp, os.path.join(out, 'clips')): os.makedirs(d, exist_ok=True)
     if a.backend == 'google':
@@ -788,6 +791,7 @@ def main():
     if a.page_only: return
     for name, part in (('defense-talk', [b for b in built if b[0] <= main_end + 1]),
                        ('defense-backup', [b for b in built if b[0] > main_end + 1])):
+        if not part: continue   # e.g. notes_talk.json, which ends at 'close'
         # One audio track, one subtitle track, an image list with per-slide durations, and chapters.
         pcm, subs_all, images, chapters, t = bytearray(), [], [], [], 0.0
         for n, s, subs, dur in part:
