@@ -62,6 +62,7 @@ HE = {
 PRON = [
     ('מידע חלקי', 'מֵידָע חֶלְקִי'), ('דו־', 'דוּ '),
     ('שיושמו', '\u05e9\u05b6\u05c1\u05d9\u05bc\u05d5\u05bc\u05e9\u05c2\u05de\u05d5\u05bc'),   # 2026-12-06 (author): she-yu-smu: shin at the start, sin in the second ש
+    ('את השערות 1 עד 4', 'את השערות אחת עד ארבע'),   # 2026-12-06 (author): a gap between two digits was heard as a glitch; said in words
     ('למילה ״שמימשתי״', 'למילה ״מימשתי״'), ('שמימשתי', 'שאני מימשתי'),   # the vowel-marked form still came out wrong
     ('מימוש', 'מִימּוּשׁ'), ('הגבר', 'הַגְבָּר'), ('ההגבר', 'הַהַגְבָּר'),   # were inside the comment above until 2026-12-06
     ('מגביר', 'מַגְבִּיר'), ('ההספק', 'הַהֶסְפֵּק'), ('המקלט', 'הַמַּקְלֵט'), ('השערה', 'הַשְׁעָרָה'),
