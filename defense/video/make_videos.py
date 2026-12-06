@@ -61,7 +61,7 @@ HE = {
 #    Phrases come first, so "מידע חלקי" (partial) is not caught by "חלקי" (divided by).
 PRON = [
     ('מידע חלקי', 'מֵידָע חֶלְקִי'), ('דו־', 'דוּ '),
-    ('שיושמו', 'שְׁיוּשְׁמוּ'),   # 2026-12-06 (author): read "sheyushmu"; it is shyushmu
+    ('שיושמו', '\u05e9\u05b6\u05c1\u05d9\u05bc\u05d5\u05bc\u05e9\u05c2\u05de\u05d5\u05bc'),   # 2026-12-06 (author): she-yu-smu: shin at the start, sin in the second ש
     ('למילה ״שמימשתי״', 'למילה ״מימשתי״'), ('שמימשתי', 'שאני מימשתי'),   # the vowel-marked form still came out wrong
     ('מימוש', 'מִימּוּשׁ'), ('הגבר', 'הַגְבָּר'), ('ההגבר', 'הַהַגְבָּר'),   # were inside the comment above until 2026-12-06
     ('מגביר', 'מַגְבִּיר'), ('ההספק', 'הַהֶסְפֵּק'), ('המקלט', 'הַמַּקְלֵט'), ('השערה', 'הַשְׁעָרָה'),
