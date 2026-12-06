@@ -413,12 +413,13 @@
    "",
    "גם כאן מדובר במימוש מפושט של הארכיטקטורה המקורית, ללא Depthwise Convolution ועם Sigmoid Gate במקום מנגנון ה-SiLU המנורמל. הפרמטרים \\(A\\) מאותחלים לערכי הלוגריתם של המספרים 1 עד 16, ובמהלך האימון נעשה שימוש ב-Gradient Clipping עם נורמה מרבית של 1.",
    "",
-   "**אם ישאלו על יציבות תוצאות האימון:**",
+   "**אם ישאלו על יציבות האימון:**",
    "",
-   "בהרצות החוזרות בערוץ עם ISI, הפער בין התוצאות שהתקבלו עבור אתחולים אקראיים שונים (Random Seeds) הצטמצם מיותר מ-3.28 dB ל-0.97 dB, מבלי לשנות את מסקנות המחקר.",
+   "המדד הוא פער ה-SNR הנדרש (SNR Penalty) ב-dB: כמה dB יותר הממסר צריך כדי להגיע ליעדי ה-BER שהגלאי המשווה מגיע אליהם (10⁻¹, 10⁻², 10⁻³). כל Seed מקבל את הפער הגדול ביותר מבין היעדים, והיציבות היא ההפרש בין ה-Seed הטוב לגרוע מתוך שלושה, בגרסאות של כ-3,000 פרמטרים.",
    "",
-   "**נקודה חשובה להגנה:** כדאי להדגיש שהיתרון העקרוני של Mamba-2 הוא האפשרות לעיבוד מקבילי בתוך המקטעים, תוך שמירה על סיבתיות. עם זאת, אין להסיק מכך בהכרח שהמימוש שנבדק מהיר יותר בפועל.",
-   "בנוסף, בתשובה על יציבות האימון כדאי לציין במפורש איזה מדד נמדד ב-dB בעת ההשוואה בין ה-Random Seeds."
+   "בערוץ הקנוני, מול DF: 0.019 dB, מהיציבים ביותר שנמדדו. בערוץ QPSK עם ISI, מול MLSE: אתחול אחד לא הגיע ל-10⁻³ עד 20 dB, ולכן הפיזור היה יותר מ-3.28 dB. בהרצה החוזרת הוא הגיע, והפיזור ירד ל-0.97 dB, בלי לשנות מסקנה.",
+   "",
+   "**נקודה חשובה להגנה:** כדאי להדגיש שהיתרון העקרוני של Mamba-2 הוא האפשרות לעיבוד מקבילי בתוך המקטעים, תוך שמירה על סיבתיות. עם זאת, אין להסיק מכך בהכרח שהמימוש שנבדק מהיר יותר בפועל."
   ],
   "en": [
    "### **Mamba-2 – English**",
@@ -437,7 +438,9 @@
    "",
    "**If asked about training stability:**",
    "",
-   "In the repeated experiments on the ISI channel, the spread across random seeds decreased from over 3.28 dB to 0.97 dB, without changing the conclusions of the study."
+   "The metric is the SNR penalty in dB: how many dB more the relay needs to reach the BER targets the reference detector reaches (10⁻¹, 10⁻², 10⁻³). Each seed takes its largest penalty over those targets; stability is the best-to-worst range over three seeds, on ~3,000-parameter versions.",
+   "",
+   "Canonical channel, against DF: 0.019 dB, among the most stable measured. QPSK ISI channel, against MLSE: one initialization never reached 10⁻³ by 20 dB, so the spread was above 3.28 dB; in the rerun it did, and the spread fell to 0.97 dB, with no conclusion changed."
   ]
  },
  {
@@ -457,7 +460,7 @@
    "- ה-MLP והממסר ההיברידי אומנו בקצב למידה של \\(10^{-2}\\), עם Batch Size של 32, ונשמרו המשקולות מהאפוק האחרון.",
    "- ה-VAE ומודלי הרצף (Sequence Models) אומנו בקצב למידה של \\(10^{-3}\\), עם Batch Size של 64.",
    "",
-   "במודלי הרצף, 15% מחלונות הדגימות הוקצו לקבוצת ולידציה (Validation Set), ונשמרו המשקולות מהאפוק שבו התקבל הערך הנמוך ביותר של פונקציית ההפסד באימון. רק במודל Mamba-2 נעשה שימוש ב-Gradient Clipping.",
+   "במודלי הרצף הופרדו 15% מחלונות הדגימות (7,495 מתוך 49,968). הם לא השתתפו בצעדי הגרדיאנט ושימשו רק לדיווח Validation Accuracy, בלי השפעה על האימון או על בחירת המשקולות. המשקולות נבחרו לפי ה-Training Loss: האפוק האחרון שבו ממוצע ההפסד על ה-Batches של האימון השתפר ביותר מ-10⁻⁵. Validation Loss לא חושב, ו-Early Stopping כבוי. רק במודל Mamba-2 נעשה שימוש ב-Gradient Clipping.",
    "",
    "חשוב להדגיש שהגדרות האימון המוצגות בטבלה הן אלו ששימשו בפועל בניסויים. לכן, מסקנות עבודת המחקר מתייחסות למימושים הספציפיים של המודלים שנבחנו, ולא לארכיטקטורות באופן כללי.",
    "",
@@ -465,7 +468,9 @@
    "",
    "עבודת המחקר מתעדת את הגדרות האימון כפי שיושמו בפועל. בחירת רמות ה-SNR באימון הייתה החלטה תכנונית, ולא נערך ניסוי נפרד לבחינת השפעת האימון ברמת SNR יחידה (Single-SNR Ablation).",
    "",
-   "**נקודה חשובה להגנה:** כדאי לוודא בקוד האם בחירת המשקולות התבססה על Training Loss או על Validation Loss, ומה היה תפקידם של 15% מחלונות הדגימות שהופרדו מנתוני האימון. בנוסח הנוכחי שמרתי על Training Loss, בהתאם לתיאור שסיפקת."
+   "**אם ישאלו למה לא לפי Validation Loss:**",
+   "",
+   "כך זה מומש בקוד וכך זה מתועד בסעיף 4.3.3. ה-BER נמדד על נתונים בלתי תלויים (Seeds 0–9, לעומת 42+SNR באימון), כך שבחירת המשקולות לא ראתה את נתוני הבדיקה. מודלי הרצף בסעיף 6.4.2 אומנו בלולאה נפרדת ששומרת את האפוק האחרון, בלי ולידציה ובלי Clipping."
   ],
   "en": [
    "### **Training Configuration – English**",
@@ -479,13 +484,17 @@
    "- The MLP and the hybrid relay use a learning rate of \\(10^{-2}\\) and a batch size of 32, retaining the weights from the final epoch.",
    "- The VAE and the sequence models use a learning rate of \\(10^{-3}\\) and a batch size of 64.",
    "",
-   "The sequence models hold out 15% of their sample windows for validation and retain the weights from the epoch with the lowest training loss. Only Mamba-2 uses gradient clipping.",
+   "The sequence models hold out 15% of their windows (7,495 of 49,968). These take no gradient steps and only report validation accuracy; they affect neither training nor the checkpoint. Weights are selected on training loss: the last epoch whose mean training-batch loss improved by more than 10⁻⁵. No validation loss is computed, and early stopping is off. Only Mamba-2 uses gradient clipping.",
    "",
    "Importantly, the table reports the training configurations actually used in the experiments. Therefore, the conclusions of this study apply to the specific model implementations evaluated, rather than to the architectures in general.",
    "",
    "**If asked whether the training settings were tuned for each model:**",
    "",
-   "The thesis documents the training configurations as implemented. The choice of training SNR levels was a design decision, and no single-SNR training ablation was conducted."
+   "The thesis documents the training configurations as implemented. The choice of training SNR levels was a design decision, and no single-SNR training ablation was conducted.",
+   "",
+   "**If asked why not validation loss:**",
+   "",
+   "That is how the code does it, and §4.3.3 states it. BER is measured on independent data (trial seeds 0–9, against 42+SNR for training), so checkpoint selection never sees test data. The sequence models of §6.4.2 use a separate loop that keeps the final epoch, with no hold-out and no clipping."
   ]
  },
  {
@@ -1514,13 +1523,13 @@
   "he": [
    "האם אפשר לשחזר את טבלה 5.2? את העמודות הקלאסיות כן, ביט אחר ביט. את הנלמדות לא, כי המשקולות המקוריות ומצב מחולל המספרים האקראיים לא נשמרו.",
    "לכן אימנתי מחדש עם אותם תקציבים, ואני מציג את זה כאימונים חדשים, ולא כשחזור.",
-   "חלק מהמספרים זזו. למשל, הפיזור בין ה־seeds של Mamba-2 בערוץ ה־QPSK עם ISI ירד מיותר מ־3.28 dB ל־0.97. הנקודה החשובה היא שאף מסקנה לא השתנתה, והסדר של הטוב מתוך שלושה נשמר בכל שלושת הערוצים. ועם אותו seed על אותה מכונה, שני אימוני MLP נתנו משקולות זהות ואת כל 110 ערכי ה־BER.",
+   "חלק מהמספרים זזו. למשל, הפיזור בין ה־seeds של Mamba-2 בערוץ ה־QPSK עם ISI ירד מיותר מ־3.28 dB ל־0.97, כי האתחול שנכשל הגיע הפעם ל־10⁻³. הפיזור הוא ההפרש בין ה־seed הטוב לגרוע בפער ה־SNR הנדרש מול MLSE, בגרסה של כ־3,000 פרמטרים. הנקודה החשובה היא שאף מסקנה לא השתנתה, והסדר של הטוב מתוך שלושה נשמר בכל שלושת הערוצים. ועם אותו seed על אותה מכונה, שני אימוני MLP נתנו משקולות זהות ואת כל 110 ערכי ה־BER.",
    "בנוסף, כל ערך בטבלאות נבדק מול הנתונים שנשמרו במאגר, ב־892 בדיקות, וכל ניסוי מקושר לסקריפט ול־commit שלו."
   ],
   "en": [
    "Can Table 5.2 be reproduced? The classical columns can, bit for bit. The learned ones cannot, because the original weights and random-number-generator states were not saved.",
    "So I retrained with the same budgets, and I present these as new training runs, not as a replay.",
-   "Some numbers moved. For example, the Mamba-2 seed spread on the QPSK ISI channel went from above 3.28 dB to 0.97. But no conclusion changed, and with the same seed on the same machine the results are identical."
+   "Some numbers moved. For example, the Mamba-2 seed spread on the QPSK ISI channel went from above 3.28 dB to 0.97, because the seed that had failed now reached 10⁻³. The spread is the best-to-worst range of the SNR penalty against MLSE, for the ~3,000-parameter version. But no conclusion changed, and with the same seed on the same machine the results are identical."
   ]
  },
  {

@@ -273,6 +273,18 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   second tab in 'Audience view' shows the slide only and follows (BroadcastChannel + localStorage).
   The deck's own presenter window cannot be changed. After any notes change: rerun make_notes_pdfs.py,
   then build.py, then republish the page with the same files.
+- Deck v216 (notes only, slides 11, 12, 38). Author asked (1) what stability metric was measured for Mamba and
+  (2) whether checkpoints were chosen on training or validation loss and what the 15% hold-out does.
+  (1) SNR penalty in dB against the reference (DF canonical, MLSE on ISI) at the BER targets the reference
+  reaches (1e-1/1e-2/1e-3), largest over targets per seed; stability = best-to-worst range over 3 seeds,
+  on the ~3K-parameter models (appendix 'Channel Models and Metrics of Chapter 6'). Canonical Mamba2-3K
+  0.019 dB; QPSK ISI Mamba2-3K >3.28 dB historical (one seed missed 1e-3, bounded >+9.11) -> 0.973 dB in
+  the rerun (sec 7.1.4). (2) Verified in checkpoints/checkpoint_{18,20,23}_*.py: weights kept on mean
+  training-batch loss (improve > 1e-5, last kept restored), no validation loss computed, patience=0; the
+  random 15% (7,495 of 49,968 windows) takes no gradient steps and only logs sign accuracy. Mamba-2 clips
+  grad norm 1.0. seq_models_on_memory.py (sec 6.4.2) uses its own loop: final epoch, no hold-out, no clip.
+  Matches thesis sec 4.3.3 on main. The '99.71% validation accuracy of the failed Transformer seed' is no
+  longer in the thesis; not used. Notes PDFs rebuilt (he 60 pp, en 53 pp), teleprompter republished (v2).
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
