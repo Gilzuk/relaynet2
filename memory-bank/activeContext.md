@@ -250,6 +250,11 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   Hebrew and English "coding experiment" paragraphs were rewritten accordingly (notes 3,977 characters).
   No other slide repeats the claim (slide 6 is about the canonical MLP; slide 28's "not retrained" is about
   the metric fix). PDFs (he 60, en 51 pp.), PowerPoint files and practice text rebuilt from v212.
+- Author: the PowerPoint files cannot be edited (each slide is a picture). True by design: build_pptx.py
+  places a full-slide render plus link hotspots. For an editable file the deck's own exporter is the right
+  tool (export.js writes text boxes, native tables, RTL paragraphs and notes slides): download icon at the
+  top right of the deck -> "PowerPoint, current fonts (.pptx)" or "PowerPoint, basic fonts (.pptx)".
+  Offered to post-process that export into Hebrew-only / English-only notes if the author sends it.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 

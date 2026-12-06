@@ -15,3 +15,8 @@ files were sent to the author and are not committed (about 11 MB each).
 
 Slides 7 and 8 have notes at the deck's 4,000-character limit. Slide 23's notes were cut mid-word by
 that limit; version 211 completes the sentence (3,998 characters), and any text after it is not recoverable.
+
+The PowerPoint files built by `build_pptx.py` (including `defense/RelayNet_Defense.pptx`) show each slide as
+a picture, so their slides cannot be edited. For an editable PowerPoint with real text, tables and the
+speaker notes, use the deck's own export: the download icon at the top right of the deck, then
+"PowerPoint, current fonts (.pptx)" or "PowerPoint, basic fonts (.pptx)".
