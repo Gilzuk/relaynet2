@@ -101,7 +101,10 @@ RULES = [
 #    placeholders before the request and restored after it; results are cached in cache/.
 NAKDAN = 'https://nakdan-u1-0.loadbalancer.dicta.org.il/api'
 NAMES = {'גיל צוקרמן': 'QNAMEA', 'אנטולי חינה': 'QNAMEB'}
-PRE = [('SNR^=1/(Pzf-1)', 'SNR המשוערך שווה אחת חלקי P ZF פחות אחת'), ('שימו לב למילה ״שמימשתי״.', 'שימו לב לניסוח: ״השיטות שבניתי״.'), ('שמימשתי', 'שאני בניתי'), ('ד״ר', 'דוקטור')]
+PRE = [('SNR^=1/(Pzf-1)', 'SNR המשוערך שווה אחת חלקי P ZF פחות אחת'),
+       # said in Hebrew (author, 2026-12-06): the English phrase came out garbled
+       ('ו-Early Stopping', 'ותנאי עצירה מוקדם'), ('ה-Early Stopping', 'תנאי העצירה המוקדם'),
+       ('Early Stopping', 'תנאי עצירה מוקדם'), ('early stopping', 'תנאי עצירה מוקדם'), ('שימו לב למילה ״שמימשתי״.', 'שימו לב לניסוח: ״השיטות שבניתי״.'), ('שמימשתי', 'שאני בניתי'), ('ד״ר', 'דוקטור')]
 OVERRIDE = {a: b for a, b in PRON if ' ' not in a and '־' not in a and '״' not in a and a != 'שמימשתי'}
 # Phrases whose reading depends on context: 'חלקי' after 'מידע' is the adjective חֶלְקִי (partial),
 # not חֶלְקֵי (divided by), which the word override above gives. Hidden from Dicta like the names.
