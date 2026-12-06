@@ -125,9 +125,11 @@ def nakdan(text, cache):
     return json.load(open(p, encoding='utf-8'))
 
 ACR_HE = [
+    # network names by their English names, digits included (author, 2026-12-06): Mamba two, Mamba S six
+    (r'Mamba-S6', 'מָאמְבָּה אֶס סִיקְס'), (r'Mamba-?2(?![0-9])', 'מָאמְבָּה טוּ'),
     (r'Es/N0', 'אִי אֶס חֶלְקֵי אֶן אֶפֶס'), (r'\|h\|', 'הָעֵרֶךְ הַמֻּחְלָט שֶׁל אֵייץ׳'), (r'cGAN', 'סִי גָאן'),
     (r'estimate-and-forward', 'אֶסְטִימֵייט אֶנְד פוֹרְוַורְד'), (r'\bBCJR\b', 'בִּי סִי גֵ׳יי אָר'), (r'\bLS\b', 'אֶל אֶס'),
-    (r'\bMAP\b', 'מָאפּ'), (r'\bKL\b', 'קֵיי אֶל'), (r'\bS6\b', 'אֶס שֵׁשׁ'), (r'\bAdam\b', 'אָדָם'),
+    (r'\bMAP\b', 'מָאפּ'), (r'\bKL\b', 'קֵיי אֶל'), (r'\bS6\b', 'אֶס סִיקְס'), (r'\bAdam\b', 'אָדָם'),
     (r'\bMMSE\b', 'אֶם אֶם אֶס אִי'), (r'\bQPSK\b', 'קְיוּ פִּי אֶס קֵיי'), (r'\bBPSK\b', 'בִּי פִּי אֶס קֵיי'),
     (r'\bDFE\b', 'דִי אֶף אִי'), (r'\bMLP\b', 'אֶם אֶל פִּי'), (r'\bSNR\b', 'אֶס אֶן אָר'), (r'\bBER\b', 'בִּי אִי אָר'),
     (r'\bVAE\b', 'וִי אֵיי אִי'), (r'\bCMA\b', 'סִי אֶם אֵיי'), (r'\bAF\b', 'אֵיי אֶף'), (r'\bDF\b', 'דִי אֶף'),
@@ -289,6 +291,8 @@ VOC_HE = [
     (r'Transformer', 'טְרַנְסְפוֹרְמֶר'), (r'Rayleigh', 'רֵיילִי'), (r'Wilcoxon', 'וִילְקוֹקְסוֹן'),
     (r'overfitting', 'אוֹבֶרְפִיטִינְג'), (r'\bseed\b', 'סִיד'), (r'\bGray\b', 'גְרֵיי'), (r'\bdB\b', 'דֶצִיבֶּל'),
 ]
+PREFIX2_VOC = {'וה': 'וְהַ', 'מה': 'מֵהַ', 'שה': 'שֶׁהַ', 'וב': 'וּבְ', 'ול': 'וּלְ', 'לכ': 'לְכְ'}
+_PREFIX2 = re.compile('(?<![\u05b0-\u05c7\u05d0-\u05ea])(' + '|'.join(PREFIX2_VOC) + ')[-\u05be]\\s*(?=[\u05d0-\u05ea]|[A-Za-z0-9])')
 PREFIX_VOC = {'ה': 'הַ', 'ב': 'בְּ', 'ו': 'וְ', 'ל': 'לְ', 'מ': 'מֵ', 'ש': 'שֶׁ', 'כ': 'כְּ'}
 _PREFIX = re.compile('(?<![\u05b0-\u05c7\u05d0-\u05ea])([הבולמשכ])[-\u05be]\\s*(?=([\u05d0-\u05ea][\u05b0-\u05c7]*)|[A-Za-z0-9])')
 
@@ -416,6 +420,7 @@ def _finish(t, acronyms, strict):
         t = re.sub(r'\|([^|]{1,24})\|', lambda m: 'הָעֵרֶךְ הַמֻּחְלָט שֶׁל ' + re.sub(r'(\D)(\d)$', r'\1 \2', m.group(1).strip()), t)
         t = re.sub(r'  +', ' ', t)
     if strict:   # a one-letter prefix before a term (ה־MLP, ב־SNR) gets its vowel, so it is not read as a letter name
+        t = _PREFIX2.sub(lambda m: PREFIX2_VOC[m.group(1)], t)   # two-letter prefixes: וה־MLP, ול־0.003
         t = _PREFIX.sub(_prefix_voc, t)
         t = fix_vowels(t)
     return t
