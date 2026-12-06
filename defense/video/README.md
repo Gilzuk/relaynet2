@@ -51,8 +51,11 @@ as 24 kHz PCM, the pipeline's own format, and each sentence is cached as `cache/
 (model, voice, language, text). Output goes to `out-elevenlabs/` or `out-en-elevenlabs/`
 (git-ignored), so the Google clips are kept. `--style` (SSML) is Google-only.
 
-Hebrew with ElevenLabs always uses the author's diction, and the script refuses `--diction basic`
-or `--acronyms latin` there:
+Hebrew with ElevenLabs uses the author's diction, and the script refuses `--diction basic` or
+`--acronyms latin` there. Since the author's stress test (2026-12-06), the default is `--diction
+plain`: Hebrew words go out as written, because unvocalized text was the version with the right stress
+(be-FO-al, bee-TZA'-ti); only the ambiguous words of PRON get vowel marks. `--diction full` is the
+earlier mode, described in the next points:
 
 - every Hebrew word is vocalized by Dicta's Nakdan, with the author's PRON overrides;
 - every English word and acronym is sent in vocalized Hebrew letters (TERMS_HE, ACR_HE, VOC_HE), so
@@ -70,7 +73,7 @@ or `--acronyms latin` there:
   Dicta's form. Stress itself is not marked: Whisper cannot hear it, so the author's ear is the check.
 
 Before any paid request the script checks every sentence it is about to send. If any word still has
-Latin letters or no vowel marks, it lists them with their slides and stops. `--check-diction` runs
+Latin letters (or, with `--diction full`, no vowel marks), it lists them with their slides and stops. `--check-diction` runs
 only this check (no TTS). On the current notes it finds none. Numbers stay as digits.
 
 `notes.json` and `notes_en.json` still hold the 38-slide notes from before the deck was reordered;

@@ -60,7 +60,8 @@ HE = {
 #    Phrases come first, so "מידע חלקי" (partial) is not caught by "חלקי" (divided by).
 PRON = [
     ('מידע חלקי', 'מֵידָע חֶלְקִי'), ('דו־', 'דוּ '),
-    ('למילה ״שמימשתי״', 'למילה ״מימשתי״'), ('שמימשתי', 'שאני מימשתי'),   # the vowel-marked form still came out wrong ('מימוש', 'מִימּוּשׁ'), ('הגבר', 'הַגְבָּר'), ('ההגבר', 'הַהַגְבָּר'),
+    ('למילה ״שמימשתי״', 'למילה ״מימשתי״'), ('שמימשתי', 'שאני מימשתי'),   # the vowel-marked form still came out wrong
+    ('מימוש', 'מִימּוּשׁ'), ('הגבר', 'הַגְבָּר'), ('ההגבר', 'הַהַגְבָּר'),   # were inside the comment above until 2026-12-06
     ('מגביר', 'מַגְבִּיר'), ('ההספק', 'הַהֶסְפֵּק'), ('המקלט', 'הַמַּקְלֵט'), ('השערה', 'הַשְׁעָרָה'),
     ('והשערה', 'וְהַשְׁעָרָה'), ('השערות', 'הַשְׁעָרוֹת'), ('מההשערות', 'מֵהַהַשְׁעָרוֹת'), ('מכיר', 'מַכִּיר'),
     ('שמכיר', 'שֶׁמַּכִּיר'), ('שמכירים', 'שֶׁמַּכִּירִים'), ('השונות', 'הַשּׁוֹנוּת'), ('מעבדות', 'מְעַבְּדוֹת'),
@@ -279,8 +280,14 @@ def diction_leftovers(t):
             if re.search('[\u05d0-\u05ea]', w) and not _NIQQUD.search(w)]
     return latin, bare
 
-def vocalize(t, cache, acronyms='latin', strict=False):
+def vocalize(t, cache, acronyms='latin', strict=False, niqqud=True):
     for a, b in PRE: t = t.replace(a, b)
+    if not niqqud:
+        # 'plain' diction (author's stress test, 2026-12-06: unvocalized text was the version with the right
+        # stress, be-FO-al and bee-TZA'-ti). Hebrew words stay as written; only the ambiguous words of PRON
+        # get vowel marks. English terms still go out in vocalized Hebrew letters below.
+        for rx, b in _PRON: t = rx.sub(b, t)
+        return _finish(t, acronyms, strict)
     for a, b in NAMES.items(): t = t.replace(a, b)
     for a, (q, _) in PHRASES.items(): t = t.replace(a, q)
     out = []
@@ -297,6 +304,9 @@ def vocalize(t, cache, acronyms='latin', strict=False):
         for q, v in NAMES_VOC.items(): t = t.replace(q, v)
     for a, b in NAMES.items(): t = t.replace(b, a)
     for q, v in PHRASES.values(): t = t.replace(q, v)
+    return _finish(t, acronyms, strict)
+
+def _finish(t, acronyms, strict):
     if acronyms == 'hebrew':
         for rx, b in _TERMS: t = rx.sub(b, t)
         for a, b in ACR_HE:
@@ -554,7 +564,9 @@ def main():
     ap.add_argument('--page-only', action='store_true', help='rewrite out/index.html from cached audio, no video encoding')
     ap.add_argument('--lang', choices=sorted(LANGS), default='he')
     ap.add_argument('--style', choices=sorted(STYLES), help='SSML reading style for WaveNet/Standard voices')
-    ap.add_argument('--diction', choices=['full', 'basic'], default='full', help='Hebrew: full Dicta niqqud (default) or vowel marks on listed words only')
+    ap.add_argument('--diction', choices=['full', 'basic', 'plain'],
+                    help='Hebrew: full Dicta niqqud (default for Google), vowel marks on listed words only (basic), or basic with '
+                         'English terms in Hebrew letters (plain, default for ElevenLabs)')
     ap.add_argument('--acronyms', choices=['latin', 'hebrew'],
                     help='Hebrew: acronyms as written (AF) or in Hebrew letters (אֵיי אֶף); default hebrew with --style, else latin')
     a = ap.parse_args()
@@ -578,12 +590,18 @@ def main():
     acr = a.acronyms or ('hebrew' if a.style else 'latin')
     strict = a.backend == 'elevenlabs' and a.lang == 'he'
     if strict:
-        # The author's diction, fixed for ElevenLabs: full Dicta niqqud on every word, English terms and
-        # acronyms in vocalized Hebrew letters, so the voice reads them without an English accent.
+        # The author's diction for ElevenLabs: English terms and acronyms in vocalized Hebrew letters, so
+        # the voice reads them without an English accent. Hebrew words: plain text by default (the
+        # author's stress test, 2026-12-06), or full niqqud with --diction full.
+        a.diction = a.diction or 'plain'
         if a.diction == 'basic' or a.acronyms == 'latin':
-            sys.exit('ElevenLabs Hebrew narration always uses full niqqud and Hebrew-letter English terms.')
+            sys.exit('ElevenLabs Hebrew narration uses --diction plain or full, with English terms in Hebrew letters.')
         acr = 'hebrew'
-    speak = say_en if a.lang == 'en' else (say if a.diction == 'basic' else (lambda t: vocalize(t, cache_dir, acr, strict=strict)))
+    a.diction = a.diction or 'full'
+    if a.diction == 'plain' and not strict:
+        acr = 'hebrew'
+    speak = say_en if a.lang == 'en' else (say if a.diction == 'basic' else
+             (lambda t: vocalize(t, cache_dir, acr, strict=strict, niqqud=a.diction == 'full')))
     if strict or a.check_diction:
         # Before any paid request: every sentence as it will be sent, and anything left that is not
         # vocalized Hebrew. Dicta results are cached, so this pass is free after the first run.
@@ -594,6 +612,7 @@ def main():
             for line in s0['lines']:
                 for sent in split_sents(line):
                     lat, bare = diction_leftovers(speak(sent))
+                    if a.diction == 'plain': bare = []   # plain Hebrew is unvocalized by design
                     for w in lat: left.setdefault(('latin', w), set()).add(s0['id'])
                     for w in bare: left.setdefault(('bare', w), set()).add(s0['id'])
         if left:
@@ -603,7 +622,7 @@ def main():
             if a.check_diction or not a.allow_leftovers:
                 sys.exit('Add these to TERMS_HE / ACR_HE / VOC_HE / PRON (or pass --allow-leftovers) before synthesizing.')
         else:
-            print('Diction check: every word is vocalized Hebrew.')
+            print('Diction check: ' + ('no word left in English letters (plain Hebrew by design).' if a.diction == 'plain' else 'every word is vocalized Hebrew.'))
             if a.check_diction: return
     use_ssml, pitch, rate = False, 0.0, a.rate
     if a.style:

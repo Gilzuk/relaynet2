@@ -207,7 +207,14 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   Stress test (350 chars x 2 takes = 700 credits; about 1,950 left), stress-test-take{1,2}.mp3:
   version 1 full spelling + niqqud (new default), 2 unvocalized, 3 IPA (/beˈfoal/, /biˈtsati/), 4 niqqud
   with meteg on the stressed syllable. IPA is unreliable: take 1 skipped both IPA words entirely.
-  Waiting for the author to say which version has the right stress.
+  Author's verdict: version 2 (unvocalized) of take 1 had the right stress. So make_videos.py now has
+  --diction plain, the default for ElevenLabs Hebrew: Hebrew words as written, only the PRON ambiguous
+  words vocalized, English terms still in vocalized Hebrew letters (no English accent), prefix vowels,
+  fix_vowels on the vocalized parts; --diction full keeps the earlier all-niqqud mode. The diction check
+  in plain mode only rejects Latin-letter words. Bug fixed: PRON entries מימוש, הגבר, ההגבר had been
+  inside a comment and were never applied (both modes). Plain test of the slide-2 passage (309 chars x 2
+  = 618 credits; about 1,330 left): question-plain-take{1,2}.mp3, Whisper CER 0.027 / 0.017 (full
+  niqqud v2: 0.007 / 0.013); take 1 again "לתכנן" heard as "לתחמן". Sent; awaiting the author's ear.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
