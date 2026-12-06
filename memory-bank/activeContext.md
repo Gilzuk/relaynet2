@@ -1,6 +1,34 @@
 # Active Context (update this file first, every session)
 
-_Last updated: 2026-12-04_
+_Last updated: 2026-12-06_
+
+### Pending (2026-12-06): ElevenLabs recording of the Hebrew defense talk — NOT STARTED
+
+Task from the author: record `defense/video/notes_talk.json` (32 slides, title through `close`, no
+Q&A/backup; ~36,900 characters as sent) with ElevenLabs. From `defense/video`:
+
+```bash
+python3 make_videos.py --backend elevenlabs --list-models        # free key check first
+python3 make_videos.py --backend elevenlabs --notes notes_talk.json --model eleven_v3 --voice l7Q9rbdCC6j3J5dNlOOg
+```
+
+Voice `l7Q9rbdCC6j3J5dNlOOg` = "Itamar - Israeli Hebrew Narrator" (author-approved; if the API refuses it as
+a library voice not in the account, add it to the account, do not switch voice). Pronunciation rules are
+already in make_videos.py (plain Hebrew, ממסר vocalized "mimsar", English words in vocalized Hebrew letters,
+"Early Stopping" → "תנאי עצירה מוקדם"); do not change them unless asked. Output: `out-elevenlabs-talk/`
+(git-ignored). Sentences are cached in `cache/`, so a rerun never pays twice. Run in the background and report
+progress; reply to the author in Hebrew.
+
+Credits: Starter plan, ~30,250 left vs ~36,900 needed (eleven_v3, 1 credit/char), so the run is expected to
+stop at ~80%. Then report slides recorded and credits still needed; after the author tops up, rerun the same
+command. When all 32 slides are done, send `out-elevenlabs-talk/defense-talk.mp4` and record it here.
+Never repeat a request to retry a charged failure; no paid tests beyond what is needed.
+
+Status at handoff (session of 2026-12-06): the old key and a newly saved environment network secret
+(`api.elevenlabs.io`, header `xi-api-key`, no prefix) both returned 401 "Invalid API key" from this session,
+including a retry after >1 min. No paid request was sent, no credits spent, balance not yet read. The author
+is opening a new session so the saved secret loads; if it is still 401 there, the key itself or a competing
+secret for the same host in the environment's Network secrets is the likely cause.
 
 ### Latest (2026-12-03): narrated defense-slide videos (presentation material only)
 
