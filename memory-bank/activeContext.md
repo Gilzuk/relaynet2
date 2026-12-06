@@ -200,6 +200,14 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   (נִסּוּאַח; 16 occurrences). Final ע with patach (18) left as is: not flagged, and Whisper heard
   שמופיע correctly. Re-test, same passage and voice (514 chars, 2 takes, 1,028 credits; about 2,650
   left): Whisper CER 0.007 / 0.013 (was 0.047), files question-v2-take{1,2}.mp3, sent to the author.
+  Author (2026-12-06): stress matters (mil'el/milra): בפועל was "befoa-L" (should be be-FO-al) and
+  ביצעתי "BE-tza-ti" (should be bee-TZA'-ti). Cause found: Dicta returns defective spelling, dropping
+  the ו/י of the source word. make_videos.py to_male() (strict mode) restores the source letters around
+  Dicta's vowels (137 distinct words in notes.json changed; 40 with doubled ו/י keep Dicta's form).
+  Stress test (350 chars x 2 takes = 700 credits; about 1,950 left), stress-test-take{1,2}.mp3:
+  version 1 full spelling + niqqud (new default), 2 unvocalized, 3 IPA (/beˈfoal/, /biˈtsati/), 4 niqqud
+  with meteg on the stressed syllable. IPA is unreliable: take 1 skipped both IPA words entirely.
+  Waiting for the author to say which version has the right stress.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 

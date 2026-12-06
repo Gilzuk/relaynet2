@@ -63,6 +63,11 @@ or `--acronyms latin` there:
   qatan as a full holam (כׇּל → כּוֹל; it said "kela"), and the furtive patach under a final ח as an
   aleph with patach before it (נִסּוּחַ → נִסּוּאַח; it said "nisuch"). The furtive patach under a final
   ע (מוֹפִיעַ) is left as Dicta writes it.
+- full spelling with niqqud: Dicta returns the defective spelling and drops the ו and י of the
+  author's text (בפועל → בְּפֹעַל, ביצעתי → בִּצַּעְתִּי). The voice then got the stress and vowels
+  wrong ("befoa-L", "be-tza-ti"), so the original letters are put back around Dicta's vowels
+  (בְּפוֹעַל, בִּיצַּעְתִּי). Words that do not align letter by letter (doubled ו/י, as in השוואה) keep
+  Dicta's form. Stress itself is not marked: Whisper cannot hear it, so the author's ear is the check.
 
 Before any paid request the script checks every sentence it is about to send. If any word still has
 Latin letters or no vowel marks, it lists them with their slides and stops. `--check-diction` runs

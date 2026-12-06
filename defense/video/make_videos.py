@@ -233,6 +233,40 @@ _NIQQUD = re.compile('[\u05b0-\u05bc\u05c1\u05c2\u05c7]')
 _QQ = re.compile('([\u05d0-\u05ea])([\u05b0-\u05c6]*)\u05c7([\u05b0-\u05c6]*)')
 _GANUV_HET = re.compile('(?<=[\u05b0-\u05c7\u05d0-\u05ea])ח([\u05b0-\u05b6\u05b8-\u05c6]*)\u05b7([\u05b0-\u05c6]*)(?![\u05b0-\u05c7\u05d0-\u05ea])')
 
+# 2f) Full spelling with niqqud (author's listening test, 2026-12-06: בְּפֹעַל was stressed at the end,
+#     "befoa-L" instead of "be-FO-al"). Dicta returns the defective spelling and drops the ו and י that
+#     the author's text has (בפועל -> בְּפֹעַל, ניסוח -> נִסּוּחַ). The voice learned stress from ordinary
+#     full-spelling text, so the letters of the original word are put back around Dicta's vowels:
+#     holam -> וֹ, kubutz -> וּ, qamatz qatan -> וֹ, and a dropped י after hiriq, tsere or segol.
+#     A word that does not align letter by letter keeps Dicta's form.
+_CLUSTER = re.compile('[\u05d0-\u05ea][\u0591-\u05c7]*')
+
+def to_male(src, voc):
+    clusters = _CLUSTER.findall(voc)
+    sl = [c for c in src if '\u05d0' <= c <= '\u05ea']
+    if ''.join(c[0] for c in clusters) == ''.join(sl) or ''.join(_CLUSTER.findall(voc)) != voc.replace('\u05be', ''):
+        return voc
+    out, i = [], 0
+    for k, ch in enumerate(sl):
+        if i < len(clusters) and clusters[i][0] == ch:
+            out.append(clusters[i]); i += 1; continue
+        if ch in 'וי' and k and sl[k - 1] == ch and out and out[-1][0] == ch:
+            continue                                   # doubled ו/י of full spelling (מקווים): one letter in the niqqud form
+        if not out or ch not in 'וי':
+            return voc
+        prev = out[-1]
+        if ch == 'ו':
+            mark = next((m for m in ('\u05b9', '\u05bb', '\u05c7') if m in prev), None)
+            if not mark:
+                return voc
+            out[-1] = prev.replace(mark, '')
+            out.append('וּ' if mark == '\u05bb' else 'וֹ')
+        else:
+            if not any(m in prev for m in ('\u05b4', '\u05b5', '\u05b6')):
+                return voc
+            out.append('י')
+    return ''.join(out) if i == len(clusters) else voc
+
 def fix_vowels(t):
     t = _QQ.sub(lambda m: m.group(1) + m.group(2) + m.group(3) + 'וֹ', t)
     return _GANUV_HET.sub(lambda m: 'אַח' + m.group(1) + m.group(2), t)
@@ -256,7 +290,8 @@ def vocalize(t, cache, acronyms='latin', strict=False):
         opts = w.get('options') or []
         if w.get('sep') or not opts: out.append(word); continue
         o = opts[0][0] if isinstance(opts[0], list) else opts[0]
-        out.append(o.replace('|', '').replace('ֽ', ''))
+        o = o.replace('|', '').replace('ֽ', '')
+        out.append(to_male(word, o) if strict else o)
     t = ''.join(out)
     if strict:
         for q, v in NAMES_VOC.items(): t = t.replace(q, v)
