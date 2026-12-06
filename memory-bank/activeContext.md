@@ -236,6 +236,12 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   Script defense/deck-tools/make_notes_pdfs.py; split in defense/notes/notes_split.json. Also two
   PowerPoint files with one language each (build_pptx.py now takes a 3rd arg, slides_he/en.json), sent
   to the author, not committed.
+- Deck v211: slide 23 (baselines) notes had been cut mid-word by the 4,000-character cap ("...הנלמדו").
+  The author's full text is not in the conversation history, so only the cut word was completed
+  ("הנלמדות."); room made by removing the four blank lines directly under the section labels (no wording
+  changed); now 3,998 characters. Any English key message that may have followed is lost. The PDFs now
+  show each slide at full text width (1600-px pictures; he 60 pp., en 50 pp.); PowerPoint (combined and
+  per-language), practice text and slides*.json rebuilt from v211.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 

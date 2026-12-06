@@ -1,9 +1,9 @@
 # טקסט לתרגול ההגנה (Speaker Notes)
 
-זה הטקסט של ה־Speaker Notes כפי שהוא במצגת (Slides artifact, גרסה 210, 40 שקפים) וב־`RelayNet_Defense.pptx`, כולל העריכות שלך מהעורך. 
+זה הטקסט של ה־Speaker Notes כפי שהוא במצגת (Slides artifact, גרסה 211, 40 שקפים) וב־`RelayNet_Defense.pptx`, כולל העריכות שלך מהעורך. 
 רשימת הבדיקה `speaker_notes_validation.md` מתייחסת לנוסח של גרסה 54.
 
-בשקפים 7, 8, 23 ה־Notes הגיעו למגבלת 4,000 התווים של המצגת, ולכן הטקסט שם עשוי להיות קטוע (בשקף 23 הוא נקטע באמצע מילה).
+בשקפים 7 ו־8 ה־Notes הגיעו למגבלת 4,000 התווים של המצגת, ולכן ייתכן שחלק מהטקסט שם נחתך. בשקף 23 המשפט האחרון, שנקטע באמצע מילה, הושלם בגרסה 211.
 
 <!-- section: Problem, system, relays -->
 
@@ -833,7 +833,6 @@
 ## 23. Linear MMSE trails; sequence models do not help
 
 <p dir="rtl">עברית:</p>
-
 <p dir="rtl">כדי לבחון את יתרונו של הממסר הנלמד בצורה מעמיקה יותר, הרחבתי את ההשוואה גם לשיטות קלאסיות מתקדמות יותר.</p>
 
 <p dir="rtl">בגרף משמאל מוצגת השוואה מול אקולייזר ליניארי מסוג MMSE, בעל עד 11 מקדמים, המקבל מידע מדויק על מקדמי הערוץ. הממסר הנלמד משיג יתרון של 1.8–2.3 dB. תוצאה זו מבוססת על ההרצה הטובה ביותר מבין שלוש הרצות, ולכן היא מעט אופטימית. בהרצה החציונית היתרון הוא 1.4–2.3 dB.</p>
@@ -845,7 +844,6 @@
 <p dir="rtl">המסקנה היא שבערוצי ה-ISI שנבחנו, MLSE המותאם למודל הערוץ משיג את הביצועים הטובים ביותר, אחריו הממסר הנלמד, ולבסוף האקולייזר הליניארי מסוג MMSE.</p>
 
 <p dir="ltr">ENGLISH:</p>
-
 <p dir="ltr">To further assess the benefits of the learned relay, I extended the comparison to stronger classical baselines.</p>
 
 <p dir="ltr">On the left is a linear MMSE equalizer with up to eleven taps and perfect knowledge of the channel coefficients. The learned relay outperforms it by 1.8–2.3 dB. This is based on the best of three training runs and is therefore slightly optimistic. With the median run, the gain is 1.4–2.3 dB.</p>
@@ -857,7 +855,6 @@
 <p dir="ltr">The performance ordering on the evaluated ISI channels is matched MLSE, followed by the learned relay, and then the best linear MMSE equalizer.</p>
 
 <p dir="rtl">שאלות אפשריות של הבוחנים:</p>
-
 <p dir="rtl">מדוע ה-MLP עוקף את ה-MMSE?</p>
 <p dir="rtl">ה-MMSE הליניארי מוגבל למיפוי ליניארי. ה-MLP יכול ללמוד מיפוי לא-ליניארי המנצל את המידע הזמני ואת המבנה הדיסקרטי של הסימבולים. זהו הסבר אפשרי, ולא מנגנון שבודד בניסוי.</p>
 
@@ -877,7 +874,6 @@
 <p dir="rtl">לא בהכרח. מספר פרמטרים דומה אינו מבטיח מורכבות חישובית זהה או ניצול של אותו מידע זמני.</p>
 
 <p dir="ltr">Possible examiner questions:</p>
-
 <p dir="ltr">Why does the MLP outperform linear MMSE?</p>
 <p dir="ltr">The MLP can learn nonlinear mappings and exploit the discrete symbol structure. This is a plausible explanation, not an experimentally isolated mechanism.</p>
 
@@ -897,7 +893,7 @@
 <p dir="ltr">No. Computational cost and effective temporal context may differ.</p>
 
 <p dir="rtl">מסר מרכזי:</p>
-<p dir="rtl">הממסר הנלמד מצמצם את פער הביצועים שבין אקוליזציה ליניארית לגילוי רצפים באמצעות MLSE, כאשר דווקא ה-MLP הפשוט מוביל מבין הארכיטקטורות הנלמדו</p>
+<p dir="rtl">הממסר הנלמד מצמצם את פער הביצועים שבין אקוליזציה ליניארית לגילוי רצפים באמצעות MLSE, כאשר דווקא ה-MLP הפשוט מוביל מבין הארכיטקטורות הנלמדות.</p>
 
 ## 24. The ordering reverses only when pilots run out
 

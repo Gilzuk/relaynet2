@@ -124,7 +124,7 @@ section:last-child { page-break-after: auto; }
 .num { font: 600 11pt 'Public Sans', 'Liberation Sans', sans-serif; color: #1D5AA6; letter-spacing: 1px; white-space: nowrap; }
 .title { font: 600 17pt/1.25 %(head)s; color: #0F1C2B; }
 .sub { font: 10pt 'Public Sans', 'Liberation Sans', sans-serif; color: #627080; margin: -4px 0 8px; }
-img { display: block; width: 80mm; border: 1px solid #D5DCE3; border-radius: 4px; margin: 0 0 10px; }
+img { display: block; width: 100%%; border: 1px solid #D5DCE3; border-radius: 4px; margin: 0 0 10px; }
 p { margin: 0 0 6px; text-align: %(align)s; }
 li { text-align: %(align)s; margin-bottom: 3px; }
 ul { margin: 0 0 6px; padding-%(start)s: 18px; }
@@ -157,7 +157,7 @@ def main():
         he, en = split(notes_lines(h))
         jpg = os.path.join(thumbs, sid + '.jpg')
         subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', os.path.join(RENDER, 'png', sid + '.png'),
-                        '-vf', 'scale=960:-1', '-q:v', '4', jpg], check=True)
+                        '-vf', 'scale=1600:-1', '-q:v', '3', jpg], check=True)
         data.append({'n': n, 'id': sid, 'title': title, 'he_title': he_title, 'he': he, 'en': en})
     json.dump(data, open(os.path.join(OUT, 'notes_split.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     fonts = open(os.path.join(RENDER, 'fonts/all.css'), encoding='utf-8').read().replace(

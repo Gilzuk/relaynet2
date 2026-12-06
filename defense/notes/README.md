@@ -1,11 +1,11 @@
 # Speaker notes, one file per language
 
-- `speaker_notes_he.pdf`: the Hebrew notes only, right to left (47 pages).
-- `speaker_notes_en.pdf`: the English notes only, left to right (41 pages).
+- `speaker_notes_he.pdf`: the Hebrew notes only, right to left (60 pages).
+- `speaker_notes_en.pdf`: the English notes only, left to right (50 pages).
 
-One page per slide (a few long slides run to a second page): slide number, title (the slide's Hebrew
-title line in the Hebrew file), a thumbnail of the slide, and that slide's notes as they stand in the
-deck (version 210, 40 slides). Formulas written in LaTeX in the notes are rendered.
+Each slide starts a new page (long notes run on): slide number, title (the slide's Hebrew title line in
+the Hebrew file), the slide at full text width, and that slide's notes as they stand in the
+deck (version 211, 40 slides). Formulas written in LaTeX in the notes are rendered.
 
 Built by `defense/deck-tools/make_notes_pdfs.py` from the deck files and slide renders, then printed
 to PDF with Chromium; `notes_split.json` is the Hebrew/English split it used. The same split feeds
@@ -13,4 +13,5 @@ to PDF with Chromium; `notes_split.json` is the Hebrew/English split it used. Th
 slides_he.json` builds a PowerPoint with only the Hebrew (or English) notes. Those two PowerPoint
 files were sent to the author and are not committed (about 11 MB each).
 
-Slides 7, 8 and 23 have notes at the deck's 4,000-character limit; slide 23's end mid-word.
+Slides 7 and 8 have notes at the deck's 4,000-character limit. Slide 23's notes were cut mid-word by
+that limit; version 211 completes the sentence (3,998 characters), and any text after it is not recoverable.
