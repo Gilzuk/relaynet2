@@ -380,8 +380,29 @@ def _relay_sub(t):
         return pre + word
     return _RELAY_RX.sub(rep, t)
 
+# 2i) 2026-12-06 (author-approved table): terms the voice mispronounced, fixed before vocalization.
+#     Hebrew forms take full vowels and keep a Hebrew prefix plain; English terms become Hebrew spellings.
+#     מפושטת (simplified) is said as the English word SIMPLE, סִימְפֶּל.
+_TERM_PREFIX = r'(ה|ו|ב|ל|כ|ש|וה|וב|שה|לה|בה|וכ|כש|וכש)?'
+_HEB_TERMS = [
+    ('ממשיים', 'מִמְשִׁיִּים'), ('ממשי', 'מִמְשִׁי'),
+    ('קלטים', 'קְלָטִים'), ('קלט', 'קֶלֶט'),
+    ('פלטים', 'פְּלָטִים'), ('פלט', 'פֶּלֶט'),
+    ('מפושטת', 'סִימְפֶּל'),
+]
+_HEB_TERM_RX = [(re.compile('(?<![\u05d0-\u05ea])' + _TERM_PREFIX + '(' + a + ')(?![\u05d0-\u05ea])'), b)
+                for a, b in _HEB_TERMS]
+_EN_TERMS = [(re.compile(r'\bMamba\b'), 'מַמְבָּה'), (re.compile(r'\bTransformer\b'), 'טְרַנְסְפּוֹרְמֶר'),
+             (re.compile(r'\bResidual\b'), 'רֶזִידוּאַל'), (re.compile(r'\b24,001\b'), 'עשרים וארבעה אלף ואחד')]
+
+def _terms_sub(t):
+    for rx, b in _EN_TERMS: t = rx.sub(b, t)
+    for rx, b in _HEB_TERM_RX:
+        t = rx.sub(lambda m, b=b: (m.group(1) or '') + b, t)
+    return t
+
 def vocalize(t, cache, acronyms='latin', strict=False, niqqud=True):
-    t = _relay_sub(t)
+    t = _terms_sub(_relay_sub(t))
     for a, b in PRE: t = t.replace(a, b)
     if not niqqud:
         # 'plain' diction (author's stress test, 2026-12-06: unvocalized text was the version with the right
