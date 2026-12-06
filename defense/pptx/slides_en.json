@@ -46,7 +46,7 @@
    "",
    "MSE Has being chosen because the learned relays were formulated as signal-to-symbol mappings rather than probabilistic classifiers. The objective during training was to reconstruct the transmitted BPSK symbol from a noisy observation. MSE provides a natural regression objective for this task and allows us to use a consistent training procedure across all architectures. Cross-entropy would also be a valid alternative if the networks were formulated to output symbol probabilities. However, comparing these loss functions was outside the scope of this study.",
    "",
-   "The same MSE-trained relay models were used in the coding experiment without retraining. We deliberately kept the learned relay functions fixed, in order to evaluate their generalization to the coded communication setting."
+   "In the coding experiment the MSE-trained relays were not reused. Separate relays were trained for the coded setting as classifiers over the four QPSK symbols, with a softmax output and cross-entropy loss. The main one is a 756-parameter MLP (42→16→4), trained on coded frames at 5, 10 and 15 dB; its hard and soft read-outs both come from those probabilities. The coded Mamba relay, evaluated only in the unweighted study, is also a four-class classifier trained with cross-entropy. So the thesis uses both losses: MSE for the eight relays on this slide, and cross-entropy for the coded relays."
   ]
  },
  {

@@ -1,6 +1,6 @@
 # טקסט לתרגול ההגנה (Speaker Notes)
 
-זה הטקסט של ה־Speaker Notes כפי שהוא במצגת (Slides artifact, גרסה 211, 40 שקפים) וב־`RelayNet_Defense.pptx`, כולל העריכות שלך מהעורך. 
+זה הטקסט של ה־Speaker Notes כפי שהוא במצגת (Slides artifact, גרסה 212, 40 שקפים) וב־`RelayNet_Defense.pptx`, כולל העריכות שלך מהעורך. 
 רשימת הבדיקה `speaker_notes_validation.md` מתייחסת לנוסח של גרסה 54.
 
 בשקפים 7 ו־8 ה־Notes הגיעו למגבלת 4,000 התווים של המצגת, ולכן ייתכן שחלק מהטקסט שם נחתך. בשקף 23 המשפט האחרון, שנקטע באמצע מילה, הושלם בגרסה 211.
@@ -74,9 +74,9 @@
 
 <p dir="rtl">גם Cross-Entropy הייתה יכולה להיות חלופה תקפה, אילו הרשתות היו מוגדרות כך שהפלט שלהן ייצג הסתברויות של הסימבולים. עם זאת, השוואה בין פונקציות ההפסד הללו הייתה מחוץ לתחום המחקר הנוכחי.</p>
 <p dir="rtl">ניסוי הקידוד</p>
-<p dir="rtl">אותם מודלים של ממסרים, שאומנו באמצעות MSE, שימשו גם בניסוי הקידוד, ללא אימון מחדש.</p>
+<p dir="rtl">בניסוי הקידוד לא נעשה שימוש בממסרים שאומנו באמצעות MSE. לתרחיש המקודד אומנו ממסרים נפרדים כמסווגים בין ארבעת סימבולי ה-QPSK, עם יציאת Softmax ופונקציית הפסד Cross-Entropy. העיקרי שבהם הוא MLP בעל 756 פרמטרים (42→16→4), שאומן על מסגרות מקודדות ב-5, 10 ו-15 dB, וממנו נגזרו גרסאות הפלט הקשיח והרך. גם ממסר ה-Mamba המקודד, שנבדק רק בהשוואה הלא-משוקללת, הוא מסווג בעל ארבע מחלקות שאומן עם Cross-Entropy.</p>
 
-<p dir="rtl">בחרנו במכוון להשאיר את פונקציות הממסר הנלמדות ללא שינוי, כדי להעריך את יכולת ההכללה שלהן (Generalization) לתרחיש תקשורת הכולל קידוד.</p>
+<p dir="rtl">כלומר, העבודה משתמשת בשתי פונקציות ההפסד: MSE לשמונת הממסרים שבשקף, ו-Cross-Entropy לממסרים של ניסוי הקידוד.</p>
 
 <p dir="ltr">ENGLISH:</p>
 <p dir="ltr">These are the eight relays, from zero parameters to about twenty-six thousand.</p>
@@ -86,7 +86,7 @@
 
 <p dir="ltr">MSE Has being chosen because the learned relays were formulated as signal-to-symbol mappings rather than probabilistic classifiers. The objective during training was to reconstruct the transmitted BPSK symbol from a noisy observation. MSE provides a natural regression objective for this task and allows us to use a consistent training procedure across all architectures. Cross-entropy would also be a valid alternative if the networks were formulated to output symbol probabilities. However, comparing these loss functions was outside the scope of this study.</p>
 
-<p dir="ltr">The same MSE-trained relay models were used in the coding experiment without retraining. We deliberately kept the learned relay functions fixed, in order to evaluate their generalization to the coded communication setting.</p>
+<p dir="ltr">In the coding experiment the MSE-trained relays were not reused. Separate relays were trained for the coded setting as classifiers over the four QPSK symbols, with a softmax output and cross-entropy loss. The main one is a 756-parameter MLP (42→16→4), trained on coded frames at 5, 10 and 15 dB; its hard and soft read-outs both come from those probabilities. The coded Mamba relay, evaluated only in the unweighted study, is also a four-class classifier trained with cross-entropy. So the thesis uses both losses: MSE for the eight relays on this slide, and cross-entropy for the coded relays.</p>
 
 ## 5. AF and DF: two classical relays, no parameters
 

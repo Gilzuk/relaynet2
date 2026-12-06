@@ -81,9 +81,9 @@
    "",
    "גם Cross-Entropy הייתה יכולה להיות חלופה תקפה, אילו הרשתות היו מוגדרות כך שהפלט שלהן ייצג הסתברויות של הסימבולים. עם זאת, השוואה בין פונקציות ההפסד הללו הייתה מחוץ לתחום המחקר הנוכחי.",
    "ניסוי הקידוד",
-   "אותם מודלים של ממסרים, שאומנו באמצעות MSE, שימשו גם בניסוי הקידוד, ללא אימון מחדש.",
+   "בניסוי הקידוד לא נעשה שימוש בממסרים שאומנו באמצעות MSE. לתרחיש המקודד אומנו ממסרים נפרדים כמסווגים בין ארבעת סימבולי ה-QPSK, עם יציאת Softmax ופונקציית הפסד Cross-Entropy. העיקרי שבהם הוא MLP בעל 756 פרמטרים (42→16→4), שאומן על מסגרות מקודדות ב-5, 10 ו-15 dB, וממנו נגזרו גרסאות הפלט הקשיח והרך. גם ממסר ה-Mamba המקודד, שנבדק רק בהשוואה הלא-משוקללת, הוא מסווג בעל ארבע מחלקות שאומן עם Cross-Entropy.",
    "",
-   "בחרנו במכוון להשאיר את פונקציות הממסר הנלמדות ללא שינוי, כדי להעריך את יכולת ההכללה שלהן (Generalization) לתרחיש תקשורת הכולל קידוד.",
+   "כלומר, העבודה משתמשת בשתי פונקציות ההפסד: MSE לשמונת הממסרים שבשקף, ו-Cross-Entropy לממסרים של ניסוי הקידוד.",
    "",
    "ENGLISH:",
    "These are the eight relays, from zero parameters to about twenty-six thousand.",
@@ -93,7 +93,7 @@
    "",
    "MSE Has being chosen because the learned relays were formulated as signal-to-symbol mappings rather than probabilistic classifiers. The objective during training was to reconstruct the transmitted BPSK symbol from a noisy observation. MSE provides a natural regression objective for this task and allows us to use a consistent training procedure across all architectures. Cross-entropy would also be a valid alternative if the networks were formulated to output symbol probabilities. However, comparing these loss functions was outside the scope of this study.",
    "",
-   "The same MSE-trained relay models were used in the coding experiment without retraining. We deliberately kept the learned relay functions fixed, in order to evaluate their generalization to the coded communication setting."
+   "In the coding experiment the MSE-trained relays were not reused. Separate relays were trained for the coded setting as classifiers over the four QPSK symbols, with a softmax output and cross-entropy loss. The main one is a 756-parameter MLP (42→16→4), trained on coded frames at 5, 10 and 15 dB; its hard and soft read-outs both come from those probabilities. The coded Mamba relay, evaluated only in the unweighted study, is also a four-class classifier trained with cross-entropy. So the thesis uses both losses: MSE for the eight relays on this slide, and cross-entropy for the coded relays."
   ]
  },
  {

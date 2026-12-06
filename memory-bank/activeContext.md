@@ -242,6 +242,14 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   changed); now 3,998 characters. Any English key message that may have followed is lost. The PDFs now
   show each slide at full text width (1600-px pictures; he 60 pp., en 50 pp.); PowerPoint (combined and
   per-language), practice text and slides*.json rebuilt from v211.
+- Deck v212: slide 4 (relays) notes said the MSE-trained relays were reused in the coding experiment
+  without retraining. Wrong, as the author pointed out: thesis §5.5.1 trains a separate 756-parameter MLP
+  (42->16->4, softmax) with cross-entropy on coded frames at 5/10/15 dB, and coded_mamba_relay.py trains
+  the coded Mamba-S6 as a 4-class classifier with nn.CrossEntropyLoss (the thesis does not state the
+  Mamba's loss; the code does). Ch. 4 (surrogates) says the learned relays use one of two losses. The
+  Hebrew and English "coding experiment" paragraphs were rewritten accordingly (notes 3,977 characters).
+  No other slide repeats the claim (slide 6 is about the canonical MLP; slide 28's "not retrained" is about
+  the metric fix). PDFs (he 60, en 51 pp.), PowerPoint files and practice text rebuilt from v212.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
