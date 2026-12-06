@@ -66,8 +66,8 @@ PRON = [
     ('1. הראשונה, בפרק 5', 'הראשונה, בפרק 5'), ('2. השנייה, בפרק 6', 'השנייה, בפרק 6'), ('3. הקבוצה השלישית', 'הקבוצה השלישית'),   # 2026-12-06 (author): a jump between the three numbered groups; the list digits are dropped
     ('למילה ״שמימשתי״', 'למילה ״מימשתי״'), ('שמימשתי', 'שאני מימשתי'),   # the vowel-marked form still came out wrong
     ('מימוש', 'מִימּוּשׁ'), ('הגבר', 'הַגְבָּר'), ('ההגבר', 'הַהַגְבָּר'),   # were inside the comment above until 2026-12-06
-    ('מגביר', 'מַגְבִּיר'), ('ההספק', 'הַהֶסְפֵּק'), ('המקלט', 'הַמַּקְלֵט'), ('השערה', 'הַשְׁעָרָה'),
-    ('והשערה', 'וְהַשְׁעָרָה'), ('השערות', 'הַשְׁעָרוֹת'), ('מההשערות', 'מֵהַהַשְׁעָרוֹת'), ('מכיר', 'מַכִּיר'),
+    ('מגביר', 'מַגְבִּיר'), ('ההספק', 'הַהֶסְפֵּק'), ('המקלט', 'הַמַּקְלֵט'), ('השערה', 'הַשְׂעָרָה'),
+    ('והשערה', 'וְהַשְׂעָרָה'), ('השערות', 'הַשְׂעָרוֹת'), ('מההשערות', 'מֵהַהַשְׂעָרוֹת'), ('מכיר', 'מַכִּיר'),
     ('שמכיר', 'שֶׁמַּכִּיר'), ('שמכירים', 'שֶׁמַּכִּירִים'), ('השונות', 'הַשּׁוֹנוּת'), ('מעבדות', 'מְעַבְּדוֹת'),
     ('המדומה', 'הַמְּדוּמֶּה'), ('הממשי', 'הַמַּמָּשִׁי'), ('מנרמל', 'מְנַרְמֵל'), ('ומנרמל', 'וּמְנַרְמֵל'),
     ('הנרמול', 'הַנִּרְמוּל'), ('מחלק', 'מְחַלֵּק'), ('לחלק', 'לַחֵלֶק'), ('במקדם', 'בִּמְקַדֵּם'),
@@ -368,16 +368,16 @@ def diction_leftovers(t):
             if re.search('[\u05d0-\u05ea]', w) and not _NIQQUD.search(w)]
     return latin, bare
 
-# 2h) 2026-12-06 (author): Dicta's vowels still read ממסר as "mimeser", and the author asked for the
-#     English word instead. Every form of ממסר in the talk becomes the Latin word RELAY (plural RELAYS),
-#     with a hyphen after a Hebrew prefix (ה-RELAY), before any vowelization.
+# 2h) 2026-12-06 (author): every form of ממסר in the talk is read as the English word RELAY, written
+#     ריליי (plural ריליז), before any vowelization.
 _RELAY_RX = re.compile('(?<![\u05d0-\u05ea])([\u05d0-\u05ea]*?)(ממסרים|ממסרי|ממסר|ממסור)(?![\u05d0-\u05ea])')
 
 def _relay_sub(t):
     def rep(m):
         pre, stem = m.group(1), m.group(2)
-        word = 'RELAYS' if stem == 'ממסרים' else 'RELAY'
-        return (pre + '-' + word) if pre else word
+        # 2026-12-06 (author): one word, read as English "RELAY" (ריליי); a prefix attaches, no hyphen
+        word = 'ריליז' if stem == 'ממסרים' else 'ריליי'
+        return pre + word
     return _RELAY_RX.sub(rep, t)
 
 def vocalize(t, cache, acronyms='latin', strict=False, niqqud=True):
