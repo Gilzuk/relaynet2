@@ -365,6 +365,16 @@ def diction_leftovers(t):
             if re.search('[\u05d0-\u05ea]', w) and not _NIQQUD.search(w)]
     return latin, bare
 
+# 2h) 2026-12-06 (author): Dicta's vowels still read ממסר as "mimeser". The stem is fixed here to
+#     mim-SAR in every form the talk uses; a prefix (ה, ב, ל, ו, מ, ש, כ) is kept as written.
+MIMSAR_STEMS = {'ממסר': 'מִמְסָר', 'ממסרי': 'מִמְסָרִי', 'ממסרים': 'מִמְסָרִים', 'ממסור': 'מִמְסוֹר'}
+
+def _mimsar(word):
+    i = word.find('ממס')
+    if i < 0 or word[i:] not in MIMSAR_STEMS:
+        return None
+    return word[:i] + MIMSAR_STEMS[word[i:]]
+
 def vocalize(t, cache, acronyms='latin', strict=False, niqqud=True):
     for a, b in PRE: t = t.replace(a, b)
     if not niqqud:
@@ -379,9 +389,9 @@ def vocalize(t, cache, acronyms='latin', strict=False, niqqud=True):
                 word, opts = w.get('word', ''), w.get('options') or []
                 if not w.get('sep') and opts and any(rx.search(word) for rx in NIQQUD_WORDS):
                     o = (opts[0][0] if isinstance(opts[0], list) else opts[0]).replace('|', '').replace('ֽ', '')
-                    out.append(to_male(word, o))
+                    out.append(_mimsar(word) or to_male(word, o))
                 else:
-                    out.append(word)
+                    out.append(_mimsar(word) or word)
             t = ''.join(out)
             for a, b in NAMES.items(): t = t.replace(b, a)
         for rx, b in _PRON: t = rx.sub(b, t)
