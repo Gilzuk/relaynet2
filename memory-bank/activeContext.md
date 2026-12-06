@@ -228,6 +228,14 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   (280 occurrences) now go out in Hebrew letters; LaTeX remnants read (|h₂|², \mathrm{} dropped);
   prefix vowels: ו before shva or ב/מ/פ -> וּ, ב/כ/ל before shva -> hiriq. Plain-mode size of the
   current notes: about 51k characters for all 40 slides, 47k for slides 1-34.
+- Author asked again for Hebrew notes right-aligned and English left. The deck's presenter notes window
+  still gives one direction to the whole note, so per the author's follow-up ("a file with English
+  speaker notes and one in Hebrew") built defense/notes/speaker_notes_he.pdf (47 pp., RTL) and
+  speaker_notes_en.pdf (41 pp., LTR): one page per slide with thumbnail, notes as in deck v210, markdown
+  rendered, LaTeX rendered with KaTeX 0.16.9 (MathML; fetched to the scratchpad, not committed).
+  Script defense/deck-tools/make_notes_pdfs.py; split in defense/notes/notes_split.json. Also two
+  PowerPoint files with one language each (build_pptx.py now takes a 3rd arg, slides_he/en.json), sent
+  to the author, not committed.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 

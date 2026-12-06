@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Writes the defense deck as a .pptx with the standard library only: one full-bleed 1920x1080 render per slide,
 a transparent click area over every thesis link, and the speaker notes (Hebrew paragraphs right-to-left, then the
-English section) in PowerPoint's notes pane. Usage: build_pptx.py RH_DIR OUT.pptx"""
+English section) in PowerPoint's notes pane. Usage: build_pptx.py RH_DIR OUT.pptx [SLIDES.json]"""
 import json, os, sys, zipfile, struct, zlib
 from xml.sax.saxutils import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RH, OUT = sys.argv[1], sys.argv[2]
-S = json.load(open(os.path.join(HERE, 'slides.json'), encoding='utf-8'))
+S = json.load(open(sys.argv[3] if len(sys.argv) > 3 else os.path.join(HERE, 'slides.json'), encoding='utf-8'))   # optional 3rd arg: another notes file
 LINKS = json.load(open(os.path.join(RH, 'links.json'), encoding='utf-8'))
 
 NS = ('xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
