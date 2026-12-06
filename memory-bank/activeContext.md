@@ -255,6 +255,10 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   tool (export.js writes text boxes, native tables, RTL paragraphs and notes slides): download icon at the
   top right of the deck -> "PowerPoint, current fonts (.pptx)" or "PowerPoint, basic fonts (.pptx)".
   Offered to post-process that export into Hebrew-only / English-only notes if the author sends it.
+- Author: "fonts missing" (PowerPoint export with current fonts). defense/fonts/ now holds the deck's four
+  Google fonts as variable TTFs from github.com/google/fonts (EB Garamond, Frank Ruhl Libre, Public Sans,
+  JetBrains Mono, with italics where they exist), their OFL licences and Hebrew install instructions
+  (התקנה.txt); sent as deck-fonts.zip. Alternative without installing: export with basic fonts.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
