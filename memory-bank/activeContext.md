@@ -259,6 +259,12 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   Google fonts as variable TTFs from github.com/google/fonts (EB Garamond, Frank Ruhl Libre, Public Sans,
   JetBrains Mono, with italics where they exist), their OFL licences and Hebrew install instructions
   (התקנה.txt); sent as deck-fonts.zip. Alternative without installing: export with basic fonts.
+- Deck v215: author asked for standard PowerPoint fonts. All 319 font references (deck.css, inline styles,
+  SVG text) mapped to basic faces: EB Garamond, Frank Ruhl Libre and the formula stack -> 'Times New
+  Roman', serif (its Hebrew is Frank-Rühl style); Public Sans -> Arial; JetBrains Mono -> 'Courier New'.
+  deck.json faces emptied (no Google Fonts). Slide 2's quote 64 -> 60 px to fit. Fit check: only slide 22
+  (isi) overlaps the footer, unchanged from before (pre-existing). Checked in the real viewer. Notes PDFs
+  re-rendered with the new fonts. defense/fonts/ is now only needed for older exports.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
