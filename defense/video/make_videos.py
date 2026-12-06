@@ -365,17 +365,20 @@ def diction_leftovers(t):
             if re.search('[\u05d0-\u05ea]', w) and not _NIQQUD.search(w)]
     return latin, bare
 
-# 2h) 2026-12-06 (author): Dicta's vowels still read ממסר as "mimeser". The stem is fixed here to
-#     mim-SAR in every form the talk uses; a prefix (ה, ב, ל, ו, מ, ש, כ) is kept as written.
-MIMSAR_STEMS = {'ממסר': 'מִמְסָר', 'ממסרי': 'מִמְסָרִי', 'ממסרים': 'מִמְסָרִים', 'ממסור': 'מִמְסוֹר'}
+# 2h) 2026-12-06 (author): Dicta's vowels still read ממסר as "mimeser", and the author asked for the
+#     English word instead. Every form of ממסר in the talk becomes the Latin word RELAY (plural RELAYS),
+#     with a hyphen after a Hebrew prefix (ה-RELAY), before any vowelization.
+_RELAY_RX = re.compile('(?<![\u05d0-\u05ea])([\u05d0-\u05ea]*?)(ממסרים|ממסרי|ממסר|ממסור)(?![\u05d0-\u05ea])')
 
-def _mimsar(word):
-    i = word.find('ממס')
-    if i < 0 or word[i:] not in MIMSAR_STEMS:
-        return None
-    return word[:i] + MIMSAR_STEMS[word[i:]]
+def _relay_sub(t):
+    def rep(m):
+        pre, stem = m.group(1), m.group(2)
+        word = 'RELAYS' if stem == 'ממסרים' else 'RELAY'
+        return (pre + '-' + word) if pre else word
+    return _RELAY_RX.sub(rep, t)
 
 def vocalize(t, cache, acronyms='latin', strict=False, niqqud=True):
+    t = _relay_sub(t)
     for a, b in PRE: t = t.replace(a, b)
     if not niqqud:
         # 'plain' diction (author's stress test, 2026-12-06: unvocalized text was the version with the right
@@ -389,9 +392,9 @@ def vocalize(t, cache, acronyms='latin', strict=False, niqqud=True):
                 word, opts = w.get('word', ''), w.get('options') or []
                 if not w.get('sep') and opts and any(rx.search(word) for rx in NIQQUD_WORDS):
                     o = (opts[0][0] if isinstance(opts[0], list) else opts[0]).replace('|', '').replace('ֽ', '')
-                    out.append(_mimsar(word) or to_male(word, o))
+                    out.append(to_male(word, o))
                 else:
-                    out.append(_mimsar(word) or word)
+                    out.append(word)
             t = ''.join(out)
             for a, b in NAMES.items(): t = t.replace(b, a)
         for rx, b in _PRON: t = rx.sub(b, t)
