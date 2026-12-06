@@ -265,6 +265,14 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   deck.json faces emptied (no Google Fonts). Slide 2's quote 64 -> 60 px to fit. Fit check: only slide 22
   (isi) overlaps the footer, unchanged from before (pre-existing). Checked in the real viewer. Notes PDFs
   re-rendered with the new fonts. defense/fonts/ is now only needed for older exports.
+- Teleprompter (author: notes as a transparent overlay on the slide, so it looks like talking, not reading):
+  plain-page artifact https://claude.ai/artifact/As42y5yxuE1G4qdMLnxZJ2, source in defense/teleprompter/
+  (index.html, notes.json, slides/NN-<id>.jpg from the v215 renders, build.py rebuilds notes.json from
+  defense/notes/notes_split.json). Slide full screen, notes in a see-through blurred band (top or bottom,
+  glass/height/size adjustable), Hebrew RTL or English LTR, auto-scroll at a set speed, clicker/arrow keys;
+  second tab in 'Audience view' shows the slide only and follows (BroadcastChannel + localStorage).
+  The deck's own presenter window cannot be changed. After any notes change: rerun make_notes_pdfs.py,
+  then build.py, then republish the page with the same files.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
