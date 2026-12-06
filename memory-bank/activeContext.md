@@ -2,6 +2,12 @@
 
 _Last updated: 2026-12-06_
 
+### 2026-12-06 (later): ElevenLabs talk recorded, approved slide by slide
+- Full talk: `defense/video/out-elevenlabs-talk/defense-talk.mp4`, 32 slides, 50.1 min, 51.9 MB (git-ignored; not in the repo). Model `eleven_v3`, voice l7Q9rbdCC6j3J5dNlOOg.
+- Fixes made in `make_videos.py` (committed on this branch): every form of ממסר is read as the English word RELAY (ריליי, plural ריליז); שיושמו read as she-yu-smu (שׂ in the second ש); השערות with sin; "1 עד 4" said in words; list digits dropped in the question slide's groups, which is now one paragraph (`notes_talk.json` edited).
+- Speaker notes: ISI slide (deck slide 22) gained a "what is tested" section in the uploaded v6 deck and in `defense/teleprompter/notes.json` (Hebrew and English). The slide itself is unchanged; a decision on a new slide or a layout change is pending.
+- Not yet confirmed by the author: slides 2–32 pronunciation (slide 2 and 3 were re-rendered after the fixes).
+
 ### Pending (2026-12-06): ElevenLabs recording of the Hebrew defense talk — NOT STARTED
 
 Task from the author: record `defense/video/notes_talk.json` (32 slides, title through `close`, no
