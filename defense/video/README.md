@@ -5,12 +5,26 @@ material only. It reads no simulation results and changes none.
 
 | File | What it is |
 |---|---|
-| `notes.json` | Slide ids, titles and speaker notes, extracted from the Slides artifact (24 slides). |
+| `notes.json` | The Hebrew narration: every slide of the deck in order, its Hebrew speaker notes as speech. Written by `notes_from_deck.py`. |
+| `notes_from_deck.py` | Builds `notes.json` from `../notes/notes_split.json` (the deck's notes split by language). |
 | `slides/<id>.png` | Each slide rendered at 1920×1080 with the deck's fonts and figures. |
 | `make_videos.py` | Synthesizes the notes with Google Cloud Text-to-Speech (he-IL) and builds the videos. |
 | `player_template.html` | Player page; the script fills in the clip list. |
 
 ## Run
+
+Current narration (deck v217, 40 slides, 2026-12-06): refresh the deck's notes split first
+(`deck-tools/make_notes_pdfs.py`), then
+
+```bash
+python3 notes_from_deck.py                                        # notes.json from ../notes/notes_split.json
+python3 make_videos.py --backend google --diction plain --check-diction   # free: lists English words left
+python3 make_videos.py --backend google --diction plain --voice <he-IL voice>
+```
+
+`--diction plain` with Google uses the same diction as ElevenLabs: Hebrew as written, vowel marks
+only on PRON and NIQQUD_WORDS (ממסר), every English word in vocalized Hebrew letters, and the
+diction check before any paid request. Earlier recordings were moved to `out-prev-38slides/`.
 
 Needs `ffmpeg` and a Google Cloud API key with the Text-to-Speech API enabled. The key comes
 from the session's network secret for `texttospeech.googleapis.com` or from the environment
@@ -25,7 +39,7 @@ python3 make_videos.py --backend silent       # pipeline test with silent audio,
 ```
 
 Output goes to `out/` (git-ignored): `clips/NN-<id>.mp4` with matching `.vtt` subtitles,
-`defense-talk.mp4` (slides 1–20, with chapters), `defense-backup.mp4` (slides 21–24) and
+`defense-talk.mp4` (the slides up to `close`, with chapters), `defense-backup.mp4` (the backup slides after it) and
 `index.html`. Each sentence's audio is cached in `cache/` by voice, rate and text, so a re-run
 does not pay for it again.
 

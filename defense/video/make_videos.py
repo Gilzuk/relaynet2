@@ -52,7 +52,8 @@ HE = {
     'arch-vae': 'ארכיטקטורה: VAE', 'arch-transformer': 'ארכיטקטורה: Transformer', 'arch-mamba-s6': 'ארכיטקטורה: Mamba-S6',
     'arch-mamba2': 'ארכיטקטורה: Mamba-2', 'hyperparams': 'היפר־פרמטרים של כל הרשתות', 'datasets': 'סטים של נתונים ומספר אימונים', 'training': 'על מה אומנו ותוצאות האימון',
     'b-af': 'גיבוי: למה ה־AF חלש', 'b-df': 'גיבוי: הנוסחה של DF', 'b-stats': 'גיבוי: איך מדווחת אי־ודאות',
-    'b-reruns': 'גיבוי: הרצות חוזרות', 'b-ml': 'גיבוי: שאלות של חוקר בינה מלאכותית', 'refs': 'מקורות',
+    'b-reruns': 'גיבוי: הרצות חוזרות', 'b-vnet-questions': 'ViterbiNet: שאלות צפויות של הבוחנים',
+    'fa0b6cea': 'העבודה הקרובה: ViterbiNet', 'b-coded-questions': 'קידוד: שאלות על מדדים מותאמים', 'b-ml': 'גיבוי: שאלות של חוקר בינה מלאכותית', 'refs': 'מקורות',
 }
 
 # Speech-only text. The subtitles keep the notes as written.
@@ -100,7 +101,7 @@ RULES = [
 #    placeholders before the request and restored after it; results are cached in cache/.
 NAKDAN = 'https://nakdan-u1-0.loadbalancer.dicta.org.il/api'
 NAMES = {'גיל צוקרמן': 'QNAMEA', 'אנטולי חינה': 'QNAMEB'}
-PRE = [('שימו לב למילה ״שמימשתי״.', 'שימו לב לניסוח: ״השיטות שבניתי״.'), ('שמימשתי', 'שאני בניתי'), ('ד״ר', 'דוקטור')]
+PRE = [('SNR^=1/(Pzf-1)', 'SNR המשוערך שווה אחת חלקי P ZF פחות אחת'), ('שימו לב למילה ״שמימשתי״.', 'שימו לב לניסוח: ״השיטות שבניתי״.'), ('שמימשתי', 'שאני בניתי'), ('ד״ר', 'דוקטור')]
 OVERRIDE = {a: b for a, b in PRON if ' ' not in a and '־' not in a and '״' not in a and a != 'שמימשתי'}
 # Phrases whose reading depends on context: 'חלקי' after 'מידע' is the adjective חֶלְקִי (partial),
 # not חֶלְקֵי (divided by), which the word override above gives. Hidden from Dicta like the names.
@@ -217,6 +218,12 @@ TERMS_HE = [
 #     acronyms and single letters are spelled by English letter name. A word in none of these stays in
 #     Latin letters, and the diction check then lists it.
 EN_HE = {
+    # added 2026-12-06 for the deck v217 notes
+    'accuracy': 'אַקוּרַסִי', 'batches': 'בֶּאצֶ׳ז', 'confidence': 'קוֹנְפִידֶנְס', 'early': 'אֶרְלִי',
+    'fully': 'פוּלִי', 'intervals': 'אִינְטֶרְוָולְס', 'multi': 'מַלְטִי', 'penalty': 'פֶּנַלְטִי',
+    'perceptron': 'פֶּרְסֶפְּטְרוֹן', 'reproducibility': 'רִיפְּרוֹדוּסִיבִּילִיטִי', 'robustness': 'רוֹבַּסְטְנֶס',
+    'softmax': 'סוֹפְטְמֶקְס', 'stopping': 'סְטוֹפִּינְג', 'system': 'סִיסְטֶם', 'length': 'לֶנְגְת׳',
+    'matters': 'מֶטֶרְס', 'more': 'מוֹר', 'than': 'דֶן',
     'ablation': 'אַבְּלֵיישֶׁן', 'amplify': 'אַמְפְּלִיפַיי', 'and': 'אֶנְד', 'forward': 'פוֹרְוַורְד',
     'argmax': 'אַרְג מַקְס', 'at': 'אֶט', 'attention': 'אֶטֶנְשֶׁן', 'autoencoder': 'אוֹטוֹ אֶנְקוֹדֶר',
     'batch': 'בֶּאצ׳', 'beta': 'בֵּטָא', 'beyond': 'בִּיוֹנְד', 'bias': 'בַּיְיאַס', 'blind': 'בְּלַיינְד',
@@ -680,7 +687,9 @@ def main():
     data = json.load(open(os.path.join(HERE, L['notes']), encoding='utf-8'))
     cache_dir = os.path.join(HERE, 'cache'); os.makedirs(cache_dir, exist_ok=True)
     acr = a.acronyms or ('hebrew' if a.style else 'latin')
-    strict = a.backend == 'elevenlabs' and a.lang == 'he'
+    # Strict diction: every English word in vocalized Hebrew letters, LaTeX read as speech, a diction check
+    # before any paid request. Always for ElevenLabs Hebrew; for Google Hebrew with --diction plain.
+    strict = a.lang == 'he' and (a.backend == 'elevenlabs' or a.diction == 'plain')
     if strict:
         # The author's diction for ElevenLabs: English terms and acronyms in vocalized Hebrew letters, so
         # the voice reads them without an English accent. Hebrew words: plain text by default (the
