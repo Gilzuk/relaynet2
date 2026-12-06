@@ -285,6 +285,12 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   grad norm 1.0. seq_models_on_memory.py (sec 6.4.2) uses its own loop: final epoch, no hold-out, no clip.
   Matches thesis sec 4.3.3 on main. The '99.71% validation accuracy of the failed Transformer seed' is no
   longer in the thesis; not used. Notes PDFs rebuilt (he 60 pp, en 53 pp), teleprompter republished (v2).
+- Deck v217: author asked for the hypotheses in the introduction, as slide 3, before the models. 'hypotheses'
+  moved from 15 to 3 (after 'question'); slides 3-14 shift by one, 16+ unchanged. Its eyebrow was already
+  '01 ·' and no note depends on its old place. Also fixed arch-mlp notes 'ראה שקף 19' -> 18 (the size slide,
+  'Window length matters more than model size'; it had been off by one before the move). Slide PNGs
+  re-rendered (rh/shoot_links.js; page numbers come from a CSS counter), notes PDFs and teleprompter slides
+  rebuilt in the new order (teleprompter v3, old file names removed).
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 

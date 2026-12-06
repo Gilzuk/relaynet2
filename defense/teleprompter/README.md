@@ -25,4 +25,4 @@ They can scroll by themselves at a set speed, or be scrolled by hand.
   thumbnails `../deck-tools/make_notes_pdfs.py` writes. Rerun it after the deck's notes change, then
   republish the page with the same files.
 
-Current content: deck version 216 notes (40 slides); slide pictures from version 215, unchanged since.
+Current content: deck version 217 (40 slides; hypotheses moved to slide 3).

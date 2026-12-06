@@ -5,7 +5,7 @@
 
 Each slide starts a new page (long notes run on): slide number, title (the slide's Hebrew title line in
 the Hebrew file), the slide at full text width, and that slide's notes as they stand in the
-deck (version 216, 40 slides). Formulas written in LaTeX in the notes are rendered.
+deck (version 217, 40 slides). Formulas written in LaTeX in the notes are rendered.
 
 Built by `defense/deck-tools/make_notes_pdfs.py` from the deck files and slide renders, then printed
 to PDF with Chromium; `notes_split.json` is the Hebrew/English split it used. The same split feeds

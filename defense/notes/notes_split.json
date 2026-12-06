@@ -42,6 +42,47 @@
  },
  {
   "n": 3,
+  "id": "hypotheses",
+  "title": "Five hypotheses, stated before the results",
+  "he_title": "חמש השערות, שנוסחו לפני התוצאות",
+  "he": [
+   "### **השערות המחקר – עברית**",
+   "",
+   "לפני ביצוע הניסויים, הגדרתי חמש השערות מחקר, המוצגות כאן כפי שנוסחו בעבודת המחקר.",
+   "",
+   "- **השערה 1:** ברמות SNR נמוכות, בין 0 ל-4 dB, חלק מהממסרים הנלמדים ישיגו BER נמוך יותר מממסר AF.",
+   "- **השערה 2:** ברמות SNR של 6 dB ומעלה, ממסר DF ישיג BER נמוך יותר מכל הממסרים הנלמדים.",
+   "- **השערה 3:** קיים גודל מודל אופטימלי שבו ה-BER מגיע למינימום, והגדלת המודל מעבר לנקודה זו תוביל לירידה בביצועים.",
+   "- **השערה 4:** כאשר משווים בין הארכיטקטורות תחת תקציב אחיד של כ-3,000 פרמטרים, ההבדלים בביצועים ביניהן יהפכו לזניחים.",
+   "- **השערה 5 – ההשערה המרכזית:** בתנאים שבהם ממסרים ללא זיכרון מתקשים להתמודד עם זיכרון הערוץ או עם עיוות היוצר הטיה, רשת MLP קטנה המבוססת על חלון דגימות תוכל לצמצם את הפגיעה בביצועים, ללא צורך בידע על מימוש הערוץ בכל בלוק.",
+   "",
+   "כפי שנראה בהמשך, תוצאות הניסויים לא תמכו בשתיים מהשערות המחקר.",
+   "",
+   "לגבי ההשערה החמישית, חשוב להדגיש שהיתרון הצפוי על פני AF ו-DF נובע במידה רבה מבחירת ערוצים שבהם הממסרים הקלאסיים הללו מוגבלים מטבעם. לכן, המבחן המשמעותי יותר הוא ההשוואה מול גלאים המבוססים על מודל הערוץ (Model-Based Detectors).",
+   "",
+   "### **נקודות לדיוק מדעי בהגנה**",
+   "**השערה 2:** יש להבחין בין ביצועים טובים יותר באופן מוחלט לבין ביצועים טובים לפחות באותה מידה. ההשערה המקורית מניחה יתרון של DF, בעוד שהתוצאות מצביעות גם על מקרים של ביצועים דומים.",
+   "**השערה 5:** חשוב להבהיר שהרשת אינה מקבלת מידע מפורש על מימוש הערוץ בכל בלוק, אך פעולת ה-Zero-Forcing המקדימה כן משתמשת במקדם הערוץ. אין כאן מערכת עיוורת לחלוטין (Fully Blind System).",
+   "בהצגה בעל פה, כדאי להדגיש שהשערות המחקר נוסחו לפני ביצוע הניסויים, ושגם אי-תמיכה בהשערה היא תוצאה מחקרית בעלת ערך."
+  ],
+  "en": [
+   "### **Research Hypotheses – English**",
+   "",
+   "Before conducting the experiments, I formulated five research hypotheses, presented here as stated in the thesis.",
+   "",
+   "- **Hypothesis 1:** At low SNR, between 0 and 4 dB, some learned relays achieve a lower BER than AF.",
+   "- **Hypothesis 2:** From 6 dB onwards, DF achieves a lower BER than all learned relays.",
+   "- **Hypothesis 3:** There is an optimal model size at which the BER reaches a minimum, and increasing the model size beyond this point eventually degrades performance.",
+   "- **Hypothesis 4:** Under an equal budget of approximately 3,000 parameters, the performance differences between architectures become negligible.",
+   "- **Hypothesis 5 – the central hypothesis:** Under conditions where memoryless relays struggle due to channel memory or biased distortion, a small window-based MLP can mitigate the performance degradation without requiring per-block channel knowledge.",
+   "",
+   "As we will see later, the experimental results did not support two of these hypotheses.",
+   "",
+   "Regarding the fifth hypothesis, the expected advantage over AF and DF is largely motivated by the choice of channels under which these classical relays are inherently limited. Therefore, the more meaningful test is the comparison with model-based detectors."
+  ]
+ },
+ {
+  "n": 4,
   "id": "system",
   "title": "Two hops, one half-duplex relay, no direct link",
   "he_title": "שני הופים, ממסר half-duplex אחד, בלי קו ישיר",
@@ -62,7 +103,7 @@
   ]
  },
  {
-  "n": 4,
+  "n": 5,
   "id": "relays",
   "title": "From zero parameters to 26,179",
   "he_title": "מאפס פרמטרים ועד 26,179",
@@ -100,7 +141,7 @@
   ]
  },
  {
-  "n": 5,
+  "n": 6,
   "id": "arch-classical",
   "title": "AF and DF: two classical relays, no parameters",
   "he_title": "AF ו־DF: שני ממסרים קלאסיים, בלי פרמטרים",
@@ -132,7 +173,7 @@
   ]
  },
  {
-  "n": 6,
+  "n": 7,
   "id": "arch-mlp",
   "title": "MLP: 169 parameters over a 5-sample window",
   "he_title": "MLP: ‏169 פרמטרים על חלון של 5 דגימות",
@@ -159,7 +200,7 @@
    "",
    "### **אם ישאלו מדוע הרשת קטנה כל כך**",
    "",
-   "בדקנו את ההשפעה של גודל הרשת ומצאנו שבתרחישים שנבחנו, אורך חלון הדגימות השפיע על הביצועים יותר ממספר הפרמטרים הנלמדים. לכן, העדפנו להשתמש ברשת קטנה ופשוטה, המאפשרת לשמור על מורכבות חישובית נמוכה. ראה שקף 19"
+   "בדקנו את ההשפעה של גודל הרשת ומצאנו שבתרחישים שנבחנו, אורך חלון הדגימות השפיע על הביצועים יותר ממספר הפרמטרים הנלמדים. לכן, העדפנו להשתמש ברשת קטנה ופשוטה, המאפשרת לשמור על מורכבות חישובית נמוכה. ראה שקף 18, Window length matters more than model size."
   ],
   "en": [
    "MLP – Multi-Layer Perceptron",
@@ -185,7 +226,7 @@
   ]
  },
  {
-  "n": 7,
+  "n": 8,
   "id": "arch-hybrid",
   "title": "Hybrid: the MLP below a 5 dB switch, DF above it",
   "he_title": "",
@@ -234,7 +275,7 @@
   ]
  },
  {
-  "n": 8,
+  "n": 9,
   "id": "arch-vae",
   "title": "VAE: 1,777 parameters and an 8-number latent",
   "he_title": "VAE: ‏1,777 פרמטרים ו־latent של 8 מספרים",
@@ -310,7 +351,7 @@
   ]
  },
  {
-  "n": 9,
+  "n": 10,
   "id": "arch-transformer",
   "title": "Transformer: attention over 11 samples, past and future",
   "he_title": "Transformer: ‏attention על 11 דגימות, מהעבר ומהעתיד",
@@ -352,7 +393,7 @@
   ]
  },
  {
-  "n": 10,
+  "n": 11,
   "id": "arch-mamba-s6",
   "title": "Simplified Mamba-S6: a causal scan that sees 6 of 11 samples",
   "he_title": "Mamba-S6 מפושט: scan סיבתי שרואה 6 מתוך 11 דגימות",
@@ -394,7 +435,7 @@
   ]
  },
  {
-  "n": 11,
+  "n": 12,
   "id": "arch-mamba2",
   "title": "Simplified Mamba-2 SSD: the same scan, in gated chunks",
   "he_title": "Mamba-2 SSD מפושט: אותו scan, בחלקים עם gate",
@@ -444,7 +485,7 @@
   ]
  },
  {
-  "n": 12,
+  "n": 13,
   "id": "hyperparams",
   "title": "Training settings of every learned relay, as run",
   "he_title": "הגדרות האימון של כל ממסר נלמד, כמו שהורצו",
@@ -498,7 +539,7 @@
   ]
  },
  {
-  "n": 13,
+  "n": 14,
   "id": "datasets",
   "title": "Data sets and training runs",
   "he_title": "סטים של נתונים והרצות אימון",
@@ -544,7 +585,7 @@
   ]
  },
  {
-  "n": 14,
+  "n": 15,
   "id": "training",
   "title": "What they were trained on, and how training went",
   "he_title": "על מה הם אומנו, ואיך הלך האימון",
@@ -591,47 +632,6 @@
    "**If asked whether training loss predicts the performance penalty:**",
    "",
    "Three of the reported performance penalties are lower bounds rather than exact values. Therefore, a correlation analysis treating them as exact observations is not justified, and the thesis does not claim such a correlation."
-  ]
- },
- {
-  "n": 15,
-  "id": "hypotheses",
-  "title": "Five hypotheses, stated before the results",
-  "he_title": "חמש השערות, שנוסחו לפני התוצאות",
-  "he": [
-   "### **השערות המחקר – עברית**",
-   "",
-   "לפני ביצוע הניסויים, הגדרתי חמש השערות מחקר, המוצגות כאן כפי שנוסחו בעבודת המחקר.",
-   "",
-   "- **השערה 1:** ברמות SNR נמוכות, בין 0 ל-4 dB, חלק מהממסרים הנלמדים ישיגו BER נמוך יותר מממסר AF.",
-   "- **השערה 2:** ברמות SNR של 6 dB ומעלה, ממסר DF ישיג BER נמוך יותר מכל הממסרים הנלמדים.",
-   "- **השערה 3:** קיים גודל מודל אופטימלי שבו ה-BER מגיע למינימום, והגדלת המודל מעבר לנקודה זו תוביל לירידה בביצועים.",
-   "- **השערה 4:** כאשר משווים בין הארכיטקטורות תחת תקציב אחיד של כ-3,000 פרמטרים, ההבדלים בביצועים ביניהן יהפכו לזניחים.",
-   "- **השערה 5 – ההשערה המרכזית:** בתנאים שבהם ממסרים ללא זיכרון מתקשים להתמודד עם זיכרון הערוץ או עם עיוות היוצר הטיה, רשת MLP קטנה המבוססת על חלון דגימות תוכל לצמצם את הפגיעה בביצועים, ללא צורך בידע על מימוש הערוץ בכל בלוק.",
-   "",
-   "כפי שנראה בהמשך, תוצאות הניסויים לא תמכו בשתיים מהשערות המחקר.",
-   "",
-   "לגבי ההשערה החמישית, חשוב להדגיש שהיתרון הצפוי על פני AF ו-DF נובע במידה רבה מבחירת ערוצים שבהם הממסרים הקלאסיים הללו מוגבלים מטבעם. לכן, המבחן המשמעותי יותר הוא ההשוואה מול גלאים המבוססים על מודל הערוץ (Model-Based Detectors).",
-   "",
-   "### **נקודות לדיוק מדעי בהגנה**",
-   "**השערה 2:** יש להבחין בין ביצועים טובים יותר באופן מוחלט לבין ביצועים טובים לפחות באותה מידה. ההשערה המקורית מניחה יתרון של DF, בעוד שהתוצאות מצביעות גם על מקרים של ביצועים דומים.",
-   "**השערה 5:** חשוב להבהיר שהרשת אינה מקבלת מידע מפורש על מימוש הערוץ בכל בלוק, אך פעולת ה-Zero-Forcing המקדימה כן משתמשת במקדם הערוץ. אין כאן מערכת עיוורת לחלוטין (Fully Blind System).",
-   "בהצגה בעל פה, כדאי להדגיש שהשערות המחקר נוסחו לפני ביצוע הניסויים, ושגם אי-תמיכה בהשערה היא תוצאה מחקרית בעלת ערך."
-  ],
-  "en": [
-   "### **Research Hypotheses – English**",
-   "",
-   "Before conducting the experiments, I formulated five research hypotheses, presented here as stated in the thesis.",
-   "",
-   "- **Hypothesis 1:** At low SNR, between 0 and 4 dB, some learned relays achieve a lower BER than AF.",
-   "- **Hypothesis 2:** From 6 dB onwards, DF achieves a lower BER than all learned relays.",
-   "- **Hypothesis 3:** There is an optimal model size at which the BER reaches a minimum, and increasing the model size beyond this point eventually degrades performance.",
-   "- **Hypothesis 4:** Under an equal budget of approximately 3,000 parameters, the performance differences between architectures become negligible.",
-   "- **Hypothesis 5 – the central hypothesis:** Under conditions where memoryless relays struggle due to channel memory or biased distortion, a small window-based MLP can mitigate the performance degradation without requiring per-block channel knowledge.",
-   "",
-   "As we will see later, the experimental results did not support two of these hypotheses.",
-   "",
-   "Regarding the fifth hypothesis, the expected advantage over AF and DF is largely motivated by the choice of channels under which these classical relays are inherently limited. Therefore, the more meaningful test is the comparison with model-based detectors."
   ]
  },
  {
