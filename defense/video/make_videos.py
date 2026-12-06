@@ -242,6 +242,10 @@ _GANUV_HET = re.compile('(?<=[\u05b0-\u05c7\u05d0-\u05ea])ח([\u05b0-\u05b6\u05b
 #     A word that does not align letter by letter keeps Dicta's form.
 _CLUSTER = re.compile('[\u05d0-\u05ea][\u0591-\u05c7]*')
 
+# 2g) Words the author heard misread in plain text; in plain diction they get Dicta's vowel marks.
+#     2026-12-06: ממסר read "mimeser" instead of "mimsar" (all forms: הממסר, בממסר, ממסרים, ממסור ...).
+NIQQUD_WORDS = [re.compile('ממס[רו]')]
+
 def to_male(src, voc):
     clusters = _CLUSTER.findall(voc)
     sl = [c for c in src if '\u05d0' <= c <= '\u05ea']
@@ -284,8 +288,21 @@ def vocalize(t, cache, acronyms='latin', strict=False, niqqud=True):
     for a, b in PRE: t = t.replace(a, b)
     if not niqqud:
         # 'plain' diction (author's stress test, 2026-12-06: unvocalized text was the version with the right
-        # stress, be-FO-al and bee-TZA'-ti). Hebrew words stay as written; only the ambiguous words of PRON
-        # get vowel marks. English terms still go out in vocalized Hebrew letters below.
+        # stress, be-FO-al and bee-TZA'-ti). Hebrew words stay as written; only the ambiguous words of PRON,
+        # and words matching NIQQUD_WORDS (Dicta's marks, full spelling), get vowel marks. English terms
+        # still go out in vocalized Hebrew letters below.
+        if any(rx.search(t) for rx in NIQQUD_WORDS):
+            for a, b in NAMES.items(): t = t.replace(a, b)
+            out = []
+            for w in nakdan(t, cache):
+                word, opts = w.get('word', ''), w.get('options') or []
+                if not w.get('sep') and opts and any(rx.search(word) for rx in NIQQUD_WORDS):
+                    o = (opts[0][0] if isinstance(opts[0], list) else opts[0]).replace('|', '').replace('ֽ', '')
+                    out.append(to_male(word, o))
+                else:
+                    out.append(word)
+            t = ''.join(out)
+            for a, b in NAMES.items(): t = t.replace(b, a)
         for rx, b in _PRON: t = rx.sub(b, t)
         return _finish(t, acronyms, strict)
     for a, b in NAMES.items(): t = t.replace(a, b)

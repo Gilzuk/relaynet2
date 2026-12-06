@@ -55,7 +55,11 @@ Hebrew with ElevenLabs uses the author's diction, and the script refuses `--dict
 `--acronyms latin` there. Since the author's stress test (2026-12-06), the default is `--diction
 plain`: Hebrew words go out as written, because unvocalized text was the version with the right stress
 (be-FO-al, bee-TZA'-ti); only the ambiguous words of PRON get vowel marks. `--diction full` is the
-earlier mode, described in the next points:
+earlier mode, described in the next points. A word the author hears misread in plain text goes into
+`NIQQUD_WORDS` in `make_videos.py` (a pattern, so all prefixed and plural forms are covered) and then
+gets Dicta's vowel marks in full spelling while the rest stays plain. First entry, 2026-12-06: ממסר
+("mimsar", not "mimeser"), with ממסור; 168 occurrences in 21 forms in the current notes.
+
 
 - every Hebrew word is vocalized by Dicta's Nakdan, with the author's PRON overrides;
 - every English word and acronym is sent in vocalized Hebrew letters (TERMS_HE, ACR_HE, VOC_HE), so

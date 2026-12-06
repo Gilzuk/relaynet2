@@ -215,6 +215,11 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   inside a comment and were never applied (both modes). Plain test of the slide-2 passage (309 chars x 2
   = 618 credits; about 1,330 left): question-plain-take{1,2}.mp3, Whisper CER 0.027 / 0.017 (full
   niqqud v2: 0.007 / 0.013); take 1 again "לתכנן" heard as "לתחמן". Sent; awaiting the author's ear.
+  Author: ממסר read "mimeser" in plain text, should be "mimsar". make_videos.py NIQQUD_WORDS (pattern
+  list; first entry ממס[רו]): matching words get Dicta's marks in full spelling inside plain diction.
+  All 21 forms in the current notes (168 occurrences) come out right (מִמְסָר, הַמִּמְסָר, בְּמִמְסוּר ...).
+  Check recording (slide-2 sentence 1 + "הממסר קולט..." from slide 3; 200 chars x 2 = 400 credits; about
+  930 left): mimsar-take{1,2}.mp3, sent. Future misreads go into NIQQUD_WORDS.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
