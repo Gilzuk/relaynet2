@@ -59,6 +59,10 @@ or `--acronyms latin` there:
   the voice says it the Israeli way, with no English accent;
 - the names hidden from Dicta come back with fixed vowel marks (NAMES_VOC), and a one-letter prefix
   before a term (ה־MLP, ב־SNR) gets its vowel, so it is not read as a letter name.
+- two marks the voice misread in the author's listening test (2026-12-06) are rewritten: qamatz
+  qatan as a full holam (כׇּל → כּוֹל; it said "kela"), and the furtive patach under a final ח as an
+  aleph with patach before it (נִסּוּחַ → נִסּוּאַח; it said "nisuch"). The furtive patach under a final
+  ע (מוֹפִיעַ) is left as Dicta writes it.
 
 Before any paid request the script checks every sentence it is about to send. If any word still has
 Latin letters or no vowel marks, it lists them with their slides and stops. `--check-diction` runs

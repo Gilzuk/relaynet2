@@ -226,6 +226,17 @@ PREFIX_VOC = {'ה': 'הַ', 'ב': 'בְּ', 'ו': 'וְ', 'ל': 'לְ', 'מ': '�
 _PREFIX = re.compile('(?<![\u05b0-\u05c7\u05d0-\u05ea])([הבולמשכ])[-\u05be]\\s*(?=[\u05d0-\u05eaA-Za-z0-9])')
 _NIQQUD = re.compile('[\u05b0-\u05bc\u05c1\u05c2\u05c7]')
 
+# 2e) Marks an ElevenLabs Hebrew voice misreads even with niqqud (author's listening test, 2026-12-06):
+#     qamatz qatan was read as "a" (כׇּל came out "kela"), and the furtive patach under a final ח was
+#     dropped (נִסּוּחַ came out "nisuch"). Qamatz qatan becomes a full holam (כּוֹל), and the furtive
+#     patach is written as an aleph with patach before the ח (נִסּוּאַח), so it reads "nisu-ach".
+_QQ = re.compile('([\u05d0-\u05ea])([\u05b0-\u05c6]*)\u05c7([\u05b0-\u05c6]*)')
+_GANUV_HET = re.compile('(?<=[\u05b0-\u05c7\u05d0-\u05ea])ח([\u05b0-\u05b6\u05b8-\u05c6]*)\u05b7([\u05b0-\u05c6]*)(?![\u05b0-\u05c7\u05d0-\u05ea])')
+
+def fix_vowels(t):
+    t = _QQ.sub(lambda m: m.group(1) + m.group(2) + m.group(3) + 'וֹ', t)
+    return _GANUV_HET.sub(lambda m: 'אַח' + m.group(1) + m.group(2), t)
+
 def diction_leftovers(t):
     """What a Hebrew voice would not read the author's way: Latin-letter words (English accent)
     and Hebrew words with no vowel marks."""
@@ -262,6 +273,7 @@ def vocalize(t, cache, acronyms='latin', strict=False):
         t = re.sub(a, b, t, flags=re.ASCII) if a.startswith(r'\b') else re.sub(a, b, t)
     if strict:   # a one-letter prefix before a term (ה־MLP, ב־SNR) gets its vowel, so it is not read as a letter name
         t = _PREFIX.sub(lambda m: PREFIX_VOC[m.group(1)], t)
+        t = fix_vowels(t)
     return t
 
 # 4) Falling pitch toward the end of each sentence, the way a person reads aloud (SSML prosody;

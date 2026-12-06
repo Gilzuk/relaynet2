@@ -194,6 +194,12 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   (git-ignored; 26.1 s and 27.9 s) were sent to them. Whisper medium: WER 0.185, CER 0.047 for both takes
   (earlier Google voices on a different passage: CER 0.067-0.08). "שיושמו" is heard as "שיוסמו", which is
   the correct sin pronunciation; take 1 "לתכנן" was heard as "לתחמן", take 2 "ביצעתי" as "מצאתי".
+  Author's listening notes (2026-12-06): כל was read "kela" (qamatz qatan) and ניסוח as "nisuch"
+  (furtive patach under final ח dropped). make_videos.py fix_vowels() in strict mode: qamatz qatan ->
+  full holam (כּוֹל; 49 occurrences in notes.json), final ח with patach -> aleph+patach before the ח
+  (נִסּוּאַח; 16 occurrences). Final ע with patach (18) left as is: not flagged, and Whisper heard
+  שמופיע correctly. Re-test, same passage and voice (514 chars, 2 takes, 1,028 credits; about 2,650
+  left): Whisper CER 0.007 / 0.013 (was 0.047), files question-v2-take{1,2}.mp3, sent to the author.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
