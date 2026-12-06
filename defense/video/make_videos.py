@@ -212,6 +212,65 @@ TERMS_HE = [
     ('C', 'סִי'),
     ('A', 'אֵיי'),
 ]
+# 2h) Every other English word in the Hebrew notes (author, 2026-12-06: all English words, not only the
+#     listed terms), in Hebrew letters with Israeli pronunciation. Hyphenated compounds go part by part;
+#     acronyms and single letters are spelled by English letter name. A word in none of these stays in
+#     Latin letters, and the diction check then lists it.
+EN_HE = {
+    'ablation': 'אַבְּלֵיישֶׁן', 'amplify': 'אַמְפְּלִיפַיי', 'and': 'אֶנְד', 'forward': 'פוֹרְוַורְד',
+    'argmax': 'אַרְג מַקְס', 'at': 'אֶט', 'attention': 'אֶטֶנְשֶׁן', 'autoencoder': 'אוֹטוֹ אֶנְקוֹדֶר',
+    'batch': 'בֶּאצ׳', 'beta': 'בֵּטָא', 'beyond': 'בִּיוֹנְד', 'bias': 'בַּיְיאַס', 'blind': 'בְּלַיינְד',
+    'block': 'בְּלוֹק', 'canonical': 'קָנוֹנִיקָל', 'channel': 'צֶ׳נֶל', 'chunked': 'צָ׳אנְקְט',
+    'classifiers': 'קְלָסִיפַיירְס', 'clipping': 'קְלִיפִּינְג', 'commit': 'קוֹמִיט', 'compact': 'קוֹמְפַּקְט',
+    'comparison': 'קוֹמְפֶּרִיסוֹן', 'conditional': 'קוֹנְדִישֶׁנָל', 'configuration': 'קוֹנְפִיגוּרֵיישֶׁן',
+    'connection': 'קוֹנֶקְשֶׁן', 'convolution': 'קוֹנְבוֹלוּשֶׁן', 'cross': 'קְרוֹס', 'entropy': 'אֶנְטְרוֹפִּי',
+    'decision': 'דִיסִיזְ׳ן', 'decode': 'דִיקוֹד', 'decoder': 'דִיקוֹדֶר', 'deep': 'דִיפּ', 'delay': 'דִילֵיי',
+    'denoiser': 'דִינוֹיְזֶר', 'depthwise': 'דֶפְּת׳וַויְז', 'destination': 'דֶסְטִינֵיישֶׁן',
+    'detection': 'דִיטֶקְשֶׁן', 'detectors': 'דִיטֶקְטוֹרְס', 'elbo': 'אֶלְבּוֹ', 'encoder': 'אֶנְקוֹדֶר',
+    'encoding': 'אֶנְקוֹדִינְג', 'end': 'אֶנְד', 'to': 'טוּ', 'equalization': 'אִיקְוָולַיְזֵיישֶׁן',
+    'error': 'אֶרוֹר', 'estimate': 'אֶסְטִימֵייט', 'fade': 'פֵייד', 'fades': 'פֵיידְס', 'fading': 'פֵיידִינְג',
+    'feedforward': 'פִיד פוֹרְוַורְד', 'fixed': 'פִיקְסְד', 'gain': 'גֵיין', 'floor': 'פְלוֹר',
+    'forcing': 'פוֹרְסִינְג', 'gan': 'גָאן', 'gate': 'גֵייט', 'gating': 'גֵייטִינְג',
+    'generalization': 'גֶ׳נֶרָלַיְזֵיישֶׁן', 'gradient': 'גְרֵיידְיֶנְט', 'half': 'הַאף', 'duplex': 'דוּפְּלֶקְס',
+    'hard': 'הַארְד', 'heuristic': 'הְיוּרִיסְטִיק', 'hybrid': 'הַייבְּרִיד', 'hyperparameters': 'הַייפֶּר פָּרָמֶטֶרְס',
+    'in': 'אִין', 'phase': 'פֵייז', 'inference': 'אִינְפֶרֶנְס', 'kernel': 'קֶרְנֶל', 'latency': 'לֵייטֶנְסִי',
+    'latent': 'לֵייטֶנְט', 'layer': 'לֵייֶר', 'learning': 'לֶרְנִינְג', 'least': 'לִיסְט',
+    'likelihoods': 'לַייקְלִיהוּדְס', 'loss': 'לוֹס', 'magnitude': 'מֶגְנִיטְיוּד', 'mapping': 'מֶפִּינְג',
+    'matched': 'מֶצ׳ְט', 'mathrm': '', 'mean': 'מִין', 'memory': 'מֶמוֹרִי', 'mismatch': 'מִיסְמֶאץ׳',
+    'model': 'מוֹדֶל', 'based': 'בֵּייסְד', 'models': 'מוֹדֶלְס', 'multiplications': 'מוּלְטִיפְּלִיקֵיישֶׁנְס',
+    'normalization': 'נוֹרְמָלַיְזֵיישֶׁן', 'overfitting': 'אוֹבֶרְפִיטִינְג', 'paired': 'פֵּירְד', 'per': 'פֶּר',
+    'pilots': 'פַּיילוֹטְס', 'positional': 'פּוֹזִישֶׁנָל', 'posterior': 'פּוֹסְטִירְיוֹר', 'power': 'פָּאוֶור',
+    'probabilistic': 'פְּרוֹבַּבִּילִיסְטִיק', 'quadrature': 'קְוָודְרָטְשֶׁר', 'random': 'רֶנְדוֹם',
+    'rate': 'רֵייט', 'reduced': 'רִידְיוּסְד', 'state': 'סְטֵייט', 'relay': 'רִילֵיי',
+    'reparameterization': 'רִיפָּרָמֶטְרִיזֵיישֶׁן', 'representation': 'רֶפְּרֶזֶנְטֵיישֶׁן',
+    'residual': 'רֶזִידְיוּאָל', 'scalar': 'סְקֵיילָר', 'scan': 'סְקֶן', 'scheduler': 'סְקֶדְיוּלֶר',
+    'seed': 'סִיד', 'seeds': 'סִידְס', 'selective': 'סֶלֶקְטִיב', 'sequence': 'סִיקְוֶנְס', 'set': 'סֶט',
+    'setup': 'סֶט אַפּ', 'sigma': 'סִיגְמָא', 'sigmoid': 'סִיגְמוֹאִיד', 'signal': 'סִיגְנָל',
+    'symbol': 'סִימְבּוֹל', 'single': 'סִינְגֶל', 'size': 'סַייז', 'skip': 'סְקִיפּ', 'sliding': 'סְלַיידִינְג',
+    'window': 'וִינְדוֹ', 'soft': 'סוֹפְט', 'source': 'סוֹרְס', 'space': 'סְפֵּייס', 'squares': 'סְקְוֶוירְס',
+    'studies': 'סְטָאדִיז', 'supplementary': 'סַפְּלֶמֶנְטָרִי', 'sweep': 'סְוִויפּ', 'the': 'דָה',
+    'times10': 'כָּפוּל עֶשֶׂר', 'trellis': 'טְרֶלִיס', 'training': 'טְרֵיינִינְג', 'unit': 'יוּנִיט',
+    'validation': 'וָלִידֵיישֶׁן', 'variable': 'וֶרְיָאבֶּל', 'variance': 'וֶרְיָאנְס',
+    'variational': 'וֶרְיֵיישֶׁנָל', 'with': 'וִית׳', 'zero': 'זִירוֹ',
+}
+LETTER_HE = dict(zip('abcdefghijklmnopqrstuvwxyz', ['אֵיי', 'בִּי', 'סִי', 'דִי', 'אִי', 'אֶף', 'גִ׳י', 'אֵייץ׳',
+    'אַיי', 'גֵ׳יי', 'קֵיי', 'אֶל', 'אֶם', 'אֶן', 'אוֹ', 'פִּי', 'קְיוּ', 'אָר', 'אֶס', 'טִי', 'יוּ', 'וִי',
+    'דַּאבְּל יוּ', 'אֶקְס', 'וַאי', 'זֶד']))
+
+def en_to_he(tok):
+    out = []
+    for p in [x for x in tok.strip('-').split('-') if x]:
+        k = p.lower()
+        if k in EN_HE:
+            out.append(EN_HE[k]); continue
+        m = re.fullmatch(r'([A-Za-z]{1,2})(\d+)', p)
+        if m:
+            out.append(' '.join(LETTER_HE[c] for c in m.group(1).lower()) + ' ' + m.group(2)); continue
+        if (p.isupper() or len(p) <= 2) and p.isalpha():
+            out.append(' '.join(LETTER_HE[c] for c in k)); continue
+        return None
+    return ' '.join(x for x in out if x)
+
 _TERMS = [(re.compile(r'(?<![A-Za-z])' + re.escape(a) + r'(?![A-Za-z])'), b) for a, b in TERMS_HE]
 
 # 2d) Strict diction (ElevenLabs, Hebrew): every word vocalized, every English word in Hebrew letters.
@@ -224,7 +283,15 @@ VOC_HE = [
     (r'overfitting', 'אוֹבֶרְפִיטִינְג'), (r'\bseed\b', 'סִיד'), (r'\bGray\b', 'גְרֵיי'), (r'\bdB\b', 'דֶצִיבֶּל'),
 ]
 PREFIX_VOC = {'ה': 'הַ', 'ב': 'בְּ', 'ו': 'וְ', 'ל': 'לְ', 'מ': 'מֵ', 'ש': 'שֶׁ', 'כ': 'כְּ'}
-_PREFIX = re.compile('(?<![\u05b0-\u05c7\u05d0-\u05ea])([הבולמשכ])[-\u05be]\\s*(?=[\u05d0-\u05eaA-Za-z0-9])')
+_PREFIX = re.compile('(?<![\u05b0-\u05c7\u05d0-\u05ea])([הבולמשכ])[-\u05be]\\s*(?=([\u05d0-\u05ea][\u05b0-\u05c7]*)|[A-Za-z0-9])')
+
+def _prefix_voc(m):
+    # ו before shva or ב/מ/פ is "u" (וּ); ב, כ, ל before shva take hiriq (בִּ, כִּ, לִ)
+    p, nxt = m.group(1), m.group(2) or ''
+    shva = '\u05b0' in nxt
+    if p == 'ו' and (shva or (nxt[:1] in 'במפ' and nxt)): return 'וּ'
+    if p in 'בכל' and shva: return {'ב': 'בִּ', 'כ': 'כִּ', 'ל': 'לִ'}[p]
+    return PREFIX_VOC[p]
 _NIQQUD = re.compile('[\u05b0-\u05bc\u05c1\u05c2\u05c7]')
 
 # 2e) Marks an ElevenLabs Hebrew voice misreads even with niqqud (author's listening test, 2026-12-06):
@@ -333,8 +400,16 @@ def _finish(t, acronyms, strict):
             t = re.sub(a, b, t, flags=re.ASCII) if a.startswith(r'\b') else re.sub(a, b, t)
     for a, b in RULES:
         t = re.sub(a, b, t, flags=re.ASCII) if a.startswith(r'\b') else re.sub(a, b, t)
+    if strict:   # LaTeX left in the notes: squares are read as such, the markup itself is dropped
+        t = re.sub(r'\^\{?2\}?|²', ' בְּרִבּוּעַ', t)
+        t = re.sub(r'\\[()\[\]]|[\\{}]', ' ', t)
+    if strict:   # any English word left goes out in Hebrew letters (EN_HE, letter names)
+        t = re.sub(r'[A-Za-z][A-Za-z0-9\-]*', lambda m: (lambda r: m.group(0) if r is None else r)(en_to_he(m.group(0))), t)
+        t = t.translate(str.maketrans('₀₁₂₃₄₅₆₇₈₉', '0123456789'))
+        t = re.sub(r'\|([^|]{1,24})\|', lambda m: 'הָעֵרֶךְ הַמֻּחְלָט שֶׁל ' + re.sub(r'(\D)(\d)$', r'\1 \2', m.group(1).strip()), t)
+        t = re.sub(r'  +', ' ', t)
     if strict:   # a one-letter prefix before a term (ה־MLP, ב־SNR) gets its vowel, so it is not read as a letter name
-        t = _PREFIX.sub(lambda m: PREFIX_VOC[m.group(1)], t)
+        t = _PREFIX.sub(_prefix_voc, t)
         t = fix_vowels(t)
     return t
 

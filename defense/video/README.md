@@ -62,8 +62,11 @@ gets Dicta's vowel marks in full spelling while the rest stays plain. First entr
 
 
 - every Hebrew word is vocalized by Dicta's Nakdan, with the author's PRON overrides;
-- every English word and acronym is sent in vocalized Hebrew letters (TERMS_HE, ACR_HE, VOC_HE), so
-  the voice says it the Israeli way, with no English accent;
+- every English word and acronym is sent in vocalized Hebrew letters (TERMS_HE, ACR_HE, VOC_HE, and
+  since 2026-12-06 EN_HE for every other English word in the notes, part by part for hyphenated
+  compounds; acronyms and single letters by English letter name), so the voice says it the Israeli way,
+  with no English accent. In the current 40-slide notes no English-letter word is left. LaTeX remnants
+  are read too: |h₂|² as "the absolute value of h 2 squared", markup such as \mathrm{} dropped;
 - the names hidden from Dicta come back with fixed vowel marks (NAMES_VOC), and a one-letter prefix
   before a term (ה־MLP, ב־SNR) gets its vowel, so it is not read as a letter name.
 - two marks the voice misread in the author's listening test (2026-12-06) are rewritten: qamatz

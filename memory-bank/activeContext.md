@@ -220,6 +220,14 @@ at the author's request ("my relays", "MY READING", "my own next steps", "I make
   All 21 forms in the current notes (168 occurrences) come out right (מִמְסָר, הַמִּמְסָר, בְּמִמְסוּר ...).
   Check recording (slide-2 sentence 1 + "הממסר קולט..." from slide 3; 200 chars x 2 = 400 credits; about
   930 left): mimsar-take{1,2}.mp3, sent. Future misreads go into NIQQUD_WORDS.
+  Author: both takes good, take 2 "more fluent and faster" (15.8 s vs 16.7 s). Then "do it on all words,
+  not only the selected ones"; asked whether that meant niqqud on every word or Hebrew letters for every
+  English word; no direct answer, so read as the latter (consistent with the plain-diction verdict) and
+  told the author niqqud-on-all is one switch (--diction full). make_videos.py EN_HE (about 150 words)
+  + LETTER_HE spelling + en_to_he(): all 158 English words left in the current 40-slide Hebrew notes
+  (280 occurrences) now go out in Hebrew letters; LaTeX remnants read (|h₂|², \mathrm{} dropped);
+  prefix vowels: ו before shva or ב/מ/פ -> וּ, ב/כ/ל before shva -> hiriq. Plain-mode size of the
+  current notes: about 51k characters for all 40 slides, 47k for slides 1-34.
 
 ### Earlier (2026-09-03): first-error bit budget unified to one adaptive rule
 
