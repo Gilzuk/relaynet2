@@ -2,6 +2,13 @@
 
 _Last updated: 2026-12-06_
 
+### 2026-12-07 (later): pronunciation — ממסר back to Hebrew, thousands spelled out
+- `make_videos.py`: ממסר → מֵמְסָר (plural מֵמְסָרִים, construct מֵמְסְרֵי; author picked tsere from 7 samples); supersedes ריליי.
+  Comma numbers < 1,000,000 spelled out with niqqud (`he_number`): 3,000 = שְׁלוֹשֶׁת אָלָפִים (qamats under alef, author's pick),
+  24,001 = עֶשְׂרִים וְאַרְבַּע אֶלֶף וְאֶחָד (counting forms above ten thousand, per author).
+- 30-minute talk re-recorded with these: `out-elevenlabs-talk_30/defense-talk.mp4`, 34.2 min (77 sentences re-synthesized). ElevenLabs usage 36,093 / 151,253.
+- Full 50-min version still has the old wording and RELAY pronunciation (not re-recorded).
+
 ### 2026-12-07: narration checked against the thesis; 30-minute talk re-recorded
 - `defense/video/notes_talk_30.json` (condensed Hebrew, 20.8k chars) is the 30-minute talk; recorded to `out-elevenlabs-talk_30/defense-talk.mp4`, 34.0 min after the fixes (target 30; user offered further trimming).
 - Narration audited against relaynet2-thesis 1d78b86; ten interpretive wordings fixed in all note files (commit 4568dd9): baselines causal "therefore" (Transformer sees full window and trails), training conclusion (Figs 9.3/9.4, not "generalization"), VAE beta interpretation removed, canonical/MLP regeneration as unisolated explanation, contribution wording (§6), H4 (Table 8.1 wording), coded 2,667 = better MLP read-out, ISI floor "approach 0.25", cost/delay belong to Ch. 6.
