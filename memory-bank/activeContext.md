@@ -7,7 +7,7 @@ _Last updated: 2026-12-06_
   Comma numbers < 1,000,000 spelled out with niqqud (`he_number`): 3,000 = שְׁלוֹשֶׁת אָלָפִים (qamats under alef, author's pick),
   24,001 = עֶשְׂרִים וְאַרְבַּע אֶלֶף וְאֶחָד (counting forms above ten thousand, per author).
 - 30-minute talk re-recorded with these: `out-elevenlabs-talk_30/defense-talk.mp4`, 34.2 min (77 sentences re-synthesized). ElevenLabs usage 36,093 / 151,253.
-- Full 50-min version still has the old wording and RELAY pronunciation (not re-recorded).
+- Full version re-recorded too: `out-elevenlabs-talk/defense-talk.mp4`, 51.0 min. The 30-minute talk is for a seminar: its narration names no thesis chapter, table or equation numbers (commit 41e4d3c), re-recorded at 33.9 min. ElevenLabs usage 43,662 / 151,253.
 
 ### 2026-12-07: narration checked against the thesis; 30-minute talk re-recorded
 - `defense/video/notes_talk_30.json` (condensed Hebrew, 20.8k chars) is the 30-minute talk; recorded to `out-elevenlabs-talk_30/defense-talk.mp4`, 34.0 min after the fixes (target 30; user offered further trimming).
