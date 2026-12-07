@@ -2,6 +2,13 @@
 
 _Last updated: 2026-12-06_
 
+### 2026-12-07: narration checked against the thesis; 30-minute talk re-recorded
+- `defense/video/notes_talk_30.json` (condensed Hebrew, 20.8k chars) is the 30-minute talk; recorded to `out-elevenlabs-talk_30/defense-talk.mp4`, 34.0 min after the fixes (target 30; user offered further trimming).
+- Narration audited against relaynet2-thesis 1d78b86; ten interpretive wordings fixed in all note files (commit 4568dd9): baselines causal "therefore" (Transformer sees full window and trails), training conclusion (Figs 9.3/9.4, not "generalization"), VAE beta interpretation removed, canonical/MLP regeneration as unisolated explanation, contribution wording (§6), H4 (Table 8.1 wording), coded 2,667 = better MLP read-out, ISI floor "approach 0.25", cost/delay belong to Ch. 6.
+- Training-slide numbers (val error 0.1–0.3%, loss ×~12) come from `results/transformer_instability.json` (main, 2026-08-30), not the thesis text; narration attributes them to the training logs.
+- Full 50-min Hebrew video (`out-elevenlabs-talk/`) NOT re-recorded with these fixes. English talk notes fixed; only the cover rendered (Google voice). Teleprompter notes.json and notes/notes_split.json synced; published teleprompter artifact not republished.
+- Open: QUADRATOR pronunciation; ISI "what is tested" text on the slide itself.
+
 ### 2026-12-06 (later): ElevenLabs talk recorded, approved slide by slide
 - Full talk: `defense/video/out-elevenlabs-talk/defense-talk.mp4`, 32 slides, 50.1 min, 51.9 MB (git-ignored; not in the repo). Model `eleven_v3`, voice l7Q9rbdCC6j3J5dNlOOg.
 - Fixes made in `make_videos.py` (committed on this branch): every form of ממסר is read as the English word RELAY (ריליי, plural ריליז); שיושמו read as she-yu-smu (שׂ in the second ש); השערות with sin; "1 עד 4" said in words; list digits dropped in the question slide's groups, which is now one paragraph (`notes_talk.json` edited).
