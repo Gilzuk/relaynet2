@@ -368,17 +368,52 @@ def diction_leftovers(t):
             if re.search('[\u05d0-\u05ea]', w) and not _NIQQUD.search(w)]
     return latin, bare
 
-# 2h) 2026-12-06 (author): every form of ממסר in the talk is read as the English word RELAY, written
-#     ריליי (plural ריליז), before any vowelization.
+# 2h) 2026-12-07 (author): every form of ממסר is read as Hebrew again, me-SAR (plural mem-sa-RIM), with
+#     explicit vowels so the voice cannot fall back to mim-SER. A prefix attaches plainly.
+#     (2026-12-06 it was the English word RELAY, ריליי; superseded.)
 _RELAY_RX = re.compile('(?<![\u05d0-\u05ea])([\u05d0-\u05ea]*?)(ממסרים|ממסרי|ממסר|ממסור)(?![\u05d0-\u05ea])')
+_RELAY_FORMS = {'ממסרים': 'מֶמְסָרִים', 'ממסרי': 'מֶמְסְרֵי', 'ממסר': 'מֶמְסָר', 'ממסור': 'מִמְסוּר'}
 
 def _relay_sub(t):
+    return _RELAY_RX.sub(lambda m: m.group(1) + _RELAY_FORMS[m.group(2)], t)
+
+# 2h') 2026-12-07 (author): numbers with a thousands comma are spelled out the Hebrew way:
+#     3,000 = שלושת אלפים (construct form + אלפים for 3-10 thousand), 24,001 = עשרים וארבע אלף ואחד
+#     (counting forms above ten thousand, as the author says them).
+_ONES = ['', 'אחת', 'שתיים', 'שלוש', 'ארבע', 'חמש', 'שש', 'שבע', 'שמונה', 'תשע']
+_TEENS = ['עשר', 'אחת עשרה', 'שתים עשרה', 'שלוש עשרה', 'ארבע עשרה', 'חמש עשרה', 'שש עשרה', 'שבע עשרה',
+          'שמונה עשרה', 'תשע עשרה']
+_TENS = ['', '', 'עשרים', 'שלושים', 'ארבעים', 'חמישים', 'שישים', 'שבעים', 'שמונים', 'תשעים']
+_HUNDREDS = ['', 'מאה', 'מאתיים', 'שלוש מאות', 'ארבע מאות', 'חמש מאות', 'שש מאות', 'שבע מאות', 'שמונה מאות',
+             'תשע מאות']
+_THOUSANDS = {1: 'אלף', 2: 'אלפיים', 3: 'שלושת אלפים', 4: 'ארבעת אלפים', 5: 'חמשת אלפים', 6: 'ששת אלפים',
+              7: 'שבעת אלפים', 8: 'שמונת אלפים', 9: 'תשעת אלפים', 10: 'עשרת אלפים'}
+
+def _he_below_1000(n, last_one='אחת'):
+    parts = []
+    if n >= 100: parts.append(_HUNDREDS[n // 100]); n %= 100
+    if 10 <= n < 20: parts.append(_TEENS[n - 10]); n = 0
+    elif n >= 20: parts.append(_TENS[n // 10]); n %= 10
+    if n: parts.append(last_one if n == 1 else _ONES[n])
+    if len(parts) > 1: parts[-1] = 'ו' + parts[-1]
+    return ' '.join(parts)
+
+def he_number(n):
+    th, rest = divmod(n, 1000)
+    if th == 0: return _he_below_1000(rest)
+    head = _THOUSANDS.get(th) or (_he_below_1000(th) + ' אלף')
+    if not rest: return head
+    tail = _he_below_1000(rest, last_one='אחד')
+    if ' ' not in tail and not tail.startswith('ו'): tail = 'ו' + tail
+    return head + ' ' + tail
+
+_NUM_RX = re.compile(r'(?<![\d.,])(\d{1,3}(?:,\d{3})+)(?![\d]|[.,]\d)')
+
+def _numbers_sub(t):
     def rep(m):
-        pre, stem = m.group(1), m.group(2)
-        # 2026-12-06 (author): one word, read as English "RELAY" (ריליי); a prefix attaches, no hyphen
-        word = 'ריליז' if stem == 'ממסרים' else 'ריליי'
-        return pre + word
-    return _RELAY_RX.sub(rep, t)
+        n = int(m.group(1).replace(',', ''))
+        return he_number(n) if n < 1000000 else m.group(1)    # millions are not spelled out
+    return _NUM_RX.sub(rep, t)
 
 # 2i) 2026-12-06 (author-approved table): terms the voice mispronounced, fixed before vocalization.
 #     Hebrew forms take full vowels and keep a Hebrew prefix plain; English terms become Hebrew spellings.
@@ -393,7 +428,7 @@ _HEB_TERMS = [
 _HEB_TERM_RX = [(re.compile('(?<![\u05d0-\u05ea])' + _TERM_PREFIX + '(' + a + ')(?![\u05d0-\u05ea])'), b)
                 for a, b in _HEB_TERMS]
 _EN_TERMS = [(re.compile(r'\bMamba\b'), 'מַמְבָּה'), (re.compile(r'\bTransformer\b'), 'טְרַנְסְפּוֹרְמֶר'),
-             (re.compile(r'\bResidual\b'), 'רֶזִידוּאַל'), (re.compile(r'\b24,001\b'), 'עשרים וארבעה אלף ואחד')]
+             (re.compile(r'\bResidual\b'), 'רֶזִידוּאַל')]
 
 def _terms_sub(t):
     for rx, b in _EN_TERMS: t = rx.sub(b, t)
@@ -402,7 +437,7 @@ def _terms_sub(t):
     return t
 
 def vocalize(t, cache, acronyms='latin', strict=False, niqqud=True):
-    t = _terms_sub(_relay_sub(t))
+    t = _terms_sub(_relay_sub(_numbers_sub(t)))
     for a, b in PRE: t = t.replace(a, b)
     if not niqqud:
         # 'plain' diction (author's stress test, 2026-12-06: unvocalized text was the version with the right
