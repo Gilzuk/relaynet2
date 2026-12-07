@@ -19,7 +19,7 @@
    "I answer it with three groups of experiments.",
    "Chapter 5 is the canonical comparison: a memoryless fading channel and eight relays, where only the relay changes. It is the one fully controlled experiment, and it tests Hypotheses 1 to 4.",
    "Chapter 6 is the principal contribution. The channel has memory, distortion, or limited channel information, and the learned relays face model-based detectors. That is Hypothesis 5.",
-   "The third group is supplementary: coding, arithmetic and decision delay.",
+   "The third group covers cost: arithmetic and decision delay, measured in Chapter 6, alongside a supplementary coded study.",
    "These are separate studies, not one ablation, so each result should be read in its own setting."
   ]
  },
@@ -82,7 +82,7 @@
    "The MLP is the simplest learned relay. It takes five samples of either the real or the imaginary component of the received signal as input, has a hidden layer of 24 ReLU units, and a single tanh output. That is 169 trainable parameters in total, as shown in Equation 2.9.",
    "It processes the current sample and two neighbouring samples on each side, producing a soft estimate of the transmitted component, whose original value is either +1 or −1. The same network, with the same weights, is applied independently to the real (in-phase) and imaginary (quadrature) components, as shown in Equation 4.16.",
    "The motivation comes from the posterior mean of BPSK in Gaussian noise:",
-   "This function represents a soft threshold that becomes sharper as the noise variance decreases. The network learns a nonlinear mapping of this kind from the training data.",
+   "This function represents a soft threshold that becomes sharper as the noise variance decreases. Plausibly, the network learns a nonlinear mapping of this kind from the training data; this is not an isolated mechanism.",
    "The network does not receive the channel magnitude directly, although the preceding zero-forcing operation uses the channel coefficient.",
    "It was trained only once using the MSE loss function, as shown in Equation 2.8, on 25,000 BPSK samples at SNR levels of 5, 10, and 15 dB. It was then applied unchanged to QPSK under Rayleigh fading."
   ]
@@ -114,7 +114,7 @@
    "In other words, the network learns a latent representation of the noisy window and uses it to reconstruct the original transmitted symbol.",
    "The equations shown on the slide are Equations 2.11, 2.12, and 2.14 from the thesis, describing the ELBO, the VAE loss function, and the reparameterization trick.",
    "During training, the network samples the latent representation using the reparameterization trick. At inference, it uses the mean vector directly, making the relay deterministic.",
-   "The loss function consists of the MSE reconstruction error and a KL divergence term weighted by beta. Beta was set to 0.1 to place greater emphasis on accurate symbol reconstruction and less emphasis on regularizing the latent distribution."
+   "The loss function consists of the MSE reconstruction error and a KL divergence term weighted by beta. Beta was set to 0.1."
   ]
  },
  {
@@ -186,9 +186,9 @@
    "What were the networks trained on? They were trained on windows of noisy BPSK samples in white Gaussian noise, without fading, at SNR levels of 5, 10, and 15 dB, except for the hybrid relay, which was trained at lower SNR levels.",
    "The training target was the transmitted centre symbol, either +1 or −1. After training, the networks were applied unchanged to QPSK under Rayleigh fading, processing the real and imaginary components separately.",
    "For the canonical relays, the per-epoch loss values and the original trained models were not archived. Therefore, their performance is evaluated solely on test BER, and the gap between training and test performance could not be measured.",
-   "Training records are available for the equal-parameter-budget study: eight Transformer initializations and four Mamba-S6 initializations. The error rate on the held-out windows ranges from approximately 0.1% to 0.3%, corresponding to an accuracy of 99.7% to 99.9%.",
+   "Training records are available for the equal-parameter-budget study: eight Transformer initializations and four Mamba-S6 initializations. According to the training logs, the error rate on the held-out windows ranges from approximately 0.1% to 0.3%, corresponding to an accuracy of 99.7% to 99.9%.",
    "The key finding is that one Transformer training run ended with approximately twelve times the training loss of the other runs, despite achieving nearly identical accuracy. Its performance degradation became apparent only at high SNR.",
-   "This demonstrates that high accuracy during the training process alone is insufficient to identify a model that generalizes poorly to the test conditions."
+   "That run tracks the others at low SNR and separates only as SNR rises, so an evaluation confined to low SNR, or to training accuracy, would not have identified it. The thesis does not validate training loss as a screening rule."
   ]
  },
  {
@@ -210,7 +210,7 @@
    "Canonical Comparison Results – English",
    "This slide presents the results of the canonical relay comparison.",
    "The simpler learned relays — the MLP, the hybrid relay, and the VAE — closely track DF. Their BER remains within 0.004 of DF, and none of them demonstrates a statistically significant advantage over DF in the paired tests.",
-   "One possible explanation is that, for each real or imaginary component, the sign of the posterior mean coincides with the MAP decision under the training conditions. A network that successfully learns a soft threshold may therefore make decisions similar to those of DF, differing primarily in the amplitudes of the transmitted values. This is a plausible interpretation rather than an experimentally isolated mechanism.",
+   "A plausible explanation is regeneration. Under the training conditions, BPSK in white noise, the sign of the posterior mean coincides with the MAP decision; on the canonical Rayleigh channel the estimate also depends on fading reliability, so this is intuition only. A network that successfully learns a soft threshold may therefore make decisions similar to those of DF, differing primarily in the amplitudes of the transmitted values. This is a plausible interpretation rather than an experimentally isolated mechanism.",
    "As a sanity check, the simulated DF performance was compared with the closed-form expression for a two-hop system. The deviation was at most 3.6%, supporting the validity of the simulator in this scenario.",
    "The results support Hypothesis 1, but the effect size requires context. The implemented AF relay is particularly sensitive to deep fades because, under Rayleigh fading, the expected noise power after zero-forcing is infinite. Compared with conventional AF implementations, the MLP's advantage at 0 dB decreases to only 0.3–0.7 percentage points.",
    "From 6 dB onwards, DF matches or outperforms every learned relay, with zero trainable parameters.",
@@ -230,7 +230,7 @@
    "On memoryless channels, increasing the window length provides no benefit because neighbouring samples carry no additional information about the current symbol. On three-tap ISI channels, increasing the window length from one to seven samples provides a gain of more than 8 dB, because the wider window allows the model to exploit the temporal dependencies introduced by the channel memory.",
    "Moreover, very small models were sufficient: only four parameters on three of the memoryless channels, and between 73 and 145 parameters on the ISI channels.",
    "Hypothesis 4 is also not supported across the entire SNR range. For models with approximately 3,000 parameters, the relative performance spread decreases from 17.4% at 0 dB to 4.1% at 20 dB.",
-   "However, at high SNR, this spread is smaller than the run-to-run variability of a single Transformer. Therefore, I cannot establish that the architectural differences are meaningful, nor can I conclude that they disappear."
+   "However, the apparent high-SNR convergence is not robust to all measured seeds: the Transformer's seed spread is at least 0.89 dB. Therefore, I cannot conclude that the architectural differences disappear."
   ]
  },
  {
@@ -257,7 +257,7 @@
    "The present study differs from this approach in two main respects.",
    "First, the learned component operates at a relay rather than at the final receiver. Its output is power-normalized and transmitted over a second noisy channel. Therefore, the primary performance metric is the BER at the destination rather than the relay's own error rate.",
    "Second, the learned relays investigated in this study do not use a trellis. Instead, they implement direct sliding-window mappings.",
-   "The contribution is not the introduction of a new learning principle, but rather a systematic empirical comparison of different architecture families under specified parameter budgets, examining the trade-off between BER performance and computational complexity.",
+   "The contribution is not the introduction of a new learning principle, but rather a comparison of small trellis-free relays against specified classical detectors under channel, pilot and computation budgets, examining the trade-off between BER performance and computational complexity.",
    "Complexity is characterized using decision delay and the number of multiplications per symbol.",
    "Furthermore, on the ISI channel, a scalar MAP relay is evaluated to distinguish the benefits of an improved per-sample decision rule from those obtained by exploiting temporal context."
   ]
@@ -269,7 +269,7 @@
   "lines": [
    "Channel with Memory (ISI) – English",
    "This channel introduces inter-symbol interference through a fixed three-tap filter followed by white Gaussian noise.",
-   "The combined interfering taps, 0.910, exceed the desired symbol coefficient of 0.758. When both interfering symbols have the opposite sign to the current symbol, the decision is reversed even without noise. This occurs in one out of four sign combinations, resulting in an exact error floor of 25% for AF and zero-threshold DF.",
+   "The combined interfering taps, 0.910, exceed the desired symbol coefficient of 0.758. When both interfering symbols have the opposite sign to the current symbol, the decision is reversed even without noise. This occurs in one out of four sign combinations, so AF and zero-threshold DF approach a 25% error floor at high SNR.",
    "Two important caveats: the MLP was trained on exactly the same ISI filter used for testing, and scalar MAP, without a sample window, also breaks the floor but remains substantially behind the MLP.",
    "The main finding is that exploiting temporal context through the sample window is the primary contributor to the improvement."
   ]
@@ -282,7 +282,7 @@
    "To further assess the benefits of the learned relay, I extended the comparison to stronger classical baselines.",
    "On the left is a linear MMSE equalizer with up to eleven taps and perfect knowledge of the channel coefficients. The learned relay outperforms it by 1.8–2.3 dB. This is based on the best of three training runs and is therefore slightly optimistic. With the median run, the gain is 1.4–2.3 dB.",
    "On the right, the learned architectures are compared under a similar budget of approximately 3,000 parameters. The MLP achieves the best performance across all three evaluated channels.",
-   "However, no definitive ranking was established among the three sequence models, and the simplified Mamba implementations use only six of the eleven samples. I therefore do not claim that architecture is irrelevant, only that none of the evaluated sequence models outperformed the MLP.",
+   "However, no definitive ranking was established among the three sequence models, and the simplified Mamba implementations use only six of the eleven samples. But the Transformer, which sees the whole window, also trails the MLP, so the partial window is not the explanation. I do not claim that architecture is irrelevant, only that none of the evaluated sequence models outperformed the MLP.",
    "The performance ordering on the evaluated ISI channels is matched MLSE, followed by the learned relay, and then the best linear MMSE equalizer."
   ]
  },
@@ -307,8 +307,8 @@
   "title": "Cost and coding",
   "eyebrow": "",
   "lines": [
-   "Supplementary Studies – English",
-   "We now move to two supplementary studies.",
+   "Cost and Coding – English",
+   "We now move to two further studies: the cost and delay analysis, which is part of Chapter 6, and a supplementary coded study.",
    "The first examines the trade-off between relay performance and computational complexity, using two metrics: multiplications per symbol and decision delay.",
    "The second investigates how relay performance changes when an error-correcting code is introduced and the relay itself performs channel decoding.",
    "Both studies address the second research objective: evaluating relay performance under practical constraints on computational complexity and delay."
@@ -362,7 +362,7 @@
    "Hypothesis 1 is supported. Some learned relays outperform the implemented AF between 0 and 4 dB. However, the MLP's advantage over conventional AF is only 0.003–0.007 in BER, and feedforward learned relays closely track DF.",
    "Hypothesis 2 is supported in the sense of matching or outperforming. From 6 dB onwards, DF matches or outperforms all evaluated learned relays, with zero trainable parameters. No learned relay demonstrates a statistically significant advantage over DF.",
    "Hypothesis 3 is not supported. No consistent increase in BER was observed as model capacity increased, and no training–test gap was measured to establish overfitting.",
-   "Hypothesis 4 is not supported. Architectural differences remain at low SNR under similar parameter budgets, while the apparent convergence at high SNR is smaller than the observed run-to-run variability.",
+   "Hypothesis 4 is not supported. Architectural differences remain at low SNR under similar parameter budgets, while the apparent convergence at high SNR is not robust to all measured seeds.",
    "Hypothesis 5, the central hypothesis, is supported within the evaluated configurations. A small window-based MLP mitigates performance degradation under challenging channel conditions. However, matched MLSE remains superior. The learned relay shows advantages when classical detectors have limited channel information, as observed in the pilot-budget and blind equalization experiments.",
    "All five hypotheses were retained as originally formulated before the experiments, including those not supported by the results."
   ]
@@ -391,7 +391,7 @@
    "The ordering changes when the information available to the classical detector is limited: with five pilots at 10 dB, and against the evaluated CMA implementation from 0 to 12 dB.",
    "These results do not establish a universal boundary between learned and classical approaches. Furthermore, the learned relay is not knowledge-free, since it acquires knowledge of the channel family during training.",
    "The principle of using learning to address channel uncertainty is already established in prior work, including ViterbiNet.",
-   "The contribution of this thesis is a systematic empirical evaluation of this principle in a two-hop communication system, using trellis-free learned relays, compared against classical model-based detectors, with paired statistical tests, statistical bounds, repeated experiments, and an analysis of computational complexity and decision delay."
+   "The contribution of this thesis is a comparison of small trellis-free learned relays against classical model-based detectors in a two-hop communication system, under channel, pilot and computation budgets, with paired statistical tests, statistical bounds, repeated experiments, and an analysis of computational complexity and decision delay."
   ]
  },
  {
