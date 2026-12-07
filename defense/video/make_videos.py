@@ -372,7 +372,7 @@ def diction_leftovers(t):
 #     explicit vowels so the voice cannot fall back to mim-SER. A prefix attaches plainly.
 #     (2026-12-06 it was the English word RELAY, ריליי; superseded.)
 _RELAY_RX = re.compile('(?<![\u05d0-\u05ea])([\u05d0-\u05ea]*?)(ממסרים|ממסרי|ממסר|ממסור)(?![\u05d0-\u05ea])')
-_RELAY_FORMS = {'ממסרים': 'מֶמְסָרִים', 'ממסרי': 'מֶמְסְרֵי', 'ממסר': 'מֶמְסָר', 'ממסור': 'מִמְסוּר'}
+_RELAY_FORMS = {'ממסרים': 'מֵמְסָרִים', 'ממסרי': 'מֵמְסְרֵי', 'ממסר': 'מֵמְסָר', 'ממסור': 'מִמְסוּר'}   # tsere: the author's pick
 
 def _relay_sub(t):
     return _RELAY_RX.sub(lambda m: m.group(1) + _RELAY_FORMS[m.group(2)], t)
