@@ -2,6 +2,13 @@
 
 _Last updated: 2026-12-06_
 
+### 2026-12-08: all defense material moved to a private repo
+- `defense/` is no longer tracked in relaynet2 (public); it is git-ignored and lives in private `Gilzuk/relaynet2-defense-notes`
+  (same paths), together with the recorded talks (`defense/video/videos/`) and the author's v6 decks (`defense/decks/`).
+  `DEFENSE_PRIVATE.md` (repo root) says how to restore it. Earlier relaynet2 commits still contain the folder.
+- Teleprompter reverted to the deck's speaker notes (author's request) and republished; the page itself is still public.
+- Audio cache (~350 MB) not kept anywhere durable.
+
 ### 2026-12-07 (later): pronunciation — ממסר back to Hebrew, thousands spelled out
 - `make_videos.py`: ממסר → מֵמְסָר (plural מֵמְסָרִים, construct מֵמְסְרֵי; author picked tsere from 7 samples); supersedes ריליי.
   Comma numbers < 1,000,000 spelled out with niqqud (`he_number`): 3,000 = שְׁלוֹשֶׁת אָלָפִים (qamats under alef, author's pick),

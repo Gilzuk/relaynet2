@@ -59,11 +59,5 @@ _test_*.py
 *.fls
 *.synctex*
 
-# Speaker notes live in the private repo Gilzuk/relaynet2-defense-notes (2026-12-08); see defense/NOTES_PRIVATE.md
-defense/teleprompter/notes.json
-defense/notes/notes_split.json
-defense/notes/speaker_notes_*.pdf
-defense/speaker_notes_he.md
-defense/speaker_notes_validation.md
-defense/video/notes*.json
-defense/pptx/slides*.json
+# The defense material lives in the private repo Gilzuk/relaynet2-defense-notes (2026-12-08); see DEFENSE_PRIVATE.md
+defense/
