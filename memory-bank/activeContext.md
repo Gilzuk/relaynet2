@@ -22,6 +22,12 @@ _Last updated: 2026-12-10_
   slides 12, 37, 42 and the outline.
 - Deck v11 (same repo): VAE slide 18's ELBO equation images were truncated at the right (second KL argument cut off);
   re-rendered in full, p/q defined on the slide, new hidden backup 57 "The ELBO term by term".
+- Deck v12 (same repo, commit 34ab5ca; 58 slides, 44 visible): new visible slide 19 traces one 10 dB window through
+  the VAE relay (encode q(z|y), sample, decode p(x|z), loss) and explains the ELBO for a reader who has not read the
+  thesis; hidden backup 58 "The ELBO in plain words" replaces v11's backup 57. Numbers come from a VAE retrained with
+  the thesis defaults (`defense/deck-tools/v12/vae_example.py`, `vae_latents_seeds.py`). These are labelled on the
+  slide as an illustration, not thesis results. Finding: only 1 of 8 latents is active (avg KL 1.32-1.41, rest
+  < 0.01; seeds 0-2), mean tracks the symbol (corr 0.99), sigma ~0.27. The thesis does not report latent usage.
 
 ### 2026-12-08: all defense material moved to a private repo
 - `defense/` is no longer tracked in relaynet2 (public); it is git-ignored and lives in private `Gilzuk/relaynet2-defense-notes`
