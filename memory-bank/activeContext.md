@@ -20,6 +20,8 @@ _Last updated: 2026-12-10_
   13 hidden): new "Two channels, two problems" slide (10); hidden backups on DFE (analytic estimate, not in thesis),
   coded-study SNR/BER/mapping (no interleaver: diversity 3 not 5), multi-SNR training, and ReLU vs tanh; edits to
   slides 12, 37, 42 and the outline.
+- Deck v11 (same repo): VAE slide 18's ELBO equation images were truncated at the right (second KL argument cut off);
+  re-rendered in full, p/q defined on the slide, new hidden backup 57 "The ELBO term by term".
 
 ### 2026-12-08: all defense material moved to a private repo
 - `defense/` is no longer tracked in relaynet2 (public); it is git-ignored and lives in private `Gilzuk/relaynet2-defense-notes`
