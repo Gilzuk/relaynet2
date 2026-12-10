@@ -1,6 +1,25 @@
 # Active Context (update this file first, every session)
 
-_Last updated: 2026-12-06_
+_Last updated: 2026-12-10_
+
+### 2026-12-10: hidden-activation ablation (post-thesis) and defense deck v10
+- New `hidden_activation_ablation.py` -> `results/hidden_activation_ablation.json` (registered in `provenance_audit.py`).
+  Paired design: per seed, identical initial weights, training data and channel draws; only the HIDDEN activation
+  changes, each chapter under its own protocol, 5 seeds. Needs PyTorch (installed CPU torch 2.15 in the container;
+  without torch MinimalGenAIRelay silently falls back to NumPy SGD, which is NOT the thesis protocol).
+  - Canonical (Ch. 5 MLP, 169 p., QPSK/Rayleigh): ReLU/tanh BER ratio 0.997-1.011 at every SNR and seed: no effect.
+  - ISI -> AWGN (Ch. 6 MLP, 170 p.): tanh better from 4 dB up for every seed; ReLU/tanh median x1.30 at 8 dB,
+    x2.36 at 12 dB, x3.48 at 14 dB (~0.8 dB at 1e-4); ReLU spreads more across seeds. Retuned ReLU not tried.
+  - Post-thesis evidence only; nothing in the thesis rests on it.
+- Earlier activation sweeps (`results/activation_comparison/`, `results/qam16_activation/`, March 2026) varied only the
+  OUTPUT activation with ReLU hidden, at 6,000 bits/point; not in the thesis. Commit 4cc24a4's message claims the MLP's
+  16-QAM floor fell 0.2202 -> 0.0630 with hardtanh; the committed data shows 0.1955 -> 0.1958 (no improvement).
+- Tanh arm reproduces the committed E6 S1 data (~1e-4 at 12 dB vs 9.60e-5 in e6_sim_ported_results.npy). Thesis
+  Table 6.3 prints 1.456e-4 for the MLP at 12 dB; its source was not found in this repo in a quick search (open).
+- Defense deck v10 (private repo `relaynet2-defense-notes`, `defense/decks/RelayNet_Defense_v10.pptx`, 43 visible +
+  13 hidden): new "Two channels, two problems" slide (10); hidden backups on DFE (analytic estimate, not in thesis),
+  coded-study SNR/BER/mapping (no interleaver: diversity 3 not 5), multi-SNR training, and ReLU vs tanh; edits to
+  slides 12, 37, 42 and the outline.
 
 ### 2026-12-08: all defense material moved to a private repo
 - `defense/` is no longer tracked in relaynet2 (public); it is git-ignored and lives in private `Gilzuk/relaynet2-defense-notes`

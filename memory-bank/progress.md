@@ -2,6 +2,13 @@
 
 Branch: `copilot/fix-bug-in-data-processing`. Reference spec: `experiments-standalone/PORTING.md`.
 
+Session note (2026-12-10): post-thesis hidden-activation ablation added
+(`hidden_activation_ablation.py`, `results/hidden_activation_ablation.json`,
+REGISTRY row). ReLU vs tanh hidden units, paired seeds, each chapter's own
+protocol: no effect on the canonical MLP (ratio 0.997-1.011); on ISI -> AWGN
+tanh is better from 4 dB up (x1.3 at 8 dB, x2.4 at 12 dB). Defense-only; no
+thesis number changed, no PDF rebuild needed.
+
 Session note (2026-09-03, later): unified the E6 first-error bit budget. The
 per-SNR cap dict (1G at 16 dB / 10G at 18–20 dB) in `e6_sim_ported.py` is
 replaced by the adaptive rule already implemented in `run_ber_first_error`

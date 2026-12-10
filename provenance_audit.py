@@ -90,6 +90,9 @@ REGISTRY = {
     "MAC accounting": (
         "unified_latency_axis.py", ["results/unified_latency_axis.json"],
         ["eq:mac-crossover"]),
+    "Hidden-activation ablation (post-thesis)": (
+        "hidden_activation_ablation.py", ["results/hidden_activation_ablation.json"],
+        ["none in the thesis; defense backup slide only"]),
 }
 
 
