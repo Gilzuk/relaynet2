@@ -36,6 +36,22 @@ _Last updated: 2026-12-10_
   all diagrams and equation images redrawn whole (the equation PNGs had been cut off since v6); tools in
   `defense/deck-tools/v13/`. Gotcha: the deck's fonts (Public Sans, EB Garamond, Frank Ruhl Libre) are not installed
   in the container, so LibreOffice previews substitute them; check line lengths with margin.
+- Supervisor rehearsal 2026-12-10 (Zoom cloud recording, read via the Zoom connector): transcript and a Hebrew summary
+  mapped to v13 are in the private repo, `defense/notes/2026-12-10_khina_rehearsal/` (commit 8572dd3). Open items for
+  v14:
+  - Structure:
+    - restructure "problem before solution": model, then AF/DF, then why it is hard, then RQ, then hypotheses;
+    - focus on the ISI and composite story;
+    - compress the architecture slides.
+  - Definitions:
+    - define SNR explicitly as the average per-hop Es/N0, with E|h|^2 = 1 and N0 = 10^(-SNR/10);
+    - add a per-study table of what hop 1 and hop 2 are;
+    - say why hop 2 is held fixed.
+  - Wording: replace "capacity" (meaning model size) on slides 8, 14, 30 and 41.
+  - New backups: larger constellations and training in a real system.
+  - Unmeasured benchmark: LMS linear and DFE-LMS equalizers trained on the same training length as the MLP. Not yet run.
+  - Caution: the higher-order-modulation chapter is commented out of `thesis/main.tex`. In the thesis, 16-QAM appears
+    only in the coded MCS grid.
 
 ### 2026-12-08: all defense material moved to a private repo
 - `defense/` is no longer tracked in relaynet2 (public); it is git-ignored and lives in private `Gilzuk/relaynet2-defense-notes`
