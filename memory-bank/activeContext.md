@@ -28,6 +28,14 @@ _Last updated: 2026-12-10_
   the thesis defaults (`defense/deck-tools/v12/vae_example.py`, `vae_latents_seeds.py`). These are labelled on the
   slide as an illustration, not thesis results. Finding: only 1 of 8 latents is active (avg KL 1.32-1.41, rest
   < 0.01; seeds 0-2), mean tracks the symbol (corr 0.99), sigma ~0.27. The thesis does not report latent usage.
+- Deck v13 (same repo, commit f2161a0; 59 slides, 45 visible): new visible slide 5 "What goes wrong with the existing
+  relays in practice" (AF noise amplification, deep-fade block gain, DF error propagation, ISI floor, CSI/pilots and
+  MLSE cost, amplifier nonlinearity), each tied to a thesis section, with a chart of the thesis Rapp limiter at the
+  composite channel's ISI levels (1.62/0.97/0.65 -> -41/-22/-12%; the 4th level is exactly 0; no 3-tap linear model
+  fits the four outputs). All charts re-rendered at slide size from `main`'s committed data (no numbers changed),
+  all diagrams and equation images redrawn whole (the equation PNGs had been cut off since v6); tools in
+  `defense/deck-tools/v13/`. Gotcha: the deck's fonts (Public Sans, EB Garamond, Frank Ruhl Libre) are not installed
+  in the container, so LibreOffice previews substitute them; check line lengths with margin.
 
 ### 2026-12-08: all defense material moved to a private repo
 - `defense/` is no longer tracked in relaynet2 (public); it is git-ignored and lives in private `Gilzuk/relaynet2-defense-notes`
