@@ -38,7 +38,8 @@ the committed CSVs and figures, so `git diff` shows what moved.
 | 10 | `python validate_damped_dfe.py` | `validation_damped_dfe_{composite,sweep}.csv`, `validation_damped_dfe_summary.{json,md}` | fresh-draw validation; about 2 minutes on 4 cores |
 | 11 | `python make_validation_note_assets.py` | `validation_note/` (3 figures, 3 tables, `values.tex`) | the standalone validation note; reads step 10's committed outputs only |
 | 12 | `python plot_deck_backup_validation.py` | `deck_backup_fresh_draw.png` | deck v26 hidden backup 63 (fresh-draw check); reads step 10's committed outputs only |
-| 13 | `python make_paper_assets.py` | `paper/` (5 figures, 7 tables, `values.tex`, `paper_values.tex`) | the standalone paper; reads the committed outputs of steps 1–6 and 10 only, and imports step 11's module |
+| 13 | `python dfe_low_snr.py` | `dfe_low_snr_{composite,isi}.csv`, `dfe_low_snr_summary.{json,md}` | 0 dB and 5 dB check on new seeds (protocol committed in `4309725` before the run); self-check first; about 10 minutes |
+| 14 | `python make_paper_assets.py` | `paper/` (6 figures, 9 tables, `values.tex`, `paper_values.tex`) | the standalone paper; reads the committed outputs of steps 1–6, 10 and 13 only, and imports step 11's module |
 
 Requirements: Python 3 with NumPy, SciPy, Numba, pandas, Matplotlib and PyTorch
 (CPU). On 4 CPU cores each step took under a minute in the rerun. `_robust_model_*.pt` and
@@ -118,6 +119,22 @@ the committed outputs; the paper's LaTeX `\input`s byte-identical copies, so no 
 `paper/values.tex` and `paper/fig_blocks.pdf` come from the validation note's own code and are
 byte-identical to `validation_note/`. The output is byte-reproducible. The supplement and the
 validation note are unchanged.
+
+## Low-SNR check, 0 dB and 5 dB (December 2026)
+
+The paper's composite-channel comparison, pilot study and confirmatory run were all at 10 dB per hop,
+and the fixed-ISI grid has no 5 dB point. `dfe_low_snr.py` repeats the pilot-free comparisons at 0 dB
+and 5 dB per hop on new seeds. Its comparisons, seeds and decision rule were committed in `4309725`
+before any new block was drawn; its self-check reproduced every committed 10 dB composite row and every
+0 dB fixed-ISI row exactly first. Results are in `dfe_low_snr_summary.md`:
+
+- **Channel II, 5 dB.** All six DFE-versus-MLP comparisons favour the DFE, including against an MLP
+  retrained at 5 dB (LS DFE 0.17832 against MLP-IQ hard 0.21073).
+- **Channel II, 0 dB.** Five of six favour the DFE. The exception: an MLP retrained at 0 dB is lower
+  than the fixed damped DFE (paired difference +0.00604 [+0.00442, +0.00766]). An LS DFE retrained at
+  0 dB still beats that MLP. Every relay is poor here (relay BER 0.31–0.37, destination BER 0.37–0.41,
+  against a hop-2 floor of 0.146), and the 20-sample phase estimate costs about 0.014.
+- **Channel I.** The MLP is lower than both trained DFEs at 0 dB and at 5 dB, as on the committed grid.
 
 ## Gaps closed and remaining
 
