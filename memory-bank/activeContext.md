@@ -2,6 +2,18 @@
 
 _Last updated: 2026-12-12_
 
+### 2026-12-12 (Overleaf sync fix): Gilzuk/relaynet2#191, open
+- User approved the long-standing offer. Fix branch `claude/overleaf-sync-keep-published` off `origin/main` (d30bd82),
+  commit e605672, PR https://github.com/Gilzuk/relaynet2/pull/191 into `main`. Not merged.
+- Worse than the old caveat said: a FRESH clone adopts `relaynet2-thesis/main` then clears the tree, so a plain
+  `make overleaf-repo` deleted seminar/ (2), submission/ (1), supplements/ (38) and the two README sections in a
+  fast-forward push, no --force. Verified on the real mirror without pushing.
+- Fix: `PRESERVED` folders carried over from the published head; README `## ` sections linking into them kept; published
+  commits touching only them/README.md adopted by fast-forward (--no-renames). New script reproduces mirror 7a8dd86
+  exactly ("already current", 93 files). 15 new tests (2 mutation checks), full suite 403 passed (venv Python).
+- Docs on main: thesis/OVERLEAF_SYNC.md section, CLAUDE.md exception to "never edited directly", main's memory-bank.
+- Worktree /home/user/relaynet2-main is that branch (not persistent).
+
 ### 2026-12-12 (DFE paper, low SNR): pre-registered check at 0 and 5 dB per hop
 - User (Hebrew): add a check to the paper at 0 dB and 5 dB.
 - `supplementary/dfe_study/dfe_low_snr.py`: protocol committed and pushed BEFORE the fresh run (4309725); results

@@ -360,8 +360,9 @@ proxy. Worth one verification pass before submission.
 - [x] Merge `claude/dfe-paper` into relaynet2-thesis `main` (7a8dd86, at the user's request).
 - [x] Deck v26 Hebrew notes PDF (private repo 8178e34): slide images with their Hebrew presenter notes,
   76 pages, from `defense/deck-tools/v26/make_notes_pdf.py`.
-- [ ] `scripts/overleaf_sync.py --force` would delete `seminar/` and `supplements/` from that repo; make it keep
-  them before any forced sync (change belongs on relaynet2 `main`).
+- [x] `scripts/overleaf_sync.py` now keeps `seminar/`, `submission/`, `supplements/` and their README sections:
+  Gilzuk/relaynet2#191 (branch `claude/overleaf-sync-keep-published`, off main), open, at the user's request.
+- [ ] Gilzuk/relaynet2#191 awaits review/merge by the author.
 - [ ] No hardware latency measurements: slide 24's counts are analytical.
 - [ ] One channel family (the composite model); the damped ratios are not shown to transfer to other ISI profiles.
 
