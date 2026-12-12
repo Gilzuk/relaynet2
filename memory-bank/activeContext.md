@@ -2,6 +2,15 @@
 
 _Last updated: 2026-12-12_
 
+### 2026-12-12 (deck v26 notes PDF): slides with Hebrew presenter notes
+- Private repo, 8178e34: `defense/decks/RelayNet_Defense_v26_Hebrew_Notes.pdf`, 76 A4 pages, right to left: cover, the
+  26 talk slides (planned time as subheading), a divider, the 38 hidden backups. Each page: slide image, then notes.
+- Built by `defense/deck-tools/v26/make_notes_pdf.py DECK.pptx OUT.pdf [WORK_DIR]` (LibreOffice renders an unhidden
+  copy, pdftoppm -> JPEG, Chromium via Node Playwright prints). Rerun after any deck change; it is not automatic.
+- Notes are the deck's own, Hebrew only, not reworded. Dropped: English sections, script header/closing lines, backup
+  time lines (stale, from the 22-slide deck). LaTeX shown as plain text; display formulas kept after Hebrew lines.
+- Backups 27, 30, 31, 32 have English-only notes and 62 has none: the PDF says "no Hebrew notes" for them.
+
 ### 2026-12-12 (deck v26): the fresh-draw check gets its own backup slide
 - Private repo, 11082ec: `defense/decks/RelayNet_Defense_v26.pptx` (26 visible / 64 total) and
   `RelayNet_V26_Hebrew_Script.txt`, built from v25 by `defense/deck-tools/v26/build_v26.py`.
