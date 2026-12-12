@@ -3,3 +3,4 @@ _robust_model_*.pt
 # Diagnostic plots written by steps 1 and 2; neither the deck nor the supplement uses them.
 RelayNet_DFE_BER.png
 RelayNet_Composite_DFE_BER.png
+_dryrun/
