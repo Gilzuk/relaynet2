@@ -2,6 +2,28 @@
 
 _Last updated: 2026-12-12_
 
+### 2026-12-12 (DFE paper, low SNR): pre-registered check at 0 and 5 dB per hop
+- User (Hebrew): add a check to the paper at 0 dB and 5 dB.
+- `supplementary/dfe_study/dfe_low_snr.py`: protocol committed and pushed BEFORE the fresh run (4309725); results
+  1d3f402. New seeds: Channel II blocks 9,000,000-9,000,999 (0 dB) and 9,100,000-9,100,999 (5 dB); Channel I test
+  draws 9,200,000-9 and 9,300,000-9 (100k bits each, shared by seeds 11/22/33). Adds MLP-IQ and LS DFE retrained with
+  all 12 training blocks at the test SNR, a genie relay (hop-2 floor) and relay BER. Self-check exact on every
+  committed 10 dB composite row (DFE and MLP) and every 0 dB fixed-ISI row. A dry run on 20 ORIGINAL-seed blocks per
+  SNR preceded the commit (disclosed in the docstring; protocol unchanged after it).
+- Outcomes (decision rule: paired 95% CI excludes 0):
+  - Channel II, 5 dB: all six C1-C5 favour the DFE (LS DFE 0.17832 vs MLP-IQ hard 0.21073; also vs MLP retrained at 5 dB).
+  - Channel II, 0 dB: five of six favour the DFE; C4 reverses: MLP retrained at 0 dB beats the damped fixed DFE,
+    +0.00604 [+0.00442, +0.00766] (DFE lower in 52.8% of blocks). Retrained LS DFE still beats retrained MLP (C3).
+    Family LS DFE 0.38137 vs retrained MLP 0.38129: level (not pre-specified). Every relay unusable at 0 dB
+    (relay BER 0.31-0.37, destination 0.36-0.41, genie floor 0.14645 = closed form). 20-sample phase costs ~0.014.
+  - Channel I: MLP lower than DFE-LS/LMS at 0 and 5 dB (C6), consistent with the committed grid.
+- Paper: new Sec. 5.5 + Tables 8-9 (assets 7d58fc0, `tab_low_snr*.tex`, `\pvLo...`), abstract/questions/findings/
+  protocol/discussion/limitations/conclusion updated; relaynet2-thesis `claude/dfe-paper` e212789, 17 pages, no
+  overfull boxes. Assets byte-reproducible; asserts every outcome the prose states.
+- Audit: 13 unchanged paper outputs reproduced byte-identically after the additive script change, so they are in
+  REVIEWED_STALE (849ca7d, same reason as mmse_equalizer.json). Audit clean.
+- Open: merge `claude/dfe-paper` into relaynet2-thesis `main` only if the user says so.
+
 ### 2026-12-12 (DFE paper): one self-contained paper, starting where the thesis ends
 - User (Hebrew): the DFE extension paper did not stand on its own; mention the thesis only, and rewrite the paper
   with the thesis's end as its starting point.
