@@ -93,6 +93,48 @@ REGISTRY = {
     "Hidden-activation ablation (post-thesis)": (
         "hidden_activation_ablation.py", ["results/hidden_activation_ablation.json"],
         ["none in the thesis; defense backup slide only"]),
+    # Post-submission DFE study. None of it is in the thesis; it backs deck v24
+    # and the standalone supplement. See supplementary/dfe_study/README.md.
+    "DFE study: fixed ISI": (
+        "supplementary/dfe_study/RelayNet_DFE_simulation.py",
+        ["supplementary/dfe_study/RelayNet_DFE_results.csv",
+         "supplementary/dfe_study/RelayNet_DFE_summary.csv"],
+        ["deck v24 slides 22, 24", "supplement Table 1"]),
+    "DFE study: composite channel": (
+        "supplementary/dfe_study/RelayNet_Composite_DFE.py",
+        ["supplementary/dfe_study/RelayNet_Composite_DFE_raw.csv",
+         "supplementary/dfe_study/RelayNet_Composite_DFE_summary.csv"],
+        ["deck v24 slides 23, 24", "supplement Table 2"]),
+    "DFE study: composite paired differences": (
+        "supplementary/dfe_study/composite_paired.py",
+        ["supplementary/dfe_study/RelayNet_Composite_DFE_paired.csv"],
+        ["supplement p. S-4 paired interval"]),
+    "DFE study: no-training DFE": (
+        "supplementary/dfe_study/RelayNet_DFE_NoTraining.py",
+        ["supplementary/dfe_study/RelayNet_DFE_NoTraining.csv"],
+        ["supplement p. S-5 nominal-ratio control"]),
+    "DFE study: robustness sweep": (
+        "supplementary/dfe_study/RelayNet_DFE_Robustness.py",
+        ["supplementary/dfe_study/RelayNet_Robustness_raw.csv",
+         "supplementary/dfe_study/RelayNet_Robustness_summary.csv",
+         "supplementary/dfe_study/RelayNet_Robustness_paired.csv"],
+        ["deck v24 backup slide 62", "supplement Table 3"]),
+    "DFE study: nonlinear DFE control": (
+        "supplementary/dfe_study/RelayNet_DFE_Nonlinear_Control.py",
+        ["supplementary/dfe_study/RelayNet_Robustness_raw.csv",
+         "supplementary/dfe_study/RelayNet_Robustness_summary.csv",
+         "supplementary/dfe_study/RelayNet_Robustness_paired.csv"],
+        ["deck v24 backup slide 62", "supplement Table 3"]),
+    "DFE study: robustness figure": (
+        "supplementary/dfe_study/RelayNet_Robustness_Plot.py",
+        ["supplementary/dfe_study/RelayNet_Robustness_BER.png"],
+        ["deck v24 backup slide 62"]),
+    "DFE study: supplement figures": (
+        "supplementary/dfe_study/generate_publication_figures.py",
+        ["supplementary/dfe_study/publication_figures/linear_isi.pdf",
+         "supplementary/dfe_study/publication_figures/pilot_sweep.pdf",
+         "supplementary/dfe_study/publication_figures/sensitivity.pdf"],
+        ["supplement Figures 1-3"]),
 }
 
 

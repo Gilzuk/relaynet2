@@ -1,0 +1,351 @@
+block,method,errors,bits
+0,Differential DF,4998,19790
+0,No feedback (20 samples),4972,19790
+0,Nominal DFE (20 samples),2135,19790
+0,Nominal DFE low taps (20 samples),846,19790
+0,No feedback (20000 samples),4956,19790
+0,Nominal DFE (20000 samples),1932,19790
+0,Nominal DFE low taps (20000 samples),821,19790
+1,Differential DF,3103,19790
+1,No feedback (20 samples),2987,19790
+1,Nominal DFE (20 samples),2017,19790
+1,Nominal DFE low taps (20 samples),720,19790
+1,No feedback (20000 samples),2993,19790
+1,Nominal DFE (20000 samples),2023,19790
+1,Nominal DFE low taps (20000 samples),719,19790
+2,Differential DF,3310,19790
+2,No feedback (20 samples),3195,19790
+2,Nominal DFE (20 samples),2051,19790
+2,Nominal DFE low taps (20 samples),716,19790
+2,No feedback (20000 samples),3195,19790
+2,Nominal DFE (20000 samples),2060,19790
+2,Nominal DFE low taps (20000 samples),715,19790
+3,Differential DF,1844,19790
+3,No feedback (20 samples),1716,19790
+3,Nominal DFE (20 samples),1943,19790
+3,Nominal DFE low taps (20 samples),595,19790
+3,No feedback (20000 samples),1710,19790
+3,Nominal DFE (20000 samples),1931,19790
+3,Nominal DFE low taps (20000 samples),593,19790
+4,Differential DF,6739,19790
+4,No feedback (20 samples),6707,19790
+4,Nominal DFE (20 samples),2030,19790
+4,Nominal DFE low taps (20 samples),1197,19790
+4,No feedback (20000 samples),6731,19790
+4,Nominal DFE (20000 samples),1971,19790
+4,Nominal DFE low taps (20000 samples),1202,19790
+5,Differential DF,2248,19790
+5,No feedback (20 samples),2121,19790
+5,Nominal DFE (20 samples),1993,19790
+5,Nominal DFE low taps (20 samples),641,19790
+5,No feedback (20000 samples),2124,19790
+5,Nominal DFE (20000 samples),1988,19790
+5,Nominal DFE low taps (20000 samples),631,19790
+6,Differential DF,4837,19790
+6,No feedback (20 samples),4791,19790
+6,Nominal DFE (20 samples),1971,19790
+6,Nominal DFE low taps (20 samples),826,19790
+6,No feedback (20000 samples),4793,19790
+6,Nominal DFE (20000 samples),1964,19790
+6,Nominal DFE low taps (20000 samples),816,19790
+7,Differential DF,2529,19790
+7,No feedback (20 samples),2405,19790
+7,Nominal DFE (20 samples),1944,19790
+7,Nominal DFE low taps (20 samples),628,19790
+7,No feedback (20000 samples),2407,19790
+7,Nominal DFE (20000 samples),1946,19790
+7,Nominal DFE low taps (20000 samples),624,19790
+8,Differential DF,3536,19790
+8,No feedback (20 samples),3423,19790
+8,Nominal DFE (20 samples),1895,19790
+8,Nominal DFE low taps (20 samples),670,19790
+8,No feedback (20000 samples),3446,19790
+8,Nominal DFE (20000 samples),1878,19790
+8,Nominal DFE low taps (20000 samples),671,19790
+9,Differential DF,2335,19790
+9,No feedback (20 samples),2157,19790
+9,Nominal DFE (20 samples),2020,19790
+9,Nominal DFE low taps (20 samples),667,19790
+9,No feedback (20000 samples),2155,19790
+9,Nominal DFE (20000 samples),2009,19790
+9,Nominal DFE low taps (20000 samples),667,19790
+10,Differential DF,4526,19790
+10,No feedback (20 samples),4437,19790
+10,Nominal DFE (20 samples),1983,19790
+10,Nominal DFE low taps (20 samples),737,19790
+10,No feedback (20000 samples),4424,19790
+10,Nominal DFE (20000 samples),1851,19790
+10,Nominal DFE low taps (20000 samples),729,19790
+11,Differential DF,2698,19790
+11,No feedback (20 samples),2584,19790
+11,Nominal DFE (20 samples),1794,19790
+11,Nominal DFE low taps (20 samples),627,19790
+11,No feedback (20000 samples),2569,19790
+11,Nominal DFE (20000 samples),1794,19790
+11,Nominal DFE low taps (20000 samples),627,19790
+12,Differential DF,2051,19790
+12,No feedback (20 samples),1923,19790
+12,Nominal DFE (20 samples),2144,19790
+12,Nominal DFE low taps (20 samples),741,19790
+12,No feedback (20000 samples),1931,19790
+12,Nominal DFE (20000 samples),2102,19790
+12,Nominal DFE low taps (20000 samples),728,19790
+13,Differential DF,4783,19790
+13,No feedback (20 samples),4718,19790
+13,Nominal DFE (20 samples),2095,19790
+13,Nominal DFE low taps (20 samples),855,19790
+13,No feedback (20000 samples),4711,19790
+13,Nominal DFE (20000 samples),2095,19790
+13,Nominal DFE low taps (20000 samples),851,19790
+14,Differential DF,4456,19790
+14,No feedback (20 samples),4371,19790
+14,Nominal DFE (20 samples),2082,19790
+14,Nominal DFE low taps (20 samples),861,19790
+14,No feedback (20000 samples),4345,19790
+14,Nominal DFE (20000 samples),1993,19790
+14,Nominal DFE low taps (20000 samples),810,19790
+15,Differential DF,1232,19790
+15,No feedback (20 samples),1110,19790
+15,Nominal DFE (20 samples),2096,19790
+15,Nominal DFE low taps (20 samples),693,19790
+15,No feedback (20000 samples),1104,19790
+15,Nominal DFE (20000 samples),2097,19790
+15,Nominal DFE low taps (20000 samples),685,19790
+16,Differential DF,1451,19790
+16,No feedback (20 samples),1341,19790
+16,Nominal DFE (20 samples),2100,19790
+16,Nominal DFE low taps (20 samples),713,19790
+16,No feedback (20000 samples),1325,19790
+16,Nominal DFE (20000 samples),2073,19790
+16,Nominal DFE low taps (20000 samples),699,19790
+17,Differential DF,6266,19790
+17,No feedback (20 samples),6265,19790
+17,Nominal DFE (20 samples),1884,19790
+17,Nominal DFE low taps (20 samples),1005,19790
+17,No feedback (20000 samples),6295,19790
+17,Nominal DFE (20000 samples),1874,19790
+17,Nominal DFE low taps (20000 samples),1001,19790
+18,Differential DF,1456,19790
+18,No feedback (20 samples),1308,19790
+18,Nominal DFE (20 samples),2207,19790
+18,Nominal DFE low taps (20 samples),720,19790
+18,No feedback (20000 samples),1303,19790
+18,Nominal DFE (20000 samples),2212,19790
+18,Nominal DFE low taps (20000 samples),709,19790
+19,Differential DF,4411,19790
+19,No feedback (20 samples),4298,19790
+19,Nominal DFE (20 samples),1911,19790
+19,Nominal DFE low taps (20 samples),734,19790
+19,No feedback (20000 samples),4319,19790
+19,Nominal DFE (20000 samples),1855,19790
+19,Nominal DFE low taps (20000 samples),711,19790
+20,Differential DF,2183,19790
+20,No feedback (20 samples),2081,19790
+20,Nominal DFE (20 samples),2208,19790
+20,Nominal DFE low taps (20 samples),697,19790
+20,No feedback (20000 samples),2069,19790
+20,Nominal DFE (20000 samples),2155,19790
+20,Nominal DFE low taps (20000 samples),693,19790
+21,Differential DF,5206,19790
+21,No feedback (20 samples),5212,19790
+21,Nominal DFE (20 samples),1948,19790
+21,Nominal DFE low taps (20 samples),844,19790
+21,No feedback (20000 samples),5239,19790
+21,Nominal DFE (20000 samples),1930,19790
+21,Nominal DFE low taps (20000 samples),852,19790
+22,Differential DF,5763,19790
+22,No feedback (20 samples),5776,19790
+22,Nominal DFE (20 samples),2036,19790
+22,Nominal DFE low taps (20 samples),971,19790
+22,No feedback (20000 samples),5796,19790
+22,Nominal DFE (20000 samples),1994,19790
+22,Nominal DFE low taps (20000 samples),976,19790
+23,Differential DF,3180,19790
+23,No feedback (20 samples),3009,19790
+23,Nominal DFE (20 samples),2004,19790
+23,Nominal DFE low taps (20 samples),656,19790
+23,No feedback (20000 samples),3037,19790
+23,Nominal DFE (20000 samples),1869,19790
+23,Nominal DFE low taps (20000 samples),640,19790
+24,Differential DF,3409,19790
+24,No feedback (20 samples),3322,19790
+24,Nominal DFE (20 samples),1965,19790
+24,Nominal DFE low taps (20 samples),689,19790
+24,No feedback (20000 samples),3321,19790
+24,Nominal DFE (20000 samples),1951,19790
+24,Nominal DFE low taps (20000 samples),689,19790
+25,Differential DF,5100,19790
+25,No feedback (20 samples),5043,19790
+25,Nominal DFE (20 samples),1999,19790
+25,Nominal DFE low taps (20 samples),878,19790
+25,No feedback (20000 samples),5084,19790
+25,Nominal DFE (20000 samples),1966,19790
+25,Nominal DFE low taps (20000 samples),851,19790
+26,Differential DF,2544,19790
+26,No feedback (20 samples),2398,19790
+26,Nominal DFE (20 samples),1972,19790
+26,Nominal DFE low taps (20 samples),651,19790
+26,No feedback (20000 samples),2400,19790
+26,Nominal DFE (20000 samples),1966,19790
+26,Nominal DFE low taps (20000 samples),652,19790
+27,Differential DF,3741,19790
+27,No feedback (20 samples),3598,19790
+27,Nominal DFE (20 samples),2062,19790
+27,Nominal DFE low taps (20 samples),711,19790
+27,No feedback (20000 samples),3598,19790
+27,Nominal DFE (20000 samples),2058,19790
+27,Nominal DFE low taps (20000 samples),711,19790
+28,Differential DF,3221,19790
+28,No feedback (20 samples),3121,19790
+28,Nominal DFE (20 samples),2025,19790
+28,Nominal DFE low taps (20 samples),725,19790
+28,No feedback (20000 samples),3125,19790
+28,Nominal DFE (20000 samples),1980,19790
+28,Nominal DFE low taps (20000 samples),725,19790
+29,Differential DF,4678,19790
+29,No feedback (20 samples),4661,19790
+29,Nominal DFE (20 samples),1930,19790
+29,Nominal DFE low taps (20 samples),787,19790
+29,No feedback (20000 samples),4646,19790
+29,Nominal DFE (20000 samples),1916,19790
+29,Nominal DFE low taps (20000 samples),789,19790
+30,Differential DF,4289,19790
+30,No feedback (20 samples),4214,19790
+30,Nominal DFE (20 samples),1903,19790
+30,Nominal DFE low taps (20 samples),737,19790
+30,No feedback (20000 samples),4217,19790
+30,Nominal DFE (20000 samples),1921,19790
+30,Nominal DFE low taps (20000 samples),725,19790
+31,Differential DF,2165,19790
+31,No feedback (20 samples),2010,19790
+31,Nominal DFE (20 samples),2066,19790
+31,Nominal DFE low taps (20 samples),714,19790
+31,No feedback (20000 samples),2027,19790
+31,Nominal DFE (20000 samples),2061,19790
+31,Nominal DFE low taps (20000 samples),712,19790
+32,Differential DF,3232,19790
+32,No feedback (20 samples),3067,19790
+32,Nominal DFE (20 samples),2091,19790
+32,Nominal DFE low taps (20 samples),702,19790
+32,No feedback (20000 samples),3064,19790
+32,Nominal DFE (20000 samples),2089,19790
+32,Nominal DFE low taps (20000 samples),700,19790
+33,Differential DF,3730,19790
+33,No feedback (20 samples),3606,19790
+33,Nominal DFE (20 samples),1921,19790
+33,Nominal DFE low taps (20 samples),706,19790
+33,No feedback (20000 samples),3597,19790
+33,Nominal DFE (20000 samples),1917,19790
+33,Nominal DFE low taps (20000 samples),700,19790
+34,Differential DF,4591,19790
+34,No feedback (20 samples),4540,19790
+34,Nominal DFE (20 samples),1943,19790
+34,Nominal DFE low taps (20 samples),718,19790
+34,No feedback (20000 samples),4547,19790
+34,Nominal DFE (20000 samples),1920,19790
+34,Nominal DFE low taps (20000 samples),720,19790
+35,Differential DF,5914,19790
+35,No feedback (20 samples),5894,19790
+35,Nominal DFE (20 samples),1969,19790
+35,Nominal DFE low taps (20 samples),983,19790
+35,No feedback (20000 samples),5895,19790
+35,Nominal DFE (20000 samples),1905,19790
+35,Nominal DFE low taps (20000 samples),951,19790
+36,Differential DF,2414,19790
+36,No feedback (20 samples),2267,19790
+36,Nominal DFE (20 samples),2082,19790
+36,Nominal DFE low taps (20 samples),659,19790
+36,No feedback (20000 samples),2276,19790
+36,Nominal DFE (20000 samples),2078,19790
+36,Nominal DFE low taps (20000 samples),655,19790
+37,Differential DF,2853,19790
+37,No feedback (20 samples),2708,19790
+37,Nominal DFE (20 samples),1972,19790
+37,Nominal DFE low taps (20 samples),674,19790
+37,No feedback (20000 samples),2708,19790
+37,Nominal DFE (20000 samples),1966,19790
+37,Nominal DFE low taps (20000 samples),660,19790
+38,Differential DF,2893,19790
+38,No feedback (20 samples),2700,19790
+38,Nominal DFE (20 samples),1921,19790
+38,Nominal DFE low taps (20 samples),654,19790
+38,No feedback (20000 samples),2700,19790
+38,Nominal DFE (20000 samples),1923,19790
+38,Nominal DFE low taps (20000 samples),654,19790
+39,Differential DF,4100,19790
+39,No feedback (20 samples),3991,19790
+39,Nominal DFE (20 samples),1909,19790
+39,Nominal DFE low taps (20 samples),702,19790
+39,No feedback (20000 samples),3986,19790
+39,Nominal DFE (20000 samples),1892,19790
+39,Nominal DFE low taps (20000 samples),704,19790
+40,Differential DF,1704,19790
+40,No feedback (20 samples),1563,19790
+40,Nominal DFE (20 samples),2007,19790
+40,Nominal DFE low taps (20 samples),693,19790
+40,No feedback (20000 samples),1538,19790
+40,Nominal DFE (20000 samples),1997,19790
+40,Nominal DFE low taps (20000 samples),695,19790
+41,Differential DF,5056,19790
+41,No feedback (20 samples),5059,19790
+41,Nominal DFE (20 samples),1976,19790
+41,Nominal DFE low taps (20 samples),777,19790
+41,No feedback (20000 samples),5057,19790
+41,Nominal DFE (20000 samples),1982,19790
+41,Nominal DFE low taps (20000 samples),777,19790
+42,Differential DF,927,19790
+42,No feedback (20 samples),834,19790
+42,Nominal DFE (20 samples),2290,19790
+42,Nominal DFE low taps (20 samples),685,19790
+42,No feedback (20000 samples),834,19790
+42,Nominal DFE (20000 samples),2291,19790
+42,Nominal DFE low taps (20000 samples),687,19790
+43,Differential DF,5660,19790
+43,No feedback (20 samples),5618,19790
+43,Nominal DFE (20 samples),1957,19790
+43,Nominal DFE low taps (20 samples),911,19790
+43,No feedback (20000 samples),5640,19790
+43,Nominal DFE (20000 samples),1890,19790
+43,Nominal DFE low taps (20000 samples),898,19790
+44,Differential DF,3608,19790
+44,No feedback (20 samples),3569,19790
+44,Nominal DFE (20 samples),2009,19790
+44,Nominal DFE low taps (20 samples),809,19790
+44,No feedback (20000 samples),3559,19790
+44,Nominal DFE (20000 samples),2049,19790
+44,Nominal DFE low taps (20000 samples),802,19790
+45,Differential DF,767,19790
+45,No feedback (20 samples),703,19790
+45,Nominal DFE (20 samples),2277,19790
+45,Nominal DFE low taps (20 samples),680,19790
+45,No feedback (20000 samples),695,19790
+45,Nominal DFE (20000 samples),2246,19790
+45,Nominal DFE low taps (20000 samples),679,19790
+46,Differential DF,5154,19790
+46,No feedback (20 samples),5140,19790
+46,Nominal DFE (20 samples),1956,19790
+46,Nominal DFE low taps (20 samples),859,19790
+46,No feedback (20000 samples),5151,19790
+46,Nominal DFE (20000 samples),1972,19790
+46,Nominal DFE low taps (20000 samples),860,19790
+47,Differential DF,4501,19790
+47,No feedback (20 samples),4400,19790
+47,Nominal DFE (20 samples),1929,19790
+47,Nominal DFE low taps (20 samples),798,19790
+47,No feedback (20000 samples),4406,19790
+47,Nominal DFE (20000 samples),1926,19790
+47,Nominal DFE low taps (20000 samples),806,19790
+48,Differential DF,3829,19790
+48,No feedback (20 samples),3732,19790
+48,Nominal DFE (20 samples),2115,19790
+48,Nominal DFE low taps (20 samples),780,19790
+48,No feedback (20000 samples),3740,19790
+48,Nominal DFE (20000 samples),2042,19790
+48,Nominal DFE low taps (20000 samples),773,19790
+49,Differential DF,5397,19790
+49,No feedback (20 samples),5356,19790
+49,Nominal DFE (20 samples),1960,19790
+49,Nominal DFE low taps (20 samples),903,19790
+49,No feedback (20000 samples),5353,19790
+49,Nominal DFE (20000 samples),1944,19790
+49,Nominal DFE low taps (20000 samples),908,19790
