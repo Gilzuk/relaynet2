@@ -22,7 +22,7 @@ _Last updated: 2026-12-12_
   overfull boxes. Assets byte-reproducible; asserts every outcome the prose states.
 - Audit: 13 unchanged paper outputs reproduced byte-identically after the additive script change, so they are in
   REVIEWED_STALE (849ca7d, same reason as mmse_equalizer.json). Audit clean.
-- Open: merge `claude/dfe-paper` into relaynet2-thesis `main` only if the user says so.
+- Merged into relaynet2-thesis `main` at the user's request (7a8dd86, --no-ff, pushed); README already points to it.
 
 ### 2026-12-12 (DFE paper): one self-contained paper, starting where the thesis ends
 - User (Hebrew): the DFE extension paper did not stand on its own; mention the thesis only, and rewrite the paper
@@ -40,7 +40,7 @@ _Last updated: 2026-12-12_
   beats retrained MLP at every A, order-aware DFE beats retrained MLP at L=5,7). Registered in the audit; audit clean.
 - Observations the paper adds from the same data: on fixed ISI the MLP is better at <=6 dB, both DFEs from 8 dB
   (8 dB margin within the seed spread); at A=2.4 and A=inf the family midpoints beat the damped ratios.
-- Open: merge `claude/dfe-paper` into relaynet2-thesis `main` only if the user says so.
+- Merged into relaynet2-thesis `main` at the user's request (7a8dd86, --no-ff, pushed); README already points to it.
 
 ### 2026-12-12 (deck v26 notes PDF): slides with Hebrew presenter notes
 - Private repo, 8178e34: `defense/decks/RelayNet_Defense_v26_Hebrew_Notes.pdf`, 76 A4 pages, right to left: cover, the

@@ -357,7 +357,7 @@ proxy. Worth one verification pass before submission.
   `supplements/dfe_paper/paper.pdf`, 15 pages; assets `make_paper_assets.py` (5b8e5a5), registered in the audit.
 - [x] Low-SNR check (0 and 5 dB) of the DFE paper, pre-registered: `dfe_low_snr.py` (protocol 4309725, results
   1d3f402, assets 7d58fc0); paper Sec. 5.5 on `claude/dfe-paper` (e212789), 17 pages.
-- [ ] Merge `claude/dfe-paper` into relaynet2-thesis `main` (awaiting the user).
+- [x] Merge `claude/dfe-paper` into relaynet2-thesis `main` (7a8dd86, at the user's request).
 - [x] Deck v26 Hebrew notes PDF (private repo 8178e34): slide images with their Hebrew presenter notes,
   76 pages, from `defense/deck-tools/v26/make_notes_pdf.py`.
 - [ ] `scripts/overleaf_sync.py --force` would delete `seminar/` and `supplements/` from that repo; make it keep
