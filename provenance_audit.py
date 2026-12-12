@@ -267,6 +267,17 @@ REVIEWED_STALE = {
 }
 
 
+REVIEWED_STALE.update({
+    ("supplementary/dfe_study/make_paper_assets.py", "supplementary/dfe_study/paper/" + f):
+        "additive change (7d58fc0): the script now also writes the two low-SNR tables and "
+        "their \\pvLo... macros. Rerun after that change, this output reproduced "
+        "byte-identically, so git recorded no change to it and its last commit (5b8e5a5) "
+        "predates the script edit."
+    for f in ("fig_fixed_isi.pdf", "fig_pilots.pdf", "fig_sensitivity.pdf", "fig_blocks.pdf",
+              "fig_sweep.pdf", "tab_fixed_isi.tex", "tab_composite_free.tex", "tab_composite_pilots.tex",
+              "tab_fresh.tex", "tab_tests.tex", "tab_saturation.tex", "tab_complexity.tex", "values.tex")})
+
+
 def audit():
     rows, warn = [], []
     for name, (script, outputs, artefacts) in sorted(REGISTRY.items()):
