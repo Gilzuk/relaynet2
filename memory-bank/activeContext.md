@@ -2,6 +2,23 @@
 
 _Last updated: 2026-12-12_
 
+### 2026-12-12 (seminar v8): v7 retold in a TED-talk style
+- User: "בסגנון TED talk". Interpreted as both the deck and the spoken script; v7 is kept as the plain version.
+- Private repo a3fa2c9:
+  - `seminar/RelayNet_Seminar_Composite_Distortions_v8.pptx` (20 slides, 28:00 of 30);
+  - `RelayNet_Seminar_Hebrew_Script_v8.txt`.
+- The script is the SOURCE of the notes. The pipeline is `prep_v8_notes.py` (script -> notes JSON; checks
+  numbering and times, prints words per minute), then `build_seminar_v8.js`, then `finish_seminar_v8.py`
+  (charts as v7).
+- `finish_seminar_v8.py` also rejects any percentage on a slide or in the notes that is not derived from
+  e6_partial_ported_results.npy.
+- Arc: hook "Five known symbols" (2) -> problem (3-6) -> idea (7) -> question (8) -> experiment (9-16) ->
+  reveal 12.35% -> 4.86% (17) -> chart "the order flips" (18) -> scope (19) -> takeaway "Few pilots? Trust what
+  you learned. Enough pilots? Measure." (20).
+- Colour code: teal = learned/MLP, orange = measured/pilots.
+- All of v7's caveats are kept in the script. The DFE-study content is still not included (offered in the v7
+  report; no answer yet).
+
 ### 2026-12-12 (seminar v7): the user's longer v6 deck, redrawn professionally
 - User uploaded `RelayNet_Seminar_Composite_Distortions_v6.pptx`: 18 slides, now with an introduction and a conclusion.
   They said the graphics look poor and asked for a professional version. Kept: v6's content, order and Hebrew notes.
