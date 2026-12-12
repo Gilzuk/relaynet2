@@ -1,0 +1,9 @@
+\begin{tabular}{rr ccc cc}\toprule
+ & Effective & \multicolumn{3}{c}{Fixed DFE} & \multicolumn{2}{c}{MLP-IQ, hard}\\\cmidrule(lr){3-5}\cmidrule(lr){6-7}
+$A$ & SNR (dB) & Damped & Midpoints & Nonlinear & Frozen & Retrained\\\midrule
+0.45 & 1.09 & $0.28127$ & $0.34877$ & $\mathbf{0.18779}$ & $0.28715$ & $0.20649$\\
+0.7 & 3.96 & $0.14413$ & $0.26993$ & $\mathbf{0.09622}$ & $0.14194$ & $0.11077$\\
+1.2 & 6.71 & $\mathbf{0.03961}$ & $0.10121$ & $0.04054$ & $0.05103$ & \multicolumn{1}{c}{=\,frozen}\\
+2.4 & 8.83 & $0.03004$ & $0.02651$ & $\mathbf{0.02564}$ & $0.03482$ & $0.03189$\\
+$\infty$ & 10.00 & $0.02973$ & $\mathbf{0.02389}$ & $\mathbf{0.02389}$ & $0.03212$ & $0.02810$\\
+\bottomrule\end{tabular}

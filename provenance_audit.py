@@ -161,6 +161,13 @@ REGISTRY = {
         "supplementary/dfe_study/plot_deck_backup_validation.py",
         ["supplementary/dfe_study/deck_backup_fresh_draw.png"],
         ["deck v26 hidden backup 63"]),
+    "DFE study: standalone paper assets": (
+        "supplementary/dfe_study/make_paper_assets.py",
+        ["supplementary/dfe_study/paper/" + f for f in (
+            "fig_fixed_isi.pdf", "fig_pilots.pdf", "fig_sensitivity.pdf", "fig_blocks.pdf", "fig_sweep.pdf",
+            "tab_fixed_isi.tex", "tab_composite_free.tex", "tab_composite_pilots.tex", "tab_fresh.tex",
+            "tab_tests.tex", "tab_saturation.tex", "tab_complexity.tex", "values.tex", "paper_values.tex")],
+        ["DFE paper Figures 2-6", "DFE paper Tables 2-8 and in-text numbers"]),
 }
 
 

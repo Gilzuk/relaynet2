@@ -1,0 +1,9 @@
+\begin{tabular}{lrrrrl}\toprule
+Detector & Mult. & tanh & Coeff. & Look-ahead & Phase\\\midrule
+Linear LS / LMS (fixed ISI) & 11 & 0 & 11 & 5 & --\\
+DFE-LS / DFE-LMS (fixed ISI) & 13 & 0 & 13 & 5 & --\\
+MLP $11\to13\to1$ (fixed ISI) & 156 & 14 & 170 & 5 & --\\
+LS-trained DFE, blind phase (composite) & 16 & 0 & 13 & 5 & $Q=20$ samples\\
+Fixed DFE, two feedback ratios (composite) & 6 & 0 & $3^{*}$ & 0 & $Q=20$ samples\\
+MLP-IQ $22\to7\to1$ (composite) & 161 & 8 & 169 & 5 & --\\
+\bottomrule\end{tabular}

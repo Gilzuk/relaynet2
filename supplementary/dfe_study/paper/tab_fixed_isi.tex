@@ -1,0 +1,11 @@
+\begin{tabular}{lcccrr}\toprule
+ & \multicolumn{3}{c}{Destination BER} & Errors at & Real mult.\\\cmidrule(lr){2-4}
+Method & 4 dB & 8 dB & 12 dB & 12 dB & per symbol\\\midrule
+Symbol-wise DF & $0.1933$ & $0.1804$ & $0.2007$ & 602,153 & 0\\
+Linear LS & $0.0836$ & $0.0139$ & $7.16\times10^{-4}$ & 2,149 & 11\\
+Linear LMS & $0.0830$ & $0.0149$ & $1.10\times10^{-3}$ & 3,309 & 11\\
+MLP, soft & $0.0661$ & $7.62\times10^{-3}$ & $1.73\times10^{-4}$ & 518 & 156\\
+MLP, hard & $0.0649$ & $6.80\times10^{-3}$ & $1.41\times10^{-4}$ & 422 & 156\\
+DFE-LMS & $0.0756$ & $6.64\times10^{-3}$ & $4.37\times10^{-5}$ & 131 & 13\\
+DFE-LS & $0.0742$ & $5.77\times10^{-3}$ & $1.73\times10^{-5}$ & 52 & 13\\
+\bottomrule\end{tabular}

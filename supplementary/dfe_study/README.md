@@ -38,6 +38,7 @@ the committed CSVs and figures, so `git diff` shows what moved.
 | 10 | `python validate_damped_dfe.py` | `validation_damped_dfe_{composite,sweep}.csv`, `validation_damped_dfe_summary.{json,md}` | fresh-draw validation; about 2 minutes on 4 cores |
 | 11 | `python make_validation_note_assets.py` | `validation_note/` (3 figures, 3 tables, `values.tex`) | the standalone validation note; reads step 10's committed outputs only |
 | 12 | `python plot_deck_backup_validation.py` | `deck_backup_fresh_draw.png` | deck v26 hidden backup 63 (fresh-draw check); reads step 10's committed outputs only |
+| 13 | `python make_paper_assets.py` | `paper/` (5 figures, 7 tables, `values.tex`, `paper_values.tex`) | the standalone paper; reads the committed outputs of steps 1–6 and 10 only, and imports step 11's module |
 
 Requirements: Python 3 with NumPy, SciPy, Numba, pandas, Matplotlib and PyTorch
 (CPU). On 4 CPU cores each step took under a minute in the rerun. `_robust_model_*.pt` and
@@ -104,6 +105,19 @@ The run is written up as a standalone note, separate from the supplement (which 
 `make_validation_note_assets.py` writes every figure, table and in-text number of that note into
 `validation_note/` from the committed validation outputs; the note's LaTeX `\input`s copies of them,
 so no number in it is typed by hand. The script's output is byte-reproducible.
+
+## Standalone paper (December 2026)
+
+The study and its fresh-draw validation are rewritten as one self-contained paper that starts where
+the thesis ends (its Chapter 8 lists decision-feedback equalization among the "unmeasured
+alternatives"): *Decision-Feedback Equalization versus a Learned Relay on Two-Hop Links with Channel
+Memory*, `Gilzuk/relaynet2-thesis`, branch `claude/dfe-paper`, `supplements/dfe_paper/paper.pdf`.
+It cites the thesis only for its starting point and defines every channel, detector and protocol itself.
+`make_paper_assets.py` writes every figure, table and in-text number of the paper into `paper/` from
+the committed outputs; the paper's LaTeX `\input`s byte-identical copies, so no number is typed by hand.
+`paper/values.tex` and `paper/fig_blocks.pdf` come from the validation note's own code and are
+byte-identical to `validation_note/`. The output is byte-reproducible. The supplement and the
+validation note are unchanged.
 
 ## Gaps closed and remaining
 
