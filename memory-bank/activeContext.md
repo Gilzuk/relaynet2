@@ -2,6 +2,24 @@
 
 _Last updated: 2026-12-12_
 
+### 2026-12-12 (DFE paper): one self-contained paper, starting where the thesis ends
+- User (Hebrew): the DFE extension paper did not stand on its own; mention the thesis only, and rewrite the paper
+  with the thesis's end as its starting point.
+- relaynet2-thesis branch `claude/dfe-paper` (b91f008, pushed, NOT merged to `main`): `supplements/dfe_paper/`
+  `paper.tex` + `paper.pdf` (15 pages, pdflatex x2, no overfull boxes). Root README points to it first. The
+  supplement and the validation note are unchanged.
+- Starting point quoted from the OCTOBER 2026 thesis PDF (the mirror's `thesis.pdf`), whose wording and section
+  numbers differ from this branch's `thesis/main.pdf` (still dated March 2026): Ch. 8 lists "decision-feedback
+  equalization" among the "unmeasured alternatives"; Sec. 6.4.1 says "decision-feedback and reduced-state
+  detectors were not evaluated"; the 1.8-2.3 dB MMSE lead there is the size sweep's best relay, not the 170-param MLP.
+- Assets: `supplementary/dfe_study/make_paper_assets.py` -> `paper/` (5b8e5a5): 5 figures, 7 tables,
+  `paper_values.tex` (\pv macros) + the validation note's `values.tex`/`fig_blocks.pdf` (its own code, byte-identical).
+  Byte-reproducible; asserts the prose's orderings (ISI crossover 6/8 dB, cold-start tie at 200 pilots, nonlinear DFE
+  beats retrained MLP at every A, order-aware DFE beats retrained MLP at L=5,7). Registered in the audit; audit clean.
+- Observations the paper adds from the same data: on fixed ISI the MLP is better at <=6 dB, both DFEs from 8 dB
+  (8 dB margin within the seed spread); at A=2.4 and A=inf the family midpoints beat the damped ratios.
+- Open: merge `claude/dfe-paper` into relaynet2-thesis `main` only if the user says so.
+
 ### 2026-12-12 (deck v26 notes PDF): slides with Hebrew presenter notes
 - Private repo, 8178e34: `defense/decks/RelayNet_Defense_v26_Hebrew_Notes.pdf`, 76 A4 pages, right to left: cover, the
   26 talk slides (planned time as subheading), a divider, the 38 hidden backups. Each page: slide image, then notes.

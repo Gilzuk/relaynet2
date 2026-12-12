@@ -353,6 +353,9 @@ proxy. Worth one verification pass before submission.
 - [x] Both DFE documents merged into relaynet2-thesis `main` (702250b, 50bcd01; README pointer d97444b).
 - [x] Deck v26 (private repo 11082ec): hidden backup 63 on the fresh-draw check, figure from
   `plot_deck_backup_validation.py` (5f12845), Hebrew notes and a script appendix; v25 unchanged.
+- [x] Standalone DFE paper starting from the thesis's end point: relaynet2-thesis `claude/dfe-paper` (b91f008),
+  `supplements/dfe_paper/paper.pdf`, 15 pages; assets `make_paper_assets.py` (5b8e5a5), registered in the audit.
+- [ ] Merge `claude/dfe-paper` into relaynet2-thesis `main` (awaiting the user).
 - [x] Deck v26 Hebrew notes PDF (private repo 8178e34): slide images with their Hebrew presenter notes,
   76 pages, from `defense/deck-tools/v26/make_notes_pdf.py`.
 - [ ] `scripts/overleaf_sync.py --force` would delete `seminar/` and `supplements/` from that repo; make it keep
