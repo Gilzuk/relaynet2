@@ -1,0 +1,14 @@
+\begin{tabular}{lcccc}\toprule
+ & \multicolumn{2}{c}{0 dB per hop} & \multicolumn{2}{c}{5 dB per hop}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Paired difference & Mean & 95\% interval & Mean & 95\% interval\\\midrule
+\multicolumn{5}{l}{\emph{Channel II, 1,000 blocks per SNR}}\\
+C1: LS DFE $-$ MLP, hard & $-0.02002$ & $[-0.02170,\,-0.01834]$ & $-0.03241$ & $[-0.03297,\,-0.03186]$\\
+C2: damped $-$ MLP, hard & $-0.01406$ & $[-0.01568,\,-0.01244]$ & $-0.02289$ & $[-0.02344,\,-0.02233]$\\
+C3: LS DFE $-$ MLP, hard, both retrained & $-0.00428$ & $[-0.00595,\,-0.00261]$ & $-0.02569$ & $[-0.02611,\,-0.02528]$\\
+C4: damped $-$ retrained MLP, hard & $+0.00604$ & $[+0.00442,\,+0.00766]$ & $-0.01441$ & $[-0.01492,\,-0.01391]$\\
+C5: LS DFE $-$ MLP, soft & $-0.01595$ & $[-0.01761,\,-0.01428]$ & $-0.03166$ & $[-0.03222,\,-0.03109]$\\
+C5: damped $-$ MLP, soft & $-0.00998$ & $[-0.01160,\,-0.00837]$ & $-0.02213$ & $[-0.02269,\,-0.02157]$\\
+\midrule\multicolumn{5}{l}{\emph{Channel I, 10 test draws per SNR}}\\
+C6: DFE-LS $-$ MLP, hard & $+0.01659$ & $[+0.01588,\,+0.01731]$ & $+0.00524$ & $[+0.00464,\,+0.00584]$\\
+C6: DFE-LMS $-$ MLP, hard & $+0.01713$ & $[+0.01656,\,+0.01770]$ & $+0.00671$ & $[+0.00620,\,+0.00723]$\\
+\bottomrule\end{tabular}

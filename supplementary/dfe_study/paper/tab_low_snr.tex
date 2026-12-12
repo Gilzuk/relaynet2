@@ -1,0 +1,18 @@
+\begin{tabular}{lcccc}\toprule
+ & \multicolumn{2}{c}{0 dB per hop} & \multicolumn{2}{c}{5 dB per hop}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Relay detector & Destination & Relay & Destination & Relay\\\midrule
+Genie relay (forwards the true bits) & $0.14645$ & $0.00000$ & $0.06418$ & $0.00000$\\
+Differential detection, symbol-wise & $0.40625$ & $0.36752$ & $0.27640$ & $0.24351$\\
+Coherent slicer, no feedback & $0.40164$ & $0.36113$ & $0.26240$ & $0.22741$\\
+Fixed DFE, midpoints $(0.5,0.35)$ & $0.39483$ & $0.35136$ & $0.22976$ & $0.18997$\\
+Fixed DFE, damped $(0.3,0.2)$ & $0.38733$ & $0.34076$ & $0.18784$ & $0.14186$\\
+Fixed DFE, damped, whole-block phase & $0.37298$ & $0.32039$ & $0.18409$ & $0.13756$\\
+LS-trained DFE, blind phase, $Q=20$ & $0.38137$ & $0.33233$ & $0.17832$ & $0.13094$\\
+LS-trained DFE, blind phase, whole block & $0.36658$ & $0.31139$ & $0.17496$ & $0.12709$\\
+MLP-IQ $22\to7\to1$, soft & $0.39732$ & $0.36070$ & $0.20997$ & $0.16816$\\
+MLP-IQ $22\to7\to1$, hard & $0.40139$ & $0.36070$ & $0.21073$ & $0.16816$\\
+\midrule\multicolumn{5}{l}{\emph{Retrained at the test SNR}}\\
+LS-trained DFE, blind phase, $Q=20$ & $0.37701$ & $0.32623$ & $0.17656$ & $0.12893$\\
+MLP-IQ $22\to7\to1$, soft & $0.38038$ & $0.33219$ & $0.20423$ & $0.15846$\\
+MLP-IQ $22\to7\to1$, hard & $0.38129$ & $0.33219$ & $0.20226$ & $0.15846$\\
+\bottomrule\end{tabular}

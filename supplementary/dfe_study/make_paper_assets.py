@@ -13,14 +13,16 @@ only committed outputs of the study:
     RelayNet_Robustness_paired.csv        paired intervals for the sweep
     validation_damped_dfe_composite.csv   pre-registered test, 1,000 fresh composite blocks
     validation_damped_dfe_summary.json    intervals and decisions computed by that run
+    dfe_low_snr_summary.json              0 dB / 5 dB check: BERs, intervals and decisions of that run
 
 It recomputes no statistic the runs did not already compute, apart from the per-block values in
-fig_blocks.pdf (block means over training seeds, as the paired test uses) and the arithmetic counts,
-which follow from the network and filter dimensions. It writes into paper/:
+fig_blocks.pdf (block means over training seeds, as the paired test uses), the arithmetic counts,
+which follow from the network and filter dimensions, and the closed-form BPSK error rate on the
+compensated Rayleigh hop, which it checks against the low-SNR run's genie relay. It writes into paper/:
 
     fig_fixed_isi.pdf  fig_pilots.pdf  fig_sensitivity.pdf  fig_blocks.pdf  fig_sweep.pdf
     tab_fixed_isi.tex  tab_composite_free.tex  tab_composite_pilots.tex  tab_fresh.tex
-    tab_tests.tex  tab_saturation.tex  tab_complexity.tex
+    tab_tests.tex  tab_saturation.tex  tab_low_snr.tex  tab_low_snr_tests.tex  tab_complexity.tex
     values.tex         \\v... macros, the validation note's own definitions (same code)
     paper_values.tex   \\pv... macros for every other number quoted in the prose
 
@@ -387,6 +389,114 @@ def fresh(res, rows, rp, v):
     fig.tight_layout(); fig.savefig(OUT / 'fig_sweep.pdf', **SAVE); plt.close(fig)
 
 
+# ---------------------------------------------------------------- low SNR, 0 and 5 dB
+LOW = [('Genie relay (true bits)', r'Genie relay (forwards the true bits)'),
+       ('Differential DF', 'Differential detection, symbol-wise'),
+       ('No feedback', r'Coherent slicer, no feedback'),
+       ('Nominal DFE (0.5, 0.35)', r'Fixed DFE, midpoints $(0.5,0.35)$'),
+       ('Damped DFE (0.3, 0.2)', r'Fixed DFE, damped $(0.3,0.2)$'),
+       ('Damped DFE (0.3, 0.2), full block', r'Fixed DFE, damped, whole-block phase'),
+       ('LS DFE (20 samples)', r'LS-trained DFE, blind phase, $Q=20$'),
+       ('LS DFE (full block)', r'LS-trained DFE, blind phase, whole block'),
+       ('MLP-IQ soft', r'MLP-IQ $22\to7\to1$, soft'),
+       ('MLP-IQ hard', r'MLP-IQ $22\to7\to1$, hard')]
+LOW_MATCHED = [('Matched LS DFE (20 samples)', r'LS-trained DFE, blind phase, $Q=20$'),
+               ('Matched MLP-IQ soft', r'MLP-IQ $22\to7\to1$, soft'),
+               ('Matched MLP-IQ hard', r'MLP-IQ $22\to7\to1$, hard')]
+LOW_TESTS = [('C1', r'LS DFE $-$ MLP, hard'), ('C2', r'damped $-$ MLP, hard'),
+             ('C3', r'LS DFE $-$ MLP, hard, both retrained'), ('C4', r'damped $-$ retrained MLP, hard'),
+             ('C5a', r'LS DFE $-$ MLP, soft'), ('C5b', r'damped $-$ MLP, soft')]
+WORD = {'0': 'Zero', '5': 'Five'}
+
+
+def tex_key(key):
+    """C5a -> CFiveA: LaTeX macro names cannot contain digits."""
+    num = {'1': 'One', '2': 'Two', '3': 'Three', '4': 'Four', '5': 'Five', '6': 'Six'}
+    return 'C' + num[key[1]] + key[2:].upper()
+
+
+def low_snr(v):
+    res = json.loads((O / 'dfe_low_snr_summary.json').read_text())
+    assert not res['dryrun']
+    A, B = res['part_a'], res['part_b']
+    snrs = ['0', '5']
+    L = [r'\begin{tabular}{lcccc}\toprule',
+         r' & \multicolumn{2}{c}{0 dB per hop} & \multicolumn{2}{c}{5 dB per hop}\\'
+         r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}',
+         r'Relay detector & Destination & Relay & Destination & Relay\\\midrule']
+    row = lambda k, lab: (f'{lab} & ' + ' & '.join(f"${A[s]['ber'][k]['mean']:.5f}$ & ${A[s]['relay_ber'][k]['mean']:.5f}$"
+                                                     for s in snrs) + r'\\')
+    L += [row(k, lab) for k, lab in LOW]
+    L.append(r'\midrule\multicolumn{5}{l}{\emph{Retrained at the test SNR}}\\')
+    L += [row(k, lab) for k, lab in LOW_MATCHED]
+    L.append(r'\bottomrule\end{tabular}')
+    (OUT / 'tab_low_snr.tex').write_text('\n'.join(L) + '\n')
+
+    cell = lambda d: f"${d['mean']:+.5f}$ & $[{d['low']:+.5f},\\,{d['high']:+.5f}]$"
+    L = [r'\begin{tabular}{lcccc}\toprule',
+         r' & \multicolumn{2}{c}{0 dB per hop} & \multicolumn{2}{c}{5 dB per hop}\\'
+         r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}',
+         r'Paired difference & Mean & 95\% interval & Mean & 95\% interval\\\midrule',
+         r'\multicolumn{5}{l}{\emph{Channel II, ' + f"{A['0']['ber']['MLP-IQ hard']['n']:,}" + r' blocks per SNR}}\\']
+    for key, lab in LOW_TESTS:
+        L.append(f'{key[:2]}: {lab} & ' + ' & '.join(cell(A[s]['comparisons'][key]) for s in snrs) + r'\\')
+    L.append(r'\midrule\multicolumn{5}{l}{\emph{Channel I, ' + f"{B['0']['ber']['MLP-hard']['n']}" + r' test draws per SNR}}\\')
+    for key, lab in [('C6a', r'DFE-LS $-$ MLP, hard'), ('C6b', r'DFE-LMS $-$ MLP, hard')]:
+        L.append(f'C6: {lab} & ' + ' & '.join(cell(B[s]['comparisons'][key]) for s in snrs) + r'\\')
+    L.append(r'\bottomrule\end{tabular}')
+    (OUT / 'tab_low_snr_tests.tex').write_text('\n'.join(L) + '\n')
+
+    # The prose states these outcomes; if a rerun changed one, the text would be wrong.
+    for s in snrs:
+        for key, _ in LOW_TESTS:
+            want = 'MLP lower' if (s, key) == ('0', 'C4') else 'DFE lower'
+            assert A[s]['comparisons'][key]['outcome'] == want, (s, key)
+        assert all(B[s]['comparisons'][k]['outcome'] == 'MLP lower' for k in ('C6a', 'C6b'))
+        # Whole-block phase helps both DFEs; retraining at the test SNR helps the MLP more than the LS DFE.
+        dg = A[s]['diagnostics']
+        assert dg['phase window, damped']['high'] < 0 and dg['phase window, LS']['high'] < 0
+        assert dg['matched minus family, MLP hard']['mean'] < dg['matched minus family, LS DFE']['mean'] < 0
+        # The genie relay is the closed-form BPSK error rate on the compensated Rayleigh hop.
+        g = 10 ** (int(s) / 10); theory = .5 * (1 - np.sqrt(g / (1 + g)))
+        gen = A[s]['ber']['Genie relay (true bits)']
+        assert gen['low'] <= theory <= gen['high']
+        assert f'{theory:.5f}' == f"{gen['mean']:.5f}"     # the prose says they agree to the digits shown
+        w = WORD[s]
+        f5 = lambda x: f'{x:.5f}'
+        for k, tag in [('Genie relay (true bits)', 'Genie'), ('Damped DFE (0.3, 0.2)', 'Damped'),
+                       ('Damped DFE (0.3, 0.2), full block', 'DampedFull'), ('LS DFE (20 samples)', 'Ls'),
+                       ('LS DFE (full block)', 'LsFull'), ('MLP-IQ hard', 'MlpHard'), ('MLP-IQ soft', 'MlpSoft'),
+                       ('Matched LS DFE (20 samples)', 'MaLs'), ('Matched MLP-IQ hard', 'MaMlpHard'),
+                       ('Nominal DFE (0.5, 0.35)', 'Midpoint'), ('Differential DF', 'DiffDf')]:
+            v[f'Lo{w}{tag}'] = f5(A[s]['ber'][k]['mean'])
+        v[f'Lo{w}Theory'] = f5(theory)
+        relays = [k for k in A[s]['relay_ber'] if k != 'Genie relay (true bits)']
+        # Ranges over every non-genie relay, rounded outward so "between x and y" is true.
+        lo2, hi2 = (lambda x: f'{np.floor(100 * x) / 100:.2f}'), (lambda x: f'{np.ceil(100 * x) / 100:.2f}')
+        v[f'Lo{w}RelayMin'] = lo2(min(A[s]['relay_ber'][k]['mean'] for k in relays))
+        v[f'Lo{w}RelayMax'] = hi2(max(A[s]['relay_ber'][k]['mean'] for k in relays))
+        v[f'Lo{w}DestMin'] = lo2(min(A[s]['ber'][k]['mean'] for k in relays))
+        v[f'Lo{w}DestMax'] = hi2(max(A[s]['ber'][k]['mean'] for k in relays))
+        for key in [k for k, _ in LOW_TESTS]:
+            d = A[s]['comparisons'][key]; t = tex_key(key)
+            v[f'Lo{w}{t}Mean'], v[f'Lo{w}{t}Low'], v[f'Lo{w}{t}High'] = (f"{d[x]:+.5f}" for x in ('mean', 'low', 'high'))
+            v[f'Lo{w}{t}Frac'] = f"{100 * d['frac_a_lower']:.1f}"
+        for key, tag in [('phase window, damped', 'PhaseDamped'), ('phase window, LS', 'PhaseLs'),
+                         ('matched minus family, MLP hard', 'GainMlp'), ('matched minus family, LS DFE', 'GainLs')]:
+            v[f'Lo{w}{tag}'] = f"{-dg[key]['mean']:.3f}"
+        for k, tag in [('DFE-LS', 'DfeLs'), ('DFE-LMS', 'DfeLms'), ('MLP-hard', 'MlpHard'), ('MLP-soft', 'MlpSoft')]:
+            v[f'LoIsi{w}{tag}'] = f5(B[s]['ber'][k]['mean'])
+        for key in ('C6a', 'C6b'):
+            d = B[s]['comparisons'][key]; t = tex_key(key)
+            v[f'LoIsi{w}{t}Mean'] = f"{d['mean']:+.5f}"
+    # With a whole-block phase the damped DFE is below the retrained MLP at 0 dB (means only; not a test).
+    assert A['0']['ber']['Damped DFE (0.3, 0.2), full block']['mean'] < A['0']['ber']['Matched MLP-IQ hard']['mean']
+    v['LoBlocks'] = f"{A['0']['ber']['MLP-IQ hard']['n']:,}"
+    v['LoTrials'] = str(B['0']['ber']['MLP-hard']['n'])
+    v['LoSeedsA'] = ', '.join(f"{res['seeds']['part_a'][s][0]:,}--{res['seeds']['part_a'][s][1]:,}" for s in snrs)
+    v['LoSeedsB'] = ', '.join(f"{res['seeds']['part_b'][s][0]:,}--{res['seeds']['part_b'][s][1]:,}" for s in snrs)
+
+
 # ---------------------------------------------------------------- arithmetic
 def complexity(v):
     m_isi, m_iq = mult_mlp(W_ISI, H_ISI), mult_mlp(W_IQ, H_IQ)
@@ -418,6 +528,7 @@ def main():
     composite(v)
     development(v)
     sensitivity(v)
+    low_snr(v)
     complexity(v)
     res = json.loads((O / 'validation_damped_dfe_summary.json').read_text())
     A = pd.read_csv(O / 'validation_damped_dfe_composite.csv')

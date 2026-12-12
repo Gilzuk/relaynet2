@@ -39,7 +39,7 @@ the committed CSVs and figures, so `git diff` shows what moved.
 | 11 | `python make_validation_note_assets.py` | `validation_note/` (3 figures, 3 tables, `values.tex`) | the standalone validation note; reads step 10's committed outputs only |
 | 12 | `python plot_deck_backup_validation.py` | `deck_backup_fresh_draw.png` | deck v26 hidden backup 63 (fresh-draw check); reads step 10's committed outputs only |
 | 13 | `python dfe_low_snr.py` | `dfe_low_snr_{composite,isi}.csv`, `dfe_low_snr_summary.{json,md}` | 0 dB and 5 dB check on new seeds (protocol committed in `4309725` before the run); self-check first; about 10 minutes |
-| 14 | `python make_paper_assets.py` | `paper/` (6 figures, 9 tables, `values.tex`, `paper_values.tex`) | the standalone paper; reads the committed outputs of steps 1–6, 10 and 13 only, and imports step 11's module |
+| 14 | `python make_paper_assets.py` | `paper/` (5 figures, 9 tables, `values.tex`, `paper_values.tex`) | the standalone paper; reads the committed outputs of steps 1–6, 10 and 13 only, and imports step 11's module |
 
 Requirements: Python 3 with NumPy, SciPy, Numba, pandas, Matplotlib and PyTorch
 (CPU). On 4 CPU cores each step took under a minute in the rerun. `_robust_model_*.pt` and
