@@ -172,6 +172,10 @@ REGISTRY = {
         "supplementary/dfe_study/plot_deck_backup_low_snr.py",
         ["supplementary/dfe_study/deck_backup_low_snr.png"],
         ["deck v27 hidden backup 64"]),
+    "Seminar: pilot-sweep figure (slide 8)": (
+        "supplementary/seminar/plot_seminar_pilot_sweep.py",
+        ["supplementary/seminar/seminar_pilot_sweep.png"],
+        ["composite-distortions seminar v2, slide 8 (data: E6 pilot-budget sweep)"]),
     "DFE study: standalone paper assets": (
         "supplementary/dfe_study/make_paper_assets.py",
         ["supplementary/dfe_study/paper/" + f for f in (
