@@ -23,9 +23,17 @@ Overleaf-side edit cannot be replayed into thesis/ automatically. To keep that
 from silently destroying anyone's work, --push refuses when the remote carries
 commits this branch does not, and prints them; port those edits into thesis/ by
 hand, re-run, and push again. --force overrides, discarding them.
+
+One exception to "regenerated in full": the top-level folders in PRESERVED
+(seminar/, submission/, supplements/) are written in the published repository
+itself -- a seminar deck, archived correspondence, post-submission documents --
+and have no source in thesis/. Every publish carries them over unchanged from
+the published head, together with the README sections that link to them, and
+published commits that touch nothing else are adopted rather than refused.
 """
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -41,6 +49,56 @@ REPO_REMOTE = "thesis-repo"
 REPO_BRANCH = "main"
 REPO_HINT = ("git remote add thesis-repo "
              "https://github.com/<you>/relaynet2-thesis")
+
+# Top-level folders that the published repository owns. They are authored there,
+# not generated from thesis/, so regenerating the tree must not delete them: a
+# fresh clone adopts the published branch and then rebuilds it, which used to
+# drop these folders in an ordinary fast-forward push, without --force.
+PRESERVED = ("seminar", "submission", "supplements")
+
+
+def preserved_path(path):
+    """True for a repository path inside one of the PRESERVED folders."""
+    return path.split("/", 1)[0] in PRESERVED
+
+
+def _sections(text):
+    """Split markdown into (text before the first '## ' heading, [sections])."""
+    head, sections, cur = [], [], None
+    for line in text.splitlines(keepends=True):
+        if line.startswith("## "):
+            cur = [line]
+            sections.append(cur)
+        elif cur is None:
+            head.append(line)
+        else:
+            cur.append(line)
+    return "".join(head), ["".join(sec) for sec in sections]
+
+
+_LINK = re.compile(r"\]\(\s*(?:\./)?([^)\s]+)")
+
+
+def readme_with_preserved(generated, published):
+    """The generated README plus the published README's sections on preserved folders.
+
+    A '## ' section of `published` is kept when the generated README has no
+    section of that heading and the section links into a PRESERVED folder. Kept
+    sections go before the generated README's first '## ' heading, in their
+    published order. Every other edit to the published README is regenerated
+    away, as the README itself warns.
+    """
+    if not published:
+        return generated
+    head, gen = _sections(generated)
+    titles = {sec.splitlines()[0].strip() for sec in gen}
+    keep = [sec for sec in _sections(published)[1]
+            if sec.splitlines()[0].strip() not in titles
+            and any(preserved_path(m.group(1)) for m in _LINK.finditer(sec))]
+    if not keep:
+        return generated
+    keep = "".join(sec.rstrip("\n") + "\n\n" for sec in keep)
+    return (head.rstrip("\n") + "\n\n" + keep + "".join(gen)).rstrip("\n") + "\n"
 
 
 def git(*args, check=True, capture=True):
@@ -96,8 +154,32 @@ def ensure_branch(branch, remotes=(REPO_REMOTE, DEFAULT_REMOTE)):
     return True
 
 
-def publish(branch, mode):
-    """Rebuild the branch's tree from thesis/. Returns (changed, sha, n_files)."""
+def restore_preserved(wt, commit):
+    """Carry the PRESERVED folders, and the README sections on them, over from `commit`."""
+    present = [d for d in PRESERVED if git("ls-tree", "--name-only", commit, "--", d)]
+    if present:
+        subprocess.run(["git", "-C", wt, "checkout", "--quiet", commit, "--", *present],
+                       check=True)
+    shown = subprocess.run(["git", "-C", ROOT, "show", f"{commit}:README.md"],
+                           capture_output=True, text=True, encoding="utf-8")
+    if shown.returncode == 0:
+        path = os.path.join(wt, "README.md")
+        with open(path, encoding="utf-8") as fh:
+            generated = fh.read()
+        merged = readme_with_preserved(generated, shown.stdout)
+        if merged != generated:
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(merged)
+    return present
+
+
+def publish(branch, mode, keep_from=None):
+    """Rebuild the branch's tree from thesis/. Returns (changed, sha, n_files).
+
+    The PRESERVED folders are taken from `keep_from` (default: the branch tip),
+    normally the published head, so that a stale local branch cannot remove or
+    roll back what was added in the published repository.
+    """
     man = manifest()
     wt = tempfile.mkdtemp(prefix="overleaf_wt_")
     os.rmdir(wt)                       # git worktree add wants a fresh path
@@ -109,6 +191,7 @@ def publish(branch, mode):
             p = os.path.join(wt, entry)
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
         stage(wt, mode, man)
+        restore_preserved(wt, keep_from or branch)
 
         subprocess.run(["git", "-C", wt, "add", "-A"], check=True)
         staged = subprocess.run(["git", "-C", wt, "diff", "--cached", "--quiet"])
@@ -126,11 +209,50 @@ def publish(branch, mode):
              f"{subject}\n"
              f"{len(man['chapters'])} chapters, {len(man['figures'])} figures, "
              f"{len(man['styles'])} local style file(s).\n"
-             f"Do not edit this branch by hand -- it is regenerated in full."],
+             f"Do not edit this branch by hand -- it is regenerated in full, "
+             f"except {', '.join(d + '/' for d in PRESERVED)}, which are carried "
+             f"over from the published head."],
             check=True)
         return True, git("rev-parse", branch), n_files
     finally:
         git("worktree", "remove", "--force", wt, check=False)
+
+
+def published_head(remote, remote_branch):
+    """The commit at remote/remote_branch, or None if it cannot be fetched."""
+    if subprocess.run(["git", "-C", ROOT, "remote", "get-url", remote],
+                      capture_output=True).returncode:
+        return None
+    if subprocess.run(["git", "-C", ROOT, "fetch", remote, remote_branch],
+                      capture_output=True).returncode:
+        return None
+    return git("rev-parse", "FETCH_HEAD")
+
+
+def adopt_preserved_only(branch, head):
+    """Fast-forward `branch` to `head` if the commits it lacks touch only PRESERVED or README.md.
+
+    Such commits are additions made in the published repository, not Overleaf
+    edits of the thesis, and the next publish keeps them anyway. Adopting them
+    keeps the push a fast-forward; refusing them would leave --force, the switch
+    that discards real Overleaf edits, as the only way through. A head that has
+    diverged from the branch, or that changes any other path, is left to the
+    overwrite guard in push(). Returns True if the branch moved.
+    """
+    tip = git("rev-parse", branch)
+    if tip == head:
+        return False
+    if subprocess.run(["git", "-C", ROOT, "merge-base", "--is-ancestor", tip, head]).returncode:
+        return False
+    # --no-renames: a rename out of chapters/ into supplements/ must count as a chapter change.
+    paths = [p for p in git("diff", "--no-renames", "--name-only", tip, head).splitlines() if p]
+    if not all(preserved_path(p) or p == "README.md" for p in paths):
+        return False
+    log = git("log", "--oneline", f"{tip}..{head}")
+    git("update-ref", f"refs/heads/{branch}", head, tip)
+    print(f"  adopted {len(log.splitlines())} published commit(s) that touch only "
+          f"{', '.join(d + '/' for d in PRESERVED)} or README.md:\n{log}")
+    return True
 
 
 def push(branch, remote, force, remote_branch="master", hint=None):
@@ -171,7 +293,9 @@ def push(branch, remote, force, remote_branch="master", hint=None):
                 f"This sync is one-way: annotations are stripped on the way "
                 f"out, so those edits cannot be replayed into thesis/ "
                 f"automatically. Port them into thesis/ by hand, re-run this "
-                f"script, then push. To discard them instead: --force.")
+                f"script, then push. To discard them instead: --force. "
+                f"Either way, {', '.join(d + '/' for d in PRESERVED)} and the "
+                f"README sections on them are kept from the published head.")
 
     print(f">> Pushing {branch} to {ref} ...")
     subprocess.run(["git", "-C", ROOT, "push", remote,
@@ -224,7 +348,16 @@ def main():
 
     if ensure_branch(a.branch):
         print(f"  created branch {a.branch}")
-    changed, sha, n_files = publish(a.branch, a.mode)
+    # The published head is where the PRESERVED folders live. --repo is this
+    # project's route; with both --repo and --push, its folders travel to both.
+    keep_from = None
+    for wanted, remote, remote_branch in ((a.repo, a.repo_remote, a.repo_branch),
+                                          (a.push, a.remote, "master")):
+        if wanted and keep_from is None:
+            keep_from = published_head(remote, remote_branch)
+    if keep_from:
+        adopt_preserved_only(a.branch, keep_from)
+    changed, sha, n_files = publish(a.branch, a.mode, keep_from)
     print(f"  {a.branch} {'updated' if changed else 'already current'} "
           f"at {sha[:9]}: {n_files} files ({a.mode})")
 

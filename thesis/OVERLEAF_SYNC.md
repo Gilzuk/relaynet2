@@ -97,7 +97,8 @@ make overleaf-repo     # ... or to the thesis-repo GitHub remote      (route B)
 ```
 
 `overleaf-dist` is a generated branch whose **root is the Overleaf project**. It
-is rebuilt in full from `thesis/` on every run, so it is never edited by hand and
+is rebuilt in full from `thesis/` on every run (except the folders the published
+repository owns, below), so it is never edited by hand and
 never merged into `main`; it is a build output that happens to be a branch. Each
 publish is one commit, its message naming the `thesis/` commit it came from, and
 the history is append-only.
@@ -163,6 +164,29 @@ them — `python3 scripts/overleaf_sync.py --push --force`.
 
 After porting Overleaf edits back, re-run `make verify`: edits can change table
 cells, and the verifier is what catches a number drifting from its data source.
+
+## Folders the published repository owns
+
+The top-level folders named in `PRESERVED` in `scripts/overleaf_sync.py` --
+`seminar/`, `submission/` and `supplements/` -- are written in
+`Gilzuk/relaynet2-thesis` itself (the seminar deck, archived correspondence,
+post-submission documents). They have no source in `thesis/`, so every publish:
+
+- carries them over unchanged from the published head (from the branch tip when
+  nothing is fetched, as in `make overleaf-sync`);
+- keeps each `## ` section of the published `README.md` that links into them,
+  placed before the generated README's first section. Any other edit to the
+  published README is regenerated away;
+- adopts, by fast-forward, published commits that touch only those folders or
+  `README.md`, instead of refusing them as Overleaf edits. Anything else still
+  trips the refusal above, and `--force` still discards it, but `--force` no
+  longer removes the preserved folders.
+
+Before this, `publish()` cleared the whole tree. A fresh clone adopts the
+published branch and rebuilds on top of it, so `make overleaf-repo` deleted
+these folders in an ordinary fast-forward push, with no `--force` and no
+warning. Add a folder to `PRESERVED` (and to `tests/test_overleaf_sync.py`)
+before adding it to the published repository.
 
 ## The zips
 
