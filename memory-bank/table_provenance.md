@@ -55,6 +55,16 @@ rests on. Do not hand-edit; re-run the script.
 | data commit | `48a9f0c` 2026-12-12 (Claude) |
 | provenance | ok |
 
+## `deck v26 hidden backup 63`
+
+| field | value |
+|---|---|
+| experiment | DFE study: deck backup figure (fresh draw) |
+| reproduce | `python supplementary/dfe_study/plot_deck_backup_validation.py` |
+| data file | `supplementary/dfe_study/deck_backup_fresh_draw.png` |
+| data commit | `5f12845` 2026-12-12 (Claude) |
+| provenance | ok |
+
 ## `eq:mac-crossover`
 
 | field | value |

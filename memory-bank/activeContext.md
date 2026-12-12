@@ -2,6 +2,23 @@
 
 _Last updated: 2026-12-12_
 
+### 2026-12-12 (deck v26): the fresh-draw check gets its own backup slide
+- Private repo, 11082ec: `defense/decks/RelayNet_Defense_v26.pptx` (26 visible / 64 total) and
+  `RelayNet_V26_Hebrew_Script.txt`, built from v25 by `defense/deck-tools/v26/build_v26.py`.
+- New hidden backup 63, "Pre-registered recheck on new channel draws", placed after backup 62 in 62's layout.
+  - Figure from `supplementary/dfe_study/plot_deck_backup_validation.py` -> `deck_backup_fresh_draw.png` (5f12845,
+    registered in the audit, byte-reproducible).
+  - Slide text and Hebrew notes numbers are formatted by the build script from the committed validation JSON/CSV.
+  - The build asserts the claims it prints (993/1,000 blocks; matched MLP wins exactly at A = 0.45 and 0.7; every sign
+    reproduced).
+- Hebrew script: the same notes are appended after slide 26 as a Q&A appendix; the 26 timed sections (43:30) are
+  unchanged.
+- Every v25 slide is byte-identical in v26; v25 itself is unchanged; the OOXML validator passes for both.
+- Gotcha: the deck's notes master has no body placeholder, so a notes page python-pptx creates has no text frame (why
+  v25 could not annotate backup 62). `build_v26.py` copies slide 25's notes body shape; reuse that for any new slide.
+- Backup page labels are incomplete (predates v26): B01-B35 skip slide 55; slides 55, 62 and 63 have none; slide 64
+  (v25's 63) shows "62". Recorded in REVISIONS.md; not changed.
+
 ### 2026-12-12 (final): both DFE documents merged into relaynet2-thesis `main`
 - With the author's approval, `claude/dfe-supplement` (702250b) and `claude/dfe-validation` (50bcd01) were merged
   with --no-ff into `Gilzuk/relaynet2-thesis` `main`, plus a README pointer (d97444b). The push was a fast-forward from

@@ -351,6 +351,8 @@ proxy. Worth one verification pass before submission.
   `claude/dfe-validation` (66ee22b, 5f27b25), `supplements/dfe_validation/note.pdf`, 8 pages. Assets from
   `make_validation_note_assets.py` (066b4db), registered in the audit.
 - [x] Both DFE documents merged into relaynet2-thesis `main` (702250b, 50bcd01; README pointer d97444b).
+- [x] Deck v26 (private repo 11082ec): hidden backup 63 on the fresh-draw check, figure from
+  `plot_deck_backup_validation.py` (5f12845), Hebrew notes and a script appendix; v25 unchanged.
 - [ ] `scripts/overleaf_sync.py --force` would delete `seminar/` and `supplements/` from that repo; make it keep
   them before any forced sync (change belongs on relaynet2 `main`).
 - [ ] No hardware latency measurements: slide 24's counts are analytical.
@@ -380,6 +382,7 @@ reported three-seed numbers backed by single-seed data.
 | DFE study: damped DFE fresh-draw validation | `supplementary/dfe_study/validate_damped_dfe.py` | `validation_damped_dfe_sweep.csv` | `48a9f0c` 2026-12-12 | `pre-registered in e1d8b40`, `deck v25 backup 62 and slide 25 notes` | ok |
 | DFE study: damped DFE fresh-draw validation | `supplementary/dfe_study/validate_damped_dfe.py` | `validation_damped_dfe_summary.json` | `48a9f0c` 2026-12-12 | `pre-registered in e1d8b40`, `deck v25 backup 62 and slide 25 notes` | ok |
 | DFE study: damped DFE fresh-draw validation | `supplementary/dfe_study/validate_damped_dfe.py` | `validation_damped_dfe_summary.md` | `48a9f0c` 2026-12-12 | `pre-registered in e1d8b40`, `deck v25 backup 62 and slide 25 notes` | ok |
+| DFE study: deck backup figure (fresh draw) | `supplementary/dfe_study/plot_deck_backup_validation.py` | `deck_backup_fresh_draw.png` | `5f12845` 2026-12-12 | `deck v26 hidden backup 63` | ok |
 | DFE study: deck figures (rebuilt) | `supplementary/dfe_study/plot_deck_figures.py` | `deck_slide22_fixed_isi.png` | `48a9f0c` 2026-12-12 | `deck v25 slides 22, 23` | ok |
 | DFE study: deck figures (rebuilt) | `supplementary/dfe_study/plot_deck_figures.py` | `deck_slide23_composite.png` | `48a9f0c` 2026-12-12 | `deck v25 slides 22, 23` | ok |
 | DFE study: fixed ISI | `supplementary/dfe_study/RelayNet_DFE_simulation.py` | `RelayNet_DFE_results.csv` | `c5d8370` 2026-12-12 | `deck v24 slides 22, 24`, `supplement Table 1` | ok |
