@@ -13,8 +13,9 @@ The scripts and data were written outside this repository, in a separate session
 and the author supplied them as the handoff archive `RelayNet_Trials_and_Defense.zip`
 (SHA-256 `5c941f185c3e04b187193ebb167dde1b87ddd62b5b6f348cfed489bce5096154`).
 They are independent implementations: no thesis code or checkpoint is imported.
-Every script and CSV here is byte-identical to the copy in that archive, with one
-exception: `composite_paired.py` is new (see *Gaps closed* below). The archive's
+Every supplied script and CSV is byte-identical to the copy in that archive. Files
+added here: `composite_paired.py`, `plot_deck_figures.py`, `validate_damped_dfe.py`
+and their outputs (see *Gaps closed* below). The archive's
 nested `RelayNet_Robustness_Experiment.zip` is unpacked into this flat folder.
 Its copy of `RelayNet_Composite_DFE.py` was identical to the top-level one.
 
@@ -33,6 +34,8 @@ the committed CSVs and figures, so `git diff` shows what moved.
 | 6 | `python RelayNet_DFE_Nonlinear_Control.py` | appends nonlinear-DFE rows to step 5's CSVs | must run after step 5 |
 | 7 | `python RelayNet_Robustness_Plot.py` | `RelayNet_Robustness_BER.png` | the deck figure (backup slide 62) |
 | 8 | `python generate_publication_figures.py` | `publication_figures/{linear_isi,pilot_sweep,sensitivity}.pdf` | supplement Figures 1–3 |
+| 9 | `python plot_deck_figures.py` | `deck_slide22_fixed_isi.png`, `deck_slide23_composite.png` | deck slides 22–23 |
+| 10 | `python validate_damped_dfe.py` | `validation_damped_dfe_{composite,sweep}.csv`, `validation_damped_dfe_summary.{json,md}` | fresh-draw validation; about 2 minutes on 4 cores |
 
 Requirements: Python 3 with NumPy, SciPy, Numba, pandas, Matplotlib and PyTorch
 (CPU). On 4 CPU cores each step took under a minute in the rerun. `_robust_model_*.pt` and
@@ -65,6 +68,34 @@ Reference values (all from the committed CSVs):
 - Composite, 10 dB: blind warm DFE (20 samples) 0.03756, MLP-IQ hard 0.05269, warm DFE-LMS (5 pilots) 0.03787, cold pilot DFE-LMS (5 pilots) 0.46053.
 - Blind warm DFE minus MLP-IQ hard, paired: −0.01513, 95% interval [−0.01662, −0.01365].
 
+## Fresh-draw validation of the damped DFE (0.3, 0.2), 12 December 2026
+
+The damped feedback ratios were chosen on the composite test blocks, so their BER there
+(0.03835) was exploratory. `validate_damped_dfe.py` tests the frozen coefficients on
+channel realizations no earlier script had drawn. Its hypotheses, seeds and decision rules
+were committed and pushed (e1d8b40) **before** the fresh run. Before drawing any fresh block,
+the script reproduces every committed DFE and MLP row exactly on the original seeds.
+Full tables are in `validation_damped_dfe_summary.md`.
+
+Part A: 1000 composite blocks, seeds 7,000,000–7,000,999, 10 dB per hop.
+
+| Test | Result (paired BER difference, 95% interval) | Outcome |
+|---|---|---|
+| H1 damped DFE − MLP-IQ hard | −0.01334 [−0.01387, −0.01281]; damped lower in 99.3% of blocks | supported |
+| H2 fresh − exploratory BER | 0.03832 − 0.03835 = −0.00003 [−0.00174, +0.00169] | no detectable optimism |
+| H3 damped − nominal (0.5, 0.35) | −0.06386 [−0.06439, −0.06333] | supported |
+| damped − LS-trained blind DFE | +0.00093 [+0.00065, +0.00122] | the trained DFE stays slightly better |
+
+Part B: all 21 robustness conditions, 200 blocks each, seeds 8,000,000–8,000,199. Every
+paired difference keeps the sign of the committed 50-block sweep. That includes the
+unfavourable ones: under strong saturation (A = 0.45, 0.7) the matched MLP beats the
+damped DFE, and at A = 0.7 the frozen MLP does too.
+
+Diagnostic only, no coefficient changed: on the fresh blocks (0.3, 0.2) is also the best
+of a 6 × 5 grid of feedback ratios. The choice therefore generalizes beyond the blocks it
+was picked on, and the fixed-coefficient result can be quoted as validated on independent
+realizations, within this channel family and these conditions.
+
 ## Gaps closed and remaining
 
 - **Closed.** `RelayNet_Composite_DFE_paired.csv` came with no script that writes it,
@@ -72,15 +103,18 @@ Reference values (all from the committed CSVs):
   from the method the supplement states: per-block BER averaged over the three seeds,
   then a paired t interval over 50 blocks. Its output is byte-identical to the
   supplied file.
-- **Remaining.** `RelayNet_DFE_paired_BER.png` (deck slide 22) and
-  `RelayNet_Composite_DFE_defense.png` (deck slide 23) came with no plotting script.
-  The numbers they show are in the registered CSVs above and match them. The figures
-  are committed as supplied, but they cannot be regenerated from this folder.
-- **Remaining.** The supplement came as a PDF only. Its LaTeX source was not in
-  the archive.
-- The damped-DFE feedback ratios (0.3, 0.2) were chosen by looking at the test
-  set. The supplement labels them exploratory, and they should be quoted that way.
-- No hardware latency measurements exist. The complexity figures on slide 24 are
-  analytical multiplication counts.
+- **Closed.** The deck figures for slides 22 and 23 came with no plotting script.
+  `plot_deck_figures.py` rebuilds them from the summary CSVs as
+  `deck_slide22_fixed_isi.png` and `deck_slide23_composite.png`: same series, values,
+  size and colours. Every point coincides with the supplied PNGs, which are kept unchanged.
+  Deck v25 uses the rebuilt figures.
+- **Closed.** The supplement's LaTeX source is in `Gilzuk/relaynet2-thesis`, branch
+  `claude/dfe-supplement`, `supplements/dfe_study/`, and it compiles there.
+- **Closed.** The damped-DFE ratios (0.3, 0.2) are validated on fresh draws (above).
+- **Remaining.** No hardware latency measurements exist. The complexity figures on slide 24
+  are analytical multiplication counts.
+- **Remaining.** Everything here is one channel family: real positive taps, block-constant
+  phase and a p = 1 Rapp law, with hop 2 compensated Rayleigh. Nothing here tests other
+  model classes.
 
 Registered in `provenance_audit.py` (rows prefixed `DFE study`).

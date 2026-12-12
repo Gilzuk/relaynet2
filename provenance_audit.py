@@ -135,6 +135,18 @@ REGISTRY = {
          "supplementary/dfe_study/publication_figures/pilot_sweep.pdf",
          "supplementary/dfe_study/publication_figures/sensitivity.pdf"],
         ["supplement Figures 1-3"]),
+    "DFE study: deck figures (rebuilt)": (
+        "supplementary/dfe_study/plot_deck_figures.py",
+        ["supplementary/dfe_study/deck_slide22_fixed_isi.png",
+         "supplementary/dfe_study/deck_slide23_composite.png"],
+        ["deck v25 slides 22, 23"]),
+    "DFE study: damped DFE fresh-draw validation": (
+        "supplementary/dfe_study/validate_damped_dfe.py",
+        ["supplementary/dfe_study/validation_damped_dfe_composite.csv",
+         "supplementary/dfe_study/validation_damped_dfe_sweep.csv",
+         "supplementary/dfe_study/validation_damped_dfe_summary.json",
+         "supplementary/dfe_study/validation_damped_dfe_summary.md"],
+        ["pre-registered in e1d8b40", "deck v25 backup 62 and slide 25 notes"]),
 }
 
 
