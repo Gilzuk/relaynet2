@@ -52,6 +52,15 @@ _Last updated: 2026-12-10_
   - Unmeasured benchmark: LMS linear and DFE-LMS equalizers trained on the same training length as the MLP. Not yet run.
   - Caution: the higher-order-modulation chapter is commented out of `thesis/main.tex`. In the thesis, 16-QAM appears
     only in the coded MCS grid.
+- Deck v24 (2026-12-12): built in another session and uploaded here. Archived in the private repo as
+  `defense/decks/RelayNet_Defense_v24_DFE_Complexity_Latency.pptx` (63 slides, 26 visible).
+  - What it addresses: it restructures along the supervisor's comments.
+  - New post-thesis results (slides 22-24, 62-63):
+    - DFE-LMS (11 FFE + 2 FB taps) beats the retrained MLP on fixed ISI: at 12 dB, 4.37e-5 vs 1.73e-4, with 13 vs
+      156 multiplications.
+    - On the random composite channel at 10 dB, a family-trained DFE also beats the MLP.
+  - PROVENANCE GAP: the scripts and data behind those numbers are in neither repo. Commit them, plus a
+    `provenance_audit.py` REGISTRY row, before they are defended.
 
 ### 2026-12-08: all defense material moved to a private repo
 - `defense/` is no longer tracked in relaynet2 (public); it is git-ignored and lives in private `Gilzuk/relaynet2-defense-notes`
