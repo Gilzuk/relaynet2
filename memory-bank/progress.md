@@ -1,5 +1,10 @@
 # Progress — E6 Porting Checklist
 
+### 2026-12-12 (ChatGPT hybrid DFE archive import — partial)
+- Dedicated `chatgpt/hybrid-dfe` branch based on `claude/porting-md-file-l6xzsr` at `b78c56e`. Original full-knowledge ZIP CRC and 37 manifest entries checked locally; 39 files total.
+- Five exact archive blobs imported under `supplementary/hybrid_dfe_study/`; see `IMPORT_STATUS.md`. Remaining 34, including checkpoints and raw data, pending. Do not treat the partial import as reproducible. Register producers and data after full verified import; no change to thesis, prior DFE paper, V26, or main.
+
+
 Branch: `copilot/fix-bug-in-data-processing`. Reference spec: `experiments-standalone/PORTING.md`.
 
 Session note (2026-12-10): post-thesis hidden-activation ablation added
