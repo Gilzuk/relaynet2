@@ -2,6 +2,22 @@
 
 _Last updated: 2026-12-12_
 
+### 2026-12-12 (seminar v2): revised copy of the user's composite-distortions seminar deck
+- User: "Yes" to the offer of a revised copy with review fixes 1-7, a hidden DFE backup slide and the script updated.
+- relaynet2 0b7bdb4 and 924e79b: `supplementary/seminar/plot_seminar_pilot_sweep.py` -> `seminar_pilot_sweep.png`
+  (slide 8; e6_partial_ported_results.npy; 95% intervals at all 4 plotted budgets, MLP band) and
+  `plot_seminar_dfe_backup.py` -> `seminar_dfe_backup.png` (backup 11; RelayNet_Composite_DFE_summary.csv; same
+  series as deck_slide23_composite.png, seminar style). Both assert the quoted values and rerun byte-identically;
+  two REGISTRY rows; `supplementary/seminar/README.md`. Audit clean.
+- Private repo e914fec: `seminar/RelayNet_Seminar_Composite_Distortions_v2.pptx` (10 slides + hidden 11) and
+  `seminar/RelayNet_Seminar_Hebrew_Script_v2.txt`, built by `seminar/tools/build_seminar_v2.py` from v1 (unchanged);
+  details in `seminar/REVISIONS.md`. Planned time 28:15 of 30 (v1 27:00): slides 7-10 rescaled by word count.
+- Facts used on the slides: DFE study blind DFE 0.0376 vs its own MLP 0.0527 (not the thesis's 0.0486); warm DFE-LMS
+  5 pilots 0.0379; the (0.3, 0.2) DFE is UNTRAINED (fixed feedforward 1/h0 and two feedback taps), 0.0383 vs 0.0517
+  on 1,000 fresh blocks, lower in 99.3%.
+- Note for future deck edits: v1 put formatting in a:pPr/a:defRPr with bare runs; v2 copies it onto each run.
+  python-pptx's `_rel_ref_count` counts only r:id, not r:embed: do not use it to decide which image rels are unused.
+
 ### 2026-12-12 (deck v27): hidden backup 64 on the low-SNR check
 - User: "V27 is with latest DFE trials" (answering the offer of a v27 backup slide on the 0/5 dB check).
 - relaynet2 1802f9b: `supplementary/dfe_study/plot_deck_backup_low_snr.py` -> `deck_backup_low_snr.png` (8.3 x 4.95 in,
@@ -16,7 +32,7 @@ _Last updated: 2026-12-12_
 - The private repo had a new commit from the user, e79b7fd (20:42): `seminar/RelayNet_Seminar_Composite_Distortions.pptx`
   and `seminar/RelayNet_Seminar_Hebrew_Script.txt`. Merged without conflict. Not reviewed yet: the seminar review given
   this session covered `relaynet2-thesis/seminar/Gil_Zukerman_Seminar.pptx` (Oct 18), not this deck.
-  Then reviewed at the user's request (see progress.md); a revised copy was offered, not made.
+  Then reviewed at the user's request (see progress.md); the revised copy was then made (seminar v2, above).
 - Seminar review (relaynet2-thesis deck, no changes made): all numbers verified; main issues were missing DFE context
   on slides 6/10, notes filling the full 30 min, caveat-first takeaway lines, slide 9's title, caption-heavy table
   extracts, slide 8 legend collision, DejaVu Sans font.

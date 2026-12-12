@@ -369,7 +369,9 @@ proxy. Worth one verification pass before submission.
   detector given the same channel-family prior" as not tested, but the post-thesis DFE study tested it on this channel
   family and it beats the MLP. Also: slide 7 says 4 pilot budgets (6 tested), the "same frozen MLP" is 3 averaged,
   slide 8 labels crossed by error bars, Arial/Aptos mixed across slides, LS + Viterbi vs LS + MLSE naming.
-- [ ] Regenerate the provenance ledger below from a full clone (it predates the low-SNR, paper and v27 rows).
+- [x] Seminar deck v2 (private repo e914fec): review fixes 1-7, hidden backup 11 on the DFE study, Hebrew script v2
+  (28:15 planned); figures from `supplementary/seminar/` (0b7bdb4, 924e79b). v1 unchanged.
+- [ ] Regenerate the provenance ledger below from a full clone (it predates the low-SNR, paper, v27 and seminar rows).
 - [ ] Gilzuk/relaynet2#191 awaits review/merge by the author.
 - [ ] No hardware latency measurements: slide 24's counts are analytical.
 - [ ] One channel family (the composite model); the damped ratios are not shown to transfer to other ISI profiles.
