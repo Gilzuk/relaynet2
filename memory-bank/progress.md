@@ -349,7 +349,10 @@ proxy. Worth one verification pass before submission.
   fixed-ISI 11-13-1: 156; composite I/Q 22-7-1: 161); Hebrew notes and script updated; v24 kept unchanged.
 - [x] Validation written up as a standalone note, separate from the supplement: relaynet2-thesis branch
   `claude/dfe-validation` (66ee22b, 5f27b25), `supplements/dfe_validation/note.pdf`, 8 pages. Assets from
-  `make_validation_note_assets.py` (066b4db), registered in the audit. Not merged to that repo's `main`.
+  `make_validation_note_assets.py` (066b4db), registered in the audit.
+- [x] Both DFE documents merged into relaynet2-thesis `main` (702250b, 50bcd01; README pointer d97444b).
+- [ ] `scripts/overleaf_sync.py --force` would delete `seminar/` and `supplements/` from that repo; make it keep
+  them before any forced sync (change belongs on relaynet2 `main`).
 - [ ] No hardware latency measurements: slide 24's counts are analytical.
 - [ ] One channel family (the composite model); the damped ratios are not shown to transfer to other ISI profiles.
 

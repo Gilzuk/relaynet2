@@ -2,12 +2,22 @@
 
 _Last updated: 2026-12-12_
 
+### 2026-12-12 (final): both DFE documents merged into relaynet2-thesis `main`
+- With the author's approval, `claude/dfe-supplement` (702250b) and `claude/dfe-validation` (50bcd01) were merged
+  with --no-ff into `Gilzuk/relaynet2-thesis` `main`, plus a README pointer (d97444b). The push was a fast-forward from
+  1d78b86, with no force. Nothing outside `supplements/` changed except additions to the root README. The thesis
+  (`main.tex`, `chapters/`, `thesis.pdf`) is untouched.
+- Overleaf caveat: `scripts/overleaf_sync.py` (on relaynet2 `main`, not on this branch) regenerates that repo's
+  tree from `thesis/` and deletes everything else. Its `--repo` push refuses while the remote has commits it lacks,
+  and the seminar deck commits (988a567, 1d78b86) already block it. A `--force` sync would delete `seminar/`
+  AND `supplements/`. Before any forced sync, either port them or teach the script to keep those folders.
+
 ### 2026-12-12 (latest): fresh-draw validation written up as a separate note
 - The author asked for the validation "as a separated work": a standalone note, NOT an edit of the supplied supplement
   (which stays byte-identical to the author's ZIP on `relaynet2-thesis` branch `claude/dfe-supplement`).
 - `Gilzuk/relaynet2-thesis` branch `claude/dfe-validation` (off `main`; 66ee22b, README fix 5f27b25):
   `supplements/dfe_validation/note.{tex,pdf}`, 8 pages, pdflatex x2, no overfull boxes. Touches nothing else;
-  `main` (Overleaf mirror) untouched. Merge only if the author wants it in Overleaf.
+  Merged to that repo's `main` later the same day (see above).
 - Every figure, table and in-text number of the note comes from `supplementary/dfe_study/make_validation_note_assets.py`
   (066b4db) -> `validation_note/` (byte-reproducible; registered in `provenance_audit.py`); the note `\input`s
   byte-identical copies. Change a number only by rerunning that script and recopying.
