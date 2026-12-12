@@ -321,6 +321,17 @@ proxy. Worth one verification pass before submission.
   at every SNR) and Chapter 8's explicit retraction. Both now state what the
   data shows. PDF rebuilt in the same commit.
 
+## 2026-12-12: post-submission DFE study (defense only, not in the thesis)
+- [x] `supplementary/dfe_study/` committed (c5d8370): scripts, CSVs and figures behind deck v24 and the DFE supplement.
+- [x] Independent rerun: fixed ISI and no-training are byte-identical; composite and robustness differ by 1 bit in
+  8 rows, all MLP. No quoted value moves.
+- [x] Paired composite CSV given a generating script (`composite_paired.py`, byte-identical output).
+- [x] Eight `DFE study:` rows in `provenance_audit.py`; audit clean.
+- [ ] Plotting code for deck slides 22-23 figures (not supplied).
+- [ ] Supplement LaTeX source (only the PDF exists).
+- [ ] Regenerate the ledger below and `table_provenance.md` from a full (non-shallow) clone. The ledger also
+  predates the hidden-activation and QPSK-trellis rows.
+
 ---
 
 ## Experiment provenance ledger

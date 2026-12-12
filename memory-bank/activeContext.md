@@ -1,6 +1,30 @@
 # Active Context (update this file first, every session)
 
-_Last updated: 2026-12-10_
+_Last updated: 2026-12-12_
+
+### 2026-12-12: post-submission DFE study committed, provenance gap closed
+- `supplementary/dfe_study/` (commit c5d8370) holds the experiments behind deck v24 slides 9, 22-24 and 26, hidden
+  backup 62, and the standalone supplement `RelayNet_DFE_Thesis_Supplement.pdf`. None of it is in the thesis.
+  The folder README has the run order, the rerun record and the remaining gaps.
+- Origin: the author's handoff archive `RelayNet_Trials_and_Defense.zip`, written in a separate session.
+  - Scripts and CSVs are committed byte-identical to the archive.
+  - New `composite_paired.py` rebuilds the paired CSV, which had no generating script; its output is byte-identical.
+- Independent rerun here: Python 3.13, numpy 2.5.3, scipy 1.18.1, numba 0.68.1, torch 2.15 CPU.
+  - Fixed-ISI and no-training CSVs are byte-identical.
+  - Composite: 1 bit in 2,968,500 differs (MLP-differential hard).
+  - Robustness: 7 of 13,700 rows differ by 1 bit, all frozen-MLP rows.
+  - No value quoted in the deck or the supplement moves. The 1-bit differences fit PyTorch float nondeterminism,
+    not a model difference.
+- Eight `DFE study:` rows added to `provenance_audit.py`; the audit is clean.
+  - `table_provenance.md` and the `progress.md` ledger were NOT regenerated: this clone is shallow, so every older
+    row would show the graft commit f80ff22 instead of its real data commit. Regenerate from a full clone.
+- Still open:
+  - The deck figures on slides 22 and 23 (`RelayNet_DFE_paired_BER.png`, `RelayNet_Composite_DFE_defense.png`) came
+    with no plotting script. Their numbers match the registered CSVs.
+  - The supplement came as PDF only; its LaTeX source was not supplied.
+  - The damped-DFE ratios (0.3, 0.2) were chosen on the test set and are exploratory.
+  - Slide 24's complexity numbers are analytical counts, not hardware timings.
+  - Slides 20 and 24 give the MLP 208 and 156 multiplications: different networks, so label each.
 
 ### 2026-12-10: hidden-activation ablation (post-thesis) and defense deck v10
 - New `hidden_activation_ablation.py` -> `results/hidden_activation_ablation.json` (registered in `provenance_audit.py`).
@@ -49,7 +73,8 @@ _Last updated: 2026-12-10_
     - say why hop 2 is held fixed.
   - Wording: replace "capacity" (meaning model size) on slides 8, 14, 30 and 41.
   - New backups: larger constellations and training in a real system.
-  - Unmeasured benchmark: LMS linear and DFE-LMS equalizers trained on the same training length as the MLP. Not yet run.
+  - Unmeasured benchmark: LMS linear and DFE-LMS equalizers trained on the same training length as the MLP.
+    Since run: the DFE study (2026-12-12 section) trains them on the MLP's labelled data.
   - Caution: the higher-order-modulation chapter is commented out of `thesis/main.tex`. In the thesis, 16-QAM appears
     only in the coded MCS grid.
 - Deck v24 (2026-12-12): built in another session and uploaded here. Archived in the private repo as
@@ -59,8 +84,7 @@ _Last updated: 2026-12-10_
     - DFE-LMS (11 FFE + 2 FB taps) beats the retrained MLP on fixed ISI: at 12 dB, 4.37e-5 vs 1.73e-4, with 13 vs
       156 multiplications.
     - On the random composite channel at 10 dB, a family-trained DFE also beats the MLP.
-  - PROVENANCE GAP: the scripts and data behind those numbers are in neither repo. Commit them, plus a
-    `provenance_audit.py` REGISTRY row, before they are defended.
+  - Provenance gap closed 2026-12-12 (commit c5d8370): see the section above.
 
 ### 2026-12-08: all defense material moved to a private repo
 - `defense/` is no longer tracked in relaynet2 (public); it is git-ignored and lives in private `Gilzuk/relaynet2-defense-notes`
