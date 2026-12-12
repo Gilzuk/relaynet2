@@ -375,6 +375,8 @@ proxy. Worth one verification pass before submission.
   notes renumbered and corrected; constellation data from `seminar_constellation_data.py` (471e537). v6 stored unchanged.
 - [x] Seminar deck v8 (private repo a3fa2c9): TED-talk style, 20 slides, Hebrew script rewritten as a talk and used
   as the notes source; percentages checked against the E6 data at build time. v7 kept.
+- [x] Seminar deck v9 (private repo e37f6fd): v8 + hidden backup 21 on the post-thesis DFE study; figures asserted
+  against `supplementary/dfe_study`.
 - [ ] Regenerate the provenance ledger below from a full clone (it predates the low-SNR, paper, v27 and seminar rows).
 - [ ] Gilzuk/relaynet2#191 awaits review/merge by the author.
 - [ ] No hardware latency measurements: slide 24's counts are analytical.

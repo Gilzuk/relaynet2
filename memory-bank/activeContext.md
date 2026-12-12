@@ -2,6 +2,21 @@
 
 _Last updated: 2026-12-12_
 
+### 2026-12-12 (seminar v9): hidden DFE backup slide added to the TED deck
+- User: "הוסף והפקד לריפו", answering the open offer of a hidden backup slide on the DFE study.
+- Private repo e37f6fd:
+  - `seminar/RelayNet_Seminar_Composite_Distortions_v9.pptx` (20 slides + hidden 21);
+  - `RelayNet_Seminar_Hebrew_Script_v9.txt` (backup appendix);
+  - tools `*_v9.*` copied from v8 and extended.
+- Slide 21 shows:
+  - blind DFE 3.76% ± 0.27 vs the same study's MLP 5.27% ± 0.39;
+  - warm DFE-LMS at 5 pilots: 3.79%;
+  - cold-start DFE-LMS: 46.1% at 5 pilots, 5.37% at 200;
+  - the fresh-draw check (0.3, 0.2): 3.83% vs 5.17%, 99.3% of 1,000 blocks;
+  - limits: fixed ISI, MLP lower below 8 dB; 0 dB C4, retrained MLP lower.
+- All of these are asserted in `finish_seminar_v9.py`.
+- Slide 19 gets "(backup 21)" plus a bracketed notes cue. The timed talk is unchanged (28:00).
+
 ### 2026-12-12 (seminar v8): v7 retold in a TED-talk style
 - User: "בסגנון TED talk". Interpreted as both the deck and the spoken script; v7 is kept as the plain version.
 - Private repo a3fa2c9:
