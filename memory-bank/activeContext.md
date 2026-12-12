@@ -6,6 +6,10 @@ _Last updated: 2026-12-12_
 - `supplementary/dfe_study/` (commit c5d8370) holds the experiments behind deck v24 slides 9, 22-24 and 26, hidden
   backup 62, and the standalone supplement `RelayNet_DFE_Thesis_Supplement.pdf`. None of it is in the thesis.
   The folder README has the run order, the rerun record and the remaining gaps.
+- The supplement PDF is published on `Gilzuk/relaynet2-thesis` branch `claude/dfe-supplement` (b1585eb), in
+  `supplementary_dfe/`. That repo's `main` (the Overleaf mirror) is untouched; merge only if the author wants it in Overleaf.
+- The v24 Hebrew read-aloud script and a deck revision history (`defense/decks/REVISIONS.md`) are in the private repo
+  (3987c2d).
 - Origin: the author's handoff archive `RelayNet_Trials_and_Defense.zip`, written in a separate session.
   - Scripts and CSVs are committed byte-identical to the archive.
   - New `composite_paired.py` rebuilds the paired CSV, which had no generating script; its output is byte-identical.
