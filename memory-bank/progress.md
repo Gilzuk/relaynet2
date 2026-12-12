@@ -327,10 +327,28 @@ proxy. Worth one verification pass before submission.
   8 rows, all MLP. No quoted value moves.
 - [x] Paired composite CSV given a generating script (`composite_paired.py`, byte-identical output).
 - [x] Eight `DFE study:` rows in `provenance_audit.py`; audit clean.
-- [ ] Plotting code for deck slides 22-23 figures (not supplied).
-- [ ] Supplement LaTeX source (only the PDF exists).
-- [ ] Regenerate the ledger below and `table_provenance.md` from a full (non-shallow) clone. The ledger also
-  predates the hidden-activation and QPSK-trellis rows.
+- [x] Plotting code for deck slides 22-23 rebuilt from the committed CSVs (`plot_deck_figures.py`, 48a9f0c); the
+  PNGs match the supplied ones in pixel size and in every plotted point. Used in deck v25.
+- [x] Supplement LaTeX source (supplied later as `RelayNet_DFE_Thesis_Supplement_Source.zip`) committed to
+  `relaynet2-thesis` branch `claude/dfe-supplement` in `supplements/dfe_study/` (413fee0) and compiled: 8 pages,
+  text identical to the author's PDF. The thesis repo's `main` and the submitted thesis are untouched.
+- [x] Damped DFE (0.3, 0.2) validated on fresh draws with the ratios frozen. The script was committed and pushed
+  before the run (e1d8b40, pre-registration); results in 48a9f0c.
+  - Composite, 1,000 new blocks: DFE 0.0383 [0.0379, 0.0388] vs MLP-IQ hard 0.0517 [0.0508, 0.0526]; paired
+    difference -0.0133 [-0.0139, -0.0128]; DFE lower in 99.3% of blocks.
+  - No optimism: fresh minus exploratory = -0.00003 [-0.0017, +0.0017]. (0.3, 0.2) also ranks 1 of 30 on the
+    fresh grid, which was diagnostic only.
+  - The LS-trained blind DFE is slightly better (0.0374): the damped DFE costs +0.00093 [+0.00065, +0.00122].
+  - Robustness sweep, 21 conditions x 200 new blocks: every committed sign holds, including the conditions where
+    the MLP wins (strong saturation).
+- [x] Ledger below and `table_provenance.md` regenerated from a full-history clone (764 commits). The shallow
+  clone had hidden one status: `e6_sim_ported.py` changed after its data (0a94217, the unified first-error
+  budget), so that row reads "stale, reviewed" under the existing REVIEWED_STALE note, not "ok". No other row
+  changed; the DFE, hidden-activation and QPSK-trellis rows were added.
+- [x] Deck v25 (private repo, eed3e1a): each MLP multiplication count names its network (coded-QPSK 22-8-4: 208;
+  fixed-ISI 11-13-1: 156; composite I/Q 22-7-1: 161); Hebrew notes and script updated; v24 kept unchanged.
+- [ ] No hardware latency measurements: slide 24's counts are analytical.
+- [ ] One channel family (the composite model); the damped ratios are not shown to transfer to other ISI profiles.
 
 ---
 
@@ -349,12 +367,35 @@ reported three-seed numbers backed by single-seed data.
 | Experiment | Script | Data | Produced by | Backs | Status |
 |---|---|---|---|---|---|
 | Coded minimum size | `coded_min_size.py` | `coded_min_size.json` | `ac26dab` 2026-08-29 | `prose: coded row` | ok |
+| DFE study: composite channel | `supplementary/dfe_study/RelayNet_Composite_DFE.py` | `RelayNet_Composite_DFE_raw.csv` | `c5d8370` 2026-12-12 | `deck v24 slides 23, 24`, `supplement Table 2` | ok |
+| DFE study: composite channel | `supplementary/dfe_study/RelayNet_Composite_DFE.py` | `RelayNet_Composite_DFE_summary.csv` | `c5d8370` 2026-12-12 | `deck v24 slides 23, 24`, `supplement Table 2` | ok |
+| DFE study: composite paired differences | `supplementary/dfe_study/composite_paired.py` | `RelayNet_Composite_DFE_paired.csv` | `c5d8370` 2026-12-12 | `supplement p. S-4 paired interval` | ok |
+| DFE study: damped DFE fresh-draw validation | `supplementary/dfe_study/validate_damped_dfe.py` | `validation_damped_dfe_composite.csv` | `48a9f0c` 2026-12-12 | `pre-registered in e1d8b40`, `deck v25 backup 62 and slide 25 notes` | ok |
+| DFE study: damped DFE fresh-draw validation | `supplementary/dfe_study/validate_damped_dfe.py` | `validation_damped_dfe_sweep.csv` | `48a9f0c` 2026-12-12 | `pre-registered in e1d8b40`, `deck v25 backup 62 and slide 25 notes` | ok |
+| DFE study: damped DFE fresh-draw validation | `supplementary/dfe_study/validate_damped_dfe.py` | `validation_damped_dfe_summary.json` | `48a9f0c` 2026-12-12 | `pre-registered in e1d8b40`, `deck v25 backup 62 and slide 25 notes` | ok |
+| DFE study: damped DFE fresh-draw validation | `supplementary/dfe_study/validate_damped_dfe.py` | `validation_damped_dfe_summary.md` | `48a9f0c` 2026-12-12 | `pre-registered in e1d8b40`, `deck v25 backup 62 and slide 25 notes` | ok |
+| DFE study: deck figures (rebuilt) | `supplementary/dfe_study/plot_deck_figures.py` | `deck_slide22_fixed_isi.png` | `48a9f0c` 2026-12-12 | `deck v25 slides 22, 23` | ok |
+| DFE study: deck figures (rebuilt) | `supplementary/dfe_study/plot_deck_figures.py` | `deck_slide23_composite.png` | `48a9f0c` 2026-12-12 | `deck v25 slides 22, 23` | ok |
+| DFE study: fixed ISI | `supplementary/dfe_study/RelayNet_DFE_simulation.py` | `RelayNet_DFE_results.csv` | `c5d8370` 2026-12-12 | `deck v24 slides 22, 24`, `supplement Table 1` | ok |
+| DFE study: fixed ISI | `supplementary/dfe_study/RelayNet_DFE_simulation.py` | `RelayNet_DFE_summary.csv` | `c5d8370` 2026-12-12 | `deck v24 slides 22, 24`, `supplement Table 1` | ok |
+| DFE study: no-training DFE | `supplementary/dfe_study/RelayNet_DFE_NoTraining.py` | `RelayNet_DFE_NoTraining.csv` | `c5d8370` 2026-12-12 | `supplement p. S-5 nominal-ratio control` | ok |
+| DFE study: nonlinear DFE control | `supplementary/dfe_study/RelayNet_DFE_Nonlinear_Control.py` | `RelayNet_Robustness_raw.csv` | `c5d8370` 2026-12-12 | `deck v24 backup slide 62`, `supplement Table 3` | ok |
+| DFE study: nonlinear DFE control | `supplementary/dfe_study/RelayNet_DFE_Nonlinear_Control.py` | `RelayNet_Robustness_summary.csv` | `c5d8370` 2026-12-12 | `deck v24 backup slide 62`, `supplement Table 3` | ok |
+| DFE study: nonlinear DFE control | `supplementary/dfe_study/RelayNet_DFE_Nonlinear_Control.py` | `RelayNet_Robustness_paired.csv` | `c5d8370` 2026-12-12 | `deck v24 backup slide 62`, `supplement Table 3` | ok |
+| DFE study: robustness figure | `supplementary/dfe_study/RelayNet_Robustness_Plot.py` | `RelayNet_Robustness_BER.png` | `c5d8370` 2026-12-12 | `deck v24 backup slide 62` | ok |
+| DFE study: robustness sweep | `supplementary/dfe_study/RelayNet_DFE_Robustness.py` | `RelayNet_Robustness_raw.csv` | `c5d8370` 2026-12-12 | `deck v24 backup slide 62`, `supplement Table 3` | ok |
+| DFE study: robustness sweep | `supplementary/dfe_study/RelayNet_DFE_Robustness.py` | `RelayNet_Robustness_summary.csv` | `c5d8370` 2026-12-12 | `deck v24 backup slide 62`, `supplement Table 3` | ok |
+| DFE study: robustness sweep | `supplementary/dfe_study/RelayNet_DFE_Robustness.py` | `RelayNet_Robustness_paired.csv` | `c5d8370` 2026-12-12 | `deck v24 backup slide 62`, `supplement Table 3` | ok |
+| DFE study: supplement figures | `supplementary/dfe_study/generate_publication_figures.py` | `linear_isi.pdf` | `c5d8370` 2026-12-12 | `supplement Figures 1-3` | ok |
+| DFE study: supplement figures | `supplementary/dfe_study/generate_publication_figures.py` | `pilot_sweep.pdf` | `c5d8370` 2026-12-12 | `supplement Figures 1-3` | ok |
+| DFE study: supplement figures | `supplementary/dfe_study/generate_publication_figures.py` | `sensitivity.pdf` | `c5d8370` 2026-12-12 | `supplement Figures 1-3` | ok |
 | E6 QPSK unknown channel | `e6_qpsk_unknown_channel.py` | `e6_qpsk_unknown_channel_results.npy` | `aaddb79` 2026-09-01 | `tbl:tableE6qpsk` | ok |
 | E6 blind / posterior-free | `e6_blind_ported.py` | `e6_blind_ported_results.npy` | `455c119` 2026-08-31 | `fig:figE6blind`, `prose:E6blind` | ok |
 | E6 composite cascade | `e6_composite_ported.py` | `e6_composite_ported_results.npy` | `455c119` 2026-08-31 | `fig:figE6composite`, `prose:E6composite` | ok |
 | E6 flat control | `e6_flat_ported.py` | `e6_flat_ported_results.npy` | `96e8884` 2026-08-31 | `tbl:tableE6flat` | ok |
 | E6 pilot-budget sweep | `e6_partial_ported.py` | `e6_partial_ported_results.npy` | `2512cb2` 2026-08-31 | `fig:e6-partial`, `prose:E6partial` | ok |
-| E6 unknown ISI (S1-S4) | `e6_sim_ported.py` | `e6_sim_ported_results.npy` | `aaddb79` 2026-09-01 | `tbl:tableE6` | ok |
+| E6 unknown ISI (S1-S4) | `e6_sim_ported.py` | `e6_sim_ported_results.npy` | `aaddb79` 2026-09-01 | `tbl:tableE6` | **stale, reviewed: metadata-only fix (3fc7f91): single writer for the .npy plus persisted rare_event_meta; no simulated value depends on it. That run's error counts are in results/e6_sim_rerun_progress.txt. Later, the per-SNR cap split (1G at 16 dB / 10G at 18-20 dB) was unified to the adaptive rule 10x-first-error with a single 10G ceiling at every first-error SNR; the committed 16 dB run stopped at 334M bits (first error at 33.4M, extended tenfold), so the old 1G ceiling never bound and the same run under the new ceiling is bit-identical.** |
+| Hidden-activation ablation (post-thesis) | `hidden_activation_ablation.py` | `hidden_activation_ablation.json` | `d0f78f7` 2026-12-10 | `none in the thesis; defense backup slide only` | ok |
 | ISI slicer floor, closed form | `isi_slicer_floor.py` | `isi_slicer_floor.json` | `0441455` 2026-08-31 | `eq:slicer-floor`, `prose: closed-form slicer BER table` | ok |
 | Joint latency/memory | `joint_latency_memory.py` | `joint_latency_memory.json` | `ef0f4b7` 2026-08-31 | `tbl:joint-latency` | ok |
 | MAC accounting | `unified_latency_axis.py` | `unified_latency_axis.json` | `ab2cb8b` 2026-08-31 | `eq:mac-crossover` | ok |
@@ -364,6 +405,7 @@ reported three-seed numbers backed by single-seed data.
 | Minimum relay size, 9 channels | `mlp_min_size_all_channels.py` | `mlp_min_size_all_channels.json` | `1336b84` 2026-08-29 | `tbl:table-minsize`, `fig:minsize-crossover`, `fig:minsize-budget` | **stale, reviewed: comment correction plus a display-name change to the isi_rayleigh comparator ('MLSE' -> 'MLSE (taps only)'). Same relay object, same numbers; only the JSON's `baseline` label would differ on a re-run.** |
 | Minimum size, window x depth | `mlp_min_size_bisect.py` | `mlp_min_size_bisect.json` | `a18b10d` 2026-08-29 | `prose: depth 1-3, window 1-7` | ok |
 | QPSK error decomposition | `qpsk_error_decomposition.py` | `qpsk_error_decomposition.json` | `bcb39ef` 2026-09-01 | `prose: QPSK SER/BER and bits-per-symbol-error` | ok |
+| QPSK trellis controls | `qpsk_trellis_controls.py` | `qpsk_trellis_controls.json` | `db0af37` 2026-09-03 | `prose: three 20 dB trellis controls` | ok |
 | Seed spread, equal budget | `seed_spread_architectures.py` | `seed_spread_architectures.json` | `0ca3432` 2026-08-30 | `tbl:seed-spread`, `tbl:seed-spread-3k` | ok |
 | Sequence models on memory | `seq_models_on_memory.py` | `seq_models_on_memory.json` | `8880cc0` 2026-08-30 | `tbl:seq-on-memory` | **stale, reviewed: 6048c95 touched only main()'s console reporting -- a NaN guard around min() over architectures that reached no target. Every value written to the JSON is computed before that code runs.** |
 | Transformer instability | `transformer_instability.py` | `transformer_instability.json` | `ce59ed1` 2026-08-30 | `fig:transformer-seed-curves`, `fig:transformer-loss-penalty` | ok |

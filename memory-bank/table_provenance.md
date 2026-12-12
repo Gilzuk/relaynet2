@@ -5,6 +5,56 @@ figure, the experiment behind it, the exact command that reproduces it,
 the parameters that run used, and the commit that produced the data it
 rests on. Do not hand-edit; re-run the script.
 
+## `deck v24 backup slide 62`
+
+| field | value |
+|---|---|
+| experiment | DFE study: nonlinear DFE control |
+| reproduce | `python supplementary/dfe_study/RelayNet_DFE_Nonlinear_Control.py` |
+| data file | `supplementary/dfe_study/RelayNet_Robustness_raw.csv` |
+| data commit | `c5d8370` 2026-12-12 (Claude) |
+| provenance | ok |
+
+## `deck v24 slides 22, 24`
+
+| field | value |
+|---|---|
+| experiment | DFE study: fixed ISI |
+| reproduce | `python supplementary/dfe_study/RelayNet_DFE_simulation.py` |
+| data file | `supplementary/dfe_study/RelayNet_DFE_results.csv` |
+| data commit | `c5d8370` 2026-12-12 (Claude) |
+| provenance | ok |
+
+## `deck v24 slides 23, 24`
+
+| field | value |
+|---|---|
+| experiment | DFE study: composite channel |
+| reproduce | `python supplementary/dfe_study/RelayNet_Composite_DFE.py` |
+| data file | `supplementary/dfe_study/RelayNet_Composite_DFE_raw.csv` |
+| data commit | `c5d8370` 2026-12-12 (Claude) |
+| provenance | ok |
+
+## `deck v25 backup 62 and slide 25 notes`
+
+| field | value |
+|---|---|
+| experiment | DFE study: damped DFE fresh-draw validation |
+| reproduce | `python supplementary/dfe_study/validate_damped_dfe.py` |
+| data file | `supplementary/dfe_study/validation_damped_dfe_composite.csv` |
+| data commit | `48a9f0c` 2026-12-12 (Claude) |
+| provenance | ok |
+
+## `deck v25 slides 22, 23`
+
+| field | value |
+|---|---|
+| experiment | DFE study: deck figures (rebuilt) |
+| reproduce | `python supplementary/dfe_study/plot_deck_figures.py` |
+| data file | `supplementary/dfe_study/deck_slide22_fixed_isi.png` |
+| data commit | `48a9f0c` 2026-12-12 (Claude) |
+| provenance | ok |
+
 ## `eq:mac-crossover`
 
 | field | value |
@@ -125,6 +175,36 @@ rests on. Do not hand-edit; re-run the script.
 | SEEDS | `list(range(8))` |
 | SNRS | `[0, 4, 8, 12, 16, 20]` |
 
+## `none in the thesis; defense backup slide only`
+
+| field | value |
+|---|---|
+| experiment | Hidden-activation ablation (post-thesis) |
+| reproduce | `python hidden_activation_ablation.py` |
+| data file | `results/hidden_activation_ablation.json` |
+| data commit | `d0f78f7` 2026-12-10 (Claude) |
+| provenance | ok |
+| EPOCHS | `100` |
+| H_ISI | `[1.0, 0.7, 0.5]` |
+| MLP_HIDDEN | `13` |
+| N_BITS | `20000` |
+| N_TRAIN | `25000` |
+| N_TRIALS | `20` |
+| SEEDS | `[0, 1, 2, 3, 4]` |
+| SNRS | `[0, 4, 8, 12, 16, 20]` |
+| TRAIN_SNRS | `[5, 10, 15]` |
+| W | `11` |
+
+## `pre-registered in e1d8b40`
+
+| field | value |
+|---|---|
+| experiment | DFE study: damped DFE fresh-draw validation |
+| reproduce | `python supplementary/dfe_study/validate_damped_dfe.py` |
+| data file | `supplementary/dfe_study/validation_damped_dfe_composite.csv` |
+| data commit | `48a9f0c` 2026-12-12 (Claude) |
+| provenance | ok |
+
 ## `prose: MMSE monotonicity by tap count`
 
 | field | value |
@@ -180,6 +260,16 @@ rests on. Do not hand-edit; re-run the script.
 | data commit | `a18b10d` 2026-08-29 (Claude) |
 | provenance | ok |
 
+## `prose: three 20 dB trellis controls`
+
+| field | value |
+|---|---|
+| experiment | QPSK trellis controls |
+| reproduce | `python qpsk_trellis_controls.py` |
+| data file | `results/qpsk_trellis_controls.json` |
+| data commit | `db0af37` 2026-09-03 (copilot-swe-agent[bot]) |
+| provenance | ok |
+
 ## `prose:E6blind`
 
 | field | value |
@@ -221,6 +311,66 @@ rests on. Do not hand-edit; re-run the script.
 | N_TRAIN | `3` |
 | TRAIN_SNRS | `[5, 10, 15]` |
 | W | `11` |
+
+## `supplement Figures 1-3`
+
+| field | value |
+|---|---|
+| experiment | DFE study: supplement figures |
+| reproduce | `python supplementary/dfe_study/generate_publication_figures.py` |
+| data file | `supplementary/dfe_study/publication_figures/linear_isi.pdf` |
+| data commit | `c5d8370` 2026-12-12 (Claude) |
+| provenance | ok |
+
+## `supplement Table 1`
+
+| field | value |
+|---|---|
+| experiment | DFE study: fixed ISI |
+| reproduce | `python supplementary/dfe_study/RelayNet_DFE_simulation.py` |
+| data file | `supplementary/dfe_study/RelayNet_DFE_results.csv` |
+| data commit | `c5d8370` 2026-12-12 (Claude) |
+| provenance | ok |
+
+## `supplement Table 2`
+
+| field | value |
+|---|---|
+| experiment | DFE study: composite channel |
+| reproduce | `python supplementary/dfe_study/RelayNet_Composite_DFE.py` |
+| data file | `supplementary/dfe_study/RelayNet_Composite_DFE_raw.csv` |
+| data commit | `c5d8370` 2026-12-12 (Claude) |
+| provenance | ok |
+
+## `supplement Table 3`
+
+| field | value |
+|---|---|
+| experiment | DFE study: nonlinear DFE control |
+| reproduce | `python supplementary/dfe_study/RelayNet_DFE_Nonlinear_Control.py` |
+| data file | `supplementary/dfe_study/RelayNet_Robustness_raw.csv` |
+| data commit | `c5d8370` 2026-12-12 (Claude) |
+| provenance | ok |
+
+## `supplement p. S-4 paired interval`
+
+| field | value |
+|---|---|
+| experiment | DFE study: composite paired differences |
+| reproduce | `python supplementary/dfe_study/composite_paired.py` |
+| data file | `supplementary/dfe_study/RelayNet_Composite_DFE_paired.csv` |
+| data commit | `c5d8370` 2026-12-12 (Claude) |
+| provenance | ok |
+
+## `supplement p. S-5 nominal-ratio control`
+
+| field | value |
+|---|---|
+| experiment | DFE study: no-training DFE |
+| reproduce | `python supplementary/dfe_study/RelayNet_DFE_NoTraining.py` |
+| data file | `supplementary/dfe_study/RelayNet_DFE_NoTraining.csv` |
+| data commit | `c5d8370` 2026-12-12 (Claude) |
+| provenance | ok |
 
 ## `tbl:joint-latency`
 
@@ -325,7 +475,7 @@ rests on. Do not hand-edit; re-run the script.
 | reproduce | `python e6_sim_ported.py` |
 | data file | `e6_unknown_channel_results/e6_sim_ported_results.npy` |
 | data commit | `aaddb79` 2026-09-01 (Claude) |
-| provenance | ok |
+| provenance | **stale, reviewed: metadata-only fix (3fc7f91): single writer for the .npy plus persisted rare_event_meta; no simulated value depends on it. That run's error counts are in results/e6_sim_rerun_progress.txt. Later, the per-SNR cap split (1G at 16 dB / 10G at 18-20 dB) was unified to the adaptive rule 10x-first-error with a single 10G ceiling at every first-error SNR; the committed 16 dB run stopped at 334M bits (first error at 33.4M, extended tenfold), so the old 1G ceiling never bound and the same run under the new ceiling is bit-identical.** |
 | N_TRAIN | `3` |
 | SNRS | `np.arange(0, 21, 2)` |
 | TRAIN_SNRS | `[5, 10, 15]` |

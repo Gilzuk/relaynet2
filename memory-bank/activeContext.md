@@ -2,6 +2,37 @@
 
 _Last updated: 2026-12-12_
 
+### 2026-12-12 (later): DFE supplement source, deck figures, fresh-draw validation, deck v25
+- Supplement LaTeX source arrived as `RelayNet_DFE_Thesis_Supplement_Source.zip` (SHA-256 d3e17026...121dcef5).
+  The original handoff package with `SHA256SUMS.txt` was not attached, so no checksum was verified against it.
+  - Committed to `Gilzuk/relaynet2-thesis` branch `claude/dfe-supplement` (413fee0) in `supplements/dfe_study/`;
+    the earlier `supplementary_dfe/` copy (b1585eb) moved there. `supplement.tex` and the figures are byte-identical
+    to the ZIP. Built with pdflatex (TeX Live 2023, apt) twice: 8 pages, text identical to the author's PDF.
+  - The text is unchanged and still calls the damped ratios exploratory; §8 has a 69 pt overfull line. Both left as
+    supplied. That repo's `main` and the submitted thesis are untouched.
+- `supplementary/dfe_study/plot_deck_figures.py` (48a9f0c) rebuilds deck slides 22 and 23 from the committed CSVs;
+  pixel sizes and every plotted point match the supplied PNGs. Registered in `provenance_audit.py`.
+- `supplementary/dfe_study/validate_damped_dfe.py`: pre-registered fresh-draw test of (0.3, 0.2), ratios frozen.
+  Committed and pushed BEFORE the run (e1d8b40); its self-check reproduces the committed rows exactly on the
+  original seeds. Results committed in 48a9f0c (`validation_damped_dfe_*`), registered in the audit.
+  - Composite, 1,000 new blocks (seeds 7,000,000+): DFE 0.0383 vs MLP-IQ hard 0.0517; paired difference -0.0133
+    [-0.0139, -0.0128]; DFE lower in 99.3% of blocks. H1 and H3 (beats nominal 0.5/0.35) supported.
+  - H2 no selection optimism: fresh minus exploratory -0.00003 [-0.0017, +0.0017].
+  - The LS-trained blind DFE stays slightly better than the damped DFE (+0.00093 [+0.00065, +0.00122]).
+  - Robustness sweep, 21 conditions x 200 new blocks (seeds 8,000,000+): every committed sign holds, including the
+    strong-saturation conditions where the frozen or matched MLP beats the DFE.
+- Deck v25 (private repo, eed3e1a; built by `defense/deck-tools/v25/build_v25.py` from v24 with asserted edits):
+  - Every MLP multiplication count now names its network: coded-QPSK 22-8-4 is 208 per symbol (slide 20,
+    backups 45-46), fixed-ISI 11-13-1 is 156 and composite I/Q 22-7-1 is 161 (slide 24).
+  - Slides 22 and 23 use the rebuilt figures.
+  - Hebrew notes for slides 20, 24 and 25, and the Hebrew script, are updated; backup 62 gets the fresh-draw line.
+  - v24 is unchanged; REVISIONS.md has the v25 row.
+- Ledger and `table_provenance.md` regenerated from a blobless full-history clone (764 commits; run the audit with
+  `GIT_DIR=<clone>/.git GIT_WORK_TREE=<repo>`). One status moved: the E6 S1-S4 row reads "stale, reviewed" (the
+  existing REVIEWED_STALE note covers 0a94217), not "ok"; the shallow clone had hidden that script change. Audit clean.
+- Still open: no hardware latency measurements (counts are analytical); one channel family; v25 slide 62 notes
+  not added (that notes page has no text frame); renders use substituted fonts (Aptos not installed).
+
 ### 2026-12-12: post-submission DFE study committed, provenance gap closed
 - `supplementary/dfe_study/` (commit c5d8370) holds the experiments behind deck v24 slides 9, 22-24 and 26, hidden
   backup 62, and the standalone supplement `RelayNet_DFE_Thesis_Supplement.pdf`. None of it is in the thesis.
@@ -20,15 +51,10 @@ _Last updated: 2026-12-12_
   - No value quoted in the deck or the supplement moves. The 1-bit differences fit PyTorch float nondeterminism,
     not a model difference.
 - Eight `DFE study:` rows added to `provenance_audit.py`; the audit is clean.
-  - `table_provenance.md` and the `progress.md` ledger were NOT regenerated: this clone is shallow, so every older
-    row would show the graft commit f80ff22 instead of its real data commit. Regenerate from a full clone.
-- Still open:
-  - The deck figures on slides 22 and 23 (`RelayNet_DFE_paired_BER.png`, `RelayNet_Composite_DFE_defense.png`) came
-    with no plotting script. Their numbers match the registered CSVs.
-  - The supplement came as PDF only; its LaTeX source was not supplied.
-  - The damped-DFE ratios (0.3, 0.2) were chosen on the test set and are exploratory.
-  - Slide 24's complexity numbers are analytical counts, not hardware timings.
-  - Slides 20 and 24 give the MLP 208 and 156 multiplications: different networks, so label each.
+  - The ledger was regenerated later the same day from a full clone (see the section above).
+- Open items at this point, all but one closed later the same day (see above): plotting script for slides 22-23,
+  supplement LaTeX source, test-set choice of the damped ratios, and the unlabeled 208/156 MLP counts. Still open:
+  slide 24's complexity numbers are analytical counts, not hardware timings.
 
 ### 2026-12-10: hidden-activation ablation (post-thesis) and defense deck v10
 - New `hidden_activation_ablation.py` -> `results/hidden_activation_ablation.json` (registered in `provenance_audit.py`).
