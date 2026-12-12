@@ -168,6 +168,10 @@ REGISTRY = {
          "supplementary/dfe_study/dfe_low_snr_summary.json",
          "supplementary/dfe_study/dfe_low_snr_summary.md"],
         ["protocol committed in 4309725", "DFE paper low-SNR section"]),
+    "DFE study: deck backup figure (low SNR)": (
+        "supplementary/dfe_study/plot_deck_backup_low_snr.py",
+        ["supplementary/dfe_study/deck_backup_low_snr.png"],
+        ["deck v27 hidden backup 64"]),
     "DFE study: standalone paper assets": (
         "supplementary/dfe_study/make_paper_assets.py",
         ["supplementary/dfe_study/paper/" + f for f in (
