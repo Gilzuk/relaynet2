@@ -16,6 +16,7 @@ _Last updated: 2026-12-12_
 - The private repo had a new commit from the user, e79b7fd (20:42): `seminar/RelayNet_Seminar_Composite_Distortions.pptx`
   and `seminar/RelayNet_Seminar_Hebrew_Script.txt`. Merged without conflict. Not reviewed yet: the seminar review given
   this session covered `relaynet2-thesis/seminar/Gil_Zukerman_Seminar.pptx` (Oct 18), not this deck.
+  Then reviewed at the user's request (see progress.md); a revised copy was offered, not made.
 - Seminar review (relaynet2-thesis deck, no changes made): all numbers verified; main issues were missing DFE context
   on slides 6/10, notes filling the full 30 min, caveat-first takeaway lines, slide 9's title, caption-heavy table
   extracts, slide 8 legend collision, DejaVu Sans font.
