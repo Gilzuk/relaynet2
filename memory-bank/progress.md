@@ -362,6 +362,11 @@ proxy. Worth one verification pass before submission.
   76 pages, from `defense/deck-tools/v26/make_notes_pdf.py`.
 - [x] `scripts/overleaf_sync.py` now keeps `seminar/`, `submission/`, `supplements/` and their README sections:
   Gilzuk/relaynet2#191 (branch `claude/overleaf-sync-keep-published`, off main), open, at the user's request.
+- [x] Deck v27 (private repo a9f63f8, merged b385eea): hidden backup 64 on the low-SNR check, figure from
+  `plot_deck_backup_low_snr.py` (1802f9b), Hebrew notes, script appendix and a 77-page notes PDF; v26 unchanged.
+- [ ] Review the user's new seminar deck `seminar/RelayNet_Seminar_Composite_Distortions.pptx` (private repo e79b7fd)
+  if asked; the review given covered the relaynet2-thesis seminar deck instead.
+- [ ] Regenerate the provenance ledger below from a full clone (it predates the low-SNR, paper and v27 rows).
 - [ ] Gilzuk/relaynet2#191 awaits review/merge by the author.
 - [ ] No hardware latency measurements: slide 24's counts are analytical.
 - [ ] One channel family (the composite model); the damped ratios are not shown to transfer to other ISI profiles.

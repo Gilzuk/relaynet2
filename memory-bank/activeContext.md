@@ -2,6 +2,26 @@
 
 _Last updated: 2026-12-12_
 
+### 2026-12-12 (deck v27): hidden backup 64 on the low-SNR check
+- User: "V27 is with latest DFE trials" (answering the offer of a v27 backup slide on the 0/5 dB check).
+- relaynet2 1802f9b: `supplementary/dfe_study/plot_deck_backup_low_snr.py` -> `deck_backup_low_snr.png` (8.3 x 4.95 in,
+  backup picture frame), from `dfe_low_snr_summary.json` only: (a) composite mean BER at 0/5 dB, genie as hop-2 floor;
+  (b) all pre-registered paired tests C1-C6 with 95% intervals. Byte-identical on rerun; REGISTRY row; README step 15.
+- Private repo a9f63f8 (merged as b385eea): `defense/decks/RelayNet_Defense_v27.pptx` (26 visible / 65 total),
+  `RelayNet_V27_Hebrew_Script.txt`, `RelayNet_Defense_v27_Hebrew_Notes.pdf` (77 pages, unchanged v26 make_notes_pdf.py),
+  built by `defense/deck-tools/v27/build_v27.py`: backup 63's layout copied to new hidden slide 64; v26's 64 is now 65.
+  Slide/notes numbers formatted from the JSON; outcomes asserted (5 dB: all six composite tests DFE lower; 0 dB: only C4
+  MLP lower; C6 MLP lower at both; slide 22's fixed-ISI crossover at 8 dB from RelayNet_DFE_summary.csv). Every v26
+  slide and its notes byte-identical; validator passes. Timed talk (26 sections, 43:30) unchanged.
+- The private repo had a new commit from the user, e79b7fd (20:42): `seminar/RelayNet_Seminar_Composite_Distortions.pptx`
+  and `seminar/RelayNet_Seminar_Hebrew_Script.txt`. Merged without conflict. Not reviewed yet: the seminar review given
+  this session covered `relaynet2-thesis/seminar/Gil_Zukerman_Seminar.pptx` (Oct 18), not this deck.
+- Seminar review (relaynet2-thesis deck, no changes made): all numbers verified; main issues were missing DFE context
+  on slides 6/10, notes filling the full 30 min, caveat-first takeaway lines, slide 9's title, caption-heavy table
+  extracts, slide 8 legend collision, DejaVu Sans font.
+- The progress.md ledger was NOT regenerated: this clone is shallow, so `--markdown` here mis-attributes old commits
+  (e.g. f80ff22 for ac26dab). Regenerate from a full clone.
+
 ### 2026-12-12 (Overleaf sync fix): Gilzuk/relaynet2#191, open
 - User approved the long-standing offer. Fix branch `claude/overleaf-sync-keep-published` off `origin/main` (d30bd82),
   commit e605672, PR https://github.com/Gilzuk/relaynet2/pull/191 into `main`. Not merged.
