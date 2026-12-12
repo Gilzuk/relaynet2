@@ -2,6 +2,35 @@
 
 _Last updated: 2026-12-12_
 
+### 2026-12-12 (seminar v7): the user's longer v6 deck, redrawn professionally
+- User uploaded `RelayNet_Seminar_Composite_Distortions_v6.pptx`: 18 slides, now with an introduction and a conclusion.
+  They said the graphics look poor and asked for a professional version. Kept: v6's content, order and Hebrew notes.
+- relaynet2 471e537: `supplementary/seminar/seminar_constellation_data.py` -> `seminar_constellations.json`.
+  - Seeded (2026), fixed taps [1, 0.5, 0.35] normalized, theta 0.65, 10 dB, saturation 1.2.
+  - It replays `RandomISICompositeChannel` and asserts its stages equal the class output to 1e-12.
+  - It is used for the four constellation panels (v7 slide 10) and the Rapp curve (slide 12). Illustration only,
+    not a result.
+  - REGISTRY row added; the audit is clean.
+- Private repo 718a1b2:
+  - `seminar/RelayNet_Seminar_Composite_Distortions_v6.pptx` (as uploaded);
+  - `..._v7.pptx`;
+  - `RelayNet_Seminar_Hebrew_Script_v7.txt` (18 sections, 28:00 of 30).
+  - Built by `seminar/tools/`: `prep_v7_notes.py`, then `build_seminar_v7.js` (pptxgenjs; it is NOT preinstalled
+    here, so run npm install pptxgenjs react react-dom react-icons sharp in a scratch dir and set NODE_PATH), then
+    `finish_seminar_v7.py` (python-pptx: native charts, error bars as c:errBars, RTL notes), then
+    `write_v7_script.py`.
+  - Steps are in `seminar/REVISIONS.md`.
+- Notes fixes:
+  - v6 headers 10-16 sat on slides 11-17; they are renumbered.
+  - Slide 9 has its own time.
+  - BER is read in percent.
+  - The 5-pilot gap is 7.48 pp (v6 said 7.49); v7 says "about 7.5".
+- Not carried over: v6 dropped v2's DFE-study content. v7 follows v6, and adding it back is offered to the user.
+- Gotchas:
+  - LibreOffice skips a 2-point scatter series that is drawn first; put the curve first.
+  - manualLayout on chart data labels renders differently in LibreOffice. v7 slide 16 has no on-plot labels; its
+    values are in the verdict panel.
+
 ### 2026-12-12 (seminar v2): revised copy of the user's composite-distortions seminar deck
 - User: "Yes" to the offer of a revised copy with review fixes 1-7, a hidden DFE backup slide and the script updated.
 - relaynet2 0b7bdb4 and 924e79b: `supplementary/seminar/plot_seminar_pilot_sweep.py` -> `seminar_pilot_sweep.png`
