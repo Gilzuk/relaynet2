@@ -14,8 +14,8 @@ and the author supplied them as the handoff archive `RelayNet_Trials_and_Defense
 (SHA-256 `5c941f185c3e04b187193ebb167dde1b87ddd62b5b6f348cfed489bce5096154`).
 They are independent implementations: no thesis code or checkpoint is imported.
 Every supplied script and CSV is byte-identical to the copy in that archive. Files
-added here: `composite_paired.py`, `plot_deck_figures.py`, `validate_damped_dfe.py`
-and their outputs (see *Gaps closed* below). The archive's
+added here: `composite_paired.py`, `plot_deck_figures.py`, `validate_damped_dfe.py`,
+`make_validation_note_assets.py` and their outputs (see *Gaps closed* below). The archive's
 nested `RelayNet_Robustness_Experiment.zip` is unpacked into this flat folder.
 Its copy of `RelayNet_Composite_DFE.py` was identical to the top-level one.
 
@@ -36,6 +36,7 @@ the committed CSVs and figures, so `git diff` shows what moved.
 | 8 | `python generate_publication_figures.py` | `publication_figures/{linear_isi,pilot_sweep,sensitivity}.pdf` | supplement Figures 1–3 |
 | 9 | `python plot_deck_figures.py` | `deck_slide22_fixed_isi.png`, `deck_slide23_composite.png` | deck slides 22–23 |
 | 10 | `python validate_damped_dfe.py` | `validation_damped_dfe_{composite,sweep}.csv`, `validation_damped_dfe_summary.{json,md}` | fresh-draw validation; about 2 minutes on 4 cores |
+| 11 | `python make_validation_note_assets.py` | `validation_note/` (3 figures, 3 tables, `values.tex`) | the standalone validation note; reads step 10's committed outputs only |
 
 Requirements: Python 3 with NumPy, SciPy, Numba, pandas, Matplotlib and PyTorch
 (CPU). On 4 CPU cores each step took under a minute in the rerun. `_robust_model_*.pt` and
@@ -86,7 +87,8 @@ Part A: 1000 composite blocks, seeds 7,000,000–7,000,999, 10 dB per hop.
 | H3 damped − nominal (0.5, 0.35) | −0.06386 [−0.06439, −0.06333] | supported |
 | damped − LS-trained blind DFE | +0.00093 [+0.00065, +0.00122] | the trained DFE stays slightly better |
 
-Part B: all 21 robustness conditions, 200 blocks each, seeds 8,000,000–8,000,199. Every
+Part B: all 21 robustness settings (18 distinct conditions: the reference condition sits on all
+four axes), 200 blocks each, seeds 8,000,000–8,000,199. Every
 paired difference keeps the sign of the committed 50-block sweep. That includes the
 unfavourable ones: under strong saturation (A = 0.45, 0.7) the matched MLP beats the
 damped DFE, and at A = 0.7 the frozen MLP does too.
@@ -95,6 +97,12 @@ Diagnostic only, no coefficient changed: on the fresh blocks (0.3, 0.2) is also 
 of a 6 × 5 grid of feedback ratios. The choice therefore generalizes beyond the blocks it
 was picked on, and the fixed-coefficient result can be quoted as validated on independent
 realizations, within this channel family and these conditions.
+
+The run is written up as a standalone note, separate from the supplement (which is unchanged):
+`Gilzuk/relaynet2-thesis`, branch `claude/dfe-validation`, `supplements/dfe_validation/note.pdf`.
+`make_validation_note_assets.py` writes every figure, table and in-text number of that note into
+`validation_note/` from the committed validation outputs; the note's LaTeX `\input`s copies of them,
+so no number in it is typed by hand. The script's output is byte-reproducible.
 
 ## Gaps closed and remaining
 

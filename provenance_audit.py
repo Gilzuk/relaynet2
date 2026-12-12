@@ -147,6 +147,16 @@ REGISTRY = {
          "supplementary/dfe_study/validation_damped_dfe_summary.json",
          "supplementary/dfe_study/validation_damped_dfe_summary.md"],
         ["pre-registered in e1d8b40", "deck v25 backup 62 and slide 25 notes"]),
+    "DFE study: validation note assets": (
+        "supplementary/dfe_study/make_validation_note_assets.py",
+        ["supplementary/dfe_study/validation_note/fig_blocks.pdf",
+         "supplementary/dfe_study/validation_note/fig_grid.pdf",
+         "supplementary/dfe_study/validation_note/fig_sweep.pdf",
+         "supplementary/dfe_study/validation_note/tab_part_a.tex",
+         "supplementary/dfe_study/validation_note/tab_tests.tex",
+         "supplementary/dfe_study/validation_note/tab_sweep.tex",
+         "supplementary/dfe_study/validation_note/values.tex"],
+        ["validation note Figures 1-3", "validation note Tables 1-3 and in-text numbers"]),
 }
 
 
