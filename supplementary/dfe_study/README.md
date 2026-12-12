@@ -15,7 +15,7 @@ and the author supplied them as the handoff archive `RelayNet_Trials_and_Defense
 They are independent implementations: no thesis code or checkpoint is imported.
 Every supplied script and CSV is byte-identical to the copy in that archive. Files
 added here: `composite_paired.py`, `plot_deck_figures.py`, `validate_damped_dfe.py`,
-`make_validation_note_assets.py` and their outputs (see *Gaps closed* below). The archive's
+`make_validation_note_assets.py`, `plot_deck_backup_validation.py` and their outputs (see *Gaps closed* below). The archive's
 nested `RelayNet_Robustness_Experiment.zip` is unpacked into this flat folder.
 Its copy of `RelayNet_Composite_DFE.py` was identical to the top-level one.
 
@@ -37,6 +37,7 @@ the committed CSVs and figures, so `git diff` shows what moved.
 | 9 | `python plot_deck_figures.py` | `deck_slide22_fixed_isi.png`, `deck_slide23_composite.png` | deck slides 22–23 |
 | 10 | `python validate_damped_dfe.py` | `validation_damped_dfe_{composite,sweep}.csv`, `validation_damped_dfe_summary.{json,md}` | fresh-draw validation; about 2 minutes on 4 cores |
 | 11 | `python make_validation_note_assets.py` | `validation_note/` (3 figures, 3 tables, `values.tex`) | the standalone validation note; reads step 10's committed outputs only |
+| 12 | `python plot_deck_backup_validation.py` | `deck_backup_fresh_draw.png` | deck v26 hidden backup 63 (fresh-draw check); reads step 10's committed outputs only |
 
 Requirements: Python 3 with NumPy, SciPy, Numba, pandas, Matplotlib and PyTorch
 (CPU). On 4 CPU cores each step took under a minute in the rerun. `_robust_model_*.pt` and

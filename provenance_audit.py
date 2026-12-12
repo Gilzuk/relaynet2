@@ -157,6 +157,10 @@ REGISTRY = {
          "supplementary/dfe_study/validation_note/tab_sweep.tex",
          "supplementary/dfe_study/validation_note/values.tex"],
         ["validation note Figures 1-3", "validation note Tables 1-3 and in-text numbers"]),
+    "DFE study: deck backup figure (fresh draw)": (
+        "supplementary/dfe_study/plot_deck_backup_validation.py",
+        ["supplementary/dfe_study/deck_backup_fresh_draw.png"],
+        ["deck v26 hidden backup 63"]),
 }
 
 
