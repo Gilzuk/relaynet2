@@ -9,6 +9,7 @@ thesis number changes.
 |---|---|---|---|
 | `python supplementary/seminar/plot_seminar_pilot_sweep.py` | `e6_unknown_channel_results/e6_partial_ported_results.npy` (thesis Fig. 6.5(a)) | `seminar_pilot_sweep.png` | seminar v2, slide 8 |
 | `python supplementary/seminar/plot_seminar_dfe_backup.py` | `supplementary/dfe_study/RelayNet_Composite_DFE_summary.csv` (post-thesis DFE study) | `seminar_dfe_backup.png` | seminar v2, hidden backup slide 11 |
+| `python supplementary/seminar/seminar_constellation_data.py` | none (one seeded draw of the thesis hop-1 cascade) | `seminar_constellations.json` | seminar v7, slides 10 and 12 (native charts) |
 
 The pilot-sweep figure shows 4 of the 6 tested pilot budgets (5, 10, 20, 200) on a
 categorical axis, with the script's 95% intervals at every point and a 95% band
