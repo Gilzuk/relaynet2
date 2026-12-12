@@ -508,3 +508,23 @@ rests on. Do not hand-edit; re-run the script.
 | SNRS | `np.arange(0, 21, 2)` |
 | TRAIN_SNRS | `[5, 10, 15]` |
 
+## `validation note Figures 1-3`
+
+| field | value |
+|---|---|
+| experiment | DFE study: validation note assets |
+| reproduce | `python supplementary/dfe_study/make_validation_note_assets.py` |
+| data file | `supplementary/dfe_study/validation_note/fig_blocks.pdf` |
+| data commit | `066b4db` 2026-12-12 (Claude) |
+| provenance | ok |
+
+## `validation note Tables 1-3 and in-text numbers`
+
+| field | value |
+|---|---|
+| experiment | DFE study: validation note assets |
+| reproduce | `python supplementary/dfe_study/make_validation_note_assets.py` |
+| data file | `supplementary/dfe_study/validation_note/fig_blocks.pdf` |
+| data commit | `066b4db` 2026-12-12 (Claude) |
+| provenance | ok |
+

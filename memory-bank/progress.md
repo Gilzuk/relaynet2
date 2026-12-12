@@ -347,6 +347,9 @@ proxy. Worth one verification pass before submission.
   changed; the DFE, hidden-activation and QPSK-trellis rows were added.
 - [x] Deck v25 (private repo, eed3e1a): each MLP multiplication count names its network (coded-QPSK 22-8-4: 208;
   fixed-ISI 11-13-1: 156; composite I/Q 22-7-1: 161); Hebrew notes and script updated; v24 kept unchanged.
+- [x] Validation written up as a standalone note, separate from the supplement: relaynet2-thesis branch
+  `claude/dfe-validation` (66ee22b, 5f27b25), `supplements/dfe_validation/note.pdf`, 8 pages. Assets from
+  `make_validation_note_assets.py` (066b4db), registered in the audit. Not merged to that repo's `main`.
 - [ ] No hardware latency measurements: slide 24's counts are analytical.
 - [ ] One channel family (the composite model); the damped ratios are not shown to transfer to other ISI profiles.
 
@@ -389,6 +392,13 @@ reported three-seed numbers backed by single-seed data.
 | DFE study: supplement figures | `supplementary/dfe_study/generate_publication_figures.py` | `linear_isi.pdf` | `c5d8370` 2026-12-12 | `supplement Figures 1-3` | ok |
 | DFE study: supplement figures | `supplementary/dfe_study/generate_publication_figures.py` | `pilot_sweep.pdf` | `c5d8370` 2026-12-12 | `supplement Figures 1-3` | ok |
 | DFE study: supplement figures | `supplementary/dfe_study/generate_publication_figures.py` | `sensitivity.pdf` | `c5d8370` 2026-12-12 | `supplement Figures 1-3` | ok |
+| DFE study: validation note assets | `supplementary/dfe_study/make_validation_note_assets.py` | `fig_blocks.pdf` | `066b4db` 2026-12-12 | `validation note Figures 1-3`, `validation note Tables 1-3 and in-text numbers` | ok |
+| DFE study: validation note assets | `supplementary/dfe_study/make_validation_note_assets.py` | `fig_grid.pdf` | `066b4db` 2026-12-12 | `validation note Figures 1-3`, `validation note Tables 1-3 and in-text numbers` | ok |
+| DFE study: validation note assets | `supplementary/dfe_study/make_validation_note_assets.py` | `fig_sweep.pdf` | `066b4db` 2026-12-12 | `validation note Figures 1-3`, `validation note Tables 1-3 and in-text numbers` | ok |
+| DFE study: validation note assets | `supplementary/dfe_study/make_validation_note_assets.py` | `tab_part_a.tex` | `066b4db` 2026-12-12 | `validation note Figures 1-3`, `validation note Tables 1-3 and in-text numbers` | ok |
+| DFE study: validation note assets | `supplementary/dfe_study/make_validation_note_assets.py` | `tab_tests.tex` | `066b4db` 2026-12-12 | `validation note Figures 1-3`, `validation note Tables 1-3 and in-text numbers` | ok |
+| DFE study: validation note assets | `supplementary/dfe_study/make_validation_note_assets.py` | `tab_sweep.tex` | `066b4db` 2026-12-12 | `validation note Figures 1-3`, `validation note Tables 1-3 and in-text numbers` | ok |
+| DFE study: validation note assets | `supplementary/dfe_study/make_validation_note_assets.py` | `values.tex` | `066b4db` 2026-12-12 | `validation note Figures 1-3`, `validation note Tables 1-3 and in-text numbers` | ok |
 | E6 QPSK unknown channel | `e6_qpsk_unknown_channel.py` | `e6_qpsk_unknown_channel_results.npy` | `aaddb79` 2026-09-01 | `tbl:tableE6qpsk` | ok |
 | E6 blind / posterior-free | `e6_blind_ported.py` | `e6_blind_ported_results.npy` | `455c119` 2026-08-31 | `fig:figE6blind`, `prose:E6blind` | ok |
 | E6 composite cascade | `e6_composite_ported.py` | `e6_composite_ported_results.npy` | `455c119` 2026-08-31 | `fig:figE6composite`, `prose:E6composite` | ok |

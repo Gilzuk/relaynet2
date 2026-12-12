@@ -2,6 +2,26 @@
 
 _Last updated: 2026-12-12_
 
+### 2026-12-12 (latest): fresh-draw validation written up as a separate note
+- The author asked for the validation "as a separated work": a standalone note, NOT an edit of the supplied supplement
+  (which stays byte-identical to the author's ZIP on `relaynet2-thesis` branch `claude/dfe-supplement`).
+- `Gilzuk/relaynet2-thesis` branch `claude/dfe-validation` (off `main`; 66ee22b, README fix 5f27b25):
+  `supplements/dfe_validation/note.{tex,pdf}`, 8 pages, pdflatex x2, no overfull boxes. Touches nothing else;
+  `main` (Overleaf mirror) untouched. Merge only if the author wants it in Overleaf.
+- Every figure, table and in-text number of the note comes from `supplementary/dfe_study/make_validation_note_assets.py`
+  (066b4db) -> `validation_note/` (byte-reproducible; registered in `provenance_audit.py`); the note `\input`s
+  byte-identical copies. Change a number only by rerunning that script and recopying.
+- Facts the note states that were checked here, not assumed:
+  - Push of e1d8b40 at 11:54:40 UTC, fresh run started 11:54:46, outputs written 11:55:35-11:56:19 (session log
+    and file mtimes). The pre-registration is self-hosted (commit order), and the note says so.
+  - The sweep's 21 settings are 18 distinct conditions (the reference sits on all four axes). The earlier
+    "21 conditions" wording in this file and the report was loose.
+  - Frozen MLP: the DFE is significantly lower in 17 of 18 conditions; the MLP is lower at A = 0.7, where the committed
+    50-block interval had included zero. Matched MLP: the DFE is lower in 8 of 11, the MLP in 2 (A = 0.45, 0.7), and
+    A = inf is inconclusive. At A = 2.4 (matched) the committed interval included zero and the fresh one does not.
+  - 7 of 1,000 Part A blocks favour the MLP (no ties); the largest MLP advantage is +0.00079.
+  - H2 excludes optimism above 0.00169 BER (4.4%) at 95%; smaller optimism cannot be ruled out.
+
 ### 2026-12-12 (later): DFE supplement source, deck figures, fresh-draw validation, deck v25
 - Supplement LaTeX source arrived as `RelayNet_DFE_Thesis_Supplement_Source.zip` (SHA-256 d3e17026...121dcef5).
   The original handoff package with `SHA256SUMS.txt` was not attached, so no checksum was verified against it.
