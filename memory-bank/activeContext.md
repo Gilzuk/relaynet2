@@ -2,6 +2,37 @@
 
 _Last updated: 2026-12-13_
 
+### 2026-12-13 (narration V27): defense deck V27 narrated in Itamar's voice, backup slides included
+- Author: "V27", then "Including backup slides" (all 65 slides).
+- Private repo `defense/video/`: commit 2d2514b (first build), then the word-fix commit.
+- New tools:
+  - `notes_from_v27.py` → `notes_v27.json`. It asserts that the 26 talk slides read exactly
+    `RelayNet_V27_Hebrew_Script.txt`.
+  - `render_v27_slides.py` → `slides_v27/`. It makes static font instances and breaks the fi
+    ligature in the render copy only.
+  - `retake_truncated.py`.
+- `make_videos.py` gained:
+  - `--slides`, `--reuse-clips`;
+  - `--unicode-math`, which reads Unicode formulas as Hebrew words and is off by default, so older
+    narrations keep their cached text;
+  - silent 5 s slides;
+  - chapter names from each slide's own title.
+- Slides 27, 30, 31, 32 and 62 have no Hebrew notes and are silent. No narration was invented for them.
+- Checks:
+  - `retake_check.py` covers ממסר/הספק, plus the author's words מקלט, מגבר, הגבר, מנחה: 142
+    sentences, 0 flagged.
+  - Cut-off takes (backup 59, backup 35 tanh line) were fixed; 0 left.
+- The author's `RelayNet_V24_Hebrew_Script_Itamar_Pronunciation_Corrected.txt`, pushed mid-run, gave
+  the spellings מַקְלֵט, מַגְבֵּר, הֶגְבֵּר, מַנְחֶה. Before it, מקלט was heard as "miklat" in 4 of 10 V27
+  sentences.
+  - One sentence uses הֶגְבֶּר (`_GAIN_FALLBACK`).
+- Videos:
+  - `videos/defense-v27-talk-36min-he.mp4`: 35.8 min. The script plans 43:30; the voice reads faster.
+  - `videos/defense-v27-backup-63min-he.mp4`: 62.5 min.
+- ElevenLabs: 82,786 → 130,543 of 151,253 (47,757 credits).
+  - About 0.67 credits per character sent; the balance lags mid-run.
+  - 20,710 left.
+
 ### 2026-12-13 (narration): ממסר and הספק fixed in the 30-minute Itamar talk
 - Author heard ממסר as "memser" and הספק as "safek".
 - Listening test (`defense/video/pron_samples.py`, `pron_sample_relay_power.mp3`): option 1 for both.

@@ -384,6 +384,10 @@ proxy. Worth one verification pass before submission.
   - 22 slides, 28:00; every statement asserted against `supplementary/dfe_study`.
 - [x] Narration pronunciation fix (private repo bf5e472): ממסר (bad takes re-taken under a phoneme check) and הספק
   (הֶסְפֵּק) in the 30-minute Itamar talk; video rebuilt. Full 51-min defense video not redone (author: not needed).
+- [x] Defense V27 narrated in Itamar's voice, all 65 slides (private repo `defense/video/`).
+  - Talk 35.8 min, backup 62.5 min.
+  - ממסר/הספק and the author's מקלט/מגבר/הגבר/מנחה are phoneme-checked: 0 flagged.
+  - 47,757 credits.
 - [ ] Regenerate the provenance ledger below from a full clone (it predates the low-SNR, paper, v27 and seminar rows).
 - [ ] Gilzuk/relaynet2#191 awaits review/merge by the author.
 - [ ] No hardware latency measurements: slide 24's counts are analytical.
