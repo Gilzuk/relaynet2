@@ -2,6 +2,22 @@
 
 _Last updated: 2026-12-13_
 
+### 2026-12-13 (defense V30): contents slide, on top of the author's V29
+- Author: "a talk this long needs a table of contents slide".
+- While this was being built, the author pushed their own V29 to the private repo (14f4a9f):
+  - V28 with the seminar v10 picture slides, after Dr. Khina's Dec 13 dry run;
+  - "compression" replaced by "saturation";
+  - 34 talk slides, 48:15.
+- My first contents slide, built on V28 under the same "v29" file names, was not pushed.
+- Private repo, 772b948: `defense/decks/RelayNet_Defense_v30.pptx`, plus its script and notes PDF.
+  - Built by `defense/deck-tools/v30/build_v30.py` from the author's V29.
+  - New slide 2: the ten parts in three groups, each with its slide range. The ranges are read from
+    the slides' section numbers.
+  - 35 talk slides, 49:00.
+  - V29 slide 9 "02 / PRIOR ART" sits between two "03" slides. In the contents it counts in part 03.
+- Every slide number named in the deck is now set by its target's title. A backup's "ראו שקף 28"
+  (V27 numbering) had been stale since V28; it now points to 45.
+- `build_v28.py` now parses argv only under `__main__`. It still rebuilds V28 identically.
 ### 2026-12-13 (defense V28): the talk goes one channel at a time
 - Asked by the author after Dr. Khina reviewed defense V27 and seminar v10: combine them, go channel by
   channel, say on each channel what is tested and how it compares with the previous one, and do not jump
