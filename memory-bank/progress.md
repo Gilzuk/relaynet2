@@ -377,6 +377,11 @@ proxy. Worth one verification pass before submission.
   as the notes source; percentages checked against the E6 data at build time. v7 kept.
 - [x] Seminar deck v9 (private repo e37f6fd): v8 + hidden backup 21 on the post-thesis DFE study; figures asserted
   against `supplementary/dfe_study`.
+- [x] Seminar deck v10 (private repo 3e23e3c): the DFE result moves into the talk.
+  - Slide 19: twist, 3.76% vs 5.27%.
+  - Slide 20: fixed-ISI SNR sweep chart on a log axis.
+  - Scope and closing slides updated; backup is now hidden 23.
+  - 22 slides, 28:00; every statement asserted against `supplementary/dfe_study`.
 - [ ] Regenerate the provenance ledger below from a full clone (it predates the low-SNR, paper, v27 and seminar rows).
 - [ ] Gilzuk/relaynet2#191 awaits review/merge by the author.
 - [ ] No hardware latency measurements: slide 24's counts are analytical.

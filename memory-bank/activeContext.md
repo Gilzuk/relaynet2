@@ -1,6 +1,30 @@
 # Active Context (update this file first, every session)
 
-_Last updated: 2026-12-12_
+_Last updated: 2026-12-13_
+
+### 2026-12-13 (seminar v10): DFE result and its SNR sweep moved into the talk
+- User: "אז קודם כל הוסף את הבשורה הזאת וגם את השקף שמראה את הסריקה עבור עוצמות שונות".
+  - "The sweep" was read as the DFE study's fixed-ISI SNR sweep (defense deck slide 22).
+  - Not added: the thesis composite sweep (Fig. 6.4, `e6_composite_ported_results.npy`). It was offered as the alternative.
+- Private repo 3e23e3c:
+  - `seminar/RelayNet_Seminar_Composite_Distortions_v10.pptx`: 22 slides plus hidden 23.
+  - `RelayNet_Seminar_Hebrew_Script_v10.txt`: 28:00, 2,012 words.
+  - tools `*_v10.*`, plus `retime_v10_script.py`. It reproduces v9's header times exactly.
+- New slide 19, the twist: MLP 5.27% → DFE 3.76% with the same offline prior. Cards:
+  - 99.3% of 1,000 blocks for the fixed DFE (0.3, 0.2);
+  - DFE-LMS at 5 pilots: 3.79% (warm start) vs 46.1% (cold start);
+  - "≠ 4.86%": compare within the study.
+- New slide 20: native log-axis chart (1e-6 to 1) of `RelayNet_DFE_summary.csv`.
+  - Series: MLP-hard, DFE-LS, DFE-LMS; guide at 8 dB; zero-error points omitted.
+  - Decade labels are slide text on a pinned plot area.
+  - Panel, below 8 dB: MLP lower (4 dB: 6.49% vs 7.42%).
+  - Panel, from 8 dB: DFE lower (12 dB: 4.4e-5 vs 1.4e-4); at 8 dB DFE-LMS overlaps.
+  - Panel, composite: DFE lower in 6/6 tests at 5 dB and 5/6 at 0 dB.
+  - Each statement is asserted on seed ranges in `finish_seminar_v10.py`.
+- Scope slide (21) and closing slide (22) updated:
+  - closing subtitle: "what you learn need not be a neural network";
+  - closing card: DFE vs MLP.
+- Backup renumbered to 23 and retitled.
 
 ### 2026-12-12 (seminar v9): hidden DFE backup slide added to the TED deck
 - User: "הוסף והפקד לריפו", answering the open offer of a hidden backup slide on the DFE study.
