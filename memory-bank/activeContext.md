@@ -2,6 +2,14 @@
 
 _Last updated: 2026-12-13_
 
+### 2026-12-13 (defense recording, old pronunciation): 32-slide Hebrew talk recorded in session 014Yv7zV5v34WVf5pJKLswdQ
+- Run from branch state a21bc23, before defense/ moved to relaynet2-defense-notes:
+  `make_videos.py --backend elevenlabs --notes notes_talk.json --model eleven_v3 --voice l7Q9rbdCC6j3J5dNlOOg` (Itamar).
+- Uses the rules from before the ממסר/הספק fix below: ממסר as "mimsar", הספק not vocalized.
+- Result: 32/32 slides, 390 sentences, `defense-talk.mp4` 50.7 min, 53.0 MB, sent to the author.
+  Ran in one pass with no failures or retries. ElevenLabs usage 109,250 → 127,093 / 151,253.
+- The output is only in that session's container, in git-ignored `out-elevenlabs-talk/`, and is not committed.
+
 ### 2026-12-13 (narration): ממסר and הספק fixed in the 30-minute Itamar talk
 - Author heard ממסר as "memser" and הספק as "safek".
 - Listening test (`defense/video/pron_samples.py`, `pron_sample_relay_power.mp3`): option 1 for both.
