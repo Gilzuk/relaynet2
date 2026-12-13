@@ -29,9 +29,16 @@ _Last updated: 2026-12-13_
 - Videos:
   - `videos/defense-v27-talk-36min-he.mp4`: 35.8 min. The script plans 43:30; the voice reads faster.
   - `videos/defense-v27-backup-63min-he.mp4`: 62.5 min.
-- ElevenLabs: 82,786 → 130,543 of 151,253 (47,757 credits).
-  - About 0.67 credits per character sent; the balance lags mid-run.
-  - 20,710 left.
+- ElevenLabs: account 82,786 → 130,543 of 151,253 during the run; 20,710 left.
+  - That window includes 17,843 credits of the parallel 32-slide recording below (109,250 → 127,093).
+  - V27's own cost is about 29,914 credits for about 71,800 characters sent, about 0.42 per character.
+### 2026-12-13 (defense recording, old pronunciation): 32-slide Hebrew talk recorded in session 014Yv7zV5v34WVf5pJKLswdQ
+- Run from branch state a21bc23, before defense/ moved to relaynet2-defense-notes:
+  `make_videos.py --backend elevenlabs --notes notes_talk.json --model eleven_v3 --voice l7Q9rbdCC6j3J5dNlOOg` (Itamar).
+- Uses the rules from before the ממסר/הספק fix below: ממסר as "mimsar", הספק not vocalized.
+- Result: 32/32 slides, 390 sentences, `defense-talk.mp4` 50.7 min, 53.0 MB, sent to the author.
+  Ran in one pass with no failures or retries. ElevenLabs usage 109,250 → 127,093 / 151,253.
+- The output is only in that session's container, in git-ignored `out-elevenlabs-talk/`, and is not committed.
 
 ### 2026-12-13 (narration): ממסר and הספק fixed in the 30-minute Itamar talk
 - Author heard ממסר as "memser" and הספק as "safek".
