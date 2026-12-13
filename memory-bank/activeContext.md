@@ -4,7 +4,7 @@ _Last updated: 2026-12-13_
 
 ### 2026-12-13 (narration V27): defense deck V27 narrated in Itamar's voice, backup slides included
 - Author: "V27", then "Including backup slides" (all 65 slides).
-- Private repo `defense/video/`: commit 2d2514b (first build), then the word-fix commit.
+- Private repo `defense/video/`: 2d2514b (first build), b43fe36 (author's spellings, rebuilt videos).
 - New tools:
   - `notes_from_v27.py` → `notes_v27.json`. It asserts that the 26 talk slides read exactly
     `RelayNet_V27_Hebrew_Script.txt`.
@@ -27,7 +27,7 @@ _Last updated: 2026-12-13_
   sentences.
   - One sentence uses הֶגְבֶּר (`_GAIN_FALLBACK`).
 - Videos:
-  - `videos/defense-v27-talk-36min-he.mp4`: 35.8 min. The script plans 43:30; the voice reads faster.
+  - `videos/defense-v27-talk-36min-he.mp4`: 35.7 min. The script plans 43:30; the voice reads faster.
   - `videos/defense-v27-backup-63min-he.mp4`: 62.5 min.
 - ElevenLabs: account 82,786 → 130,543 of 151,253 during the run; 20,710 left.
   - That window includes 17,843 credits of the parallel 32-slide recording below (109,250 → 127,093).
