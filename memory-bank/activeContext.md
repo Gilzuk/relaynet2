@@ -2,6 +2,22 @@
 
 _Last updated: 2026-12-13_
 
+### 2026-12-13 (narration): ממסר and הספק fixed in the 30-minute Itamar talk
+- Author heard ממסר as "memser" and הספק as "safek".
+- Listening test (`defense/video/pron_samples.py`, `pron_sample_relay_power.mp3`): option 1 for both.
+  - ממסר keeps מֵמְסָר; the bad audio was particular eleven_v3 takes, mostly the plural "memserim".
+  - הספק → הֶסְפֵּק in every form, with a vocalized prefix (`_POWER_FORMS`).
+- New `defense/video/retake_check.py`:
+  - reads cached takes as phonemes (wav2vec2-xlsr-53-espeak; needs torch and transformers);
+  - re-takes the flagged ones and keeps the best take under the usual cache key.
+- Two sentences said "memserim" 5 of 5 times and use the aleph plural מֵמְסַארִים (`_RELAY_PLURAL_FALLBACK`).
+- `videos/seminar-talk-34min-he.mp4` rebuilt: 34.1 min, 68/68 sentences pass.
+- Private repo bf5e472 (test ee970db).
+- ElevenLabs 49,267 → 57,386 / 151,253.
+- The author first asked to download the defense ("הורד" = download), then stopped it: "לא צריך את ההגנה".
+  - The full defense re-take was killed part-way.
+  - `videos/defense-talk-51min-he.mp4` keeps the old pronunciation.
+
 ### 2026-12-13 (seminar v10): DFE result and its SNR sweep moved into the talk
 - User: "אז קודם כל הוסף את הבשורה הזאת וגם את השקף שמראה את הסריקה עבור עוצמות שונות".
   - "The sweep" was read as the DFE study's fixed-ISI SNR sweep (defense deck slide 22).
