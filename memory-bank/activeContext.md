@@ -2,6 +2,33 @@
 
 _Last updated: 2026-12-13_
 
+### 2026-12-13 (defense V28): the talk goes one channel at a time
+- Asked by the author after Dr. Khina reviewed defense V27 and seminar v10: combine them, go channel by
+  channel, say on each channel what is tested and how it compares with the previous one, and do not jump
+  between methods. The author chose about 45 minutes, with the post-thesis DFE inside the channel it was
+  measured on.
+- Private repo, aaae13d:
+  - `defense/decks/RelayNet_Defense_v28.pptx`: 29 talk slides of 73, planned 45:15 (V27: 43:30);
+  - `RelayNet_V28_Hebrew_Script.txt` and `RelayNet_Defense_v28_Hebrew_Notes.pdf`;
+  - built by `defense/deck-tools/v28/build_v28.py` from V27; Hebrew text in `notes_v28.py`.
+- The ladder:
+  1. flat Rayleigh;
+  2. fixed ISI, taps [1, 0.7, 0.5];
+  3. fixed composite, taps [1, 0.6, 0.4] (not the same taps as channel 2) + Rapp + random phase per block;
+  4. random composite, taps redrawn per block, pilots 200 → 5 and then none.
+  Thesis Table 6.1 has four layers too, but splits them differently (its layer 3 is the pilot budget).
+- New slides: 10 (the ladder), 11 (method × channel matrix), 12/15/18/21 (channel headers: what changed,
+  what is tested, contenders), 23 (no-pilot result, thesis Fig. 6.6), 25 (what the ladder shows).
+- V27 slides 4, 5, 6, 9 and 14 are now hidden backups 31–35. V27 backups 28–65 are now 36–73.
+- Every number on the new slides and in their notes is computed from committed data
+  (`e6_*_ported_results.npy`, the DFE CSVs) or found in the thesis text; the build fails otherwise.
+- The equal-budget and MMSE composite rows (Tables 6.6/6.7) are the size-sweep variant: BPSK, no phase.
+  Slide 20 now says so.
+- Fixed two stale slide numbers on V27 backups:
+  - V27 64 said "slide 22" (now 17);
+  - V27 55 said "Backup to slide 36", but V27 36 is the Hybrid backup; it now points to slide 26, the
+    arithmetic slide.
+- Not narrated. The V27 videos do not match V28.
 ### 2026-12-13 (narration V27): defense deck V27 narrated in Itamar's voice, backup slides included
 - Author: "V27", then "Including backup slides" (all 65 slides).
 - Private repo `defense/video/`: 2d2514b (first build), b43fe36 (author's spellings, rebuilt videos).

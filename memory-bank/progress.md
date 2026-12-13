@@ -388,6 +388,7 @@ proxy. Worth one verification pass before submission.
   - Talk 35.7 min, backup 62.5 min.
   - ממסר/הספק and the author's מקלט/מגבר/הגבר/מנחה are phoneme-checked: 0 flagged.
   - About 29.9k credits; the account also paid for a parallel 32-slide recording in another session.
+- [x] Defense V28: four-channel ladder combining V27 and seminar v10, 29 talk slides, 45:15 (private repo aaae13d).
 - [ ] Regenerate the provenance ledger below from a full clone (it predates the low-SNR, paper, v27 and seminar rows).
 - [ ] Gilzuk/relaynet2#191 awaits review/merge by the author.
 - [ ] No hardware latency measurements: slide 24's counts are analytical.
