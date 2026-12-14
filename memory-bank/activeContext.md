@@ -2,6 +2,22 @@
 
 _Last updated: 2026-12-14_
 
+### 2026-12-14 (defense V32): the channel infographic, rebuilt, as slide 6
+- Author: "where is the infographic slide".
+  - The slide meant: seminar v6's slide 9, an AI image of the experiment's channel.
+  - Seminar v7 had replaced it because of glitches.
+  - V29 did not take it in any form.
+- The author chose a native rebuild, placed after slide 5 "Echo. Squeeze. Spin. Noise.".
+- Private repo, dcf9c1e: `defense/decks/RelayNet_Defense_v32.pptx`, with script and notes PDF.
+  - Built by `defense/deck-tools/v32/build_v32.py` from V31.
+  - Slide 6: the hop-1 chain, one panel per impairment, and one realization stage by stage.
+  - All charts are native and read `supplementary/seminar/seminar_constellations.json`. It is
+    illustration data, not BER.
+  - Slides 1-37, 36 shown (15 is hidden), 51:00.
+  - Agenda ranges, page numbers, headers and the named slide numbers are all moved.
+- relaynet2 1b1e60c: two keys added to the constellation JSON, `after_rotation` and `noise_only`.
+  - Earlier keys are unchanged.
+  - REGISTRY consumer updated; the provenance audit passes.
 ### 2026-12-14 (defense V31): notes for the author's agenda slide
 - Author: "the speaker notes that read the slide are missing".
 - The slide meant: the author's update of V29 (private repo c50d710, merged in 8eda94f) added an agenda
