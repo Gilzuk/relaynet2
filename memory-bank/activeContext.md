@@ -1,7 +1,27 @@
 # Active Context (update this file first, every session)
 
-_Last updated: 2026-12-13_
+_Last updated: 2026-12-14_
 
+### 2026-12-14 (defense V31): notes for the author's agenda slide
+- Author: "the speaker notes that read the slide are missing".
+- The slide meant: the author's update of V29 (private repo c50d710, merged in 8eda94f) added an agenda
+  slide 2, "Where this talk goes", with no notes. It supersedes V30's contents slide, so V31 builds on
+  the author's deck, not on V30.
+- The same update also added a hidden copy of the training-settings backup as slide 14. It left the
+  notes headers counting V29's 34 slides and emptied 16 planned-time lines.
+- Private repo, 583d615: `defense/decks/RelayNet_Defense_v31.pptx`, with script and notes PDF.
+  - Built by `defense/deck-tools/v31/build_v31.py` from the updated V29 plus V29 before the update
+    (14f4a9f), whose time lines it restores.
+  - Slide 2 notes read the slide: the ten sections, the four channels, where the DFE appears, the
+    appendix. 1:15.
+  - The talk is numbered by position, as the agenda slide and the author's page numbers already were:
+    slides 1-36, 35 shown, "שקף NN מתוך 36". Planned 49:30.
+  - Page numbers 15-35, 38-45 and 83 are set to position. The four named slide numbers point to their
+    targets by title.
+- `deck-tools/v26/make_notes_pdf.py` now heads talk pages by position. For contiguous talks the output
+  is unchanged.
+- Left as the author wrote them: slide 1's notes, including "שלום לכולם,." and a trailing "." line;
+  "(Flat Rayliehg" in slide 4's notes. Hidden 37, 48-50 and 80 have no Hebrew notes.
 ### 2026-12-13 (defense V30): contents slide, on top of the author's V29
 - Author: "a talk this long needs a table of contents slide".
 - While this was being built, the author pushed their own V29 to the private repo (14f4a9f):
