@@ -183,7 +183,7 @@ REGISTRY = {
     "Seminar: constellation illustration (v7 slides 10, 12)": (
         "supplementary/seminar/seminar_constellation_data.py",
         ["supplementary/seminar/seminar_constellations.json"],
-        ["composite-distortions seminar v7, slides 10 and 12 (illustration only, not BER data)"]),
+        ["composite-distortions seminar v7, slides 10 and 12; defense V32 slide 6 (illustration only, not BER data)"]),
     "DFE study: standalone paper assets": (
         "supplementary/dfe_study/make_paper_assets.py",
         ["supplementary/dfe_study/paper/" + f for f in (

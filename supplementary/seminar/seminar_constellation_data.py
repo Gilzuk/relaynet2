@@ -1,4 +1,4 @@
-"""Illustration data for the composite-distortion seminar deck (v7, slides 10 and 12).
+"""Illustration data for the composite-distortion seminar deck (v7, slides 10 and 12) and defense deck V32 (slide 6).
 
 Not BER data. One seeded, noise-included realization of the thesis hop-1 cascade
 (3-tap ISI -> Rapp PA -> block phase -> complex AWGN), shown stage by stage, plus
@@ -17,7 +17,10 @@ at random, so it cannot be told to use one):
   (the class's convention).
 
 Writes supplementary/seminar/seminar_constellations.json. Rerunning gives a
-byte-identical file.
+byte-identical file. Two keys were added for the defense infographic (V32) and
+leave every earlier key unchanged: ``after_rotation``, the noise-free levels
+after the phase, and ``noise_only``, the same noise draw added to the ideal
+DBPSK symbols (AWGN on its own).
 """
 
 import json
@@ -109,7 +112,12 @@ def main():
         "received": [[round(float(v.real), 4), round(float(v.imag), 4)] for v in received[keep]],
         "rapp_curve": {"r": r_axis.tolist(), "g": [round(float(v), 4) for v in rapp(r_axis)]},
         "slide11_sums_through_rapp": mapped,
+        "after_rotation": levels((pa * np.exp(1j * THETA))[keep]),
+        "noise_only": [[round(float(v.real), 4), round(float(v.imag), 4)] for v in (s + noise)[keep]],
     }
+    assert len(out["after_rotation"]) == 8
+    # The received samples are the rotated noise-free samples plus this noise.
+    assert np.allclose(received, pa * np.exp(1j * THETA) + noise, rtol=0, atol=1e-12)
     OUT.write_text(json.dumps(out, indent=1) + "\n")
     print(f"wrote {OUT.name}: {len(out['received'])} received points; "
           f"ISI levels {[p[0] for p in isi_lv]}; compressed {[p[0] for p in pa_lv]}; "
