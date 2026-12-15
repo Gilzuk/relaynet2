@@ -392,6 +392,7 @@ proxy. Worth one verification pass before submission.
 - [x] Defense V30: contents slide on top of the author's V29 (seminar picture slides); 35 talk slides, 49:00 (private repo 772b948).
 - [x] Defense V31: speaker notes for the author's agenda slide 2 and slide numbers in line (slides 1-36, 35 shown, 49:30; private repo 583d615).
 - [x] Defense V32: seminar channel infographic rebuilt natively as slide 6 (constellations from relaynet2 1b1e60c); 36 talk slides, 51:00 (private repo dcf9c1e).
+- [x] Defense V32 EN: talk notes translated to English and an English narration, 43.4 min, Google Chirp3-HD (private repo 786c3f8); backup notes still Hebrew; the author's Dec 14 edits in v30/v29 are not in V32.
 - [ ] Regenerate the provenance ledger below from a full clone (it predates the low-SNR, paper, v27 and seminar rows).
 - [ ] Gilzuk/relaynet2#191 awaits review/merge by the author.
 - [ ] No hardware latency measurements: slide 24's counts are analytical.

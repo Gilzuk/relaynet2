@@ -2,6 +2,24 @@
 
 _Last updated: 2026-12-14_
 
+### 2026-12-15 (defense V32 EN): English notes and an English narration of the talk
+- Author: "Translate to English and add narrote voice".
+- Private repo 786c3f8 (merged with the author's commits in 143b1ce):
+  - `defense/decks/RelayNet_Defense_v32_EN.pptx` and `RelayNet_V32_English_Script.txt`.
+    - Built by `defense/deck-tools/v32/build_v32_en.py`; the English text is in `notes_v32_en.py`.
+    - One English paragraph per Hebrew paragraph. The build asserts that every number of the Hebrew is in
+      the English, except two the English spells out (slide 4 "two hops", slide 22 "ten to the minus").
+    - Slides are byte-identical to V32. The 48 hidden backups keep their Hebrew notes (not translated yet).
+    - 18 notes pages had `<a:endParaRPr>` before the runs (from V29 via V31/V32); moved in EN only.
+  - `defense/video/videos/defense-v32-talk-43min-en.mp4`: 36 talk slides, 43.4 min.
+    - Google `en-US-Chirp3-HD-Charon`, with chapters and English subtitles.
+    - Not ElevenLabs: 20,710 credits were left, and the talk is 38,638 characters as sent.
+    - `make_videos.py` gained English acronym rules and `--page-note`.
+- Found while merging: the author's Dec 14 notes edits (9424977) went into v30 and v29, not V32.
+  - In v30: wording on slides 3-6 and the time lines emptied.
+  - In v29: an own outline as slide 2 notes. `RelayNet_Defense.pdf` there is exported from v30.
+  - Neither V32 nor V32 EN has them. Asked the author whether to carry them into a V33 (Hebrew + English).
+
 ### 2026-12-14 (defense V32): the channel infographic, rebuilt, as slide 6
 - Author: "where is the infographic slide".
   - The slide meant: seminar v6's slide 9, an AI image of the experiment's channel.
