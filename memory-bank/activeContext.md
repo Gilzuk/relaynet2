@@ -2,6 +2,28 @@
 
 _Last updated: 2026-12-15_
 
+### 2026-12-15 (IEEE paper re-verified against main): thesis numbers now from origin/main d30bd82
+- Author asked to make sure the paper uses the latest runs in relaynet2. Finding: the first draft quoted this
+  branch's `thesis/chapters` (2026-09-03), but `origin/main` (d30bd82c, 2026-10-17; authoritative per
+  CLAUDE.md; 362 commits not on this branch) changed many results and conclusions.
+- Paper rewritten from main's chapters (now 14 pages, 0 overfull). Main changes carried over:
+  block-normalized AF caveat (conventional AF 0.3418/0.2450/0.1437; MLP 0 dB margin 0.007); DF lower BER at 7 of
+  11 SNRs (paired); Hybrid with a fixed 5 dB switch; Transformer ff 64; BPSK/AWGN training; min-size coded row
+  18p w1; coded study on the matched metric (block DF leads everywhere, 30/30 trials); layer 2 MLP 0.0065 /
+  1.456e-4 / 1.20e-7, genie Viterbi 0.001354, penalties 0.26/1.18/1.88/2.53 dB; layer 3 unresolved at 10 pilots;
+  layer 4 lead over CMA only 0-12 dB; MMSE table values; Mamba2 QPSK >3.28; factorized-MLSE L* = 6.70 (joint
+  3.35 only a diagnostic); memory table with CIs. Title drops "and Why".
+- Figures copied byte-identical from main's `results/` into `paper/ieee/figures/` (blobs in the README);
+  `refs.bib` is main's bib plus 8 entries. `check_numbers.py` now reads `git show origin/main:thesis/chapters/*`:
+  397 numbers, 4 unmatched, all layout widths. `provenance_audit.py` passes on the branch and on main.
+- DFE numbers unchanged: `supplementary/dfe_study` is still the latest complete DFE run (main lacks it;
+  `chatgpt/hybrid-dfe` is a partial import marked "do not cite").
+- 16 dB MLP cell: thesis and paper use 1.20e-7 (36 errors in 3e8 bits, codex_isi_fixed_budget_validation.json);
+  main also has two 3e9-bit runs (1.48e-7, 1.43e-7) that its provenance ledger maps to the same cell. Within the
+  descriptive interval; reported to the author, not changed.
+- Not touched: the defense and seminar decks probably carry pre-17.10 numbers (e.g. "1-1.5 dB", L* 3.35, coded
+  MLP advantage, "narrowly leads CMA"); flagged to the author only.
+
 ### 2026-12-15 (IEEE paper): journal version of the thesis, DFE as a marked added baseline
 - Author asked "I want a thesis as ieee paper"; chose Journal (IEEEtran, two columns) and "Include DFE baseline".
 - `paper/ieee/`: `main.tex` (12 pages), `refs.bib` (thesis bib + 8 added entries), `main.pdf`, `README.md`,
