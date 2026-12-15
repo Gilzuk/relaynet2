@@ -2,6 +2,18 @@
 
 _Last updated: 2026-12-15_
 
+### 2026-12-15 (IEEE paper back to the thesis structure, single author)
+- Author: keep only their name; the ladder draft (eca445bd) read like a seminar, not a paper; stay close to
+  the thesis and use figures from the talks. Done: `paper/ieee/main.tex` restored from the thesis-structured
+  version (4cd57419) and extended from main's thesis: research questions O1/O2 and hypotheses H1-H5 (ch. 3),
+  a 16-QAM branch with Table 4.x values (ch. 6: per-axis excess 0.0161-0.0174, joint 16-class level with DF
+  0.03748 for five of six, Mamba-2 0.0121), "Hypotheses revisited" in the conclusion (ch. 8).
+- Author block: Gil Zukerman only. Acknowledgment thanks Khina and Giryes, quoting the thesis front matter
+  (V32 slide 1 names only Khina; flagged to the author).
+- Talk figures kept: fig_chain (layer 3), fig_levels (layer-2 floor and the fixed composite; panel titles
+  now "layer 2" / "fixed composite"), fig_pilot_sweep (Fig. layers34a). 15 pages, 0 overfull;
+  check_numbers 420 numbers, 4 layout widths unmatched; provenance audit passes.
+
 ### 2026-12-15 (IEEE paper restructured along the defense/seminar ladder)
 - Author: "use the later slides from the defense prep and the seminar". Paper now follows defense V32 and
   seminar v11 (private `relaynet2-defense-notes`): channel by channel, each saying what changed, what is tested

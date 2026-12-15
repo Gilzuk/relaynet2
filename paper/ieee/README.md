@@ -1,26 +1,21 @@
 # IEEE journal version of the thesis
 
-`main.tex` is a draft IEEEtran journal paper (two columns, 16 pages) condensed from the M.Sc. thesis
+`main.tex` is a draft IEEEtran journal paper (two columns, 15 pages) condensed from the M.Sc. thesis
 *Deep Learning Architectures for Two-Hop Relay Communication*, with the post-thesis
 decision-feedback-equalizer (DFE) study (`supplementary/dfe_study/`) added as a marked baseline.
 `main.pdf` is the compiled draft.
 
 ## Structure
 
-The paper follows the order of the latest talks, defense deck V32 and seminar v11 (private
-`relaynet2-defense-notes` repository), which Dr. Khina asked for: one channel at a time, each
-saying what changed from the previous channel, what is tested and against whom, without jumping
-between methods. After the system model (with the composite first hop drawn stage by stage, V32
-slide 6), a table lists every method once and the channels it was compared on (V32 slide 16), and
-a ladder table sets out the four channels (V32 slide 14). Sections V-VIII are the channels: (1) flat
-Rayleigh with the channel known, with the coded study as "same channel, with a code"; (2) fixed ISI,
-with the post-thesis DFE; (3) fixed composite, with the channel 2 -> 3 penalty table; (4) random
-composite, with pilots, without pilots and with the post-thesis DFE. Section IX is V32's "each step
-changed who leads, and why" table; then cost, discussion (with V32's "what still needs to be
-established") and the conclusion ("learning complements model-based relaying; the advantage depends
-on channel information"). The DFE results sit inside channels 2 and 4, marked with a dagger, as in
-V32. Every number is still from the thesis on main, the DFE study's generated files or
-`make_figures.py`; nothing was taken from slide text without finding it there.
+The paper follows the thesis (main, `d30bd82c`) and its wording, not the talks. Single author (Gil
+Zukerman); the thesis supervisors are thanked in the acknowledgment, as in the thesis front matter.
+Introduction with the thesis's research questions O1/O2 and hypotheses H1-H5 (ch. 3); related work;
+system model and relay functions; layer 1, the canonical comparison, with the size sweep, the Hybrid and
+a 16-QAM branch (ch. 5-6); coded block DF; layers 2-4 on channels with memory (ch. 7); cost and decision
+delay; the post-thesis DFE study as a marked added baseline (dagger); discussion; conclusion with the
+hypotheses revisited (ch. 8). An earlier draft (commit `eca445bd`) followed the talks' channel-by-channel
+order; the author judged it seminar-like, so the thesis structure was restored and only the talks'
+figures were kept.
 
 ## Where the numbers come from
 
@@ -49,7 +44,7 @@ V32. Every number is still from the thesis on main, the DFE study's generated fi
   | file | talk slide | reads |
   |---|---|---|
   | `fig_chain.pdf` | V32 slide 6, seminar slide 11 | `supplementary/seminar/seminar_constellations.json` (one seeded realization; illustration, not BER data) |
-  | `fig_levels.pdf` | V32 slides 20, 24-25 | nothing: the noiseless levels for the stated taps and the Rapp law |
+  | `fig_levels.pdf` | V32 slides 20, 24-25 | nothing: the noiseless levels for the layer-2 and fixed-composite taps and the Rapp law |
   | `fig_pilot_sweep.pdf` | seminar slide 18, V32 slide 30 | `e6_unknown_channel_results/e6_partial_ported_results.npy` (thesis Fig. 6.5(a); same blob on main), all six budgets with 95% intervals |
 
   `fig_pilot_sweep.pdf` replaces the thesis's pilot-budget panel, which showed intervals at 5 and 10

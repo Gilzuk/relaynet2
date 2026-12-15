@@ -114,11 +114,11 @@ def fig_chain(values):
 
 
 def fig_levels(values):
-    # Channel 2: fixed ISI, h proportional to [1, 0.7, 0.5]  (V32 slide 20; thesis Eq. for the floor).
+    # Layer 2 (defense V32: channel 2): fixed ISI, h proportional to [1, 0.7, 0.5]  (V32 slide 20; thesis Eq. for the floor).
     h2, lv2 = levels([1.0, 0.7, 0.5])
     assert [f"{v:.3f}" for *_, v in lv2] == ["1.668", "0.910", "0.606", "-0.152"]
     assert [f"{t:.3f}" for t in h2] == ["0.758", "0.531", "0.379"]
-    # Channel 3: fixed composite, h proportional to [1, 0.6, 0.4], then the Rapp amplifier (V32 slide 24).
+    # Fixed composite (defense V32: channel 3), h proportional to [1, 0.6, 0.4], then the Rapp amplifier (V32 slide 24).
     h3, lv3 = levels([1.0, 0.6, 0.4])
     pos = [v for *_, v in lv3 if v > 1e-12]
     after = [rapp(v) for v in pos]
@@ -143,7 +143,7 @@ def fig_levels(values):
     a.set_xticks([0, 1, 2])
     a.set_xlabel("noiseless sample")
     a.set_ylabel("$x[k-1],\\,x[k-2]$", labelpad=1)
-    a.set_title("(a) channel 2, $x[k]=+1$", pad=3)
+    a.set_title("(a) layer 2, $x[k]=+1$", pad=3)
     # (b) the amplifier squeezes the channel-3 levels.
     r = np.linspace(0, 2.2, 200)
     b.plot(r, r, color=GREY, lw=0.7, ls=(0, (4, 2)), label="linear")
@@ -159,7 +159,7 @@ def fig_levels(values):
     b.set_yticks([0, 0.5, 1, 1.5])
     b.set_xlabel("amplifier input $r$")
     b.set_ylabel("output $g_A(r)$", labelpad=1)
-    b.set_title("(b) channel 3 levels", pad=3)
+    b.set_title("(b) fixed composite", pad=3)
     b.legend(loc="upper left", frameon=False, handlelength=1.6, borderaxespad=0.2)
     for ax in (a, b):
         for side in ("top", "right"):
