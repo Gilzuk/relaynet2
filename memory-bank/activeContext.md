@@ -1,6 +1,32 @@
 # Active Context (update this file first, every session)
 
-_Last updated: 2026-12-14_
+_Last updated: 2026-12-15_
+
+### 2026-12-15 (link + seminar v10 EN): relaynet2 link on the English decks; English seminar from the author's latest v10
+- Author: "Add also link to relaynet2 repo" + "for the seminar too, but from the latest version".
+- Private repo be00c05 (+ db30ba3, a REVISIONS note):
+  - `defense/deck-tools/repo_link.py`: "Code and data: github.com/Gilzuk/relaynet2" with a hyperlink;
+    `without_link()` lets a build compare each slide with its source.
+  - Defense V32 EN: the link on slides 1 and 37, one added sentence in slide 37's notes. Slides are
+    otherwise byte-identical to V32. Video rebuilt as `defense-v32-talk-44min-en.mp4` (43.6 min; the
+    43min file was renamed, not kept).
+  - Seminar v10 EN, from the author's own update of v10 (975fefa, 79993df), not the v10 built here:
+    - `seminar/RelayNet_Seminar_Composite_Distortions_v10_EN.pptx`, `RelayNet_Seminar_English_Script_v10.txt`;
+      built by `seminar/tools/build_seminar_v10_en.py`, text in `notes_seminar_v10_en.py`.
+    - The link on slides 1 and 23; slide 19's footer now points to backup slide 21 (its new position).
+      Nothing else on the slides changed. "דחיסה" is translated "squeeze"/"saturation".
+    - `defense/video/videos/seminar-v10-talk-20min-en.mp4`: 22 talk slides, 20.0 min, Google
+      `en-US-Chirp3-HD-Charon`, chapters and English subtitles. 4 takes faster than 0.75 of the median
+      pace all end in silence (measurement, not a listening test).
+  - `make_videos.py`: "relaynet2" read as "relay net 2", "Giryes" sent as "Jiryes".
+- Left as the author wrote them in the seminar (asked the author):
+  - Slide 19 card "3.76% vs 46.1%" for DFE-LMS at 5 pilots; the data (0.03787) and the slide's notes say 3.79%.
+    3.76% is the no-pilot DFE of the headline.
+  - Slide 1 "Prof Raja Gyris" with a ◘ separator (was "Prof. Raja Giryes").
+  - "compresses" (slide 4), "before compression" (slide 11 caption), "דחיסה" in notes 4, 10, 11.
+  - The Hebrew notes headers still number 21, 22 and backup 23 after the backup moved to 21.
+- The link points to relaynet2's root; the seminar and DFE code is on the feature branch until PR #191 merges.
+- Hebrew V32 and Hebrew seminar have no link yet; the V33 question above is still open.
 
 ### 2026-12-15 (defense V32 EN): English notes and an English narration of the talk
 - Author: "Translate to English and add narrote voice".
