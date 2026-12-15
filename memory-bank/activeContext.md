@@ -2,6 +2,26 @@
 
 _Last updated: 2026-12-15_
 
+### 2026-12-15 (IEEE paper): journal version of the thesis, DFE as a marked added baseline
+- Author asked "I want a thesis as ieee paper"; chose Journal (IEEEtran, two columns) and "Include DFE baseline".
+- `paper/ieee/`: `main.tex` (12 pages), `refs.bib` (thesis bib + 8 added entries), `main.pdf`, `README.md`,
+  `check_numbers.py`. Title "Learned Relays for Two-Hop Communication: Where Learning Helps, Where It Does Not,
+  and Why"; authors Zukerman, Khina, Giryes (a proposal, not approved by the supervisors), TAU Faculty of
+  Engineering, no e-mail addresses.
+- Structure: system model, layer 1 (Tables 2 and 8, min-size table), coded block DF (Tables 34/37/38, Table 44
+  ratios), layers 2-4 (E6, slicer floor, controls, MMSE and 3K sequence penalties, pilot sweep, blind), cost
+  (L* = 3.35, latency and memory tables), Section VIII DFE (dagger-marked), discussion, conclusion.
+- Thesis numbers are typed from `thesis/chapters/*.tex`; DFE numbers are `\input` from
+  `supplementary/dfe_study/paper/` (paper_values.tex, values.tex, tab_*.tex, fig_*.pdf). DFE results stay in
+  their own tables: that study retrained every detector, so they are not comparable with the thesis tables.
+- `python paper/ieee/check_numbers.py`: 336 distinct numbers, 7 not verbatim in the sources, all explained in
+  the README (4 layout widths, 0.0002 and 0.20 computed from tables, 120,000 from the DFE methods and script).
+  `provenance_audit.py` passes. Nothing under `thesis/` or `results/` changed, so no thesis rebuild.
+- Noticed, not changed: `thesis/main.tex` pdfauthor reads "Gil Zukerma"; the thesis gives the DF calibration
+  worst case as 3.5% in Ch. 5 text and 3.6% in Ch. 1 and the Fig. 10 caption (the paper uses 3.6%, which is
+  |0.0580-0.0560|/0.0560); the thesis's "7.2x at 20 dB" for coded vs uncoded DF reads 7.0x from the
+  four-decimal table (the paper quotes the table values instead of a factor).
+
 ### 2026-12-15 (seminar v11 + Hebrew links): the two seminar corrections and the link in the Hebrew decks
 - Author answered "כן" to: fix 3.76% -> 3.79% and "Gyris" -> "Giryes" in the seminar, and add the link to the
   Hebrew defense and Hebrew seminar too.

@@ -1,0 +1,458 @@
+% Journal version of the M.Sc. thesis "Deep Learning Architectures for Two-Hop Relay Communication"
+% (Tel Aviv University, 2026), with the post-thesis decision-feedback-equalizer (DFE) study added as a
+% marked baseline. Every thesis number is quoted from thesis/chapters/*.tex; every DFE number is a macro
+% or table generated from committed data in supplementary/dfe_study/paper/ (make_paper_assets.py).
+% Build: pdflatex main && bibtex main && pdflatex main && pdflatex main
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dfedir}{../../supplementary/dfe_study/paper}
+\graphicspath{{../../results/}{../../supplementary/dfe_study/paper/}}
+
+% DFE study numbers, generated from committed data (single source of truth).
+\input{../../supplementary/dfe_study/paper/paper_values.tex}
+\input{../../supplementary/dfe_study/paper/values.tex}
+
+\newcommand{\sgn}{\operatorname{sign}}
+\newcommand{\dfemark}{\ensuremath{^{\dagger}}}
+\newcommand{\added}[1]{\emph{#1}}
+\setlength{\emergencystretch}{1.5em}
+
+\hyphenation{Mam-ba Trans-for-mer equal-izer equal-izers}
+
+\begin{document}
+
+\title{Learned Relays for Two-Hop Communication:\\ Where Learning Helps, Where It Does Not,\\ and Why}
+
+\author{Gil~Zukerman, Anatoly~Khina, and Raja~Giryes%
+\thanks{This paper is based on the M.Sc.\ thesis of G.~Zukerman \cite{Zukerman2026Thesis}, supervised by A.~Khina and R.~Giryes. Section~\ref{sec:dfe} and the results marked \dfemark{} report a decision-feedback-equalizer study carried out after the thesis \cite{ZukermanDFE2026}.}%
+\thanks{The authors are with the Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University, Tel Aviv, Israel.}}
+
+\markboth{Draft --- journal version of an M.Sc.\ thesis}{Zukerman \MakeLowercase{\textit{et al.}}: Learned Relays for Two-Hop Communication}
+
+\maketitle
+
+\begin{abstract}
+A two-hop link with no direct path delivers whatever its relay forwards, so the relay function sets the end-to-end error rate. We compare classical and learned relay functions in a controlled setting in which, for the main comparison, the relay is the only variable. Eight relays are evaluated on uncoded QPSK over i.i.d.\ Rayleigh fading: amplify-and-forward (AF), symbol-wise decode-and-forward (DF), a multilayer perceptron (MLP), an SNR-switched hybrid, a variational autoencoder, a Transformer and two Mamba state-space models, at their native sizes (169 to 26,179 parameters) and at an equal budget of about 3,000. On this memoryless, known channel no learned relay beats DF; a 169-parameter MLP matches it, the sequence models trail at low SNR, and four parameters already come within 0.03~dB. A four-layer ladder then relaxes one channel assumption at a time. With three-tap intersymbol interference (ISI) the memoryless relays approach an analytic floor of 0.25, while a 170-parameter MLP restores the link, 1--1.5~dB behind genie-CSI Viterbi detection and 1.8--2.4~dB ahead of linear MMSE equalizers. It overtakes pilot-aided Viterbi once the pilot budget falls from 20 to 10 symbols per block and narrowly leads blind constant-modulus equalization when the channel is redrawn every block. Counted in multiply-accumulates, full Viterbi detection becomes the costlier detector above 3.35 taps for the relay architecture used. A decision-feedback equalizer (DFE), measured after the thesis and reported here as an added baseline, narrows these conclusions: with about a tenth of the multiplications it beats a retrained learned relay of the same size from 8~dB per hop upward on fixed ISI, and without pilots at 5 and 10~dB on the random channel. The learned relay keeps its advantage at low SNR on fixed ISI and under strong amplifier compression that the detector does not model.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Relay networks, decode-and-forward, amplify-and-forward, deep learning, intersymbol interference, Viterbi detection, decision-feedback equalization, state-space models.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+\IEEEPARstart{R}{elays} extend coverage and reliability by placing an intermediate node between a source and a destination. The classical relay functions, amplify-and-forward (AF) and decode-and-forward (DF), are well understood, and in several relay-channel models block DF achieves or approaches capacity with long codewords \cite{CoverGamal1979RelayChannel,ElGamalKim2011NetworkIT,Laneman2004CooperativeDiversity,RankovWittneben2007HalfDuplexRelay,Nosratinia2004CooperativeCommunication}. Those results concern coded block operation. Much of the recent interest in learned physical-layer processing \cite{OSheaHoydis2017PhysicalLayer,YeLiJuang2018OFDMDL,SamuelDiskinWunder2019MIMODetect,Dorner2018OverTheAirDL,Gunduz2019MLAir} concerns the uncoded, symbol-level setting, where a neural network can realize nonlinear maps that have no convenient closed form. That raises a plain question: \emph{under what conditions can a learned relay improve on, or complement, classical relaying in a two-hop link?}
+
+Answering it requires holding everything but the relay fixed. Studies that vary architectures and channel models together cannot attribute a difference in error rate to model structure, to parameter count or to the channel. This paper fixes one canonical link (single antenna on both hops, i.i.d.\ Rayleigh fast fading, Gray-coded QPSK, uncoded bit error rate) and changes only the relay function. It then departs from that link deliberately, one assumption at a time, in a sequence of four \emph{layers}: (1) a memoryless channel known to the receivers; (2) added channel memory, still known; (3) a channel known only through a finite pilot budget; and (4) a channel redrawn for every block, with no pilots. The learned relay and the metric stay fixed throughout, while the classical opponent is strengthened at each layer so that it remains the strongest available.
+
+\paragraph*{Contributions}
+\begin{itemize}
+\item A controlled comparison of eight relay functions spanning no learning, supervised learning, generative modeling and sequence modeling, at native size and at an equal parameter budget, calibrated against the closed-form two-hop DF error rate (Section~\ref{sec:canonical}).
+\item A size sweep showing that the smallest adequate relay is set by channel memory rather than by parameter count: four parameters on a memoryless channel, 73 to 145 with a window spanning the interference on three-tap channels, and no rise in error with capacity over the range swept.
+\item A measurement of the classical caveat on DF: a coded block-DF relay against denoising learned relays on the same code, with the mechanism that separates them (Section~\ref{sec:coded}).
+\item The four-layer ladder on channels with memory, with an analytic BER floor for memoryless relays, matched-information classical baselines at every layer, and the location of the pilot-budget crossover (Section~\ref{sec:ladder}).
+\item A processor-independent cost and latency analysis, which places the arithmetic crossover with Viterbi detection at 3.35 taps and shows that latency does not separate the two detectors on a three-tap channel (Section~\ref{sec:cost}).
+\item An added classical baseline, decision-feedback equalization, measured after the thesis on the channels of layers~2--4. It removes the learned relay's advantage at medium and high SNR on these channels and identifies the regimes where that advantage remains (Section~\ref{sec:dfe}).
+\end{itemize}
+
+Results from the thesis \cite{Zukerman2026Thesis} and from the later DFE study \cite{ZukermanDFE2026} are kept apart. The DFE study re-implemented and retrained every detector, the learned relay included, so its numbers are comparable with one another but not directly with the thesis tables. Its results are marked \dfemark{} wherever they appear.
+
+\section{Related Work}\label{sec:related}
+\paragraph*{Relaying} The relay channel was introduced with its capacity bounds in \cite{CoverGamal1979RelayChannel}; \cite{ElGamalKim2011NetworkIT} gives the network-information-theory treatment, \cite{Laneman2004CooperativeDiversity,Nosratinia2004CooperativeCommunication} the cooperative-diversity view, and \cite{RankovWittneben2007HalfDuplexRelay} the spectral-efficiency cost of half-duplex operation. Finite-blocklength effects \cite{PolyanskiyPoorVerdu2010FiniteBlocklength} and delay-limited operation \cite{HanlyTse1998DelayLimited} bound what block coding can deliver at short frames. We use these results as background only: the operating point here is uncoded and symbol-wise unless stated.
+
+\paragraph*{Learning for the physical layer} Deep networks have been applied to joint channel estimation and detection in OFDM \cite{YeLiJuang2018OFDMDL}, to unfolded MIMO detection \cite{SamuelDiskinWunder2019MIMODetect}, to end-to-end autoencoder links \cite{OSheaHoydis2017PhysicalLayer,Dorner2018OverTheAirDL}, to resource allocation \cite{Sun2018LearnToOptimize} and to receivers that replace practical LMMSE chains \cite{Honkala2021DeepRx}. Two lines are closest to the channels with memory studied here. A sliding bidirectional recurrent detector approaches Viterbi detection with full channel knowledge and passes it only when that knowledge is imperfect \cite{FarsadGoldsmith2018NNDetection}. ViterbiNet replaces only the channel-dependent computation inside the Viterbi recursion and attains near-CSI Viterbi performance without explicit channel knowledge \cite{Shlezinger2020ViterbiNet}. Meta-learned demodulators adapt from very few pilots \cite{ParkSimeone2021MetaDemod}. In relaying, learning has mostly been used to \emph{select} relays while the relay operation stays conventional \cite{Akdemir2024DLRelaySelection}, or to optimize AF networks by treating relays as neurons \cite{Bergel2023RelaysAsNeurons,BergelICASSP2024}. State-space sequence models \cite{gu2023mamba,DaoGu2024TransformersSSM,GuGoelRe2022SSM} have begun to appear in receiver tasks such as channel prediction \cite{Djuhera2026MambaCSP}; to our knowledge they have not been evaluated as the relay function itself, which must retransmit rather than only decide.
+
+\paragraph*{Classical detection with memory} Maximum-likelihood sequence estimation (MLSE) by the Viterbi algorithm \cite{Forney1972MLSE} is optimal for sequences on a known FIR channel; reduced-state variants \cite{EyuboqluQureshi1988RSSE} and per-survivor processing \cite{RaheliPolydorosTzou1995PSP} trade accuracy for cost or acquire the channel jointly. Blind constant-modulus equalization \cite{Godard1980SelfRecovering,TreichlerAgee1983CMA} needs no training symbols but can converge to poor solutions \cite{Ding1991IllConvergence}. The decision-feedback equalizer \cite{BelfiorePark1979DFE,Qureshi1985Adaptive,ProakisSalehi2008DigitalComm} sits between linear equalization and MLSE in cost and performance. The thesis listed it among the alternatives it did not measure; Section~\ref{sec:dfe} measures it.
+
+\section{System Model and Relay Functions}\label{sec:model}
+
+\begin{figure}[!t]\centering
+\begin{tikzpicture}[>=Latex, node distance=6mm, every node/.style={font=\footnotesize},
+  box/.style={draw, rounded corners=2pt, minimum height=8mm, minimum width=12mm, align=center}]
+\node[box] (s) {Source\\$x[i]$};
+\node[box, right=13mm of s, fill=black!6, dashed, thick] (r) {Relay\\$f(\cdot)$};
+\node[box, right=13mm of r] (d) {Dest.\\slicer};
+\draw[->] (s) -- node[above]{hop 1} node[below]{$h_1, n_1$} (r);
+\draw[->] (r) -- node[above]{hop 2} node[below]{$h_2, n_2$} (d);
+\end{tikzpicture}
+\caption{The two-hop link. There is no direct source--destination path. In the canonical comparison the source, both hops and the destination are fixed, and only the relay function $f$ (dashed) changes.}\label{fig:link}
+\end{figure}
+
+\subsection{Canonical link}
+A source sends Gray-coded QPSK symbols $x[i]$ with $\mathbb{E}|x[i]|^2=P_s$ to a destination through a half-duplex relay; there is no direct path (Fig.~\ref{fig:link}). The relay observes
+\begin{equation}
+y_R[i]=h_1[i]\,x[i]+n_1[i],\label{eq:hop1}
+\end{equation}
+where $h_1[i]\sim\mathcal{CN}(0,1)$ is redrawn independently for every symbol (i.i.d.\ fast fading) and $n_1[i]\sim\mathcal{CN}(0,\sigma^2)$. The SNR convention is
+\begin{equation}
+\gamma=10^{\mathrm{SNR_{dB}}/10},\qquad \sigma^2=P_s/\gamma,\label{eq:snr}
+\end{equation}
+so the abscissa of every canonical result is $E_s/N_0$; for QPSK, $E_b/N_0$ is 3.01~dB lower. The relay equalizes by zero forcing, $\tilde y[i]=y_R[i]/h_1[i]=x[i]+n_1[i]/h_1[i]$, applies its relay function to a window $\tilde y[i-w{:}\,i+w]$, normalizes the output to unit average power, and forwards $x_R[i]$. The destination receives $y_D[i]=h_2[i]x_R[i]+n_2[i]$ with independent fading and noise of the same statistics, equalizes by zero forcing and slices per axis. The metric is the destination bit error rate (BER). The symmetric window makes every windowed relay non-causal by $w$ symbols; Section~\ref{sec:cost} counts that delay.
+
+\emph{Symbol-wise DF} is the per-symbol hard decision at the relay. It is the MAP symbol decision for this memoryless channel, but it is not the block DF of the information-theoretic literature, and its error rates are not bounds on coded DF \cite{Zukerman2026Thesis}. Section~\ref{sec:coded} measures a coded block-DF relay. For symbol-wise DF the end-to-end BER has the closed form
+\begin{equation}
+P_{\mathrm{DF}}=2P(1-P),\qquad P=\tfrac12\Big(1-\sqrt{\bar\gamma/(1+\bar\gamma)}\Big),\label{eq:df}
+\end{equation}
+where $P$ is the per-hop Rayleigh BER at average $E_b/N_0=\bar\gamma$ and $2P(1-P)$ is the probability that exactly one hop errs.
+
+\subsection{Relay functions}
+Table~\ref{tab:relays} lists the relays. AF forwards the power-normalized observation. The MLP has a 5-sample window ($w=2$), one hidden layer of 24 ReLU units \cite{He2015DelvingRectifiers} and a tanh output, and is applied separately to the in-phase and quadrature axes. The Hybrid relay uses the same network below a switching SNR and DF above it, the threshold being the measured crossover of their BER curves, so it assumes the operating SNR is known. The variational autoencoder (VAE) \cite{KingmaWelling2014VAE,Higgins2017betaVAE} has a $7\to32\to16$ encoder onto an 8-dimensional latent mean and variance and a $8\to16\to32\to1$ decoder, trained with the $\beta$-VAE loss ($\beta=0.1$). The Transformer \cite{Vaswani2017Attention} applies two encoder layers of 4-head self-attention with model dimension 32 and feed-forward dimension 128 over an 11-symbol window. Mamba-S6 \cite{gu2023mamba} stacks two selective state-space blocks (model dimension 32, state dimension 16, expansion 2) with residual connections; Mamba-2 SSD \cite{DaoGu2024TransformersSSM} replaces the sequential scan with a chunk-parallel structured matrix product (chunk size 8). A conditional GAN with gradient penalty \cite{Goodfellow2014GAN,MirzaOsindero2014cGAN,Gulrajani2017WGANgp} (2,946 parameters) was implemented but excluded from the comparison on cost grounds.
+
+\begin{table}[!t]\centering\footnotesize
+\caption{Relay functions in the canonical comparison}\label{tab:relays}
+\begin{tabular}{@{}llrr@{}}\toprule
+Relay & Paradigm & Window & Parameters\\\midrule
+AF & classical & 1 & 0\\
+Symbol-wise DF & classical & 1 & 0\\
+MLP & supervised & 5 & 169\\
+Hybrid (MLP / DF) & supervised & 5 & 169\\
+VAE ($\beta=0.1$) & generative & 7 & 1,777\\
+Transformer & sequence & 11 & 17,697\\
+Mamba-S6 & sequence & 11 & 24,001\\
+Mamba-2 SSD & sequence & 11 & 26,179\\\midrule
+Each of the above at $\approx$3K & equal budget & 11 & $\approx$3,000\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Training and evaluation}
+All learned relays are trained offline on synthetic data at SNR $\in\{5,10,15\}$~dB in equal proportions and evaluated, frozen, at every SNR. The MLP and Hybrid use the mean-squared error, 25,000 samples, 100 epochs and a learning rate of 0.01; the VAE uses the $\beta$-VAE loss; the sequence models use Adam \cite{KingmaBa2015Adam} with learning rate $10^{-3}$ for 100 epochs. Each SNR point of the canonical comparison averages 10 trials of 10,000 bits on independent channel and noise draws. Ninety-five percent confidence intervals use the Student-$t$ quantile $t_{0.025,9}=2.262$, and paired comparisons use the Wilcoxon signed-rank test at $\alpha=0.05$ per comparison, without a multiple-comparison correction. The equal-budget study resizes every architecture to about 3,000 parameters with a window of 11; meeting the budget required changing width, depth, state dimension and window together, so it equalizes capacity, not the other architectural degrees of freedom.
+
+\section{Layer 1: The Memoryless, Known Channel}\label{sec:canonical}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth,trim=0 0 0 19,clip]{canonical_qpsk_rayleigh_ci.png}
+\caption{Canonical link (QPSK, i.i.d.\ Rayleigh fading on both hops): BER against $E_s/N_0$ for the eight relays with 95\% intervals, the closed form \eqref{eq:df} (dashed) and the single-hop floor $P$ (dotted), which a genie that recovered hop~1 perfectly would still incur on hop~2.}\label{fig:canonical}
+\end{figure}
+
+\begin{table*}[!t]\centering\footnotesize
+\caption{Canonical link: destination BER at native size (top) and at an equal budget of $\approx$3,000 parameters (bottom). ``DF th.'' is the closed form \eqref{eq:df}. The best measured relay in each row of the top panel is in bold.}\label{tab:canonical}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}r ccc cccccc@{}}\toprule
+SNR (dB) & AF & DF & DF th. & MLP & Hybrid & VAE & Transformer & Mamba-S6 & Mamba-2\\\midrule
+\multicolumn{10}{@{}l}{\emph{Native size (169 to 26,179 parameters)}}\\
+0 & 0.4076 & 0.3337 & 0.3333 & 0.3349 & \textbf{0.3329} & 0.3359 & 0.4014 & 0.4071 & 0.4032\\
+4 & 0.3129 & \textbf{0.2219} & 0.2216 & 0.2233 & 0.2220 & 0.2254 & 0.2758 & 0.2812 & 0.2772\\
+8 & 0.1852 & \textbf{0.1218} & 0.1203 & 0.1229 & 0.1220 & 0.1235 & 0.1424 & 0.1448 & 0.1416\\
+12 & 0.0822 & 0.0580 & 0.0560 & 0.0586 & \textbf{0.0579} & 0.0589 & 0.0628 & 0.0637 & 0.0621\\
+16 & 0.0309 & \textbf{0.0245} & 0.0239 & 0.0247 & \textbf{0.0245} & 0.0247 & 0.0260 & 0.0259 & 0.0251\\
+20 & 0.0110 & \textbf{0.0097} & 0.0098 & 0.0099 & \textbf{0.0097} & \textbf{0.0097} & 0.0101 & 0.0100 & 0.0098\\\midrule
+\multicolumn{10}{@{}l}{\emph{Equal budget, $\approx$3,000 parameters, window 11 (AF and DF repeated for reference)}}\\
+0 & 0.4076 & 0.3337 & -- & 0.3361 & 0.3391 & 0.3424 & 0.4068 & 0.4007 & 0.4001\\
+4 & 0.3129 & 0.2219 & -- & 0.2244 & 0.2271 & 0.2291 & 0.2818 & 0.2751 & 0.2742\\
+8 & 0.1852 & 0.1218 & -- & 0.1229 & 0.1229 & 0.1267 & 0.1458 & 0.1406 & 0.1405\\
+12 & 0.0822 & 0.0580 & -- & 0.0586 & 0.0580 & 0.0604 & 0.0640 & 0.0620 & 0.0622\\
+16 & 0.0309 & 0.0245 & -- & 0.0247 & 0.0245 & 0.0251 & 0.0259 & 0.0250 & 0.0251\\
+20 & 0.0110 & 0.0097 & -- & 0.0099 & 0.0097 & 0.0101 & 0.0100 & 0.0097 & 0.0098\\\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph*{Calibration} Measured DF agrees with the closed form \eqref{eq:df} to within 3.6\% relative error at every tabulated SNR, the largest gap being at 12~dB (Table~\ref{tab:canonical}), once the $E_s/N_0$ axis is converted to $E_b/N_0$. No relay crosses the single-hop floor (Fig.~\ref{fig:canonical}).
+
+\paragraph*{DF is not beaten} Symbol-wise DF is the best or tied-best relay at every tabulated SNR. The three feedforward relays (MLP, Hybrid, VAE) are statistically indistinguishable from DF from 4~dB upward and from each other throughout; at 8~dB the MLP has 0.1229 against DF's 0.1218. A later size sweep with three initializations quantified the gap in SNR: the learned relay trails DF by 0.05 to 0.09~dB \cite{Zukerman2026Thesis}. At high SNR the posterior-mean denoiser of a binary symbol, $\tanh(\cdot/\sigma^2)$, tends to the sign function, which is exactly what DF computes, so a learned relay can at best match it. At 0--4~dB the best learned relays do beat AF (0.3349 against 0.4076 at 0~dB for the MLP), because they denoise where AF amplifies the noise.
+
+\paragraph*{Sequence models trail at low SNR} The Transformer and both Mamba models trail the feedforward relays by about 0.07 in BER at 0~dB and converge with them by 16~dB. Capacity does not explain the gap, since the sequence models are the larger ones: a memoryless channel offers no temporal structure for their inductive bias to use.
+
+\paragraph*{Equal budget} At $\approx$3,000 parameters (Table~\ref{tab:canonical}, bottom) the architectures split into a feedforward group and a sequence group. Their spread is 17.4\% of BER at 0~dB and 4.1\% at 20~dB. The low-SNR split is robust to initialization: retraining each architecture from three seeds separates the groups by roughly a decibel ($+0.15$ against $+1.1$~dB penalty relative to DF), far outside any measured spread. The high-SNR convergence is not: one of eight Transformer initializations converges to a final training loss eleven times the median, and its run-to-run spread (0.906~dB over three seeds) exceeds the effect the convergence claim must resolve. That failure is visible in the training loss but not in validation accuracy \cite{Zukerman2026Thesis}.
+
+\paragraph*{How small can the relay be?} A sweep over window $\{1,3,5,7\}$, depth $\{1,2,3\}$ and width 1 to 48, with three initializations per configuration, finds that the floor is set by channel memory. On three of the five memoryless channels tested, four parameters (a single hidden unit with no window, $42\times$ smaller than the MLP) match the 169-parameter relay at zero degradation (Table~\ref{tab:minsize}) and sit within 0.03~dB of the classical baseline. The three-tap channels of Section~\ref{sec:ladder} need 73 to 145 parameters and a window of 5 or 7 until a full decibel is conceded; widening the window is worth 8 to 11~dB there and nothing on the memoryless channels. Depth improved no configuration. Error never rose again as capacity grew, so the hypothesis that excess capacity overfits is unsupported over the range swept, although no train/test-gap analysis was performed.
+
+\begin{table}[!t]\centering\footnotesize
+\caption{Smallest relay meeting a degradation budget against each channel's published relay (169 parameters; 756 for the coded row), as parameters (p) and window (w), worst of three initializations.}\label{tab:minsize}
+\setlength{\tabcolsep}{2pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lcllllll@{}}\toprule
+Channel & Taps & $\le$0 dB & $\le$0.1 & $\le$0.25 & $\le$0.5 & $\le$1 & $\le$2\\\midrule
+AWGN & 1 & 4p w1 & 4p w1 & 4p w1 & 4p w1 & 4p w1 & 4p w1\\
+Rayleigh & 1 & 4p w1 & 4p w1 & 4p w1 & 4p w1 & 4p w1 & 4p w1\\
+Flat gain & 1 & 21p w3 & 21p w3 & 21p w3 & 4p w1 & 4p w1 & 4p w1\\
+Branch asym. & 1 & 4p w1 & 4p w1 & 4p w1 & 4p w1 & 4p w1 & 4p w1\\
+Nonlin.\ bias & 1 & 29p w5 & 4p w1 & 4p w1 & 4p w1 & 4p w1 & 4p w1\\
+ISI & 3 & 73p w7 & 73p w7 & 57p w5 & 57p w5 & 37p w7 & 21p w3\\
+ISI (complex) & 3 & 73p w7 & 73p w7 & 73p w7 & 73p w7 & 57p w5 & 21p w3\\
+ISI + Rayleigh & 3 & 145p w7 & 73p w7 & 73p w7 & 73p w7 & 37p w7 & 21p w3\\
+Composite & 3 & 145p w7 & 73p w7 & 57p w5 & 21p w3 & 21p w3 & 6p w3\\
+Coded & code & 372p w9 & 244p w5 & 244p w5 & 18p w1 & 18p w1 & 18p w1\\\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph*{Hybrid relay} Switching from the MLP to DF above the measured crossover gives the best or tied-best measured BER at four of the six tabulated SNRs and is within 0.0002 of DF at the other two (Table~\ref{tab:canonical}), at no extra parameters. It requires a reliable SNR estimate; robustness of the threshold to estimation error was not evaluated.
+
+\section{Coded Block DF}\label{sec:coded}
+Symbol-wise DF spends no redundancy, so it is a weak stand-in for the coded relays of the literature. To measure that caveat, a rate-1/2 convolutional code with constraint length $K=3$ is applied to 200-bit frames (202 QPSK symbols with tail) on the canonical channel, and the destination decodes with soft-decision Viterbi. The block-DF relay decodes each frame by soft Viterbi, re-encodes and forwards a clean codeword. Two coded-aware learned relays predict the transmitted symbol from a window of noisy coded observations with no knowledge of the code: a 756-parameter MLP (window 21) and a 24,084-parameter Mamba-S6.
+
+\begin{table}[!t]\centering\footnotesize
+\caption{Coded study (rate-1/2, $K=3$, 200-bit frames, canonical link). Top: BER against SNR; coded AF forwards the noisy codeword without decoding. Bottom: paired re-measurement against block DF. ``W/L'' counts trials won and lost by the learned relay; every difference has $p<10^{-4}$ (Wilcoxon signed-rank). Relay SER: symbol error rate at the relay, and the share of those errors the destination decoder repairs.}\label{tab:coded}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rccccc@{}}\toprule
+SNR & Uncoded DF & Coded AF & Block DF & MLP & Mamba-S6\\\midrule
+0 & \textbf{0.3337} & 0.4902 & 0.4204 & 0.4439 & 0.4505\\
+4 & \textbf{0.2216} & 0.4468 & 0.2229 & 0.2974 & 0.3214\\
+8 & 0.1205 & 0.2722 & \textbf{0.0638} & 0.1010 & 0.1174\\
+12 & 0.0560 & 0.0539 & \textbf{0.0154} & 0.0214 & 0.0226\\
+16 & 0.0239 & 0.0099 & 0.0042 & 0.0045 & \textbf{0.0041}\\
+20 & 0.0098 & 0.0020 & 0.0014 & 0.0011 & \textbf{0.0010}\\\bottomrule
+\end{tabular}\\[6pt]
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & \multicolumn{2}{c}{16 dB} & \multicolumn{2}{c}{20 dB}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Relay & BER & W/L & BER & W/L\\\midrule
+Block DF & 0.004245 & -- & 0.001362 & --\\
+MLP (756 p.) & 0.004437 & 23/77 & 0.001066 & 99/1\\
+Mamba-S6 (24,084 p.) & 0.004124 & 68/32 & 0.000967 & 100/0\\\midrule
+ & SER & repaired & SER & repaired\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Block DF & 0.00505 & 15.7\% & 0.00182 & 24.7\%\\
+MLP & 0.01065 & 57.9\% & 0.00385 & 73.0\%\\\bottomrule
+\end{tabular}
+\end{table}
+
+Coding changes DF's standing (Table~\ref{tab:coded}, top). Coded block DF beats uncoded DF from 8~dB upward (0.0042 against 0.0239 at 16~dB, 0.0014 against 0.0098 at 20~dB), but at 0 and 4~dB both coded AF and block DF are worse than uncoded DF: the curves cross between 4 and 8~dB, and below the crossover the decoding errors of a fixed-rate code cluster and propagate. The learned relays nevertheless overtake it by 20~dB, and Mamba-S6 already does at 16~dB (Table~\ref{tab:coded}). The mechanism is visible in the relay's own errors: the denoising MLP makes about twice as many symbol errors as block DF, yet the destination repairs 57.9\% to 73.0\% of them, against 15.7\% to 24.7\% for block DF. A relay that decodes has spent the code's redundancy before forwarding, so a wrong decision arrives as a valid but wrong codeword; a relay that only denoises leaves the redundancy for the destination. Extended to 20--32~dB, block DF's BER stays about twice that of an oracle relay that forwards the clean codeword, while an MLP retrained over 5--30~dB falls from 1.55 to 1.08 times the oracle and is statistically level with it at 32~dB.
+
+The advantage is bounded rather than erased. A soft (posterior-mean) read-out of the MLP lowers its BER to 0.003633 at 16~dB, while soft block DF only ties hard block DF. At equal throughput, rate-1/2 16-QAM is worse than uncoded QPSK everywhere below 20~dB. When modulation and code rate adapt to maximize goodput, the goodput envelopes of the two relay strategies nearly coincide (the largest gap is 0.105 at 24~dB) while the spread over the modulation-and-coding grid is an order of magnitude larger, so rate selection dominates the choice of relay. A latency budget reopens the gap: block DF must buffer a whole frame (202 symbols) against 10 for the windowed MLP, which in our implementation also runs 50 to 63 times faster than the relay's Viterbi decoder.
+
+\section{Layers 2--4: Channels with Memory}\label{sec:ladder}
+
+\begin{table*}[!t]\centering\footnotesize
+\caption{The four layers. Each layer relaxes one channel assumption and strengthens the classical opponent. BER values are the representative operating points of Sections~\ref{sec:canonical} and~\ref{sec:ladder}. The last column adds the post-thesis DFE study\dfemark{}, whose detectors, including its MLP, were re-implemented and retrained, so its numbers are comparable only with one another.}\label{tab:ladder}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}c p{0.17\textwidth} p{0.13\textwidth} p{0.31\textwidth} p{0.26\textwidth}@{}}\toprule
+Layer & Assumption relaxed & Strongest classical (thesis) & Thesis outcome & Added DFE baseline\dfemark{}\\\midrule
+1 & none: memoryless, known channel & symbol-wise DF & \textbf{Classical wins.} DF 0.1218 vs.\ MLP 0.1229 at 8~dB; the MLP only matches DF, with 169 parameters against none. & not applicable (no memory)\\
+2 & + channel memory (3-tap ISI), channel known & Viterbi MLSE, exact taps & \textbf{Split.} DF rises from 0.1802 at 8~dB to 0.2457 at 20~dB; the MLP restores the link (0.0065 at 8~dB); genie Viterbi stays 1--1.5~dB ahead (0.0072). & A 13-coefficient DFE beats a retrained MLP from \pvIsiDfeFirst~dB up ($\pvIsiDfeLsTwelve$ vs.\ $\pvIsiMlpHardTwelve$ at 12~dB); the MLP leads at \pvIsiMlpLast~dB and below.\\
+3 & + finite pilot budget & pilot LS estimate, then MLSE & \textbf{Crossover.} At 10~dB Viterbi has 0.0283 with 200 pilots and 0.0335 with 20, ahead of the MLP's 0.0486; with 10 pilots 0.0545, behind. & A DFE warm-started from family data beats its MLP with 5 pilots ($\pvCoWarmFive$ vs.\ $\pvCoMlpHard$).\\
+4 & + channel redrawn every block, no pilots & blind CMA & \textbf{Learned relay leads narrowly.} MLP 0.00262 vs.\ CMA 0.00329 at 20~dB; 0.0955 vs.\ 0.1182 at 8~dB. & Blind-phase DFEs beat the MLP at 10~dB ($\pvCoBlind$ vs.\ $\pvCoMlpHard$), confirmed on \vNBlocksA{} new blocks, and at 5~dB.\\\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:ladder} summarizes the ladder. Two features shape its reading. From layer~2 onward the classical opponent is a \emph{receiver}, Viterbi MLSE, a heavier and better-informed baseline than a relay function, chosen so that a learned-relay win would not be a win against a straw man. And what degrades down the ladder is not the classical algorithm, which stays optimal for whatever channel it is handed, but its preconditions: the channel it is handed grows less like the true one.
+
+\subsection{Layer 2: channel memory, channel known}\label{sec:layer2}
+\paragraph*{Channel} The first hop is a fixed three-tap filter with real BPSK symbols,
+\begin{equation}
+y[n]=\sum_{\ell=0}^{2}h_\ell\,x[n-\ell]+v[n],\qquad \mathbf h=\frac{(1,\,0.7,\,0.5)}{\|(1,\,0.7,\,0.5)\|},\label{eq:isi}
+\end{equation}
+and the second hop is AWGN. BPSK keeps the trellis small enough for an exact Viterbi benchmark. The learned relay is an MLP with an 11-sample window and one hidden layer of 13 tanh units (170 parameters), trained with the protocol of Section~\ref{sec:model} and retrained from three seeds. Each SNR point uses 10 trials of 100,000 bits per seed; intervals are hierarchical, averaging within a seed and then applying a Student-$t$ interval to the three seed means ($t_{2,0.975}=4.303$). The classical baselines are AF, symbol-wise DF, and Viterbi MLSE given either the exact taps (genie CSI) or a least-squares estimate from 200 pilots.
+
+\paragraph*{An analytic floor for memoryless relays} With i.i.d.\ equiprobable BPSK and a memoryless slicer, conditioning on $x[n]=+1$ leaves four equiprobable interference patterns, each fixing an effective amplitude $A(s_1,s_2)=h_0+s_1h_1+s_2h_2$:
+\begin{equation}
+P_e(\gamma)=\tfrac14\!\!\sum_{s_1,s_2\in\{\pm1\}}\!\!\Phi\!\Big(\!-\frac{A(s_1,s_2)}{\sigma}\Big),\qquad \sigma^2=\frac{1}{2\gamma}.\label{eq:floor}
+\end{equation}
+For the taps of \eqref{eq:isi} the amplitudes are 1.6678, 0.9097, 0.6065 and $-0.1516$. As $\sigma\to0$ each term tends to 0 or 1 according to the sign of $A$, so the limit is the fraction of patterns that flip the sign: one of four, a floor of 0.25 approached from below. AF reaches the same floor, because a positive gain cannot change a sign: its decision statistic has the same four amplitudes with inflated noise. The closed form predicts the measured curves, not only the limit; at 8, 12, 16 and 20~dB it gives 0.1803, 0.2009, 0.2280 and 0.2460 for DF against 0.1802, 0.2009, 0.2296 and 0.2457 measured. The value 0.25 belongs to this tap vector (in general the floor is $k/4$ with $k$ negative amplitudes); what is general is that the limit does not depend on SNR, so transmit power cannot remove it.
+
+\begin{table}[!t]\centering\footnotesize
+\caption{Layer 2: destination BER on the three-tap ISI channel \eqref{eq:isi}, BPSK, AWGN second hop (three training seeds $\times$ 10 trials $\times$ 100,000 bits).}\label{tab:isi}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Relay & 8 dB & 12 dB & 16 dB & 20 dB\\\midrule
+AF & 0.1813 & 0.1834 & 0.2067 & 0.2349\\
+Symbol-wise DF & 0.1802 & 0.2009 & 0.2296 & 0.2457\\
+MLP (170 p.) & 0.0065 & 9.60e$-$5 & 4.79e$-$8$^a$ & $<$3.0e$-$10$^b$\\
+Viterbi, genie CSI & 0.0072 & $<$5e$-$5 & $<$5e$-$5 & $<$5e$-$5\\
+Viterbi, 200-pilot LS & 0.0074 & $<$5e$-$5 & $<$5e$-$5 & $<$5e$-$5\\\bottomrule
+\multicolumn{5}{@{}p{0.95\columnwidth}@{}}{\scriptsize $^a$16 errors in 334,002,040 bits. $^b$No error in $10^{10}$ bits; rule-of-three 95\% bound.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{e6_unknown_channel.png}
+\caption{Layer 2: BER on the three-tap ISI channel. AF and DF rise toward the floor of \eqref{eq:floor} as SNR grows; the 170-parameter MLP falls monotonically, 1--1.5~dB behind genie-CSI Viterbi.}\label{fig:isi}
+\end{figure}
+
+\paragraph*{Results} The memoryless relays do not merely degrade; DF bottoms out near 8~dB and then gets \emph{worse} with SNR (Table~\ref{tab:isi}, Fig.~\ref{fig:isi}). The 170-parameter MLP, whose window spans the memory, restores reliable relaying, reaching $4.79\times10^{-8}$ at 16~dB, and trails genie-CSI Viterbi by 1--1.5~dB. Both detectors are equally informed here: the filter is fixed and known to each, the MLP through its training data. Layer~2 therefore separates function classes rather than channel knowledge.
+
+\paragraph*{Controls} Three checks bound the result. (i) \emph{Unknown but memoryless} channels (an unknown phase with DBPSK, an unknown gain, and an amplitude asymmetry) cause no classical failure: the MLP matches DF everywhere, within 0.0064 in BER over the full sweep. Unknownness alone is not what breaks the memoryless relays; memory is. (ii) \emph{QPSK} with per-symbol Rayleigh magnitude on the same taps reproduces the failure: AF and DF plateau between 0.20 and 0.25, while a 193-parameter MLP reaches 0.0508 at 20~dB. A trellis given only the taps is mismatched to the fading and the MLP passes it above about 2~dB, but a trellis also given the fading gains leads the MLP everywhere (0.0001 at 20~dB). (iii) A \emph{composite} fixed channel cascading ISI, a Rapp amplifier \cite{Rapp1991} and an unknown phase on DBPSK defeats AF and differential detection; the 169-parameter MLP reaches $2.5\times10^{-3}$ at 20~dB from raw I/Q, about 2~dB behind a pilot-LS Viterbi receiver with differential decoding at mid SNR (0.1073 against 0.0674 at 8~dB) and equal to it at 20~dB. A 1,153-parameter MLP adds little (Fig.~\ref{fig:composite}).
+
+\begin{figure}[!t]\centering
+\includegraphics[width=0.92\columnwidth]{e6_composite.png}
+\caption{Fixed composite channel (ISI, Rapp amplifier and unknown phase, DBPSK; 10 trials of 100,000 bits per point). AF and differential detection saturate; the MLP restores the link from raw I/Q, about 2~dB behind pilot-LS Viterbi with differential decoding at mid SNR and level with it at 20~dB.}\label{fig:composite}
+\end{figure}
+
+\begin{table}[!t]\centering\footnotesize
+\caption{SNR penalty (dB) against Viterbi MLSE at the worst of three BER targets; negative values beat MLSE. Top: MMSE linear equalizer of $N$ taps with exact taps, against the best learned relay. Bottom: equal budget of $\approx$3,000 parameters, best of three initializations, with the across-initialization spread in parentheses.}\label{tab:penalty}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lccccc@{}}\toprule
+ & \multicolumn{4}{c}{MMSE LE, $N$ taps} & Learned\\\cmidrule(lr){2-5}
+Channel & 3 & 5 & 7 & 11 & relay\\\midrule
+ISI (BPSK) & $+6.58$ & $+4.40$ & $+4.23$ & $+4.04$ & $\mathbf{+1.67}$\\
+ISI (QPSK) & $+7.81$ & $+9.11$ & $+5.02$ & $+4.84$ & $\mathbf{+3.03}$\\
+Composite & $-0.33$ & $-0.37$ & $-0.37$ & $-0.44$ & $\mathbf{-2.26}$\\\midrule
+ & MLP & Transf. & Mamba-S6 & Mamba-2 & \\\midrule
+ISI (BPSK) & $\mathbf{+1.97}$ (0.39) & $+3.52$ (0.33) & $+4.30$ (1.15) & $+4.55$ (0.14) & \\
+ISI (QPSK) & $\mathbf{+2.58}$ (0.07) & $+5.96$ (0.45) & $+5.72$ (1.33) & $+4.69$ (2.12) & \\
+Composite & $\mathbf{-2.08}$ (0.03) & $-1.76$ (0.03) & $-1.56$ (0.08) & $-1.60$ (0.06) & \\\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph*{Linear equalizers and sequence models} Beating memoryless relays shows only that the relay equalizes. Against a cost-matched classical alternative, an MMSE linear equalizer given the exact taps, per-SNR weights and up to 11 taps, the learned relay still leads by 1.8 to 2.4~dB on every channel (Table~\ref{tab:penalty}, top). On the composite channel both beat MLSE, as expected, because a linear trellis is mismatched to the amplifier and the phase. A sequence architecture does not help on channels with memory either (Table~\ref{tab:penalty}, bottom): at an equal budget the feedforward MLP leads every sequence model on every channel, by 1.55 and 2.11~dB on the two ISI channels and 0.32~dB on the composite, and trains in 35--66~s per initialization against 217--609~s. What the relay needs is temporal context, and a fixed window supplies it more cheaply than a learned sequence mechanism.
+
+\subsection{Layer 3: a finite pilot budget}\label{sec:layer3}
+\paragraph*{Channel} From here on the first hop is the composite cascade with a fresh realization per block,
+\begin{equation}
+y_k=e^{j\phi}\,g_A\Big(\sum_{\ell=0}^{2}h_\ell s_{k-\ell}\Big)+n_{1,k},\label{eq:composite}
+\end{equation}
+with the Rapp amplifier $g_A(v)=v/\sqrt{1+(v/A)^2}$, where $s_k=b_ks_{k-1}$ is the DBPSK-encoded stream, $\mathbf h$ is the normalized version of $(1,u_1,u_2)$ with $u_1\sim\mathcal U[0.3,0.7]$ and $u_2\sim\mathcal U[0.2,0.5]$, $\phi\sim\mathcal U[0,2\pi)$ is constant within a block, and the amplifier has smoothness 1 and saturation $A=1.2$. The second hop is Rayleigh with coherent compensation. The 169-parameter MLP is trained once on draws from this family and sees an unseen realization at test, with no pilots and no adaptation. The classical receiver estimates the taps by least squares from $P$ pilots per block and runs Viterbi MLSE with differential decoding. Each point averages 50 channel draws of 20,000 bits.
+
+\paragraph*{Results} At 10~dB the pilot-aided receiver wins with a generous budget, 0.0285 with 800 pilots and 0.0335 with 20, against the pilot-free MLP's 0.0486, which is flat across the sweep (Fig.~\ref{fig:layers34}a). The advantage disappears within one octave of pilot budget: with 10 pilots Viterbi has 0.0545, and with 5 it collapses to $0.1235\pm0.0304$, against $\pm0.0011$ at 50 pilots. Five observations still overdetermine three complex taps, so the cause is estimation variance, not identifiability in principle: occasional badly wrong fits dominate the mean. The crossover lies between 20 and 10 pilots per block and is the same for all three training seeds. Block length sets its practical force (Fig.~\ref{fig:layers34}b): with the minimum viable 10 pilots, the two detectors are indistinguishable in payload BER at every block length (both about 0.049), but the pilots cost 1\% of a 1,000-symbol block and 25\% of a 40-symbol block. Blind CMA, the other pilot-free option, cannot converge within such blocks (0.1723 at 40 symbols, 0.1653 at 1,000, against 0.0645 when it adapts over 20,000).
+
+\begin{figure*}[!t]\centering
+\begin{minipage}[t]{0.325\textwidth}\centering
+\includegraphics[width=\linewidth]{e6_partial_pilot_budget_sweep.png}\\[-1pt]{\footnotesize (a) pilot budget, 10~dB}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.325\textwidth}\centering
+\includegraphics[width=\linewidth]{e6_partial_short_blocks_overhead.png}\\[-1pt]{\footnotesize (b) block length, 10 pilots}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.325\textwidth}\centering
+\includegraphics[width=\linewidth]{e6_blind.png}\\[-1pt]{\footnotesize (c) no pilots, no prior}
+\end{minipage}
+\caption{Layers 3 and 4 on the composite channel \eqref{eq:composite}, redrawn every block (means over 50 draws, 20,000 bits per point). (a) Pilot-aided Viterbi beats the pilot-free MLP down to about 20 pilots per block and collapses at 5. (b) With 10 pilots the two match in payload BER at every block length, but the pilot overhead grows to 25\% at 40 symbols; blind CMA does not converge within these blocks. (c) Without pilots or a channel prior, the family-trained MLP narrowly leads corrected CMA, while decision-directed blind MLSE is unstable.}\label{fig:layers34}
+\end{figure*}
+
+\subsection{Layer 4: no pilots, no channel prior}\label{sec:layer4}
+With no pilots and a fresh channel per block, MLSE cannot be run as specified. The fair classical opponents are the genuinely posterior-free methods: CMA \cite{Godard1980SelfRecovering,TreichlerAgee1983CMA}, with its step normalized by the input energy (a fixed step diverged on long blocks, so the normalized form is both the textbook one and the stronger baseline), and a decision-directed blind MLSE that bootstraps its channel estimate from its own decisions. Over three seeds and 50 draws each, the MLP reaches $2.6\times10^{-3}$ at 20~dB against CMA's $3.3\times10^{-3}$, with a margin that widens at mid SNR (0.0955 against 0.1182 at 8~dB; Fig.~\ref{fig:layers34}c). Blind MLSE locks intermittently onto wrong hypotheses: its BER is non-monotonic (0.0374 at 16~dB, 0.0498 at 20~dB), and its interval at 8~dB ($\pm0.0201$) is about eight times the MLP's ($\pm0.0026$) and two and a half times CMA's ($\pm0.0078$), a property of the method rather than of the sample. The learned relay therefore does not make blind classical processing obsolete: CMA comes within a factor of 1.3 at high SNR. Its margin is in stability and per-block cost, one fixed forward pass with no adaptation loop to converge.
+
+\section{Cost and Decision Delay}\label{sec:cost}
+\paragraph*{Arithmetic} Counting real multiply-accumulates (MACs) per symbol, MLSE over $M^{L-1}$ states with $M$ branches each needs $2M^L$, while a fixed windowed relay with $W$ complex inputs, $H$ hidden units and a four-class output needs $2WH+4H$; biases, activations, additions and comparisons are not counted, which favors MLSE. Setting the two equal gives the crossover
+\begin{equation}
+L^\star=\log_M\!\Big(\frac{2WH+4H}{2}\Big)=3.35\ \text{taps}\label{eq:lstar}
+\end{equation}
+for $M=4$, $W=11$, $H=8$ (2.90 at $W=5$, 3.76 at $W=21$). It is an arithmetic crossover for one stated architecture, not a universal boundary: a longer memory may require a wider window, and the relay's cost then grows linearly in $W$. Below $L^\star$ the learned relay has no cost case. At $L=3$, MLSE needs 128 MACs against the relay's 208, decides sooner and is more accurate.
+
+\begin{table}[!t]\centering\footnotesize
+\caption{Coded information BER at 12~dB on a three-tap channel ($h_k=0.7^k$, normalized; rate-1/2 $K=3$ code, QPSK, soft Viterbi at the destination) against structural decision delay and arithmetic; $D$ is the MLSE traceback depth. Mean of three seeds.}\label{tab:latency}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Relay & Delay (symb.) & MACs/symb. & BER\\\midrule
+AF & 0 & 2 & 0.0609\\
+DF (symbol-wise) & 0 & 0 & 0.3027\\
+MLP, $W=5$ & 2 & 112 & 0.0010\\
+MLP, $W=11$ & 5 & 208 & 0.000189\\
+MLP, $W=21$ & 10 & 368 & 0.000278\\
+MLSE, $D=2$ & 2 & 128 & \textbf{0.000033}\\
+MLSE, $D=3$ & 3 & 128 & \textbf{0.000033}\\
+MLSE, $D=15$ & 15 & 128 & \textbf{0.000033}\\
+Block DF & 202 & 16 & 0.0411\\
+Block DF + MLSE & 205 & 144 & 0.000033\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph*{Latency} Table~\ref{tab:latency} places every relay in one coded chain on a three-tap channel and labels it with the delay it forces: $\lfloor W/2\rfloor$ symbols for a window $W$, the traceback depth $D$ for MLSE, and the whole 202-symbol frame for block DF. Bounded-traceback MLSE reaches its floor at $D=3$, which is less delay than the window-11 relay's five, so a latency budget tight enough to exclude MLSE excludes the learned relay first. Block DF buys nothing with its 202 symbols: without an equalizer it spends the code's redundancy on the interference (and DF-hard fails outright, its BER rising from 0.2913 at 8~dB to 0.4253 at 20~dB), and with one it reproduces MLSE's error rate at 205 symbols of delay.
+
+\paragraph*{Memory} With $h_k=0.7^k$ and $L\in\{3,5,7\}$, MLSE's arithmetic rises from 128 to 32,768 MACs (158 times the relay's 208 at seven taps), while the relay's cost and error stay flat. MLSE remains more accurate, $3.20\times10^{-5}$, $4.20\times10^{-5}$ and $2.47\times10^{-5}$ against the relay's $2.36\times10^{-4}$, $1.96\times10^{-4}$ and $1.91\times10^{-4}$ (95\% intervals in \cite{Zukerman2026Thesis}), but the accuracy ratio (7.4, 4.7, 7.7) does not grow with $L$. What grows with memory is the price of the classical detector, not the penalty for declining to pay it.
+
+The two research questions therefore have boundaries set by different resources. Without a budget, the learned relay overtakes classical processing where the channel cannot be identified: between 20 and 10 pilots per block. Under a budget, it overtakes where the trellis cannot be afforded: above about three and a half taps for this architecture.
+
+\section{An Added Baseline: Decision-Feedback Equalization\dfemark}\label{sec:dfe}
+The thesis named decision-feedback equalization among the alternatives it did not measure. A DFE filters the observation and subtracts the interference that past decisions predict \cite{BelfiorePark1979DFE,Qureshi1985Adaptive}; it costs little more than a linear equalizer. This section reports its measurement on the channels of layers~2--4 \cite{ZukermanDFE2026}. Every detector here, including the MLP, is a new implementation trained anew with the thesis's architectures and sizes (170 and 169 parameters) on channels of the same structure; the numbers are comparable with one another but not directly with Tables~\ref{tab:isi} and~\ref{tab:ladder}.
+
+\subsection{Detectors and protocol}
+\paragraph*{Layer-2 channel} On the fixed channel \eqref{eq:isi} the DFE decides $\hat x_k=\sgn(\mathbf w^{\mathsf T}\mathbf u_k)$ with $\mathbf u_k=(y_{k-5},\ldots,y_{k+5},\hat x_{k-1},\hat x_{k-2})$: 11 feed-forward and 2 feedback coefficients, fitted by least squares (DFE-LS) or one LMS pass \cite{WidrowHoff1960} (DFE-LMS) on the MLP's training data, with the true past symbols in the feedback positions during training and past decisions at test. The MLP ($11\to13\to1$, tanh) is trained with Adam on 120,000 windows per seed. Each method is scored on \pvIsiBits{} bits per SNR over three seeds.
+
+\paragraph*{Layers-3/4 channel} On the composite family \eqref{eq:composite} (BPSK on the second hop, 20,000-bit blocks), the coherent DFE first estimates the phase blindly, $\hat\phi=\tfrac12\arg\sum_{k<Q}y_k^2$ from $Q=20$ samples (squaring removes the binary modulation; differential decoding absorbs the remaining $\pi$ ambiguity), then runs on $\Re\{y_ke^{-j\hat\phi}\}$ with coefficients fitted by least squares to the same synthetic family data as the MLP's weights, each training block rotated by its own true phase. Pilot variants adapt by normalized LMS over $P$ pilots, from zero (cold start) or from the least-squares coefficients (warm start). A \emph{fixed} DFE uses no labelled training at all: after the same phase estimate it slices $z_k/\bar h_0-\beta_1\hat s_{k-1}-\beta_2\hat s_{k-2}$ with feedback ratios $(\beta_1,\beta_2)=(0.3,0.2)$. The learned relay is MLP-IQ ($22\to7\to1$, 169 parameters) on raw I/Q windows. Fifty test blocks are evaluated with each of three trained models; intervals are over blocks.
+
+\begin{table}[!t]\centering\footnotesize
+\caption{Information each detector of the DFE study\dfemark{} uses. ``Family data'': labelled synthetic draws from the channel family (on the layer-2 channel, from the fixed channel).}\label{tab:dfe-info}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.36\columnwidth}p{0.3\columnwidth}p{0.27\columnwidth}@{}}\toprule
+Detector & Before deployment & Per block, at test\\\midrule
+MLP (both channels) & family data & nothing\\
+Linear / DFE, LS or LMS (layer 2) & labelled data; true past symbols (DFE) & nothing\\
+LS-trained DFE, blind phase & family data, training phases & $Q$ unlabelled samples\\
+Cold-start NLMS & nominal waveform & $P$ pilot symbols\\
+Warm-start NLMS & family data, nominal waveform & $P$ pilot symbols\\
+Fixed DFE & two feedback ratios & $Q=20$ unlabelled samples\\
+Nonlinear DFE & midpoint taps, $A$, $L$ & $Q=20$ unlabelled samples\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph*{Information} Table~\ref{tab:dfe-info} lists what each detector knows. The MLP uses no channel information at test but uses the channel family through its training data. The least-squares DFE uses the same kind of data, plus the true past symbols and the true phases of its training blocks, which the MLP's training does not use; test-time inputs are matched. The fixed DFE uses two numbers describing the family and unlabelled samples for the phase. A \emph{nonlinear} DFE, used only as a control, is told the amplifier curve $g_A$ and the midpoint taps and slices halfway between the two noiseless levels that $s_k=\pm1$ would produce given its past decisions.
+
+\subsection{Results}
+\begin{table}[!t]\centering\footnotesize
+\caption{Layer-2 channel\dfemark: destination BER and errors at 12~dB in \pvIsiBits{} bits, with real multiplications per symbol.}\label{tab:dfe-isi}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{\dfedir/tab_fixed_isi.tex}}
+\end{table}
+
+\paragraph*{Fixed ISI} Adding two feedback taps reverses the ordering the thesis found against linear equalizers (Table~\ref{tab:dfe-isi}, Fig.~\ref{fig:dfe-isi}). From \pvIsiDfeFirst~dB upward both DFEs make fewer errors than the MLP; at 12~dB the MLP has $\pvIsiRatioHardLs$ times the BER of DFE-LS, and from \pvIsiDfeZeroFrom~dB the DFEs make no errors in \pvIsiBits{} bits. At \pvIsiMlpLast~dB and below the MLP is better (at 4~dB, $\pvIsiMlpHardFour$ against $\pvIsiDfeLsFour$), as expected where wrong past decisions feed wrong cancellations forward. A new check at 0 and 5~dB confirmed the MLP's lead there on fresh draws ($\pvLoIsiFiveMlpHard$ against $\pvLoIsiFiveDfeLs$ at 5~dB). The MLP sees the same 11 samples as the DFE's feed-forward part but not the past decisions, which, when correct, give the trailing interference exactly.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{fig_fixed_isi.pdf}
+\caption{Layer-2 channel\dfemark: destination BER of the retrained MLP, linear equalizers and DFEs, \pvIsiBits{} bits per point; points with no errors are omitted.}\label{fig:dfe-isi}
+\end{figure}
+
+\begin{table}[!t]\centering\footnotesize
+\caption{Composite channel at 10~dB per hop\dfemark. Top: no pilots, mean BER over \pvCoBlocks{} blocks with 95\% block-level intervals. Bottom: $P$ pilots per block, adapted by NLMS from zero (cold) or from the least-squares DFE (warm).}\label{tab:dfe-comp}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{\dfedir/tab_composite_free.tex}}\\[4pt]
+\resizebox{0.85\columnwidth}{!}{\input{\dfedir/tab_composite_pilots.tex}}
+\end{table}
+
+\paragraph*{Composite channel, no pilots} The least-squares DFE with a 20-sample blind phase estimate reaches $\pvCoBlind$ against $\pvCoMlpHard$ for the hard MLP, a paired difference of $\pvPairBlindMean$ $[\pvPairBlindLow,\pvPairBlindHigh]$ (Table~\ref{tab:dfe-comp}). Equalizing the differential statistic instead helps only partly, because the ISI has already mixed the phase into it.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{fig_pilots.pdf}
+\caption{Composite channel at 10~dB per hop\dfemark: pilot-based linear and DFE detectors against the number of pilots, with the two pilot-free references (LS-trained DFE with blind phase, hard MLP) as horizontal bands. Error bars are 95\% block-level intervals.}\label{fig:dfe-pilots}
+\end{figure}
+
+\paragraph*{Pilots} Warm-started from the family coefficients, a DFE beats the MLP from the smallest budget tested (Fig.~\ref{fig:dfe-pilots}) ($\pvPairWarmFiveMean$ $[\pvPairWarmFiveLow,\pvPairWarmFiveHigh]$ at $P=5$). Cold-started, it needs many pilots: at 100 it is still worse than the MLP, and at \pvCoColdTie{} the difference is unresolved. Pilots matter for a receiver that learns the channel from the block itself; a DFE initialized from the family, as the MLP is, needs none. This sharpens the layer-3 conclusion: the thesis's pilot crossover is a property of the LS-plus-MLSE pipeline, not of classical processing as such.
+
+\paragraph*{No labelled training} The fixed DFE's ratios $(0.3,0.2)$ were chosen by looking at the 50 test blocks, where they gave $\pvDevDamped$. Its ratios were therefore frozen and tested under a protocol committed before any new block was drawn, on \vNBlocksA{} new composite blocks: BER $\vDampedMean$ against $\vMlpHardMean$ for the hard MLP, a paired difference of $\vHOneMean$ $[\vHOneLow,\vHOneHigh]$, lower in $\vHOneFrac\%$ of blocks. No selection optimism was detectable (fresh minus development $\vHTwoMean$). The least-squares DFE remains slightly better than the fixed one; the fixed rule's merit is that it needs no labelled data.
+
+\begin{table}[!t]\centering\footnotesize
+\caption{Saturation sweep at nominal 10~dB per hop\dfemark, 50 blocks per row; lowest BER in bold. The nonlinear DFE is told $A$. The effective SNR includes the amplifier's compression.}\label{tab:dfe-sat}
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\input{\dfedir/tab_saturation.tex}}
+\end{table}
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=0.78\textwidth]{fig_sensitivity.pdf}
+\caption{Sensitivity study\dfemark, 50 new blocks per condition, 95\% block-level intervals. One factor varies per panel from the reference point (10~dB, $A=1.2$, $L=3$ taps, tap-range multiplier $u=1$). The retrained MLP exists only where the family differs from the reference.}\label{fig:dfe-sens}
+\end{figure*}
+
+\begin{table*}[!t]\centering\footnotesize
+\caption{Low-SNR check\dfemark: paired BER differences (negative: the DFE is lower) with 95\% intervals, committed before the run (C1--C6). LS DFE: LS-trained DFE with $Q=20$; damped: fixed DFE $(0.3,0.2)$; MLP: MLP-IQ on the composite channel. C3 retrains both detectors at the test SNR, C4 only the MLP.}\label{tab:dfe-low}
+\setlength{\tabcolsep}{5pt}
+\input{\dfedir/tab_low_snr_tests.tex}
+\end{table*}
+
+\paragraph*{Where the learned relay keeps an advantage} A one-factor-at-a-time sensitivity study around the reference point (10~dB, $A=1.2$, three taps; Fig.~\ref{fig:dfe-sens}) and a low-SNR check on new draws (Table~\ref{tab:dfe-low}) locate them.
+\begin{itemize}
+\item \emph{Strong compression.} At $A=0.45$ and $0.7$, an MLP retrained for that compression beats the fixed DFE by large margins (Table~\ref{tab:dfe-sat}). A DFE that is told the amplifier curve beats the retrained MLP there, so the learned relay's case requires the nonlinearity to be unmodelled.
+\item \emph{Low SNR on fixed ISI.} Below 8~dB per hop, as above.
+\item \emph{Low SNR on the composite channel} does not favor the MLP: at 5~dB every pre-specified comparison favors the DFEs (LS DFE $\pvLoFiveLs$ against $\pvLoFiveMlpHard$, also against an MLP retrained at 5~dB). At 0~dB, where every relay leaves a destination BER above \pvLoZeroDestMin, an MLP retrained for that SNR beats the fixed DFE ($\pvLoZeroCFourMean$), and an LS DFE also retrained for it beats that MLP ($\pvLoZeroCThreeMean$).
+\end{itemize}
+Elsewhere the DFE keeps its lead: the fixed DFE beats the frozen MLP at every SNR from 0 to 20~dB (the gap closing to $\pvSeTwentyDamped$ against $\pvSeTwentyMlp$ at 20~dB) and with twice the tap uncertainty, and with five or seven taps a DFE with feedback for every tap beats even a retrained MLP, although one restricted to two feedback taps loses to it. With no ISI the frozen MLP, trained on three taps, does not transfer. On 200 new blocks per condition every sign of the sensitivity study reproduced (\vNFrozenAgree{} of \vNCond{} comparisons against the frozen MLP and \vNMatchedAgree{} of \vNMatched{} against the retrained ones).
+
+\begin{table}[!t]\centering\footnotesize
+\caption{Inference cost per symbol\dfemark, counted analytically: real multiplications, tanh evaluations, stored coefficients, samples of look-ahead and per-block phase acquisition. $^*$One scale and two feedback ratios.}\label{tab:dfe-cost}
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\input{\dfedir/tab_complexity.tex}}
+\end{table}
+
+\paragraph*{Cost and delay} The trained DFEs need \pvCxRatioIsi{} and \pvCxRatioIq{} times fewer multiplications than the corresponding MLPs (Table~\ref{tab:dfe-cost}), and the fixed DFE needs \pvCxFixed. Both centred detectors wait for five future samples. The DFE adds a serial dependency on its own decisions, which can limit throughput, whereas the MLP's windows are independent and parallel; the composite DFEs must also acquire the phase. Neither difference was measured on hardware.
+
+\section{Discussion}\label{sec:discussion}
+\paragraph*{What the evidence supports} On a memoryless channel that the receivers know, learning does not improve on DF; it can match it with very few parameters. On channels with memory the learned relay beats the memoryless relays, which fail at a floor no power removes, beats linear MMSE equalizers given the exact taps, overtakes the LS-plus-MLSE pipeline when pilots are scarce, and narrowly leads blind CMA when the channel changes every block. Those statements are measured and stand.
+
+\paragraph*{What the DFE changes} A natural reading of these results is that a learned relay is the better choice wherever only a classical receiver of comparable cost is available. With a DFE in the comparison, that reading does not hold on these channels at medium and high SNR: a 13-coefficient DFE beats the 170-parameter MLP on fixed ISI from \pvIsiDfeFirst~dB, and a DFE with blind phase acquisition beats the 169-parameter MLP on the random composite channel at 5 and 10~dB without pilots, even with two fixed feedback ratios, at about a tenth of the multiplications. The family knowledge the MLP acquires in training is also what makes the DFE work; the DFE puts it into a structure matched to linear ISI, a feed-forward filter and a cancellation of postcursors, which the MLP must learn from data within its small budget. Where the channel departs from that structure, as with strong compression, the learned relay gains, but a detector told the departure gains more. The learned relay's remaining case on these channels is therefore narrower: low SNR on fixed ISI, strong compression that is not modelled, and the implementation advantages of a feed-forward computation with no decision recursion, which BER cannot settle.
+
+\paragraph*{Limitations}
+(i) All channels are simulated, single-antenna and, outside Section~\ref{sec:coded} and Table~\ref{tab:latency}, uncoded; the composite families have real positive taps, a block-constant phase and one amplifier law. (ii) The canonical comparison assumes perfect CSI at each receiver and trains offline with no adaptation. (iii) The original cross-architecture comparison used one trained instance per architecture; seed replication was added for the MLP size sweep, the equal-budget study and selected channels with memory, and intervals over a single trained model describe evaluation variance only. (iv) Training budgets differ between architectures, and no per-architecture tuning was done; a tuned sequence model might do better. (v) Viterbi MLSE minimizes sequence error, not bit error; a BCJR benchmark was not run on the ISI channels. (vi) The DFE study's confirmatory protocol was self-hosted (its evidence is the commit order of the project repository), its fixed ratios were tested on new draws from the same simulator, and its nonlinear DFE and pilot results rest on the original 50 blocks. (vii) Reduced-state sequence estimation and a coded destination metric that models relay decision errors remain unmeasured.
+
+\section{Conclusion}\label{sec:conclusion}
+Holding everything but the relay fixed, a learned relay matches but does not beat symbol-wise DF on a memoryless, known channel, and its required size is set by channel memory rather than parameter count. Relaxing one assumption at a time shows where learning pays: memoryless relays fail on unmodelled ISI, and a small windowed network restores the link, beating linear equalizers given the exact channel, pilot-starved Viterbi detection and blind CMA. Its boundaries are set by two different resources: identifiability, where the crossover is a pilot count between 20 and 10, and arithmetic, where it is a memory of about three and a half taps. A decision-feedback equalizer, measured after the thesis, outperforms the learned relay on these channels at medium and high SNR with about a tenth of the arithmetic, so a fair comparison of learned and classical relays on channels with memory must include one. The learned relay's case then rests on low SNR, unmodelled nonlinearity and implementation structure. A comparison with both hops distorted, detectors at both nodes, matched information and acquisition budgets, and measured hardware latency is the natural next step.
+
+\section*{Data and Code Availability}
+Simulation code, committed result data and the thesis sources are in the relaynet2 repository \cite{relaynet2repo}. The DFE study's code, data and generated tables are under \texttt{supplementary/dfe\_study}; the tables and the DFE numbers in this paper are read from its generated files.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

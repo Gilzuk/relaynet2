@@ -395,6 +395,7 @@ proxy. Worth one verification pass before submission.
 - [x] Defense V32 EN: talk notes translated to English and an English narration, 43.4 min, Google Chirp3-HD (private repo 786c3f8); backup notes still Hebrew; the author's Dec 14 edits in v30/v29 are not in V32.
 - [x] relaynet2 link on the English decks (V32 EN slides 1 and 37, video 43.6 min) and an English seminar from the author's latest v10 (link on slides 1 and 23, narration 20.0 min); private repo be00c05. Seminar flags left to the author: 3.76% vs 3.79% (slide 19), "Gyris", "compress" wording, stale Hebrew headers.
 - [x] Seminar v11 (3.79% on slide 19, "Giryes", link, headers after the backup's move) with Hebrew script; v11 EN and its video from cached audio; the link on Hebrew defense V32 (slides 1, 37, notes, script, notes PDF); private repo 1361eac.
+- [x] IEEE journal version of the thesis (`paper/ieee/`, IEEEtran, 12 pages) with the post-thesis DFE as a dagger-marked added baseline; thesis numbers from the chapters, DFE numbers input from `supplementary/dfe_study/paper/`; `check_numbers.py` and `provenance_audit.py` pass. Authorship (Khina, Giryes) not yet approved.
 - [ ] Regenerate the provenance ledger below from a full clone (it predates the low-SNR, paper, v27 and seminar rows).
 - [ ] Gilzuk/relaynet2#191 awaits review/merge by the author.
 - [ ] No hardware latency measurements: slide 24's counts are analytical.
