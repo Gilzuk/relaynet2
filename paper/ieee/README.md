@@ -1,9 +1,26 @@
 # IEEE journal version of the thesis
 
-`main.tex` is a draft IEEEtran journal paper (two columns, 14 pages) condensed from the M.Sc. thesis
+`main.tex` is a draft IEEEtran journal paper (two columns, 16 pages) condensed from the M.Sc. thesis
 *Deep Learning Architectures for Two-Hop Relay Communication*, with the post-thesis
 decision-feedback-equalizer (DFE) study (`supplementary/dfe_study/`) added as a marked baseline.
 `main.pdf` is the compiled draft.
+
+## Structure
+
+The paper follows the order of the latest talks, defense deck V32 and seminar v11 (private
+`relaynet2-defense-notes` repository), which Dr. Khina asked for: one channel at a time, each
+saying what changed from the previous channel, what is tested and against whom, without jumping
+between methods. After the system model (with the composite first hop drawn stage by stage, V32
+slide 6), a table lists every method once and the channels it was compared on (V32 slide 16), and
+a ladder table sets out the four channels (V32 slide 14). Sections V-VIII are the channels: (1) flat
+Rayleigh with the channel known, with the coded study as "same channel, with a code"; (2) fixed ISI,
+with the post-thesis DFE; (3) fixed composite, with the channel 2 -> 3 penalty table; (4) random
+composite, with pilots, without pilots and with the post-thesis DFE. Section IX is V32's "each step
+changed who leads, and why" table; then cost, discussion (with V32's "what still needs to be
+established") and the conclusion ("learning complements model-based relaying; the advantage depends
+on channel information"). The DFE results sit inside channels 2 and 4, marked with a dagger, as in
+V32. Every number is still from the thesis on main, the DFE study's generated files or
+`make_figures.py`; nothing was taken from slide text without finding it there.
 
 ## Where the numbers come from
 
@@ -19,12 +36,24 @@ decision-feedback-equalizer (DFE) study (`supplementary/dfe_study/`) added as a 
   | `canonical_qpsk_rayleigh_ci.png` | `afbda30` | `6cedb148`, 2026-10-12 |
   | `e6_unknown_channel.pdf` | `11403d5` | `b7ca2e6f`, 2026-09-17 |
   | `e6_composite.pdf` | `2b21f45` | `b7ca2e6f`, 2026-09-17 |
-  | `e6_partial_pilot_budget_sweep.png` | `9df09f7` | `b7ca2e6f`, 2026-09-17 |
   | `e6_partial_short_blocks_overhead.png` | `5fcb2e2` | `b7ca2e6f`, 2026-09-17 |
   | `e6_blind.png` | `9adc64f` | `b7ca2e6f`, 2026-09-17 |
 
   The branch's own `results/` copies of these figures differ from main's and are no longer on the
   `\graphicspath`.
+- **Figures the talks added** are redrawn for the paper by `python paper/ieee/make_figures.py`
+  (run from the repository root), which also writes `figures/figure_values.tex`, the numbers the
+  paper quotes from them, as macros. It asserts each one against the value the decks and the
+  thesis print, and reruns byte-identically.
+
+  | file | talk slide | reads |
+  |---|---|---|
+  | `fig_chain.pdf` | V32 slide 6, seminar slide 11 | `supplementary/seminar/seminar_constellations.json` (one seeded realization; illustration, not BER data) |
+  | `fig_levels.pdf` | V32 slides 20, 24-25 | nothing: the noiseless levels for the stated taps and the Rapp law |
+  | `fig_pilot_sweep.pdf` | seminar slide 18, V32 slide 30 | `e6_unknown_channel_results/e6_partial_ported_results.npy` (thesis Fig. 6.5(a); same blob on main), all six budgets with 95% intervals |
+
+  `fig_pilot_sweep.pdf` replaces the thesis's pilot-budget panel, which showed intervals at 5 and 10
+  pilots only.
 - **DFE results** are not typed in: the paper `\input`s `supplementary/dfe_study/paper/paper_values.tex`,
   `values.tex` and the generated `tab_*.tex`, and includes its `fig_*.pdf`, all written by
   `supplementary/dfe_study/make_paper_assets.py` from committed data. This is still the latest

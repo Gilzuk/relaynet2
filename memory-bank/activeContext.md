@@ -2,6 +2,24 @@
 
 _Last updated: 2026-12-15_
 
+### 2026-12-15 (IEEE paper restructured along the defense/seminar ladder)
+- Author: "use the later slides from the defense prep and the seminar". Paper now follows defense V32 and
+  seminar v11 (private `relaynet2-defense-notes`): channel by channel, each saying what changed, what is tested
+  and the strongest opponent. Sections V-VIII = channels 1-4 (flat known; fixed ISI; fixed composite; random
+  composite). The DFE results sit inside channels 2 and 4 (dagger). Coded study = "channel 1, with a code".
+  New tables: method x channel matrix (V32 s16), ladder (V32 s14), training data, who-leads summary (V32).
+- New figures from `paper/ieee/make_figures.py` (asserts every quoted value; reruns byte-identically; writes
+  `figures/figure_values.tex` macros \fv...): `fig_chain.pdf` (composite first hop stage by stage, from
+  `supplementary/seminar/seminar_constellations.json`), `fig_levels.pdf` (channel-2 levels; Rapp squeeze of the
+  channel-3 levels 41/22/12%), `fig_pilot_sweep.pdf` (all six pilot budgets with 95% intervals from
+  `e6_partial_ported_results.npy`). The old `e6_partial_pilot_budget_sweep.png` copy was removed.
+- Every V32/seminar number used was checked against main's chapters or committed data before use.
+  16 pages, 0 overfull; `check_numbers.py` 406 numbers, 4 unmatched (layout widths); provenance audit passes.
+- Correction to the entry below: V32 already uses main's numbers (L*=6.70, penalties 0.26-2.53 dB, 0.001354,
+  1.20e-7, MLP leads CMA up to 12 dB, matched block DF). The flag "decks probably carry pre-17.10 numbers"
+  was wrong; told the author.
+- Open: authorship (V32 slide 1 names only Khina; seminar names Khina and Giryes; paper lists all three).
+
 ### 2026-12-15 (IEEE paper re-verified against main): thesis numbers now from origin/main d30bd82
 - Author asked to make sure the paper uses the latest runs in relaynet2. Finding: the first draft quoted this
   branch's `thesis/chapters` (2026-09-03), but `origin/main` (d30bd82c, 2026-10-17; authoritative per

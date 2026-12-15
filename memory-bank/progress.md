@@ -397,6 +397,7 @@ proxy. Worth one verification pass before submission.
 - [x] Seminar v11 (3.79% on slide 19, "Giryes", link, headers after the backup's move) with Hebrew script; v11 EN and its video from cached audio; the link on Hebrew defense V32 (slides 1, 37, notes, script, notes PDF); private repo 1361eac.
 - [x] IEEE journal version of the thesis (`paper/ieee/`, IEEEtran, 12 pages) with the post-thesis DFE as a dagger-marked added baseline; thesis numbers from the chapters, DFE numbers input from `supplementary/dfe_study/paper/`; `check_numbers.py` and `provenance_audit.py` pass. Authorship (Khina, Giryes) not yet approved.
 - [x] IEEE paper re-verified against `origin/main` d30bd82 (the authoritative thesis): sections rewritten from main's chapters, figures copied from main's `results/`, `check_numbers.py` reads main via `git show`; 14 pages; 16 dB 1.20e-7 vs the 3e9-bit runs (1.43-1.48e-7) reported, not changed.
+- [x] IEEE paper restructured along defense V32 / seminar v11 (four-channel ladder, DFE inside channels 2 and 4, method matrix, training and who-leads tables); new figures from `paper/ieee/make_figures.py` (chain, levels, full pilot sweep); 16 pages; all numbers checked against main or committed data.
 - [ ] Regenerate the provenance ledger below from a full clone (it predates the low-SNR, paper, v27 and seminar rows).
 - [ ] Gilzuk/relaynet2#191 awaits review/merge by the author.
 - [ ] No hardware latency measurements: slide 24's counts are analytical.
