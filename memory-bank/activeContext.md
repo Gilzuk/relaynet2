@@ -2,6 +2,29 @@
 
 _Last updated: 2026-12-15_
 
+### 2026-12-15 (seminar v11 + Hebrew links): the two seminar corrections and the link in the Hebrew decks
+- Author answered "כן" to: fix 3.76% -> 3.79% and "Gyris" -> "Giryes" in the seminar, and add the link to the
+  Hebrew defense and Hebrew seminar too.
+- Private repo 1361eac:
+  - Seminar v11 (`seminar/tools/build_seminar_v11.py`, from the author's v10 at 79993df, which stays as committed):
+    - slide 19 middle card "3.79% vs 46.1%" (DFE-LMS, 5 pilots, from the offline taps vs from zero; the build reads
+      relaynet2 `supplementary/dfe_study/RelayNet_Composite_DFE_summary.csv`: Warm DFE-LMS 0.03787, Pilot DFE-LMS
+      0.4605; the headline 3.76% is Blind warm DFE 0.03756 and stays). The author's edit had typed 6 over the 9.
+    - slide 1 "Prof. Raja Giryes" (the author's ◘ separator kept);
+    - slide 19 footer and the notes headers follow the backup's move to 21 (headers now 22, 23, backup 21);
+    - the link on slides 1 and 23, and a Hebrew sentence about it before the thanks;
+    - `RelayNet_Seminar_Hebrew_Script_v11.txt` written in v10's layout (the writer reproduces the v10 script exactly).
+  - Seminar EN renamed v10 EN -> v11 EN (`build_seminar_v11_en.py`, `notes_seminar_v11_en.py`, deck, script, json,
+    `slides_semv11en/`, `videos/seminar-v11-talk-20min-en.mp4`). Notes and narration identical to v10 EN; video
+    rebuilt from cached audio (0 new takes), 20.0 min.
+  - Defense V32 Hebrew: `defense/deck-tools/v32/link_v32.py` added the link on slides 1 and 37 and one sentence to
+    slide 37's notes (in place; refuses a deck that already has the link). Script and notes PDF (99 pages) updated.
+    `build_v32_en.py` now takes the link from V32; the rebuilt V32 EN is byte-identical to be00c05's in every part.
+- Found, not changed: defense V32 slide 1 says "Supervisors: Dr. Anatoly Khina" only. "and Prof. Raja Giryes" was
+  removed in the author's "update v29" (c50d710), carried into v31/v32; v30 and the seminar name both. Asked the author.
+- Still open: "compress" wording in the seminar (slides 4, 11; notes 4, 10, 11), Hebrew backup notes untranslated,
+  the V33 question.
+
 ### 2026-12-15 (link + seminar v10 EN): relaynet2 link on the English decks; English seminar from the author's latest v10
 - Author: "Add also link to relaynet2 repo" + "for the seminar too, but from the latest version".
 - Private repo be00c05 (+ db30ba3, a REVISIONS note):
