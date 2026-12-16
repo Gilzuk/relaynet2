@@ -1,0 +1,7 @@
+# Multipath and mobility extension
+
+Exploratory test of the same frozen pairs. Use the 3GPP TS 36.101 Annex B LTE EPA, EVA and ETU delay/power profiles (see https://www.mathworks.com/help/lte/ug/propagation-channel-models.html). Cross every profile with maximum Doppler 5, 70 and 300 Hz. EPA5, EVA5, EVA70, ETU70 and ETU300 are specified cases. The other four are supplemental factorial combinations. This is a single-carrier DBPSK stress test, not a conformance simulation.
+
+Assume 2 GHz and 1 Msymbol/s (20 ms per block). Fractional delays use a raised-cosine equivalent pulse (roll-off 0.25, truncated at 12 symbol periods), ideal timing on the first path. Normalize average path powers to sum to one. Independent complex Gaussian fading per path with classical spectrum approximated by 64 equal-weight angular nodes on [0,pi], sampled every 50 symbols with linear interpolation. Do not normalize instantaneous channel gain. Use a radial Rapp stage with A=1.2 after multipath, nominal 10 dB on each hop and the same second-hop model. No extra time-varying carrier phase.
+
+Use 200 new independent base blocks (seeds 27100000 through 27100199), matched symbols, path coefficients, and noise across conditions. Same scoring slice and two-way intervals as memory study, bootstrap seed 77233. Contrast PC-MLP + feedback minus LS-DFE, also paired changes of this contrast relative to 5 Hz. Include a direct differential detector using adjacent complex observations as an untrained reference. No model selection. Verify channel power and temporal correlation numerically.
