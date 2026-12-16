@@ -307,6 +307,14 @@ REVIEWED_STALE.update({
               "fig_sweep.pdf", "tab_fixed_isi.tex", "tab_composite_free.tex", "tab_composite_pilots.tex",
               "tab_fresh.tex", "tab_tests.tex", "tab_saturation.tex", "tab_complexity.tex", "values.tex")})
 
+REVIEWED_STALE.update({
+    ("supplementary/dfe_study/make_review_assets.py", "supplementary/dfe_study/paper/" + f):
+        "additive change (a084e43): the script now also writes the second-hop error-rate "
+        "macros \\rvPTwo... into review_values.tex. Rerun after that change, this output "
+        "reproduced byte-identically, so git recorded no change to it and its last commit "
+        "(1529ffe) predates the script edit."
+    for f in ("tab_review_composite.tex", "tab_review_saturation.tex", "fig_review_relay.pdf")})
+
 
 def audit():
     rows, warn = [], []
