@@ -175,6 +175,13 @@ REGISTRY = {
          "supplementary/dfe_study/review_checks_summary.json",
          "supplementary/dfe_study/review_checks_summary.md"],
         ["protocol committed in 446435a", "IEEE paper Sections IV and VII"]),
+    "DFE study: review-check paper assets": (
+        "supplementary/dfe_study/make_review_assets.py",
+        ["supplementary/dfe_study/paper/review_values.tex",
+         "supplementary/dfe_study/paper/tab_review_composite.tex",
+         "supplementary/dfe_study/paper/tab_review_saturation.tex",
+         "supplementary/dfe_study/paper/fig_review_relay.pdf"],
+        ["IEEE paper Fig. relay BER, Tables composite and saturation, \\rv macros"]),
     "DFE study: deck backup figure (low SNR)": (
         "supplementary/dfe_study/plot_deck_backup_low_snr.py",
         ["supplementary/dfe_study/deck_backup_low_snr.png"],

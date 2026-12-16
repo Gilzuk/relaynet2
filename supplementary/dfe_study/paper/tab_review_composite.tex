@@ -1,0 +1,26 @@
+\begin{tabular}{@{}lccrr@{}}\toprule
+Detector & Relay BER & Destination BER & Mult. & Below MLP\\\midrule
+\multicolumn{5}{@{}l}{\emph{Learned, family training data}}\\
+MLP-IQ, raw I/Q, hard & 0.02976 & 0.05166 $\pm$0.00089 & 161 & --\\
+MLP-IQ, raw I/Q, soft & -- & 0.05429 $\pm$0.00091 & 161 & 0\\
+PC-MLP, blind phase & 0.01638 & 0.03889 $\pm$0.00079 & 171 & 1000\\
+PC-MLP + feedback & 0.01201 & 0.03474 $\pm$0.00050 & 171 & 1000\\
+\addlinespace[2pt]
+\multicolumn{5}{@{}l}{\emph{Model-based, family knowledge}}\\
+Linear, no feedback & 0.15560 & 0.17162 $\pm$0.00518 & 4 & 1\\
+DFE, linear midpoint taps & 0.08275 & 0.10218 $\pm$0.00031 & 6 & 3\\
+DFE, fixed ratios $(0.3,0.2)$ & 0.01577 & 0.03832 $\pm$0.00043 & 6 & 993\\
+DFE, first-order threshold & 0.01659 & 0.03910 $\pm$0.00085 & 5 & 997\\
+DFE, analytic threshold & 0.01562 & 0.03817 $\pm$0.00072 & 5 & 1000\\
+DFE, LS-trained & 0.01479 & 0.03738 $\pm$0.00069 & 16 & 1000\\
+\addlinespace[2pt]
+\multicolumn{5}{@{}l}{\emph{Privileged: each block\textquotesingle s taps, $A$, $\sigma^2$ (and phase where stated)}}\\
+Linear DFE, exact taps & 0.08250 & 0.10193 $\pm$0.00235 & -- & 4\\
+Nonlinear DFE, exact taps & 0.01197 & 0.03470 $\pm$0.00049 & -- & 1000\\
+Nonlinear DFE, exact taps, phase & 0.01171 & 0.03445 $\pm$0.00048 & -- & 1000\\
+MLSE & 0.00442 & 0.02750 $\pm$0.00015 & -- & 1000\\
+Bit-MAP BCJR & 0.00440 & 0.02748 $\pm$0.00015 & -- & 1000\\
+\addlinespace[2pt]
+\multicolumn{5}{@{}l}{\emph{Reference}}\\
+Ideal relay ($P_R=0$) & 0.00000 & 0.02328 $\pm$0.00006 & -- & 1000\\
+\bottomrule\end{tabular}
