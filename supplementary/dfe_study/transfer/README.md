@@ -23,3 +23,15 @@ See MEMORY_PROTOCOL.md and MOBILITY_PROTOCOL.md, committed separately before the
     python check_dynamics.py
 
 The first two commands compile scoring libraries and regenerate the compressed raw counts. The last two use the saved counts. T=0 is static. Each *_r and *_d field is the number of information-bit errors at relay and destination per 19,790 scored bits. The full and diff controls are repeated across the seed axis for pairing. The contrast is learned minus LS, and the interaction subtracts the corresponding contrast for static or 5 Hz at the same length or profile. One bootstrap resamples matched training and base-block indices. The CIs are exploratory and pointwise. The maximum empirical autocovariance deviation in the manuscript uses unnormalized second moments, averaged over nine independent simulated paths per block at the four stated lags. This checks the generated fading, not a standards certification.
+
+## Continuous phase tracking
+
+TRACKING_PROTOCOL.md and REFIT_PROTOCOL.md specify the primary engineering comparison and exploratory refits. Test seeds 28100000 to 28100199 are shared across conditions and methods. Frozen weights are the original 20 in models/. The distinct 20 training pairs in tracked_models/ use simulated mobility data only. Feedback is recursive at inference. Both fits use the same real projection. No test labels, channel coefficients or receiver selection are used. The tracker updates the phase only.
+
+    python tracking.py
+    python refit.py train
+    python refit.py test
+    python check_tracking.py
+    python tracking_report.py
+
+The first three commands overwrite saved results. To check and summarize existing results run the last two. Counts use 19790 scored bits per row. Column suffixes r and d mean relay and destination. ls and pc use one phase estimate. Prefix t means continuously tracked with original weights, and prefix r denotes tracked with refitted weights. raw is a tracked slicer without feedback, diff the direct differential detector. Each comparison in the results CSVs is first method minus second at the destination. Absolute methods without training are repeated across seed indices only to preserve pairing. Do not treat the two training experiments as seed-matched. Intervals are pointwise and condition on the specified data generator and architecture.

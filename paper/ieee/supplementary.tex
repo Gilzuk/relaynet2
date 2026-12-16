@@ -40,6 +40,8 @@
 \renewcommand{\theequation}{S\arabic{equation}}
 \newcommand{\memoryrows}{\csname @@input\endcsname ../../supplementary/dfe_study/transfer/memory_rows.tex }
 \newcommand{\mobilityrows}{\csname @@input\endcsname ../../supplementary/dfe_study/transfer/mobility_rows.tex }
+\newcommand{\trackmeans}{\csname @@input\endcsname ../../supplementary/dfe_study/transfer/tracking_rows.tex }
+\newcommand{\trackdelta}{\csname @@input\endcsname ../../supplementary/dfe_study/transfer/tracking_delta.tex }
 \begin{document}
 \title{Supplementary Material for\\ ``When Does Learning Improve Two-Hop Relaying? The Role of Channel Knowledge, Model Mismatch, and Complexity''}
 \author{Gil~Zukerman}
@@ -312,6 +314,32 @@ Profile & Hz & LS & Learned & Diff. & Difference & Interval\\\midrule
 \mobilityrows
 \bottomrule\end{tabular}}
 \end{table}
+
+\section{Blind phase tracking and mobility training}\label{sec:tracking}
+We use the nine single-carrier conditions of Section~\ref{sec:dynamics} and 200 new base blocks (seeds 28100000--28100199), independent of the earlier experiments. Each block contributes the same 19,790 information bits to every method. The sliding estimator uses all available samples during startup and retains the previous angle at an exact zero sum. Its 128-sample window is fixed across all profiles and speeds. Differential detection compares adjacent complex observations. The tracked slicer instead uses the sign of $z_k=\Re\{y_ke^{-\mathrm{i}\hat\phi_k}\}$ and then differentially decodes.
+
+\paragraph*{Training} Each new training pair receives one independent 20,000-symbol block per profile and speed, or 180,000 examples at nominal 10~dB. Each model is fitted once on this mixture. We resolve the binary sign ambiguity for supervision only with
+\[
+t_k=s_k\,\mathrm{sign}\!\left(\sum_{j=\max(0,k-127)}^k z_j s_j\right),
+\]
+where $s_j$ is the true differentially encoded symbol and ties map to $+1$. Both fits use a centered 11-sample window of $z$, two previous oriented training symbols and target $t_k$. The LS fit uses least squares. The bias-free tanh network uses 12 hidden units, 30 Adam epochs, batches of 1,024, learning rate 0.003 and mean squared loss. Each receiver feeds back its own decisions at test. No true symbols enter the test-time phase tracker or detector. A change of orientation can cause a differential error.
+
+\paragraph*{Inference} Table~\ref{tab:trackmeans} reports means. Table~\ref{tab:trackci} uses the paired two-axis percentile procedure of main Section~\ref{M-sec:transfer}, separately for the original and refitted ensembles. No pairing between training ensembles is assumed. The additional refit study reuses the tracking test blocks. These pointwise intervals are exploratory. The two higher-Doppler ETU contrasts against refitted LS have upper limits very close to zero and warrant independent replication.
+\begin{table*}[t]\centering\footnotesize
+\caption{Mean destination BER. Initial uses the first 20 samples. Tracked uses 128 trailing samples and original weights. Refit uses tracking and mobility training. Slice and Diff. denote tracked slicing and direct differential detection.}\label{tab:trackmeans}
+\begin{tabular}{@{}llrrrrrrrr@{}}\toprule
+& &\multicolumn{2}{c}{Initial}&\multicolumn{2}{c}{Tracked}&\multicolumn{2}{c}{Refit}&\multicolumn{2}{c}{No equalizer}\\
+Profile & Hz & LS & Learned & LS & Learned & LS & Learned & Slice & Diff.\\\midrule
+\trackmeans
+\bottomrule\end{tabular}
+\end{table*}
+\begin{table*}[t]\centering
+\caption{Paired mean destination BER differences and pointwise 95\% intervals. Negative values favor the first method. The two left contrasts use frozen weights and the two right contrasts use mobility-trained DFEs.}\label{tab:trackci}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llcccc@{}}\toprule
+Profile & Hz & LS: tracked $-$ initial & Learned: tracked $-$ initial & Refit learned $-$ refit LS & Refit learned $-$ differential\\\midrule
+\trackdelta
+\bottomrule\end{tabular}}
+\end{table*}
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
