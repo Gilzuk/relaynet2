@@ -124,9 +124,13 @@ model-driven deep learning (He et al.) and Benedetto-Biglieri on nonlinear equal
 ## Open points for the authors
 
 - Single author; whether the acknowledgment thanks both supervisors or only Dr. Khina is still open.
-- Not done from the review's experiment list: out-of-distribution channel families, unequal per-hop
+- Still open after the six channel shifts: unequal per-hop
   SNR, a ViterbiNet baseline and measured CPU runtime. The hybrid-DFE archive on
   `chatgpt/hybrid-dfe` is incomplete and was not used.
 - No e-mail addresses are given.
 - The DFE manuscript is cited as unpublished; replace it once it has a public version.
 
+
+## Independent training draws and channel shifts
+
+Section VII includes 20 additional matched fits on 200 new shared blocks per condition. See ../../supplementary/dfe_study/transfer/README.md for regeneration. The table and vector plot are supplied in that directory. Build from the complete branch to retain the relative paths.
