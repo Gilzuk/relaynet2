@@ -38,13 +38,15 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\theequation}{S\arabic{equation}}
+\newcommand{\memoryrows}{\csname @@input\endcsname ../../supplementary/dfe_study/transfer/memory_rows.tex }
+\newcommand{\mobilityrows}{\csname @@input\endcsname ../../supplementary/dfe_study/transfer/mobility_rows.tex }
 \begin{document}
 \title{Supplementary Material for\\ ``When Does Learning Improve Two-Hop Relaying? The Role of Channel Knowledge, Model Mismatch, and Complexity''}
 \author{Gil~Zukerman}
 \markboth{Supplementary Material}{Zukerman: When Does Learning Improve Two-Hop Relaying?}
 \maketitle
 
-\noindent This document collects the thesis-level detail that the main paper summarizes: the full memoryless comparison and its architectures (Section~\ref{sec:s-canonical}), coded block DF (Section~\ref{sec:s-coded}), the controls and linear and sequence-model comparisons on the fixed channels (Section~\ref{sec:s-controls}), the arithmetic and delay of the trellis on longer channels (Section~\ref{sec:s-cost}), the remaining DFE-study tables and figures (Section~\ref{sec:s-dfe}), an illustration of the composite channel (Section~\ref{sec:s-chain}) and the thesis's research questions and hypotheses (Section~\ref{sec:s-hyp}). Equation, table and figure numbers prefixed ``S'' refer to this document; the others refer to the main paper. Every number is quoted from the thesis on the repository's main branch \cite{Zukerman2026Thesis} or generated from the committed data of the DFE study \cite{ZukermanDFE2026,relaynet2repo}.
+\noindent This document collects the thesis-level detail that the main paper summarizes: the full memoryless comparison and its architectures (Section~\ref{sec:s-canonical}), coded block DF (Section~\ref{sec:s-coded}), the controls and linear and sequence-model comparisons on the fixed channels (Section~\ref{sec:s-controls}), the arithmetic and delay of the trellis on longer channels (Section~\ref{sec:s-cost}), the remaining DFE-study tables and figures (Section~\ref{sec:s-dfe}), an illustration of the composite channel (Section~\ref{sec:s-chain}) and the thesis's research questions and hypotheses (Section~\ref{sec:s-hyp}). Equation, table and figure numbers prefixed ``S'' refer to this document; the others refer to the main paper. Section~\ref{sec:dynamics} adds the memory and mobility grids. The earlier material is quoted from the thesis on the repository's main branch \cite{Zukerman2026Thesis} or generated from the committed data of the DFE study \cite{ZukermanDFE2026,relaynet2repo}.
 
 \section{The Memoryless Comparison in Full}\label{sec:s-canonical}
 \subsection{Relay functions}
@@ -282,6 +284,34 @@ Elsewhere the DFE keeps its lead: the fixed DFE beats the frozen MLP at every SN
 \section{Research Questions and Hypotheses of the Thesis}\label{sec:s-hyp}
 \paragraph*{Research questions and hypotheses} Following the thesis \cite{Zukerman2026Thesis}, the objective resolves into two questions that differ only in whether a budget is imposed. \emph{O1 (unconstrained):} on a channel with memory, and with no budget on latency or computation, in which regime and under what conditions can a learned relay complement the classical method? \emph{O2 (constrained):} the same question when the relay must also meet a latency budget and a computational budget; here the classical method may be the more accurate detector and still be unavailable, because a trellis search grows exponentially in the channel memory and a full-frame decoder waits for the codeword to end. The classical reference is named explicitly throughout: symbol-wise DF and AF where the channel is memoryless, Viterbi MLSE where it has memory, and block DF where the relay may spend a frame of delay. Five hypotheses are tested. On the canonical link, as controls: (H1) some learned relays have lower BER than AF at low SNR (0--4~dB); (H2) symbol-wise DF has the lowest BER from 6~dB upward; (H3) the BER-versus-size curve has an interior minimum, with overfitting as a candidate explanation that this protocol does not test; (H4) at an equal budget of about 3,000 parameters the differences between architectures become negligible. On channels with memory or asymmetry: (H5) the memoryless relays AF and symbol-wise DF show error floors or severe degradation, whereas a small windowed MLP (169--193 parameters) mitigates the impairment after training on the channel family, without per-block channel information or online adaptation. O1 and H5 are answered in Section~\ref{M-sec:results} of the paper, O2 in Section~\ref{M-sec:cost}, and the hypotheses are revisited below.
 \paragraph*{Hypotheses revisited} H1 and H2 are supported within the canonical comparison. H3 is not: the size sweep shows no capacity-induced BER upturn, and its overfitting explanation is not established. H4 does not hold across SNR: the low-SNR gap between the model families persists, and the high-SNR convergence is not robust across seeds. H5 is supported against AF and zero-threshold DF, which the chosen taps defeat analytically; the informative evidence is against model-based detectors, where matched MLSE keeps penalties of 0.26--2.53~dB depending on the target, and the MLP leads LS-plus-MLSE at five pilots and blind CMA up to 12~dB. Similar rounded BERs and overlapping intervals elsewhere do not establish equivalence.
+
+\section{Channel memory and mobility experiments}\label{sec:dynamics}
+The two experiments use the frozen model pairs of main Section~\ref{M-sec:transfer}. We share symbols, path innovations and both noise realizations across the cells of each grid, with independent base blocks across grids. Each block contributes 19,790 scored bits. Bootstrap intervals use the same paired two-axis procedure as in the main transfer study. All contrasts here are exploratory.
+
+\paragraph*{Positive taps} Let $m=(0.50,0.35,0.25,0.18,0.13,0.09)$ and $d=(0.20,0.15,0.10,0.075,0.055,0.04)$. For postcursor $j$ use $a_j[k]=m_j+d_j(2\Phi(Z_j[k])-1)$, where $\Phi$ is the standard normal CDF. Each $Z_j$ is an independent stationary unit-variance Gaussian AR(1) process with lag-one coefficient $\exp(-1/T)$ or a fixed standard normal draw. Thus $T$ is the latent correlation time in symbols. Normalize $(1,a_1[k],\ldots,a_{L-1}[k])$ to unit Euclidean norm at each output time. For the full-feedback control, let $b$ contain the first $L-1$ entries of $(0.30,0.20,0.15,0.105,0.075,0.05)$. It slices $z_k\sqrt{1+\|b\|^2}-\sum_j b_j\hat s_{k-j}$ with the same blind phase estimate.
+\begin{table}[t]\centering
+\caption{Positive taps. Mean destination BER. Full uses $L-1$ feedback terms. Differences are learned minus LS with pointwise 95\% intervals.}\label{tab:mem}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llrrrrr@{}}\toprule
+$L$ & $T$ & LS & Learned & Full & Difference & Interval\\\midrule
+\memoryrows
+\bottomrule\end{tabular}}
+\end{table}
+
+\paragraph*{Mobility} We use the path powers and delays from ETSI TS~136~101 V10.2.1, Annex~B (\href{https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/10.02.01_60/ts_136101v100201p.pdf}{3GPP TS~36.101}). EPA has seven paths spanning 410~ns, EVA nine spanning 2510~ns and ETU nine spanning 5000~ns. EPA5, EVA5, EVA70, ETU70 and ETU300 are the specified profile--Doppler pairs. The remaining four combinations extend the grid for controlled comparisons. These are propagation profiles, not LTE conformance tests.
+
+The symbol rate is 1~Msymbol/s with timing aligned to the first path. We apply fractional delays using a raised-cosine equivalent pulse with roll-off 0.25, truncated at $\pm12$ symbols. For independent proper unit-variance complex Gaussian coefficients $c_{jm}$, the unit-power fading process on path $j$ is approximated by
+\[
+g_j(t)=\frac{1}{8}\sum_{m=0}^{63}c_{jm}\exp\!\left(2\pi\mathrm{i} f_Dt\cos\frac{(m+1/2)\pi}{64}\right).
+\]
+We interpolate linearly from samples spaced 50 symbols apart. Path powers sum to one in expectation, with no instantaneous gain normalization. Across nine simulated paths and 200 blocks, empirical real autocovariance at lags 0, 500, 2000 and 10000 symbols differed from $J_0(2\pi f_D\Delta t)$ by at most 0.019 over all three Doppler settings. The first hop applies $u/\sqrt{1+|u/1.2|^2}$ to the multipath output before adding noise. The second hop remains coherent Rayleigh. Direct differential detection forwards $\mathrm{sign}(\Re\{y_k y_{k-1}^*\})$.
+
+\begin{table}[t]\centering
+\caption{Mobility. Mean destination BER and paired learned-minus-LS contrast with pointwise 95\% interval. Diff. denotes direct differential detection.}\label{tab:mob}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llrrrrr@{}}\toprule
+Profile & Hz & LS & Learned & Diff. & Difference & Interval\\\midrule
+\mobilityrows
+\bottomrule\end{tabular}}
+\end{table}
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

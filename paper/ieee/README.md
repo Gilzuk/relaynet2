@@ -134,3 +134,5 @@ model-driven deep learning (He et al.) and Benedetto-Biglieri on nonlinear equal
 ## Independent training draws and channel shifts
 
 Section VII includes 20 additional matched fits on 200 new shared blocks per condition. See ../../supplementary/dfe_study/transfer/README.md for regeneration. The table and vector plot are supplied in that directory. Build from the complete branch to retain the relative paths.
+
+Section VII-F and Supplementary Section S8 use the transfer directory's dynamics.pdf and memory_rows.tex and mobility_rows.tex. See the transfer README for the two simulation protocols and the numerical checks.
