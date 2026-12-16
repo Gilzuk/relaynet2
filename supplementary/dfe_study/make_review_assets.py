@@ -97,6 +97,10 @@ def main():
             v[f'rv{key}Beats'] = str(int((B[meth] < ref).sum()))
     v['rvBlocks'] = str(nb)
     v['rvPTwoTheory'] = f5(res['P2_theory_10dB'])
+    # closed-form BER of a hard +-1 relay output over the compensated Rayleigh BPSK hop (noise var 1/(2 gamma))
+    for snr, key in [(0, 'Zero'), (5, 'Five'), (10, 'Ten'), (15, 'Fifteen'), (20, 'Twenty')]:
+        g = 10 ** (snr / 10); v[f'rvPTwo{key}'] = f5(.5 * (1 - math.sqrt(g / (1 + g))))
+    assert abs(float(v['rvPTwoTen']) - res['P2_theory_10dB']) < 5e-6
     c = res['coefficients']
     for k, key in [('analytic', 'Analytic'), ('first_order', 'First'), ('damped_on_z', 'Damped'), ('linear_midpoint', 'Lin')]:
         v[f'rvC{key}One'], v[f'rvC{key}Two'] = f'{c[k][0]:.3f}', f'{c[k][1]:.3f}'
