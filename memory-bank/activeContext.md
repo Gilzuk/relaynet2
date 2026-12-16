@@ -1,6 +1,27 @@
 # Active Context (update this file first, every session)
 
-_Last updated: 2026-12-15_
+_Last updated: 2026-12-16_
+
+### 2026-12-16 (IEEE paper rewritten after an external review; review checks run)
+- Author pasted an external review (Hebrew): Major Revision, novelty risk; reframe as *when* learning helps
+  (knowledge, mismatch, complexity); DFE central; analytic DFE threshold; relay-BER decomposition; PC-MLP
+  controls; fixed effective SNR; related work (ViterbiNet, Meta-ViterbiNet, neural/Bayesian DFE); 12-13 pages.
+- Review checks (`supplementary/dfe_study/review_checks.py`): protocol committed before the run (446435a2),
+  results d7027cbf, assets 1529ffea (`make_review_assets.py` -> `paper/review_values.tex` \rv..., two tables,
+  `fig_review_relay.pdf`). 1000 validation blocks at 10 dB: relay BER MLP-IQ 0.02976 vs fixed DFE 0.01577
+  (x1.89); analytic DFE (Prop. 1, no data) 0.03817 = fixed 0.03832; PC-MLP 0.03889; PC-MLP+feedback 0.03474
+  < LS DFE 0.03738 (T4 NOT supported, opposite direction; one seed of three is not better); oracle nonlinear
+  DFE 0.03470, MLSE 0.02750, BCJR 0.02748, linear DFE with exact taps 0.10193. Fixed effective SNR 10 dB:
+  retrained MLP beats fixed DFE at A=0.45/0.7 (T6/T7) and the nonlinear DFE at A=0.45 (T8 NOT supported,
+  reverses the 50-block nominal-SNR ordering); A=0.7 unresolved (T9). At A=1.2 the fixed DFE is lowest.
+- `paper/ieee/main.tex` rewritten: new title "When Does Learning Improve Two-Hop Relaying? The Role of Channel
+  Knowledge, Model Mismatch, and Complexity"; abstract ~200 words; I-IX structure per review; Study T (thesis)
+  vs Study D (re-implementation); tables: positioning, information per detector, composite (relay BER),
+  tests T1-T9 (Holm), saturation (nominal vs effective). 10 pages. `paper/ieee/supplementary.tex` (8 pages)
+  holds the moved thesis detail; xr-hyper cross-refs (S-/M-). check_numbers now checks both files.
+- Not done (reported to author): OOD channel families, unequal hop SNR, ViterbiNet, CPU runtime; hybrid-DFE
+  archive on chatgpt/hybrid-dfe incomplete, not used. Still open: acknowledgment (both supervisors or Khina
+  only), ElevenLabs voice-isolation choice (key lacks audio_isolation permission).
 
 ### 2026-12-15 (IEEE paper back to the thesis structure, single author)
 - Author: keep only their name; the ladder draft (eca445bd) read like a seminar, not a paper; stay close to

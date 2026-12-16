@@ -399,6 +399,9 @@ proxy. Worth one verification pass before submission.
 - [x] IEEE paper re-verified against `origin/main` d30bd82 (the authoritative thesis): sections rewritten from main's chapters, figures copied from main's `results/`, `check_numbers.py` reads main via `git show`; 14 pages; 16 dB 1.20e-7 vs the 3e9-bit runs (1.43-1.48e-7) reported, not changed.
 - [x] IEEE paper restructured along defense V32 / seminar v11 (four-channel ladder, DFE inside channels 2 and 4, method matrix, training and who-leads tables); new figures from `paper/ieee/make_figures.py` (chain, levels, full pilot sweep); 16 pages; all numbers checked against main or committed data.
 - [x] IEEE paper returned to the thesis structure at the author's request (single author; O1/O2, H1-H5, 16-QAM branch, hypotheses revisited from main's thesis); talk figures kept; 15 pages.
+- [x] 2026-12-16: review checks T1-T9 (protocol 446435a2 before run; results d7027cbf; T4, T8 against
+  prediction, T9 unresolved) and IEEE paper rewritten per external review (10 pp + 8 pp supplement).
+- [ ] Review items not run: OOD channel families, unequal per-hop SNR, ViterbiNet baseline, CPU runtime.
 - [ ] Regenerate the provenance ledger below from a full clone (it predates the low-SNR, paper, v27 and seminar rows).
 - [ ] Gilzuk/relaynet2#191 awaits review/merge by the author.
 - [ ] No hardware latency measurements: slide 24's counts are analytical.

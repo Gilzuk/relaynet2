@@ -1,21 +1,36 @@
-# IEEE journal version of the thesis
+# IEEE journal paper: "When Does Learning Improve Two-Hop Relaying?"
 
-`main.tex` is a draft IEEEtran journal paper (two columns, 15 pages) condensed from the M.Sc. thesis
-*Deep Learning Architectures for Two-Hop Relay Communication*, with the post-thesis
-decision-feedback-equalizer (DFE) study (`supplementary/dfe_study/`) added as a marked baseline.
-`main.pdf` is the compiled draft.
+`main.tex` is an IEEEtran journal manuscript (two columns, 10 pages including references) built from
+the M.Sc. thesis *Deep Learning Architectures for Two-Hop Relay Communication* and the later
+decision-feedback study (`supplementary/dfe_study/`). `supplementary.tex` is its Supplementary
+Material (8 pages): the thesis-level detail the paper summarizes. `main.pdf` and
+`supplementary.pdf` are the compiled documents.
 
-## Structure
+## Structure (revision of 2026-12-16, after an external review)
 
-The paper follows the thesis (main, `d30bd82c`) and its wording, not the talks. Single author (Gil
-Zukerman); the thesis supervisors are thanked in the acknowledgment, as in the thesis front matter.
-Introduction with the thesis's research questions O1/O2 and hypotheses H1-H5 (ch. 3); related work;
-system model and relay functions; layer 1, the canonical comparison, with the size sweep, the Hybrid and
-a 16-QAM branch (ch. 5-6); coded block DF; layers 2-4 on channels with memory (ch. 7); cost and decision
-delay; the post-thesis DFE study as a marked added baseline (dagger); discussion; conclusion with the
-hypotheses revisited (ch. 8). An earlier draft (commit `eca445bd`) followed the talks' channel-by-channel
-order; the author judged it seminar-like, so the thesis structure was restored and only the talks'
-figures were kept.
+The review asked for the contribution to be framed as *when* learning helps, with the DFE result
+central rather than an added baseline, and for a 12-13 page TCOM/TMLCN-style layout. The paper now
+has: I Introduction; II Related Work, with a positioning table (ViterbiNet, Meta-ViterbiNet, neural
+and Bayesian DFEs, AF-gain learning); III System Model, with a table of the information each
+detector uses; IV Analytical Insights (relay/second-hop decomposition
+$P_{E2E}=P_2+(1-2P_2)P_R$, the zero-threshold floor, Proposition 1 on the exact DFE threshold under
+saturation, and distortion versus power loss); V Relay Architectures; VI Experimental Protocol
+(Study T = thesis implementation, Study D = re-implementation; pre-specified tests, Holm
+correction); VII Numerical Results (memoryless sanity check, fixed ISI, random composite channel,
+saturation and low SNR); VIII Complexity and Decision Delay; IX Discussion and Conclusion.
+
+Moved to the supplement, text unchanged from commit `5ed1496b` apart from cross-references:
+the full memoryless comparison (relay table, canonical figure and table, size sweep, Hybrid,
+16-QAM), coded block DF, the fixed-channel controls with the linear-equalizer and sequence-model
+tables, the latency and memory tables, the remaining DFE-study tables and figures, the composite
+chain figure, and the thesis's research questions and hypotheses. The two documents cross-reference
+each other with `xr-hyper` (prefixes `S-` in the paper and `M-` in the supplement), so build both.
+
+New Study-D content comes from `supplementary/dfe_study/review_checks.py` (protocol committed in
+`446435a2` before the run; results in `d7027cbf`) through `make_review_assets.py`, which writes
+`review_values.tex` (macros `\rv...`), `tab_review_composite.tex`, `tab_review_saturation.tex` and
+`fig_review_relay.pdf`. T4 and T8 came out against their pre-specified direction and T9 is
+unresolved; the paper reports them as not supported.
 
 ## Where the numbers come from
 
@@ -56,8 +71,8 @@ figures were kept.
   `chatgpt/hybrid-dfe` branch adds only a partial import (`supplementary/hybrid_dfe_study/`) whose
   own status file says not to run or cite it.
 - The DFE study re-implemented and retrained every detector, the MLP included, so its numbers are
-  comparable with one another but not with the thesis tables. The paper keeps them apart and marks
-  them with a dagger.
+  comparable with one another but not with the thesis tables. The paper keeps them apart as Study T
+  (thesis) and Study D (re-implementation); the supplement still marks Study-D material with a dagger.
 
 ### The 16 dB MLP cell
 
@@ -73,28 +88,38 @@ All three runs agree within the thesis's descriptive across-checkpoint interval
 
 ## Checking
 
-`python paper/ieee/check_numbers.py [ref]` (run from the repository root; `ref` defaults to
-`origin/main`) reads the thesis chapters with `git show <ref>:thesis/chapters/*.tex` and the DFE
-values from the working tree, then lists every number in the paper that does not appear verbatim
-in those sources. Against `d30bd82c` it reports four, all layout widths: `3.5` (`\tabcolsep`),
-`0.95` (`\columnwidth` of Fig. 3 and the unknown-ISI table footnote), `1.05` (penalty-table
-footnote width) and `0.325` (minipage width).
+`python paper/ieee/check_numbers.py [ref [file ...]]` (run from the repository root; `ref` defaults
+to `origin/main`, the files to `main.tex` and `supplementary.tex`) reads the thesis chapters with
+`git show <ref>:thesis/chapters/*.tex` and the DFE values from the working tree, then lists every
+number that does not appear verbatim in those sources. Against `d30bd82c` it reports, for
+`main.tex`: `3.5` (`\tabcolsep`), `0.95` (table-footnote width), `0.325` (minipage width),
+`1,0.5` (the midpoint taps $(1,0.5,0.35)$ of the ranges $\mathcal U[0.3,0.7]$ and
+$\mathcal U[0.2,0.5]$) and `160,000` (Study D's composite training set, 53,334 + 53,333 + 53,333
+samples per seed in `RelayNet_Composite_DFE.py`, `review_checks.py`); for `supplementary.tex`:
+`0.95` and `1.05` (widths).
 
 `python provenance_audit.py` passes on this branch and on main.
 
 ## Build
 
 ```bash
-cd paper/ieee && pdflatex main && bibtex main && pdflatex main && pdflatex main
+cd paper/ieee
+pdflatex supplementary && pdflatex main && bibtex main && bibtex supplementary
+pdflatex main && pdflatex supplementary && pdflatex main && pdflatex supplementary
 ```
 
 Needs the IEEEtran class (`texlive-publishers`). `refs.bib` is main's
 `thesis/chapters/references.bib`, unchanged, followed by the entries added for this version
 (the thesis itself, the repository, the DFE manuscript, Belfiore-Park, Qureshi, Rapp, Adam,
-Widrow-Hoff).
+Widrow-Hoff), and for the review revision Meta-ViterbiNet, the Bayesian DFE (Chen, Mulgrew and
+McLaughlin), the neural DFE of Siu, Gibson and Cowan, model-based deep learning (Shlezinger et al.),
+model-driven deep learning (He et al.) and Benedetto-Biglieri on nonlinear equalization.
 
 ## Open points for the authors
 
-- Author list and affiliation line are a proposal; the supervisors have not approved co-authorship.
+- Single author; whether the acknowledgment thanks both supervisors or only Dr. Khina is still open.
+- Not done from the review's experiment list: out-of-distribution channel families, unequal per-hop
+  SNR, a ViterbiNet baseline and measured CPU runtime. The hybrid-DFE archive on
+  `chatgpt/hybrid-dfe` is incomplete and was not used.
 - No e-mail addresses are given.
 - The DFE manuscript is cited as unpublished; replace it once it has a public version.

@@ -8,7 +8,7 @@ that appear in neither; each of those must be explained by hand (layout widths,
 or a value computed from tabulated ones; see README.md). Run from the
 repository root after `git fetch origin main`:
 
-    python paper/ieee/check_numbers.py [ref]
+    python paper/ieee/check_numbers.py [ref [file ...]]
 """
 import glob
 import re
@@ -28,8 +28,7 @@ names = [p for p in git('ls-tree', '--name-only', f'{ref}:thesis/chapters').spli
          if p.endswith('.tex') and not p.startswith('_')]
 thesis = ''.join(git('show', f'{ref}:thesis/chapters/{p}') for p in sorted(names))
 
-paper = open('paper/ieee/main.tex').read()
-paper = '\n'.join(l for l in paper.split('\n') if not l.lstrip().startswith('%'))
+docs = sys.argv[2:] or ['paper/ieee/main.tex', 'paper/ieee/supplementary.tex']
 dfe = ''.join(open(f).read() for f in sorted(glob.glob('supplementary/dfe_study/paper/*.tex')))
 
 
@@ -38,19 +37,22 @@ def norm(t):
 
 
 sources = {'thesis': norm(thesis), 'dfe-data': norm(dfe)}
-found = {}
-for n in re.findall(r'(?<![\w.\\])(\d[\d,]*\.?\d*)', paper):
-    n = n.rstrip('.,')
-    if n and n not in found:
-        found[n] = None
 trivial = re.compile(r'^(\d|1\d|20|0\.\d)$')  # single digits, 10-20, one decimal
-missing = []
-for n in found:
-    if trivial.match(n):
-        continue
-    pat = re.compile(r'(?<![\d.])' + re.escape(n) + r'(?![\d])')
-    if not any(pat.search(s) for s in sources.values()):
-        missing.append(n)
 print(f'thesis: {ref} ({commit}), {len(names)} chapter files')
-print(f'{len(found)} distinct numbers; {len(missing)} not found verbatim in the sources:')
-print(' '.join(missing) if missing else '(none)')
+for doc in docs:
+    paper = open(doc).read()
+    paper = '\n'.join(l for l in paper.split('\n') if not l.lstrip().startswith('%'))
+    found = {}
+    for n in re.findall(r'(?<![\w.\\])(\d[\d,]*\.?\d*)', paper):
+        n = n.rstrip('.,')
+        if n and n not in found:
+            found[n] = None
+    missing = []
+    for n in found:
+        if trivial.match(n):
+            continue
+        pat = re.compile(r'(?<![\d.])' + re.escape(n) + r'(?![\d])')
+        if not any(pat.search(s) for s in sources.values()):
+            missing.append(n)
+    print(f'{doc}: {len(found)} distinct numbers; {len(missing)} not found verbatim in the sources:')
+    print(' '.join(missing) if missing else '(none)')
