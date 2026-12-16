@@ -6,6 +6,12 @@ decision-feedback study (`supplementary/dfe_study/`). `supplementary.tex` is its
 Material (8 pages): the thesis-level detail the paper summarizes. `main.pdf` and
 `supplementary.pdf` are the compiled documents.
 
+## Saturation and training-seed analyses
+
+Run `python paper/ieee/secondary.py` from the repository root with NumPy, SciPy, pandas and Matplotlib to regenerate the secondary tables and Figures 5–7. The source CSVs are the two review_checks_part files under supplementary/dfe_study at ee3b7554. Compile both documents as below. The generated tables and vector figures are included for builds without Python.
+
+The fixed-effective-SNR figure uses the 200 existing blocks per setting. The paired difference in panel (b) is retrained MLP minus nonlinear DFE, opposite the sign of the last column in the original saturation table. The intervals describe variation across blocks conditional on fitted networks. Seed-level contrasts, the exact-tap comparison interval and the tail analysis are exploratory. No new simulation draws or training runs were added.
+
 ## Structure (revision of 2026-12-16, after an external review)
 
 The review asked for the contribution to be framed as *when* learning helps, with the DFE result
@@ -123,3 +129,4 @@ model-driven deep learning (He et al.) and Benedetto-Biglieri on nonlinear equal
   `chatgpt/hybrid-dfe` is incomplete and was not used.
 - No e-mail addresses are given.
 - The DFE manuscript is cited as unpublished; replace it once it has a public version.
+
