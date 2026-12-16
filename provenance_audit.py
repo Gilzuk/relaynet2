@@ -326,6 +326,14 @@ REVIEWED_STALE.update({
               "tab_fresh.tex", "tab_tests.tex", "tab_saturation.tex", "tab_complexity.tex", "values.tex")})
 
 REVIEWED_STALE.update({
+    ("supplementary/dfe_study/make_review2_assets.py", "supplementary/dfe_study/paper/" + f):
+        "layout-only change (2cd9dd8): the tail table drops its 90th-percentile column and the "
+        "fixed-DFE rows. Rerun after that change, this output reproduced byte-identically, so git "
+        "recorded no change to it and its last commit (856bcc5) predates the script edit."
+    for f in ("review2_values.tex", "tab_review2_tests.tex", "tab_review2_ablation.tex",
+              "tab_review2_ood.tex", "fig_review2_seeds.pdf", "fig_review2_tail.pdf")})
+
+REVIEWED_STALE.update({
     ("supplementary/dfe_study/make_review_assets.py", "supplementary/dfe_study/paper/" + f):
         "additive change (a084e43): the script now also writes the second-hop error-rate "
         "macros \\rvPTwo... into review_values.tex. Rerun after that change, this output "
