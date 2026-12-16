@@ -168,6 +168,13 @@ REGISTRY = {
          "supplementary/dfe_study/dfe_low_snr_summary.json",
          "supplementary/dfe_study/dfe_low_snr_summary.md"],
         ["protocol committed in 4309725", "DFE paper low-SNR section"]),
+    "DFE study: review checks (relay BER, analytic DFE, PC-MLP, oracles, fixed effective SNR)": (
+        "supplementary/dfe_study/review_checks.py",
+        ["supplementary/dfe_study/review_checks_part_r.csv",
+         "supplementary/dfe_study/review_checks_part_s.csv",
+         "supplementary/dfe_study/review_checks_summary.json",
+         "supplementary/dfe_study/review_checks_summary.md"],
+        ["protocol committed in 446435a", "IEEE paper Sections IV and VII"]),
     "DFE study: deck backup figure (low SNR)": (
         "supplementary/dfe_study/plot_deck_backup_low_snr.py",
         ["supplementary/dfe_study/deck_backup_low_snr.png"],
