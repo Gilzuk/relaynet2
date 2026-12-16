@@ -269,7 +269,7 @@ $L$ & MLSE MACs, factorized (joint) & Relay MACs & MLSE BER ($\times10^{-5}$) & 
 
 \paragraph*{Where the learned relay keeps an advantage} A one-factor-at-a-time sensitivity study around the reference point (10~dB, $A=1.2$, three taps; Fig.~\ref{fig:dfe-sens}) and a low-SNR check on new draws (Table~\ref{tab:dfe-low}) locate them.
 \begin{itemize}
-\item \emph{Strong saturation.} At $A=0.45$ and $0.7$, an MLP retrained for that saturation level beats the fixed DFE by large margins (Table~\ref{tab:dfe-sat}). A DFE that is told the amplifier curve beats the retrained MLP there, so the learned relay's case requires the nonlinearity to be unmodelled.
+\item \emph{Strong saturation.} At $A=0.45$ and $0.7$, an MLP retrained for that saturation level beats the fixed DFE by large margins (Table~\ref{tab:dfe-sat}). In this sweep, at fixed nominal SNR, a DFE that is told the amplifier curve beats the retrained MLP there. At a fixed effective SNR the ordering at $A=0.45$ reverses in the mean, because the retrained MLP fails less in the worst blocks, although the nonlinear DFE is lower in most blocks (main paper, Section~\ref{M-sec:res-sat}).
 \item \emph{Low SNR on fixed ISI.} Below 8~dB per hop, as above.
 \item \emph{Low SNR on the composite channel} does not favor the MLP: at 5~dB every pre-specified comparison favors the DFEs (LS DFE $\pvLoFiveLs$ against $\pvLoFiveMlpHard$, also against an MLP retrained at 5~dB). At 0~dB, where every relay leaves a destination BER above \pvLoZeroDestMin, an MLP retrained for that SNR beats the fixed DFE ($\pvLoZeroCFourMean$), and an LS DFE also retrained for it beats that MLP ($\pvLoZeroCThreeMean$).
 \end{itemize}

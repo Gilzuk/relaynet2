@@ -1,6 +1,6 @@
 # IEEE journal paper: "When Does Learning Improve Two-Hop Relaying?"
 
-`main.tex` is an IEEEtran journal manuscript (two columns, 10 pages including references) built from
+`main.tex` is an IEEEtran journal manuscript (two columns, 12 pages including references) built from
 the M.Sc. thesis *Deep Learning Architectures for Two-Hop Relay Communication* and the later
 decision-feedback study (`supplementary/dfe_study/`). `supplementary.tex` is its Supplementary
 Material (8 pages): the thesis-level detail the paper summarizes. `main.pdf` and
@@ -31,6 +31,39 @@ New Study-D content comes from `supplementary/dfe_study/review_checks.py` (proto
 `review_values.tex` (macros `\rv...`), `tab_review_composite.tex`, `tab_review_saturation.tex` and
 `fig_review_relay.pdf`. T4 and T8 came out against their pre-specified direction and T9 is
 unresolved; the paper reports them as not supported.
+
+## Second review (2026-12-16, second round)
+
+The second review asked for four experiments (10-20 training seeds, 1,000 new blocks under strong
+saturation, unseen channel families, an ablation) and a list of wording fixes. The experiments are
+`supplementary/dfe_study/review_checks_2.py` (protocol and self-check committed in `58f57a51`
+before any new block was drawn; results in `856bcc5a`), whose outputs `make_review2_assets.py`
+turns into `review2_values.tex` (macros `\rb...`), `tab_review2_{tests,ablation,tail,ood}.tex`
+and `fig_review2_{seeds,tail}.pdf`. Fifteen pre-specified tests, Holm-corrected; all new blocks.
+
+- **Seeds (E1).** Over 20 seeds PC-MLP + feedback is below its paired LS DFE by -0.00261
+  [-0.00350, -0.00171]; 17 seeds resolved lower, 2 unresolved (66, 209), 1 resolved higher (154).
+  The earlier sentence "one of [three networks] is no better than the LS DFE" compared one network
+  with the LS DFE's three-seed mean; paired by seed all three are better. It is replaced.
+- **Equivalence (E2, E3; TOST, delta = 5e-4).** Analytic and fixed DFE: equivalent. PC-MLP +
+  feedback and the exact-tap nonlinear DFE: not shown, because the 20-seed learned receiver is lower
+  by 0.00043 [-0.00060, -0.00026]; the paper no longer says "matches" or "level with".
+- **Ablation.** Phase compensation gives 92% of the MLP-IQ -> PC-MLP gain; the symbol target with
+  differential decoding and the removal of the biases raise the BER slightly.
+- **Tail (S1-S4).** At A = 0.45 and fixed effective SNR the retrained MLP has the lower mean,
+  CVaR10 and outage, while the nonlinear DFE is lower in 843 of 1000 blocks; the mean advantage is
+  smaller than on the first 200 blocks.
+- **Unseen families (G1-G4).** No detector is robust; orderings reverse in G2 (negative tap) and,
+  for the fixed DFE against MLP-IQ, in G4 (A = 0.8).
+
+Text fixes: abstract adapted from the reviewer's draft, five index terms, $u_k$ as the full
+amplifier input and $P_A=\mathbb E g_A(u_k)^2$, Proposition 1's assumptions stated, Corollary 1
+(Walsh-Hadamard expansion; the cubic coefficient for four taps is computed in
+`make_review2_assets.py`), LS fitted by least squares rather than Adam, previously used versus new
+blocks, "= MLSE" removed from Fig. 5, absolute BERs in Table VIII, the equal-SNR exception, the
+outlook and the data-availability commits. The novelty check of Proposition 1 was a literature
+search that found no statement of it; the paper says so without claiming priority for the
+expansion itself.
 
 ## Where the numbers come from
 
@@ -95,7 +128,8 @@ number that does not appear verbatim in those sources. Against `d30bd82c` it rep
 `main.tex`: `3.5` (`\tabcolsep`), `0.95` (table-footnote width), `0.325` (minipage width),
 `1,0.5` (the midpoint taps $(1,0.5,0.35)$ of the ranges $\mathcal U[0.3,0.7]$ and
 $\mathcal U[0.2,0.5]$) and `160,000` (Study D's composite training set, 53,334 + 53,333 + 53,333
-samples per seed in `RelayNet_Composite_DFE.py`, `review_checks.py`); for `supplementary.tex`:
+samples per seed in `RelayNet_Composite_DFE.py`, `review_checks.py`), and `446435` and `856`
+(the commit hashes `446435a` and `856bcc5` in the data-availability section); for `supplementary.tex`:
 `0.95` and `1.05` (widths).
 
 `python provenance_audit.py` passes on this branch and on main.
@@ -113,13 +147,14 @@ Needs the IEEEtran class (`texlive-publishers`). `refs.bib` is main's
 (the thesis itself, the repository, the DFE manuscript, Belfiore-Park, Qureshi, Rapp, Adam,
 Widrow-Hoff), and for the review revision Meta-ViterbiNet, the Bayesian DFE (Chen, Mulgrew and
 McLaughlin), the neural DFE of Siu, Gibson and Cowan, model-based deep learning (Shlezinger et al.),
-model-driven deep learning (He et al.) and Benedetto-Biglieri on nonlinear equalization.
+model-driven deep learning (He et al.) and Benedetto-Biglieri on nonlinear equalization, and for
+the second review O'Donnell's *Analysis of Boolean Functions* (Corollary 1).
 
 ## Open points for the authors
 
 - Single author; whether the acknowledgment thanks both supervisors or only Dr. Khina is still open.
-- Not done from the review's experiment list: out-of-distribution channel families, unequal per-hop
-  SNR, a ViterbiNet baseline and measured CPU runtime. The hybrid-DFE archive on
+- Not done from the reviews' experiment lists: unequal per-hop SNR, a ViterbiNet baseline and
+  measured CPU runtime (the second review ranked them below the four experiments now done). The hybrid-DFE archive on
   `chatgpt/hybrid-dfe` is incomplete and was not used.
 - No e-mail addresses are given.
 - The DFE manuscript is cited as unpublished; replace it once it has a public version.

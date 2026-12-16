@@ -147,17 +147,17 @@ def main():
 
     # ------------------------------------------------ Part T: tail
     pt = res['part_t']
-    det = [('MLP retrained hard', 'Retrained MLP'), ('Nonlinear DFE midpoint', 'Nonlinear DFE'), ('DFE damped', 'Fixed DFE')]
-    L = [r'\begin{tabular}{@{}l l r r r r r r r r r@{}}\toprule',
-         r'$A$ & Detector & Mean & Median & 90\% & 95\% & 99\% & CVaR$_{10}$ & $P_{\mathrm{out}}(0.05)$ & '
+    det = [('MLP retrained hard', 'MLP'), ('Nonlinear DFE midpoint', 'NL DFE')]
+    L = [r'\begin{tabular}{@{}l l r r r r r r r r@{}}\toprule',
+         r'$A$ & & Mean & Median & 95\% & 99\% & CVaR$_{10}$ & $P_{\mathrm{out}}(0.05)$ & '
          r'$P_{\mathrm{out}}(0.1)$ & Lower in\\\midrule']
     for A, e in pt.items():
-        won = {'MLP retrained hard': e['blocks_mlp_lower'], 'Nonlinear DFE midpoint': e['blocks_nl_lower'], 'DFE damped': None}
+        won = {'MLP retrained hard': e['blocks_mlp_lower'], 'Nonlinear DFE midpoint': e['blocks_nl_lower']}
         for j, (k, lab) in enumerate(det):
             mm = e['metrics'][k]
             L.append((f"{A}" if j == 0 else '') + f" & {lab} & " + ' & '.join(f5(mm[q]) for q in
-                     ('mean', 'median', 'p90', 'p95', 'p99', 'cvar10')) + f" & {mm['outage05']:.3f} & {mm['outage10']:.3f} & "
-                     + ('' if won[k] is None else str(won[k])) + r'\\')
+                     ('mean', 'median', 'p95', 'p99', 'cvar10')) + f" & {mm['outage05']:.3f} & {mm['outage10']:.3f} & "
+                     + str(won[k]) + r'\\')
         if A != list(pt)[-1]:
             L.append(r'\midrule')
     L.append(r'\bottomrule\end{tabular}')

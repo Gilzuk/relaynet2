@@ -2,6 +2,32 @@
 
 _Last updated: 2026-12-16_
 
+### 2026-12-16, second round (second external review; review_checks_2 run; paper revised)
+- Author pasted a second review (Major Revision, positive leaning, target TMLCN). It found a real error of
+  ours: "one of three PC-MLP+FB networks is no better than the LS DFE" compared one network with the LS
+  DFE's 3-seed MEAN; paired by seed all three are better (-0.00404, -0.00019, -0.00371). Fixed.
+- `supplementary/dfe_study/review_checks_2.py`: protocol + self-check (exact reproduction of Part R/S rows)
+  committed 58f57a51 BEFORE the run; results 856bcc5a; assets via `make_review2_assets.py` (\rb... macros,
+  tab_review2_{tests,ablation,tail,ood}.tex, fig_review2_{seeds,tail}.pdf). All blocks new (seeds 10.0M,
+  10.1M, 10.2M+). 15 tests, Holm: 14 supported, E2 not.
+  * E1 (20 seeds, 1000 blocks): FB - LS = -0.00261 [-0.00350,-0.00171]; 17 seeds lower, 66/209 unresolved,
+    seed 154 resolved HIGHER (+0.00092). LS spans 0.03642-0.03913, FB 0.03216-0.03891.
+  * E2 TOST (delta 5e-4) FB(20) vs NL exact-tap blind: NOT equivalent; FB lower by 0.00043 [-0.00060,-0.00026]
+    (NL DFE uses only the current sample; FB sees 5 future samples). E3 analytic vs fixed DFE: equivalent.
+  * Ablation: blind phase compensation = 92% of the MLP-IQ->PC-MLP gain (-0.01184 of -0.01281); symbol
+    target/diff. decoding (+0.00041) and removing biases (+0.00063) slightly worse; capacity -0.00201.
+  * Part T (A=0.45, fixed eff. SNR, 1000 blocks): MLP mean 0.03269 < NL 0.03351 (S1), NL lower in 843/1000
+    blocks (S2), CVaR10 0.07902 vs 0.10365 (S3), P(BER>0.1) 0.020 vs 0.044 (S4). A=0.7: NL lower mean.
+  * Part G (unseen families, 500 blocks): no detector robust. Best family-trained: G1 FB 0.13177, G2 MLP-IQ
+    0.11545 (negative tap reverses FB/DFE gains), G3 FB 0.04740, G4 (A=0.8) PC-MLP 0.06759.
+- Paper (`paper/ieee/main.tex`, 12 pp; supplement 8 pp): reviewer's abstract adapted (244 words), 5 index
+  terms, u_k full amplifier input, Prop. 1 assumptions, Corollary 1 (Walsh-Hadamard, odd terms only, cubic
+  coeff 0.0040 for 4 taps at A=1.2; ref O'Donnell 2014), LS vs Adam, old vs new blocks, Table VIII table*
+  with absolute BERs, new Fig. 6 (seeds), Fig. 7 (tail CDF/CCDF/scatter), Tables VI (ablation), IX (tail),
+  X (OOD, table*), XI (tests E/S/G), Section VII-E unseen families, outlook, data availability with commits.
+- Still open: acknowledgment (both supervisors or Khina only); ElevenLabs voice isolation; ViterbiNet,
+  unequal hop SNR, CPU runtime not run.
+
 ### 2026-12-16 (IEEE paper rewritten after an external review; review checks run)
 - Author pasted an external review (Hebrew): Major Revision, novelty risk; reframe as *when* learning helps
   (knowledge, mismatch, complexity); DFE central; analytic DFE threshold; relay-BER decomposition; PC-MLP

@@ -401,7 +401,9 @@ proxy. Worth one verification pass before submission.
 - [x] IEEE paper returned to the thesis structure at the author's request (single author; O1/O2, H1-H5, 16-QAM branch, hypotheses revisited from main's thesis); talk figures kept; 15 pages.
 - [x] 2026-12-16: review checks T1-T9 (protocol 446435a2 before run; results d7027cbf; T4, T8 against
   prediction, T9 unresolved) and IEEE paper rewritten per external review (10 pp + 8 pp supplement).
-- [ ] Review items not run: OOD channel families, unequal per-hop SNR, ViterbiNet baseline, CPU runtime.
+- [x] 2026-12-16 second review: review_checks_2 (protocol 58f57a51 before run; results 856bcc5a): 20 seeds,
+  TOST, ablation, saturation tail on 1000 new blocks, 4 unseen families; paper revised (12 pp + 8 pp).
+- [ ] Review items not run: unequal per-hop SNR, ViterbiNet baseline, CPU runtime (OOD families done 2026-12-16).
 - [ ] Regenerate the provenance ledger below from a full clone (it predates the low-SNR, paper, v27 and seminar rows).
 - [ ] Gilzuk/relaynet2#191 awaits review/merge by the author.
 - [ ] No hardware latency measurements: slide 24's counts are analytical.
