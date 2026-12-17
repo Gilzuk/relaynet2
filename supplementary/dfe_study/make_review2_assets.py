@@ -30,7 +30,7 @@ import pandas as pd
 O = Path(__file__).resolve().parent
 OUT = O / 'paper'
 plt.rcParams.update({'font.size': 8, 'axes.spines.top': False, 'axes.spines.right': False,
-                     'font.family': 'DejaVu Serif', 'pdf.fonttype': 42})
+                     'font.family': 'DejaVu Sans', 'pdf.fonttype': 42})
 SAVE = dict(metadata={'CreationDate': None, 'ModDate': None})
 COL = {'learned': '#155db1', 'family': '#bb4e12', 'oracle': '#167D79', 'grey': '#8A8A8A'}
 

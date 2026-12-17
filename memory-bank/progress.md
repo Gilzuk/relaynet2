@@ -406,7 +406,9 @@ proxy. Worth one verification pass before submission.
 - [x] 2026-12-17: merged `chatgpt/ieee-saturation-revision` (second NumPy implementation: 20 paired fits, six frozen
       shifts, memory/mobility grids, phase tracking, mobility refits; secondary.py). Outputs reproduced byte-identically;
       REGISTRY rows added; paper 15 pp + supplement 10 pp.
-- [ ] Review items not run: unequal per-hop SNR, ViterbiNet baseline, CPU runtime (OOD families done 2026-12-16; six shifts and mobility 2026-12-17).
+- [x] 2026-12-18: second merge of `chatgpt/ieee-saturation-revision` (focused 14-page paper, Study D2 follow-ups) and
+  fixes from the review of it (Table X with Viterbi cost, exploratory labels, data availability, tooling for transfer200).
+- [ ] Review items not run: ViterbiNet baseline (unequal hop SNR now analytical, CPU timing now measured by the author's branch).
 - [ ] Regenerate the provenance ledger below from a full clone (it predates the low-SNR, paper, v27 and seminar rows).
 - [ ] Gilzuk/relaynet2#191 awaits review/merge by the author.
 - [ ] No hardware latency measurements: slide 24's counts are analytical.

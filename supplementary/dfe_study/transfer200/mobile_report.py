@@ -47,7 +47,7 @@ plt.rcParams.update({'font.size':7,'pdf.fonttype':42,'axes.spines.right':False,'
 fig,ax=plt.subplots(1,3,figsize=(7.1,2.9),sharey=True)
 for a,f in zip(ax,freq):
  t=av.xs(f,level='fd')
- for k,c,m in zip(labels,['#374760','#1671bc','#a03411','#eb8732','#00816d','#804da3','#cf4383','#696d2e'],'os^DvX+*'):
+ for k,c,m in zip(labels,['#374760','#1671bc','#a03411','#e0a800','#00816d','#804da3','#cf4383','#696d2e'],'os^DvX+*'):
   a.plot(t.index,t[k],marker=m,label=k,color=c,ms=3.8,lw=1.1,ls='--' if '+' in k else '-')
  a.set_title(f'{f} Hz',fontsize=9,weight='bold')
  a.grid(axis='y',alpha=.24);a.set_xlabel('Per-hop SNR (dB)');a.set_xticks(t.index)

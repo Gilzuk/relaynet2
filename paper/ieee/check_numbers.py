@@ -4,8 +4,9 @@ Sources: the thesis chapters as they stand on the repository's main branch
 (git show <ref>:thesis/chapters/*.tex, default ref origin/main), which is the
 authoritative thesis text, and the DFE study's generated tables and values
 (supplementary/dfe_study/paper/*.tex) in the working tree, the rows and macros of the
-second implementation and the secondary analyses (supplementary/dfe_study/transfer/*.tex,
-paper/ieee/figures/*.tex), and the transfer study's summary CSVs up to the paper's rounding
+second implementation, its 200-run follow-ups and the secondary analyses
+(supplementary/dfe_study/transfer/*.tex, transfer200/*.tex, paper/ieee/figures/*.tex), and the
+summary CSVs of transfer/ and transfer200/ up to the paper's rounding
 (numbers with three or more decimals). Prints the numbers
 that appear in neither; each of those must be explained by hand (layout widths,
 or a value computed from tabulated ones; see README.md). Run from the
@@ -41,10 +42,11 @@ def norm(t):
 
 # The second implementation (transfer, memory, mobility, tracking) and the secondary analyses:
 # generated rows and macros verbatim, and summary CSVs up to the paper's rounding.
-gen = sorted(glob.glob('supplementary/dfe_study/transfer/*.tex')) + sorted(glob.glob('paper/ieee/figures/*.tex'))
+gen = (sorted(glob.glob('supplementary/dfe_study/transfer/*.tex')) + sorted(glob.glob('supplementary/dfe_study/transfer200/*.tex'))
+       + sorted(glob.glob('paper/ieee/figures/*.tex')))
 transfer = ''.join(open(f).read() for f in gen if not f.endswith('figure_values.tex'))
 csv_floats = []
-for f in sorted(glob.glob('supplementary/dfe_study/transfer/*.csv')):
+for f in sorted(glob.glob('supplementary/dfe_study/transfer/*.csv')) + sorted(glob.glob('supplementary/dfe_study/transfer200/*.csv')):
     csv_floats += [float(x) for x in re.findall(r'(?<![\w.])-?\d+\.\d+(?:e-?\d+)?', open(f).read())]
 
 sources = {'thesis': norm(thesis), 'dfe-data': norm(dfe), 'transfer': norm(transfer)}

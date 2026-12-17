@@ -26,7 +26,7 @@ import pandas as pd
 O = Path(__file__).resolve().parent
 OUT = O / 'paper'
 plt.rcParams.update({'font.size': 9, 'axes.spines.top': False, 'axes.spines.right': False,
-                     'font.family': 'DejaVu Serif', 'pdf.fonttype': 42})
+                     'font.family': 'DejaVu Sans', 'pdf.fonttype': 42})
 SAVE = dict(metadata={'CreationDate': None, 'ModDate': None})
 
 # Arithmetic per symbol, conventions of make_paper_assets.complexity: projection onto the phase axis 2,
@@ -183,7 +183,7 @@ def main():
     # ---------------------------------------------------------------- table: saturation
     L = [r'\begin{tabular}{@{}l rc rcc@{}}\toprule',
          r' & \multicolumn{2}{c}{Fixed nominal 10~dB} & \multicolumn{3}{c}{Fixed effective 10~dB}\\\cmidrule(lr){2-3}\cmidrule(l){4-6}',
-         r'$A$ & Eff. & Retrained $-$ damped & Nominal & Retrained $-$ damped & Nonlinear $-$ retrained\\\midrule']
+         r'$A$ & Eff. & Retrained $-$ fixed & Nominal & Retrained $-$ fixed & Nonlinear $-$ retrained\\\midrule']
     for A, key in [('0.45', 'A'), ('0.7', 'B'), ('1.2', 'C'), ('2.4', 'D'), ('inf', 'E')]:
         e = S[A]
         if A == '1.2':

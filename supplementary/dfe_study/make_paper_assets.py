@@ -43,14 +43,17 @@ import make_validation_note_assets as V
 O = Path(__file__).resolve().parent
 OUT = O / 'paper'
 plt.rcParams.update({'font.size': 10, 'axes.spines.top': False, 'axes.spines.right': False,
-                     'font.family': 'DejaVu Serif', 'pdf.fonttype': 42})
+                     'font.family': 'DejaVu Sans', 'pdf.fonttype': 42})
 SAVE = dict(metadata={'CreationDate': None, 'ModDate': None})
-GREY, BLUE, BROWN, TEAL, PLUM = '#8a8a8a', '#1B4D79', '#9B7040', '#167D79', '#8F4866'
+GREY, BLUE, BROWN, TEAL, PLUM = '#8a8a8a', '#155db1', '#bb4e12', '#167D79', '#8F4866'  # blue/orange shared with the IEEE paper's other figures
 
 # Architectures (Sections 3 and 6 of the paper); the counts below are arithmetic from these.
 W_ISI, H_ISI = 11, 13          # fixed-ISI MLP: 11 real inputs, 13 tanh hidden units, 1 tanh output
 W_IQ, H_IQ = 22, 7             # composite MLP-IQ: 11 complex samples as 22 reals, 7 hidden units
 FF, FB = 11, 2                 # trained DFE: 11 feed-forward and 2 feedback coefficients
+W_PC, H_PC = 11, 14            # PC-MLP: 11 phase-compensated real inputs, 14 tanh units, bias-free
+W_PF, H_PF = FF + FB, 12       # PC-MLP + feedback (= the learned DFE of Study D2), bias-free
+L_VIT = 3                      # Study D2 nonlinear Viterbi: three taps, BPSK, 2**(L-1) = 4 states
 
 ISI = [('Slicer-DF', 'Symbol-wise DF'), ('Linear-LS', 'Linear LS'), ('LMS', 'Linear LMS'),
        ('MLP-soft', 'MLP, soft'), ('MLP-hard', 'MLP, hard'), ('DFE-LMS', 'DFE-LMS'), ('DFE-LS', 'DFE-LS')]
@@ -503,12 +506,25 @@ def complexity(v):
     m_dfe = FF + FB
     m_coh = 2 + m_dfe + 1          # projection onto the phase axis, filters, differential product
     m_fixed = 2 + 1 + FB + 1       # projection, scaling, two feedback products, differential product
+    m_pc = 2 + W_PC * H_PC + H_PC + 1   # projection, bias-free hidden and output layers, differential product
+    m_pf = 2 + W_PF * H_PF + H_PF + 1
+    # transfer200/nonlinear_viterbi.cpp: one real projection, 2**L squared residuals against branch
+    # amplitudes fixed once per block from the nominal taps and A, then the differential product.
+    m_vit = 2 + 2 ** L_VIT + 1
+    pv = (O / 'paper' / 'review_values.tex').read_text()
+    assert r'\newcommand{\rvPcMult}{%d}' % m_pc in pv and m_pc == m_pf, 'PC-MLP count disagrees with review_values.tex'
     rows = [('Linear LS / LMS (fixed ISI)', FF, 0, FF, 5, '--'),
             ('DFE-LS / DFE-LMS (fixed ISI)', m_dfe, 0, m_dfe, 5, '--'),
             (f'MLP ${W_ISI}\\to{H_ISI}\\to1$ (fixed ISI)', m_isi, H_ISI + 1, params_mlp(W_ISI, H_ISI), 5, '--'),
             ('LS-trained DFE, blind phase (composite)', m_coh, 0, m_dfe, 5, '$Q=20$ samples'),
             ('Fixed DFE, two feedback ratios (composite)', m_fixed, 0, '$3^{*}$', 0, '$Q=20$ samples'),
-            (f'MLP-IQ ${W_IQ}\\to{H_IQ}\\to1$ (composite)', m_iq, H_IQ + 1, params_mlp(W_IQ, H_IQ), 5, '--')]
+            (f'MLP-IQ ${W_IQ}\\to{H_IQ}\\to1$ (composite)', m_iq, H_IQ + 1, params_mlp(W_IQ, H_IQ), 5, '--'),
+            (f'PC-MLP ${W_PC}\\to{H_PC}\\to1$, blind phase (composite)', m_pc, H_PC + 1, W_PC * H_PC + H_PC, 5,
+             '$Q=20$ samples'),
+            (f'PC-MLP + feedback ${W_PF}\\to{H_PF}\\to1$ (composite)', m_pf, H_PF + 1, W_PF * H_PF + H_PF, 5,
+             '$Q=20$ samples'),
+            ('Nonlinear Viterbi, 4 states, lag 5 (Study D2)', m_vit, 0, f'${2 ** L_VIT}^{{\\dagger}}$', 5,
+             '$Q=20$ samples')]
     L = [r'\begin{tabular}{lrrrrl}\toprule',
          r'Detector & Mult. & tanh & Coeff. & Look-ahead & Phase\\\midrule']
     for r in rows:
@@ -518,6 +534,7 @@ def complexity(v):
     v['CxMlpIsi'], v['CxMlpIq'], v['CxDfe'], v['CxCoh'], v['CxFixed'] = map(str, (m_isi, m_iq, m_dfe, m_coh, m_fixed))
     v['CxParIsi'], v['CxParIq'] = str(params_mlp(W_ISI, H_ISI)), str(params_mlp(W_IQ, H_IQ))
     v['CxRatioIsi'], v['CxRatioIq'] = f'{m_isi / m_dfe:.0f}', f'{m_iq / m_coh:.1f}'
+    v['CxVit'], v['CxRatioVit'] = str(m_vit), f'{m_pf / m_vit:.1f}'
     v['CxLms'], v['CxNlms'] = str(2 * m_dfe + 1), str(3 * m_dfe + 1)
 
 

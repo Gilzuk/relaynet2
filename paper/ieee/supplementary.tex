@@ -250,6 +250,12 @@ $L$ & MLSE MACs, factorized (joint) & Relay MACs & MLSE BER ($\times10^{-5}$) & 
 \end{table}
 
 \paragraph*{Memory} With $h_k\propto0.7^k$ and $L\in\{3,5,7\}$, the relay keeps its 208 MACs and its BER stays between $1.91\times10^{-4}$ and $2.36\times10^{-4}$, although overlapping intervals do not establish constant error (Table~\ref{tab:memory}). The factorized MLSE count rises from 16 to 256 and stays below the relay's until six taps; the joint implementation's count rises 256-fold. MLSE has the lower measured BER throughout.
+
+\paragraph*{Arithmetic crossover} Counting one real multiplication per real squared residual, with real taps and circular noise a square-QAM trellis separates exactly into two $\sqrt M$-ary trellises with $2M^{L/2}$ residual metrics in total, $2^{L+1}$ for QPSK, whereas a windowed relay with $W$ complex inputs, $H$ hidden units and four outputs costs $2WH+4H$. The arithmetic crossover is
+\begin{equation}
+L^\star=\log_2\!\big(2WH+4H\big)-1=6.70\ \text{taps}\label{eq:lstar}
+\end{equation}
+for the 208-MAC relay ($W=11$, $H=8$): the factorized trellis is cheaper through six taps (16 multiplications at three taps, 256 at seven). The implemented joint QPSK trellis costs $2M^L$ and would cross at 3.35 taps; that is a property of the implementation, not of matched detection.
 \section{Further DFE-Study Results}\label{sec:s-dfe}
 \begin{figure*}[!t]\centering
 \begin{minipage}[t]{0.325\textwidth}\centering
@@ -533,6 +539,8 @@ dB & Blocks & $P_2$ & $L$ & LS-DFE & Learned DFE & Change [95\% interval] & Wins
 20 & 20,000 & 0.0024814 & 0.0024814 & 0.0024813 & 0.0024802 & $-1.09\ [ -1.32, -0.88 ]$ & 192 \\
 \bottomrule\end{tabular}
 \end{table*}
+
+\paragraph*{Sampling at 20~dB} At 20~dB the two destination BER estimates are 0.0024813 (LS) and 0.0024802 (learned). The error counts differ for at least one training run on 1,063 of 20,000 blocks. Both empirical BERs lie slightly below the population floor because the shared second-hop noise is sampled. Integrating that hop analytically gives 0.0024829 and 0.0024818, respectively, both above the bound.
 
 \section{Independent composite hops}\label{sec:cascade-check}
 The two-hop cascade is an exploratory extension of Study D2. At each SNR the first-hop observations, 200 training runs and 200 shared blocks are identical to the original four-point comparison. Hop two draws taps, phase and circular Gaussian noise independently. We pair these draws across receivers. The source block has 20,000 encoded symbols. At both nodes the DFE starts at local index 5 with two positive feedback decisions, zero-pads the right edge and estimates the local phase from the first 20 received samples. The relay transmits decisions at source indices 5 through 19,999. Hop two starts with zero channel memory. We score source indices 205 through 19,994 inclusive, giving 19,790 bits per block. Differential decoding uses adjacent decisions at each node. The relay does not pass an unencoded bitstream into a second differential decoder.

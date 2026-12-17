@@ -72,15 +72,16 @@ fig.savefig(out/"block_tail.pdf",metadata={"CreationDate":None})
 plt.close(fig)
 fig,ax=plt.subplots(figsize=(3.55,2.6),layout="constrained")
 for i,(name,label,color) in enumerate([
-    ("Oracle linear DFE","Linear DFE, exact taps",red),
+    # Same mapping as the other figures: blue learned, orange family-based, gray exact-channel references.
+    ("Oracle linear DFE","Linear DFE, exact taps",".45"),
     ("MLP-IQ hard","MLP-IQ (161)",blue),
     ("PC-MLP","PC-MLP (171)",blue),
-    ("Damped DFE (0.3, 0.2)","Fixed DFE (6)",".37"),
-    ("Analytic DFE","Analytic DFE (5)",".37"),
-    ("Blind warm DFE (20 samples)","LS-DFE (16)",".37"),
+    ("Damped DFE (0.3, 0.2)","Fixed DFE (6)",red),
+    ("Analytic DFE","Analytic DFE (5)",red),
+    ("Blind warm DFE (20 samples)","LS-DFE (16)",red),
     ("PC-MLP + feedback","PC-MLP + FB (171)",blue),
-    ("Oracle nonlinear DFE, blind phase","NL DFE, exact taps",red),
-    ("Oracle MLSE","MLSE",red),("Oracle bit-MAP BCJR","Bit-MAP BCJR",red)]):
+    ("Oracle nonlinear DFE, blind phase","NL DFE, exact taps",".45"),
+    ("Oracle MLSE","MLSE",".45"),("Oracle bit-MAP BCJR","Bit-MAP BCJR",".45")]):
     x=r[r.method==name]
     ax.barh(-i,x.relay.mean(),color=color,height=.62)
     ax.text(x.relay.mean()+.0015,-i,f"{x.ber.mean():.5f}",va="center",fontsize=7)

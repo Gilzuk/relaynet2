@@ -1,6 +1,26 @@
 # Active Context (update this file first, every session)
 
-_Last updated: 2026-12-17_
+_Last updated: 2026-12-18_
+
+### 2026-12-18: feedback on the author's focused paper, second merge and fixes
+- Author uploaded RelayNet_IEEE_Mobility.pdf (= paper/ieee/main.pdf at origin/chatgpt/ieee-saturation-revision
+  13b0bb41, 14 pp): focused rewrite plus 10 same-day commits (8fbdef0..13b0bb4) with 200 D2 training runs,
+  16-point sweep and genie bound, gain decomposition (Prop. 2), two-hop cascades, nonlinear Viterbi, imperfect
+  CSI, stress/CPU timing, decision-directed adaptation, held-out and eight-profile mobility, IIoT CIR replay.
+  All headline numbers checked against committed CSVs (Viterbi 0.01404 vs 0.02185 = -35.8%, SNR saving 0.24 dB
+  [0.209, 0.265], 22.89% x 0.3645 = 8.34% vs 8.37%, 191/200, genie 0.02487, cascade 22.73%). Prop. 2 and bound
+  (10) derivations correct.
+- Feedback given (Hebrew): headline is now that a nominal 4-state Viterbi beats learned feedback; follow-ups are
+  exploratory per their own README; data availability lacked commits; IIoT data uncited; unpublished
+  self-citation [2]; tooling did not cover transfer200; typography, terminology and figure-style issues.
+- Author said "yes" to fixing what I could. Merge c3c259e5 takes their text (and their exact-tie fix in
+  review_checks_2.py: 156 MLP-lower blocks + 1 tie, S2 on 843/999). Follow-up commit: Table X + Viterbi
+  (11 mult vs 171; CPU 21.3 vs 216.8 ns/symbol), exploratory labels, data-availability commits, ref [2] dropped,
+  20 dB digits and eq. 13 moved to the supplement, hyphenation, damped -> fixed, sans fonts and shared colours,
+  REGISTRY rows for all transfer200 scripts, check_numbers reads transfer200. Main 14 pp, supplement 20 pp.
+- Still the author's call: framing of the Viterbi result in intro/contributions, IIoT citation + licence,
+  moving VII-G to the supplement, AI-disclosure responsibility sentence, Zenodo DOI, venue (suggested TMLCN).
+
 
 ### 2026-12-17: merged the author's `chatgpt/ieee-saturation-revision` into the paper
 - Author asked to check "the latest paper" and merge it, keeping it professional and publishable. That branch

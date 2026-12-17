@@ -104,7 +104,18 @@ $\mathcal U[0.2,0.5]$) and `160,000` (Study D's composite training set, 53,334 +
 samples per seed in `RelayNet_Composite_DFE.py`, `review_checks.py`); for `supplementary.tex`:
 `0.95` and `1.05` (widths).
 
-`python provenance_audit.py` passes on this branch and on main.
+Since the second merge (2026-12-18) the script also reads `transfer200/*.tex` and the summary
+CSVs of `transfer200/`. Against `d30bd82c` it then leaves 34 numbers of `main.tex` unmatched, all
+checked by hand: percentages and dB values that the CSVs hold at higher precision (`18.8`, `22.9`,
+`8.4`, `22.89`, `8.34`, `8.37`, `72.63`, `2.29`, `9.12`, `8.88`, `22.73`, `22.7`, `35.8` from
+`summary.csv`, `gain_decomposition.csv`, `snr_savings.csv`, `cascade_summary.csv` and
+`viterbi_summary.csv`); the profile means `0.12421` and `0.15792` (means over the eight profiles of
+`mobile_summary.csv` at 10 dB for V4 at 70 Hz and Slice+P at 300 Hz); the CPU medians `21.3` and
+`216.8` (`stress_timing.csv`); counts and seeds (`180`, `180,000`, `40,000`, `4101`, `4300`,
+`11,22`, `1,024`, `160,000`); the widths and taps listed above; and the commit hashes (`446435`,
+`74`, `3008`, `36209465`, `856`, `529`).
+
+`python provenance_audit.py` passes on this branch.
 
 ## Build
 
@@ -142,3 +153,75 @@ Supplementary Section S9 report the paired continuous phase experiment and the s
 ## Focused decision-feedback revision
 
 Study D2 is the NumPy replication. The main article compares matched feedback inputs, states a conditional saturation penalty bound and shows the reference BER bounds. The supplement covers pilot sweeps, mobility, held-out profiles, the evidence summary, crossed bootstrap checks and the genie derivation. See ../../supplementary/dfe_study/transfer200/README.md for raw count formats and instructions. The original four-point transfer grid and enlarged reference sweep have different block budgets at 20 dB.
+
+## Second review (2026-12-16, second round)
+
+(History. The focused rewrite of 2026-12-17 later dropped Corollary 1 and moved the ablation, tests
+and tail tables to the supplement; the experiments below are unchanged.)
+
+The second review asked for four experiments (10-20 training seeds, 1,000 new blocks under strong
+saturation, unseen channel families, an ablation) and a list of wording fixes. The experiments are
+`supplementary/dfe_study/review_checks_2.py` (protocol and self-check committed in `58f57a51`
+before any new block was drawn; results in `856bcc5a`), whose outputs `make_review2_assets.py`
+turns into `review2_values.tex` (macros `\rb...`), `tab_review2_{tests,ablation,tail,ood}.tex`
+and `fig_review2_{seeds,tail}.pdf`. Fifteen pre-specified tests, Holm-corrected; all new blocks.
+
+- **Seeds (E1).** Over 20 seeds PC-MLP + feedback is below its paired LS DFE by -0.00261
+  [-0.00350, -0.00171]; 17 seeds resolved lower, 2 unresolved (66, 209), 1 resolved higher (154).
+  The earlier sentence "one of [three networks] is no better than the LS DFE" compared one network
+  with the LS DFE's three-seed mean; paired by seed all three are better. It is replaced.
+- **Equivalence (E2, E3; TOST, delta = 5e-4).** Analytic and fixed DFE: equivalent. PC-MLP +
+  feedback and the exact-tap nonlinear DFE: not shown, because the 20-seed learned receiver is lower
+  by 0.00043 [-0.00060, -0.00026]; the paper no longer says "matches" or "level with".
+- **Ablation.** Phase compensation gives 92% of the MLP-IQ -> PC-MLP gain; the symbol target with
+  differential decoding and the removal of the biases raise the BER slightly.
+- **Tail (S1-S4).** At A = 0.45 and fixed effective SNR the retrained MLP has the lower mean,
+  CVaR10 and outage, while the nonlinear DFE is lower in 843 of 1000 blocks; the mean advantage is
+  smaller than on the first 200 blocks.
+- **Unseen families (G1-G4).** No detector is robust; orderings reverse in G2 (negative tap) and,
+  for the fixed DFE against MLP-IQ, in G4 (A = 0.8).
+
+Text fixes: abstract adapted from the reviewer's draft, five index terms, $u_k$ as the full
+amplifier input and $P_A=\mathbb E g_A(u_k)^2$, Proposition 1's assumptions stated, Corollary 1
+(Walsh-Hadamard expansion; the cubic coefficient for four taps is computed in
+`make_review2_assets.py`), LS fitted by least squares rather than Adam, previously used versus new
+blocks, "= MLSE" removed from Fig. 5, absolute BERs in Table VIII, the equal-SNR exception, the
+outlook and the data-availability commits. The novelty check of Proposition 1 was a literature
+search that found no statement of it; the paper says so without claiming priority for the
+expansion itself.
+
+## Second merge with `chatgpt/ieee-saturation-revision` (2026-12-18)
+
+The other branch kept revising after the first merge (`6a51148b`) and produced the focused 14-page
+manuscript with the 200-run Study D2 follow-ups (`8fbdef00` to `13b0bb41`). Merge `c3c259e5` takes
+that branch's text, supplement and corrected `review_checks_2.py` (exact tie in block 267 at
+A = 0.45: MLP lower in 156 blocks, 1 tie; S2 uses 843 of 999). The first merge's text, Corollary 1
+included, is superseded. Every headline number of the new text was checked against the committed
+CSVs before merging (Viterbi 35.8% and its interval, 0.24 dB [0.209, 0.265], 22.89% x 0.3645,
+191/200, the genie bound, 22.73%). Follow-up commit, after an internal review of that version:
+
+- Table X gains PC-MLP, PC-MLP + feedback and Study D2's four-state nonlinear Viterbi (11 real
+  multiplications per symbol: one projection, eight squared residuals against branch amplitudes set
+  once per block, one differential product; counted from `transfer200/nonlinear_viterbi.cpp`), and
+  the "Trellis arithmetic" paragraph compares it with the learned DFE (171) and reports the CPU
+  medians (21.3 against 216.8 ns per symbol; tracking Viterbi against the adaptive I/Q receiver,
+  2.2 times slower at nine taps). The thesis's coded-study crossover (eq. 13, 6.70 taps) moved to
+  Supplementary Section S4.
+- Exploratory labels where `transfer200/README.md` already says so: the required-SNR
+  interpolation, the extended sweep, Section VII-F (cascades, Viterbi, imperfect CSI) and the
+  eight-profile mobility; two words in the abstract.
+- Data availability lists the commits of every follow-up and says they hold scripts and results
+  together. The unpublished manuscript reference (`ZukermanDFE2026`) is no longer cited.
+- The 20 dB seven-digit estimates moved to Supplementary Section S12; `dB` and `Studies` no longer
+  hyphenate; "damped" became "fixed" in Table VII; "compresses" became "shrinks"; Study D2's network
+  is named as the learned DFE.
+- Figures: DejaVu Sans throughout (Figs. 3 and 6 and the supplement's DFE-study figures were
+  serif), the shared mapping blue = learned, orange = family-based, gray = exact-channel references
+  in Fig. 4, and an amber RS2 in Fig. 11. All CSV and TeX outputs of the regenerated scripts were
+  byte-identical; `provenance_audit.py` records each reviewed pair.
+- `provenance_audit.py` has REGISTRY rows for every `transfer200` script and `transfer/heldout.py`;
+  `check_numbers.py` reads the `transfer200` rows and CSVs.
+
+Not done (author decisions): the framing of the Viterbi result in the introduction and
+contributions, a citation and licence check for the IIoT measurement data, moving Section VII-G to
+the supplement, and a responsibility sentence in the AI disclosure.

@@ -229,6 +229,100 @@ REGISTRY = {
         ["supplementary/dfe_study/transfer/tracking_results.csv", "supplementary/dfe_study/transfer/refit_results.csv", "supplementary/dfe_study/transfer/tracking_rows.tex",
          "supplementary/dfe_study/transfer/tracking_delta.tex", "supplementary/dfe_study/transfer/phase_tracking.pdf", "supplementary/dfe_study/transfer/phase_tracking.png"],
         ["IEEE paper Fig. 10", "Supplementary Tables S14, S15"]),
+    # Study D2 follow-ups (branch chatgpt/ieee-saturation-revision, commits 8fbdef0..13b0bb4, merged
+    # 2026-12-18). Each commit holds scripts and results together; see transfer200/README.md.
+    "Study D2: 200 paired training runs, frozen transfer": (
+        "supplementary/dfe_study/transfer200/study.py",
+        ["supplementary/dfe_study/transfer200/fits.npz", "supplementary/dfe_study/transfer200/errors_0_0.npz", "supplementary/dfe_study/transfer200/errors_0_1.npz", "supplementary/dfe_study/transfer200/errors_5_0.npz", "supplementary/dfe_study/transfer200/errors_5_1.npz", "supplementary/dfe_study/transfer200/errors_10_0.npz", "supplementary/dfe_study/transfer200/errors_10_1.npz", "supplementary/dfe_study/transfer200/errors_20_0.npz", "supplementary/dfe_study/transfer200/errors_20_1.npz"],
+        ["transfer200/PROTOCOL.md (8fbdef0)", "IEEE paper Section VII-E and Table VIII"]),
+    "Study D2: 200-run transfer analysis": (
+        "supplementary/dfe_study/transfer200/analyze.py",
+        ["supplementary/dfe_study/transfer200/summary.csv", "supplementary/dfe_study/transfer200/seeds.csv", "supplementary/dfe_study/transfer200/transfer_rows.tex", "supplementary/dfe_study/transfer200/snr_rows.tex", "supplementary/dfe_study/transfer200/transfer.pdf", "supplementary/dfe_study/transfer200/transfer.png"],
+        ["IEEE paper Table VIII", "Supplementary Table S24"]),
+    "Study D2: reference sweep below 10 dB": (
+        "supplementary/dfe_study/transfer200/bounds_sweep.py",
+        ["supplementary/dfe_study/transfer200/reference_1.npz", "supplementary/dfe_study/transfer200/reference_2.npz", "supplementary/dfe_study/transfer200/reference_3.npz", "supplementary/dfe_study/transfer200/reference_4.npz", "supplementary/dfe_study/transfer200/reference_6.npz", "supplementary/dfe_study/transfer200/reference_7.npz", "supplementary/dfe_study/transfer200/reference_8.npz", "supplementary/dfe_study/transfer200/reference_9.npz"],
+        ["exploratory; IEEE paper Fig. 7"]),
+    "Study D2: reference sweep 12-20 dB (packed)": (
+        "supplementary/dfe_study/transfer200/compare_bounds.py",
+        ["supplementary/dfe_study/transfer200/extended_12.npz", "supplementary/dfe_study/transfer200/extended_14.npz", "supplementary/dfe_study/transfer200/extended_16.npz", "supplementary/dfe_study/transfer200/extended_18.npz", "supplementary/dfe_study/transfer200/extended_20.npz", "supplementary/dfe_study/transfer200/BER_bounds.csv", "supplementary/dfe_study/transfer200/BER_bounds.pdf", "supplementary/dfe_study/transfer200/BER_bounds.png"],
+        ["exploratory; IEEE paper Fig. 7", "Supplementary Section S12"]),
+    "Study D2: gain decomposition": (
+        "supplementary/dfe_study/transfer200/gain.py",
+        ["supplementary/dfe_study/transfer200/gain_decomposition.csv", "supplementary/dfe_study/transfer200/gain_decomposition.pdf", "supplementary/dfe_study/transfer200/gain_decomposition.png"],
+        ["IEEE paper Proposition 2 check and Fig. 8"]),
+    "Study D2: SNR savings, sensitivity and held-out summary": (
+        "supplementary/dfe_study/transfer200/sensitivity.py",
+        ["supplementary/dfe_study/transfer200/snr_savings.csv", "supplementary/dfe_study/transfer200/hop_sensitivity.csv", "supplementary/dfe_study/transfer/heldout_summary.csv"],
+        ["exploratory; IEEE paper Sections VII-E (required SNR) and VII-G (unseen profiles)"]),
+    "Study D2: held-out mobility profiles": (
+        "supplementary/dfe_study/transfer/heldout.py",
+        ["supplementary/dfe_study/transfer/heldout_fits.npz", "supplementary/dfe_study/transfer/heldout_counts.csv.gz"],
+        ["exploratory; IEEE paper Section VII-G"]),
+    "Study D2: two-hop nonlinear cascades": (
+        "supplementary/dfe_study/transfer200/cascade.py",
+        ["supplementary/dfe_study/transfer200/cascade_0.npz", "supplementary/dfe_study/transfer200/cascade_5.npz", "supplementary/dfe_study/transfer200/cascade_10.npz", "supplementary/dfe_study/transfer200/cascade_20.npz"],
+        ["exploratory; IEEE paper Section VII-F"]),
+    "Study D2: two-hop cascades, fresh 20 dB blocks": (
+        "supplementary/dfe_study/transfer200/cascade_fresh.py",
+        ["supplementary/dfe_study/transfer200/cascade_fresh.npz"],
+        ["exploratory; Supplementary Section S13"]),
+    "Study D2: cascade summary": (
+        "supplementary/dfe_study/transfer200/cascade_report.py",
+        ["supplementary/dfe_study/transfer200/cascade_summary.csv", "supplementary/dfe_study/transfer200/cascade.pdf", "supplementary/dfe_study/transfer200/cascade.png"],
+        ["IEEE paper Fig. 9", "Supplementary Table S13"]),
+    "Study D2: nonlinear Viterbi on both hops": (
+        "supplementary/dfe_study/transfer200/nonlinear_viterbi.py",
+        ["supplementary/dfe_study/transfer200/viterbi_0.npz", "supplementary/dfe_study/transfer200/viterbi_5.npz", "supplementary/dfe_study/transfer200/viterbi_10.npz", "supplementary/dfe_study/transfer200/viterbi_20.npz", "supplementary/dfe_study/transfer200/viterbi_fresh.npz"],
+        ["exploratory; IEEE paper Table IX and abstract (35.8%)"]),
+    "Study D2: nonlinear Viterbi summary": (
+        "supplementary/dfe_study/transfer200/viterbi_report.py",
+        ["supplementary/dfe_study/transfer200/viterbi_summary.csv", "supplementary/dfe_study/transfer200/viterbi.pdf", "supplementary/dfe_study/transfer200/viterbi.png"],
+        ["IEEE paper Table IX", "Supplementary Section S14"]),
+    "Study D2: imperfect channel estimates": (
+        "supplementary/dfe_study/transfer200/partial_csi.py",
+        ["supplementary/dfe_study/transfer200/csi_0.npz", "supplementary/dfe_study/transfer200/csi_5.npz", "supplementary/dfe_study/transfer200/csi_10.npz", "supplementary/dfe_study/transfer200/csi_20.npz", "supplementary/dfe_study/transfer200/csi_fresh.npz"],
+        ["exploratory; IEEE paper Section VII-F"]),
+    "Study D2: imperfect channel estimates summary": (
+        "supplementary/dfe_study/transfer200/csi_report.py",
+        ["supplementary/dfe_study/transfer200/partial_csi.csv", "supplementary/dfe_study/transfer200/partial_csi.pdf", "supplementary/dfe_study/transfer200/partial_csi.png"],
+        ["IEEE paper Fig. 10", "Supplementary Section S15"]),
+    "Study D2: stress tests": (
+        "supplementary/dfe_study/transfer200/stress.py",
+        ["supplementary/dfe_study/transfer200/stress_0.npz", "supplementary/dfe_study/transfer200/stress_5.npz", "supplementary/dfe_study/transfer200/stress_10.npz", "supplementary/dfe_study/transfer200/stress_20.npz"],
+        ["exploratory; IEEE paper Section VII-F"]),
+    "Study D2: stress-test summary": (
+        "supplementary/dfe_study/transfer200/stress_report.py",
+        ["supplementary/dfe_study/transfer200/stress_summary.csv", "supplementary/dfe_study/transfer200/stress.pdf", "supplementary/dfe_study/transfer200/stress.png"],
+        ["Supplementary Section S16"]),
+    "Study D2: CPU timing, stress receivers": (
+        "supplementary/dfe_study/transfer200/stress_timing.py",
+        ["supplementary/dfe_study/transfer200/stress_timing.csv"],
+        ["IEEE paper Section VIII (21.3 and 216.8 ns per symbol)"]),
+    "Study D2: decision-directed adaptation": (
+        "supplementary/dfe_study/transfer200/adapt.py",
+        ["supplementary/dfe_study/transfer200/adapt_0.npz", "supplementary/dfe_study/transfer200/adapt_5.npz", "supplementary/dfe_study/transfer200/adapt_10.npz", "supplementary/dfe_study/transfer200/adapt_20.npz"],
+        ["exploratory; IEEE paper Section IX"]),
+    "Study D2: decision-directed adaptation summary and timing": (
+        "supplementary/dfe_study/transfer200/adapt_report.py",
+        ["supplementary/dfe_study/transfer200/adapt_summary.csv", "supplementary/dfe_study/transfer200/adapt_time.csv"],
+        ["IEEE paper Sections VIII and IX (2.2 times)", "Supplementary Section S17"]),
+    "Study D2: eight propagation profiles on both hops (packed counts)": (
+        "supplementary/dfe_study/transfer200/mobile_pack.py",
+        ["supplementary/dfe_study/transfer200/mob_counts.npz", "supplementary/dfe_study/transfer200/phase_counts.npz"],
+        ["exploratory; IEEE paper Section VII-G"]),
+    "Study D2: measured industrial CIR replay": (
+        "supplementary/dfe_study/transfer200/replay.py",
+        ["supplementary/dfe_study/transfer200/replay.npz"],
+        ["exploratory; IEEE paper Section VII-G"]),
+    "Study D2: mobility and replay summary": (
+        "supplementary/dfe_study/transfer200/mobile_report.py",
+        ["supplementary/dfe_study/transfer200/mobile_summary.csv", "supplementary/dfe_study/transfer200/mobile_summary_paired.csv", "supplementary/dfe_study/transfer200/replay_summary.csv", "supplementary/dfe_study/transfer200/mobile.pdf", "supplementary/dfe_study/transfer200/mobile.png"],
+        ["IEEE paper Fig. 11", "Supplementary Section S18"]),
+    "Study D2: CPU timing, mobility receivers": (
+        "supplementary/dfe_study/transfer200/mobile_check.py",
+        ["supplementary/dfe_study/transfer200/mobile_time.csv"],
+        ["Supplementary Table S18 (last row)"]),
     "DFE study: secondary analyses of the first review checks": (
         "paper/ieee/secondary.py",
         ["paper/ieee/figures/secondary.tex", "paper/ieee/figures/seed_rows.tex",
@@ -376,14 +470,6 @@ REVIEWED_STALE.update({
     for f in ("review2_values.tex", "tab_review2_tests.tex", "tab_review2_ablation.tex",
               "tab_review2_ood.tex", "fig_review2_seeds.pdf", "fig_review2_tail.pdf")})
 
-REVIEWED_STALE.update({
-    ("supplementary/dfe_study/make_review2_assets.py", "supplementary/dfe_study/paper/" + f):
-        "additive change (merge of chatgpt/ieee-saturation-revision, 2026-12-17): the script now also "
-        "writes \\rbSeedRel and \\rbSeedsNegPoint into review2_values.tex. Rerun after that change, this "
-        "output reproduced byte-identically, so git recorded no change to it and its last commit "
-        "predates the script edit. An earlier layout-only change (2cd9dd8) was reviewed the same way."
-    for f in ("tab_review2_tests.tex", "tab_review2_ablation.tex", "tab_review2_tail.tex",
-              "tab_review2_ood.tex", "fig_review2_seeds.pdf", "fig_review2_tail.pdf")})
 
 REVIEWED_STALE.update({
     ("supplementary/dfe_study/make_review_assets.py", "supplementary/dfe_study/paper/" + f):
@@ -392,6 +478,59 @@ REVIEWED_STALE.update({
         "reproduced byte-identically, so git recorded no change to it and its last commit "
         "(1529ffe) predates the script edit."
     for f in ("tab_review_composite.tex", "tab_review_saturation.tex", "fig_review_relay.pdf")})
+
+
+# Second merge of chatgpt/ieee-saturation-revision (2026-12-18). Each script below changed after the
+# listed outputs were last committed; every one was rerun on 2026-12-18 and the listed outputs came
+# out byte-identical, so git recorded no change to them. Only figures differ (colours, fonts).
+_BYTE_SAME = "Rerun 2026-12-18: this output reproduced byte-identically, so git recorded no change to it."
+REVIEWED_STALE.update({
+    ("supplementary/dfe_study/" + "transfer/dynamic_summary.py", "supplementary/dfe_study/" + "transfer/" + f):
+        "colour-only change (74d05ba) to the figure. " + _BYTE_SAME
+    for f in ("memory_summary.csv", "memory_rows.tex", "mobility_summary.csv", "mobility_rows.tex")})
+REVIEWED_STALE.update({
+    ("supplementary/dfe_study/" + "transfer/tracking_report.py", "supplementary/dfe_study/" + "transfer/" + f):
+        "colour-only change (74d05ba) to the figure. " + _BYTE_SAME
+    for f in ("tracking_results.csv", "refit_results.csv", "tracking_rows.tex", "tracking_delta.tex")})
+REVIEWED_STALE.update({
+    ("supplementary/dfe_study/" + "review_checks_2.py", "supplementary/dfe_study/" + f):
+        "summary-only change (2dc971a): summarize() compares integer error totals and so finds the "
+        "exact tie in block 267 at A=0.45. The part CSVs are simulation outputs written before "
+        "summarize() runs and do not depend on it; the summary JSON and Markdown were regenerated "
+        "in that commit."
+    for f in ("review_checks_2_part_e.csv", "review_checks_2_part_t.csv", "review_checks_2_part_g.csv")})
+REVIEWED_STALE.update({
+    ("paper/ieee/secondary.py", "paper/ieee/figures/" + f):
+        "colour-only changes (74d05ba; Fig. 4 recoloured 2026-12-18). " + _BYTE_SAME
+    for f in ("secondary.tex", "seed_rows.tex", "sat_rows.tex")})
+REVIEWED_STALE.update({
+    ("paper/ieee/secondary.py", "paper/ieee/figures/" + f):
+        "figure kept as rendered in 74d05ba, which already has the current colours; the only change "
+        "since recolours relay_comparison.pdf. A rerun here differs only in glyph rasterization "
+        "(Matplotlib 3.11)."
+    for f in ("block_tail.pdf", "saturation_sweep.pdf", "saturation_sweep.png")})
+REVIEWED_STALE.update({
+    ("supplementary/dfe_study/" + "make_review2_assets.py", "supplementary/dfe_study/" + "paper/" + f):
+        "figure-style changes only: colours and wording (74d05ba, whose wording change was "
+        "regenerated there) and DejaVu Sans for the figures (2026-12-18). " + _BYTE_SAME
+    for f in ("review2_values.tex", "tab_review2_tests.tex", "tab_review2_ablation.tex",
+              "tab_review2_tail.tex", "tab_review2_ood.tex")})
+REVIEWED_STALE.update({
+    ("supplementary/dfe_study/" + "make_review_assets.py", "supplementary/dfe_study/" + "paper/" + f):
+        "figure font and the saturation-table header ('damped' -> 'fixed', 2026-12-18). " + _BYTE_SAME
+    for f in ("review_values.tex", "tab_review_composite.tex")})
+REVIEWED_STALE.update({
+    ("supplementary/dfe_study/" + "make_paper_assets.py", "supplementary/dfe_study/" + "paper/" + f):
+        "additive change (2026-12-18): Table X gains PC-MLP, PC-MLP + feedback and Study D2's "
+        "nonlinear Viterbi rows and the \\pvCxVit macros; figures switch to DejaVu Sans and the "
+        "shared blue/orange. " + _BYTE_SAME
+    for f in ("tab_fixed_isi.tex", "tab_composite_free.tex", "tab_composite_pilots.tex", "tab_fresh.tex",
+              "tab_tests.tex", "tab_saturation.tex", "tab_low_snr.tex", "tab_low_snr_tests.tex", "values.tex")})
+REVIEWED_STALE.update({
+    ("supplementary/dfe_study/" + "transfer200/mobile_report.py", "supplementary/dfe_study/" + "transfer200/" + f):
+        "colour-only change (RS2 amber, 2026-12-18), rerun in a scratch copy after mobile_pack.py "
+        "--restore. " + _BYTE_SAME
+    for f in ("mobile_summary.csv", "mobile_summary_paired.csv", "replay_summary.csv")})
 
 
 def audit():
