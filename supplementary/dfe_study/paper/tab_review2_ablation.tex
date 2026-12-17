@@ -1,0 +1,10 @@
+\begin{tabular}{@{}l l c c c l r r@{}}\toprule
+Step & Input & Units & Biases & Target & Change & BER & Step change [95\% interval]\\\midrule
+MLP-IQ & raw I/Q (22) & 7 & yes & bit & -- & 0.05208 & \\
+AB1 & raw I/Q (22) & 14 & yes & bit & hidden units & 0.05007 & $-$0.00201 [$-$0.00211, $-$0.00191]\\
+AB2 & phase-comp.\ (11) & 14 & yes & bit & blind phase & 0.03823 & $-$0.01184 [$-$0.01206, $-$0.01161]\\
+AB3 & phase-comp.\ (11) & 14 & yes & symbol & target, diff.\ dec. & 0.03864 & $+$0.00041 [$+$0.00032, $+$0.00050]\\
+PC-MLP & phase-comp.\ (11) & 14 & no & symbol & no biases & 0.03927 & $+$0.00063 [$+$0.00055, $+$0.00071]\\
++ FB & phase-comp.\ (11) + 2 FB & 12 & no & symbol & decision feedback & 0.03497 & $-$0.00430 [$-$0.00460, $-$0.00399]\\
+\midrule LS DFE & phase-comp.\ (11) + 2 FB & -- & -- & symbol & least squares & 0.03778 & \\
+\bottomrule\end{tabular}

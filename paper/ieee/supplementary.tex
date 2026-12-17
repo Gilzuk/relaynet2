@@ -42,6 +42,9 @@
 \newcommand{\mobilityrows}{\csname @@input\endcsname ../../supplementary/dfe_study/transfer/mobility_rows.tex }
 \newcommand{\trackmeans}{\csname @@input\endcsname ../../supplementary/dfe_study/transfer/tracking_rows.tex }
 \newcommand{\trackdelta}{\csname @@input\endcsname ../../supplementary/dfe_study/transfer/tracking_delta.tex }
+\input{../../supplementary/dfe_study/paper/review_values.tex}
+\newcommand{\seedrows}{\csname @@input\endcsname figures/seed_rows.tex }
+\newcommand{\satrows}{\csname @@input\endcsname figures/sat_rows.tex }
 \begin{document}
 \title{Supplementary Material for\\ ``When Does Learning Improve Two-Hop Relaying? The Role of Channel Knowledge, Model Mismatch, and Complexity''}
 \author{Gil~Zukerman}
@@ -341,6 +344,59 @@ Profile & Hz & LS: tracked $-$ initial & Learned: tracked $-$ initial & Refit le
 \bottomrule\end{tabular}}
 \end{table*}
 
+
+
+\section{Paired validation and channel shifts}\label{sec:validation}
+The original three fits and the first saturation sweep appear in Tables~\ref{tab:seed}--\ref{tab:absolute}. The original T4 alternative was directional. The subsequent E1 test reverses that direction on new blocks and changes the sampling unit to training pairs.
+\begin{table}[t]\centering
+\caption{Study D at 10~dB. Matched training draws, destination BER and paired differences (learned feedback receiver minus LS-DFE). Intervals are pointwise 95\% over 1,000 blocks.}\label{tab:seed}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrrr@{}}\toprule
+Seed & LS-DFE & PC-MLP + FB & Difference & 95\% interval\\\midrule
+\seedrows
+\bottomrule\end{tabular}}
+\end{table}
+\begin{table}[!t]\centering\footnotesize
+\caption{Directional tests (Study~D), paired over blocks: mean difference with 95\% interval and Holm-adjusted one-sided $p$ over T1--T9. T1--T5: \rvBlocks{} validation blocks at 10~dB; T1 compares relay BER, the others destination BER. T6--T9: 200 new blocks per $A$ at a fixed effective hop-1 SNR of 10~dB.}\label{tab:tests}
+\setlength{\tabcolsep}{2pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}l l r c c@{}}\toprule
+ & Hypothesis & Difference & 95\% interval & Holm $p$\\\midrule
+T1 & relay BER: fixed DFE $-$ MLP-IQ $<0$ & \rvTOne & [\rvTOneLo, \rvTOneHi] & \rvTOneP\\
+T2 & analytic DFE $-$ MLP-IQ $<0$ & \rvTTwo & [\rvTTwoLo, \rvTTwoHi] & \rvTTwoP\\
+T3 & PC-MLP $-$ LS DFE $>0$ & \rvTThree & [\rvTThreeLo, \rvTThreeHi] & \rvTThreeP\\
+T4 & PC-MLP + FB $-$ LS DFE $>0$ & \rvTFour & [\rvTFourLo, \rvTFourHi] & \rvTFourP\\
+T5 & linear DFE, exact taps $-$ MLP-IQ $>0$ & \rvTFive & [\rvTFiveLo, \rvTFiveHi] & \rvTFiveP\\
+T6 & $A=0.45$: retrained MLP $-$ fixed DFE $<0$ & \rvTSix & [\rvTSixLo, \rvTSixHi] & \rvTSixP\\
+T7 & $A=0.7$: retrained MLP $-$ fixed DFE $<0$ & \rvTSeven & [\rvTSevenLo, \rvTSevenHi] & \rvTSevenP\\
+T8 & $A=0.45$: nonlinear DFE $-$ retrained MLP $<0$ & \rvTEight & [\rvTEightLo, \rvTEightHi] & \rvTEightP\\
+T9 & $A=0.7$: nonlinear DFE $-$ retrained MLP $<0$ & \rvTNine & [\rvTNineLo, \rvTNineHi] & \rvTNineP\\\bottomrule
+\end{tabular}}
+\end{table}
+\begin{table}[t]\centering
+\caption{Study D. Mean destination BER at fixed effective SNR. The nonlinear DFE uses midpoint taps. Both MLPs forward hard decisions.}\label{tab:absolute}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrrr@{}}\toprule
+$A$ & Fixed DFE & Nonlinear DFE & Frozen MLP & Retrained MLP\\\midrule
+\satrows
+\bottomrule\end{tabular}}
+\end{table}
+
+\paragraph*{Follow-up design} The reference experiment uses 1,000 blocks starting at seed 10,000,000. For saturation, the two levels share 1,000 new draws starting at 10,100,000. The MLP uses training seeds 101, 202 and 303. S1 tests the paired mean, S2 uses a sign test excluding one exact tie (block 267) from the 1,000 comparisons, S3 resamples paired blocks 10,000 times and S4 uses exact McNemar inference. The upper-decile mean is computed separately for each receiver within each resample.
+\begin{figure*}[!t]\centering
+\includegraphics[width=.62\textwidth]{fig_review2_seeds.pdf}
+\caption{Reference family, PyTorch fits. Each comparison pairs the two training data sets by seed and uses the same 1,000 test blocks. Individual intervals describe block variation conditional on each pair of fits.}\label{fig:seedfollow}
+\end{figure*}
+\begin{table*}[!t]\centering
+\caption{Follow-up tests. Holm adjustment covers all 15 tests. Intervals are pointwise 95\% except for the 90\% equivalence intervals ($\dagger$, margin 0.0005). E1 uses training pairs. Other contrasts use blocks.}\label{tab:follow}
+\resizebox{.83\textwidth}{!}{\input{\dfedir/tab_review2_tests.tex}}
+\end{table*}
+\begin{table*}[!t]\centering
+\caption{Destination BER over 1,000 blocks per level at fixed effective SNR. The 95\% and 99\% columns give quantiles. CVaR$_{10}$ averages the 100 highest block BERs. Outage is the fraction exceeding the indicated BER. The last column counts strict wins using integer error totals.}\label{tab:tails}
+\resizebox{.94\textwidth}{!}{\input{\dfedir/tab_review2_tail.tex}}
+\end{table*}
+\paragraph*{Frozen receivers} Each shift uses 500 fresh blocks at nominal 10~dB per hop. Before normalization the leading tap is one. G1 draws the postcursors independently from $[0.7,0.9]$ and $[0.5,0.7]$, G2 replaces the second postcursor by a uniform draw on $[-0.5,-0.2]$, G3 adds a uniform postcursor on $[0.1,0.3]$, and G4 changes only $A$ to 0.8. All draws are uniform. The analytic DFE retains the nominal parameters.
+\begin{table*}[!t]\centering
+\caption{Destination BER under frozen PyTorch fits. Bold marks the lowest mean among the six pilot-free receivers without exact taps. NL exact uses true taps and amplifier setting with blind phase. The two feedback fits trained from data use 20 seeds, the feedforward networks three. Stars indicate two-sided differences after Holm adjustment ($p<0.05$).}\label{tab:shifts}
+\resizebox{\textwidth}{!}{\input{\dfedir/tab_review2_ood.tex}}
+\end{table*}
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 

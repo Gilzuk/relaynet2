@@ -1,16 +1,16 @@
 # IEEE journal paper: "When Does Learning Improve Two-Hop Relaying?"
 
-`main.tex` is an IEEEtran journal manuscript (two columns, 10 pages including references) built from
+`main.tex` is an IEEEtran journal manuscript (two columns) built from
 the M.Sc. thesis *Deep Learning Architectures for Two-Hop Relay Communication* and the later
 decision-feedback study (`supplementary/dfe_study/`). `supplementary.tex` is its Supplementary
-Material (8 pages): the thesis-level detail the paper summarizes. `main.pdf` and
+Material: the thesis-level detail the paper summarizes. `main.pdf` and
 `supplementary.pdf` are the compiled documents.
 
 ## Saturation and training-seed analyses
 
-Run `python paper/ieee/secondary.py` from the repository root with NumPy, SciPy, pandas and Matplotlib to regenerate the secondary tables and Figures 5–7. The source CSVs are the two review_checks_part files under supplementary/dfe_study at ee3b7554. Compile both documents as below. The generated tables and vector figures are included for builds without Python.
+Run `python paper/ieee/secondary.py` from the repository root with NumPy, SciPy, pandas and Matplotlib to regenerate the original secondary tables and saturation sweep. The source CSVs are the two review_checks_part files under supplementary/dfe_study at ee3b7554. Compile both documents as below. The generated tables and vector figures are included for builds without Python.
 
-The fixed-effective-SNR figure uses the 200 existing blocks per setting. The paired difference in panel (b) is retrained MLP minus nonlinear DFE, opposite the sign of the last column in the original saturation table. The intervals describe variation across blocks conditional on fitted networks. Seed-level contrasts, the exact-tap comparison interval and the tail analysis are exploratory. No new simulation draws or training runs were added.
+The fixed-effective-SNR figure uses the 200 existing blocks per setting. The paired difference in panel (b) is retrained MLP minus nonlinear DFE, opposite the sign of the last column in the original saturation table. The intervals describe variation across blocks conditional on fitted networks. The follow-up study is separate. Run python supplementary/dfe_study/make_review2_assets.py to regenerate its plots and tables from the archived CSVs and summary. The study comes from 529f4a20. In the merged version integer error totals identify a tie in block 267 at A=0.45. The corrected S2 sign test uses 843 of 999 non-tied blocks. The 20 PyTorch pairs include the initial three seeds. Keep them separate from the 20 NumPy transfer pairs.
 
 ## Structure (revision of 2026-12-16, after an external review)
 
