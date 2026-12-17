@@ -706,6 +706,73 @@ At 10~dB, the I/Q update reduces mean BER relative to frozen feedback in all ele
 \paragraph*{Processing time versus memory}
 On the same CPU we timed 50 blocks after ten warm-ups with three calls per block in randomized order, including online updates. Median nanoseconds per symbol (I/Q neural receiver first, tracking Viterbi second) were 321.8/53.3, 320.4/78.1, 321.0/186.2, 318.6/701.1 for three, five, seven and nine taps, respectively. The neural implementation first runs faster among the tested lengths at nine taps. The trellis has $2^{L-1}$ states while the neural dimensions remain fixed. The measurements apply to these compiled implementations and exclude radio airtime. We checked 20 short tracking sequences against exhaustive prefix searches, 12 neural sequences against independent NumPy updates and all original three-tap control counts against the preceding experiment.
 
+
+\section{Standardized propagation on both hops and measured-channel replay}\label{sec:mobile2}
+\paragraph*{Design}
+This exploratory extension replaces both links of Section~\ref{sec:online} with independent channels from the same profile. We retain the two nonlinear amplifiers ($A=1.2$), uncoded differential BPSK, 1~Msymbol/s, five-symbol alignment and 19,790 scored bits per trial. For each profile and maximum Doppler we draw 200 independent pairs of hop realizations, payloads and noise sequences, one per pretrained fit. We reuse each draw at nominal per-hop SNRs 0, 5, 10, 15 and 20~dB by scaling the noise. Receivers share the same hop realizations. Each forwards its own estimated encoded sequence. This gives 120 conditions and 3,958,000 scored bits per receiver in each. The 120 conditions are dependent through reuse of fits and draws. The archive includes 10,000-resample pointwise paired intervals within each condition. Rankings by mean are descriptive.
+
+We retain the LTE delay and power vectors, fractional-delay pulse and 64-tone diffuse fading model of Section~\ref{sec:dynamics}. For NR we use \href{https://www.etsi.org/deliver/etsi_tr/138900_138999/138901/16.01.00_60/tr_138901v160100p.pdf}{3GPP TR 38.901 V16.1.0, Tables 7.7.2-1 to 7.7.2-5}, scaling normalized delays to a nominal 300~ns RMS spread. For TDL-D and TDL-E we retain the tabulated specular and diffuse powers at zero delay, with independent uniform initial specular phase and Doppler $0.7f_D$. Total expected path power is one per hop. The three Dopplers are crossed with every profile. The waveform and SNR grid are study choices. These tests do not emulate a complete LTE or NR air interface.
+
+\paragraph*{Receivers}
+Frozen and IQ denote the pretrained and decision-directed I/Q neural DFEs. V4 tracks the eight complex branch means of a three-symbol binary model, initialized as in Section~\ref{sec:stress}. RS2 merges states sharing the newest symbol and supplies the older bit from each surviving path. This reduces the branch count from eight to four and complex distance cost from 16 to eight real squares. Both use five-symbol traceback and step 0.04. Neither trellis knows the realized channel. V4 is full-state only for its assumed short memory. The propagation model includes fractional delays and longer memory. Differential uses the sign of the real adjacent-sample product with conjugation and re-encodes decisions for forwarding. After inspecting initial mobility results, we added the causal 128-sample phase estimate of Section~\ref{sec:tracking} to Frozen, IQ and a real-axis slicer (suffix +P). All methods are pilot-free and share the same timing origin.
+
+
+
+\begin{table*}[!t]\centering
+\caption{Destination BER at 10~dB per hop. The upper panel uses Doppler in Hz. The lower panel replays static snapshots at the indicated carrier in GHz. The final row gives median processing time in ns per symbol on the simulated inputs.}\label{tab:mobile2}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrrr}\toprule
+Profile & Hz & Frozen & IQ & V4 & RS2 & Differential & Frozen+P & IQ+P & Slice+P\\\midrule
+EPA & 5 & 0.24804 & 0.12582 & 0.09943 & 0.09858 & 0.10935 & 0.23064 & 0.11605 & 0.09177\\
+EPA & 70 & 0.36387 & 0.37594 & 0.22370 & 0.20818 & 0.10606 & 0.22626 & 0.15561 & 0.08849\\
+EPA & 300 & 0.37718 & 0.40616 & 0.40567 & 0.35243 & 0.10380 & 0.22817 & 0.13725 & 0.08938\\
+EVA & 5 & 0.31808 & 0.19573 & 0.10252 & 0.10898 & 0.25335 & 0.30048 & 0.19779 & 0.24943\\
+EVA & 70 & 0.40641 & 0.39381 & 0.14183 & 0.13465 & 0.23677 & 0.29211 & 0.25090 & 0.22865\\
+EVA & 300 & 0.41055 & 0.44375 & 0.37829 & 0.32144 & 0.23660 & 0.29220 & 0.25911 & 0.22978\\
+ETU & 5 & 0.32809 & 0.22307 & 0.11540 & 0.17170 & 0.28098 & 0.31703 & 0.21426 & 0.27491\\
+ETU & 70 & 0.41591 & 0.40426 & 0.17432 & 0.25041 & 0.28587 & 0.32269 & 0.27613 & 0.27569\\
+ETU & 300 & 0.43299 & 0.45283 & 0.34493 & 0.38591 & 0.29664 & 0.32839 & 0.28451 & 0.28928\\
+TDL-A & 5 & 0.30208 & 0.20584 & 0.11478 & 0.11662 & 0.23063 & 0.28426 & 0.19425 & 0.22397\\
+TDL-A & 70 & 0.39551 & 0.39447 & 0.13473 & 0.12687 & 0.22739 & 0.28172 & 0.24835 & 0.22150\\
+TDL-A & 300 & 0.40608 & 0.43845 & 0.37245 & 0.29306 & 0.23478 & 0.28352 & 0.25748 & 0.23212\\
+TDL-B & 5 & 0.29034 & 0.18670 & 0.10299 & 0.10599 & 0.23728 & 0.27543 & 0.18295 & 0.23382\\
+TDL-B & 70 & 0.39685 & 0.39629 & 0.14610 & 0.11633 & 0.23003 & 0.28302 & 0.25654 & 0.22416\\
+TDL-B & 300 & 0.41334 & 0.44462 & 0.36716 & 0.30290 & 0.23131 & 0.29265 & 0.25943 & 0.22574\\
+TDL-C & 5 & 0.28426 & 0.17148 & 0.08275 & 0.09541 & 0.19792 & 0.26477 & 0.16197 & 0.18432\\
+TDL-C & 70 & 0.38424 & 0.38350 & 0.16115 & 0.18126 & 0.18496 & 0.25191 & 0.21381 & 0.17013\\
+TDL-C & 300 & 0.39421 & 0.42337 & 0.38046 & 0.35553 & 0.18888 & 0.25144 & 0.20042 & 0.17566\\
+TDL-D & 5 & 0.17615 & 0.01666 & 0.00674 & 0.00683 & 0.01901 & 0.15913 & 0.01610 & 0.01044\\
+TDL-D & 70 & 0.33428 & 0.30841 & 0.00726 & 0.00736 & 0.02054 & 0.16177 & 0.01875 & 0.01163\\
+TDL-D & 300 & 0.33257 & 0.33649 & 0.00992 & 0.01112 & 0.01812 & 0.16172 & 0.01875 & 0.01024\\
+TDL-E & 5 & 0.18088 & 0.01809 & 0.00568 & 0.00585 & 0.01908 & 0.16213 & 0.01832 & 0.00965\\
+TDL-E & 70 & 0.33271 & 0.29551 & 0.00462 & 0.00476 & 0.01751 & 0.15971 & 0.01493 & 0.00916\\
+TDL-E & 300 & 0.33471 & 0.33557 & 0.01206 & 0.00885 & 0.01947 & 0.16478 & 0.02111 & 0.01117\\
+Mean & 5 & 0.26599 & 0.14292 & 0.07879 & 0.08875 & 0.16845 & 0.24923 & 0.13771 & 0.15979\\
+Mean & 70 & 0.37872 & 0.36902 & 0.12421 & 0.12873 & 0.16364 & 0.24740 & 0.17938 & 0.15368\\
+Mean & 300 & 0.38770 & 0.41016 & 0.28387 & 0.25390 & 0.16620 & 0.25036 & 0.17976 & 0.15792\\
+\midrule Scene & GHz & & & & & & & & \\
+Dense & 3.5 & 0.07350 & 0.01119 & 0.00591 & 0.00631 & 0.04323 & 0.07246 & 0.01111 & 0.03597\\
+Dense & 4.9 & 0.07101 & 0.01101 & 0.00576 & 0.00608 & 0.04064 & 0.07024 & 0.01100 & 0.03321\\
+Dense & 6.0 & 0.08902 & 0.01035 & 0.00507 & 0.00525 & 0.03093 & 0.08801 & 0.01020 & 0.02456\\
+Sparse & 3.5 & 0.07130 & 0.01107 & 0.00578 & 0.00609 & 0.04087 & 0.07029 & 0.01099 & 0.03331\\
+Sparse & 4.9 & 0.07109 & 0.01112 & 0.00578 & 0.00614 & 0.04045 & 0.06987 & 0.01102 & 0.03300\\
+Sparse & 6.0 & 0.08887 & 0.01052 & 0.00530 & 0.00557 & 0.03212 & 0.08804 & 0.01037 & 0.02547\\
+\midrule
+CPU & ns/sym. & 208.7 & 316.6 & 54.0 & 30.2 & 9.3 & 260.7 & 367.7 & 51.8\\
+\bottomrule\end{tabular}
+\end{table*}
+
+\paragraph*{Measurement-based check}
+We use the public \href{https://github.com/371502200001236834/IIOT-channel-measurement-data}{IIoT channel measurement data} for dense and sparse industrial settings at 3.5, 4.9 and 6~GHz. Each file has 100 complex snapshots with 300 bins at 1.6~ns spacing according to the authors' PDP script. We center each snapshot at its strongest bin and project all bins through the study pulse, then normalize the resulting symbol-spaced response to unit energy. We pair column $j$ with $j+50$ for $j=1,\ldots,50$ on the two hops. Four independent payload, noise and fit trials reuse each pair. The channel is static within a block. Snapshot independence is unknown. We report no field-level confidence intervals. Only propagation responses were measured. The transmissions, amplifiers and noise are simulated. Timing alignment and normalization remove acquisition error and path loss. At 1~Msymbol/s the entire recorded delay window is shorter than one symbol, limiting conclusions about long memory or mobility.
+
+\paragraph*{Checks and processing time}
+We checked sampled convolution against direct interpolation, RS2 against a separate survivor implementation, V4 against the previous implementation and the differential signs against the adjacent-sample rule for all 24 profile--Doppler pairs. CPU timing uses the host and compilation settings of Section~\ref{sec:stress} with 100 blocks after ten warm-ups, cycling over profiles and Dopplers at 10~dB. We average four calls per block in randomized receiver order. Times include receiver preprocessing, updates and dispatch, excluding channel generation and radio airtime.
+
+
+\paragraph*{Where adaptation helped}
+Among the 120 profile, Doppler and SNR combinations, the smallest sample mean occurred 47 times for Slice+P, 41 for V4, 18 for RS2, ten for differential detection and four for IQ+P. These counts do not test statistical significance. In two of the four IQ+P cases (ETU at 300~Hz and 10~dB, TDL-E at 70~Hz and 20~dB), the paired interval against the runner-up includes zero. On TDL-D at 300~Hz and 20~dB, IQ+P scored 0.000127 versus 0.000509 for Slice+P, a paired difference of $-0.000383$ with pointwise 95\% interval $[-0.000571,-0.000221]$. These cases were selected after inspecting the grid. No adjustment for selection or multiplicity was made. IQ without continuous phase correction scored 0.39967 there. The gain therefore depends on the receiver front end.
+
+On the six measured responses at 10~dB, V4 ranges from 0.00507 to 0.00591 and IQ+P from 0.01020 to 0.01111. The two-state alternative is close to V4 on these snapshots. The CPU crossover observed with a nine-tap trellis does not apply to these short-memory approximations.
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 
