@@ -135,6 +135,10 @@ model-driven deep learning (He et al.) and Benedetto-Biglieri on nonlinear equal
 
 Section VII uses 200 NumPy training pairs crossed with 200 test blocks at four SNRs. See ../../supplementary/dfe_study/transfer200/README.md for the expanded study. The original 20 pairs are retained for the separate mobility and tracking experiments.
 
-Section VII-F and Supplementary Section S8 use the transfer directory's dynamics.pdf and memory_rows.tex and mobility_rows.tex. See the transfer README for the two simulation protocols and the numerical checks.
+Supplementary Section S8 use the transfer directory's dynamics.pdf and memory_rows.tex and mobility_rows.tex. See the transfer README for the two simulation protocols and the numerical checks.
 
-Section VII-G and Supplementary Section S9 report the paired continuous phase experiment and the separate matched mobility fits. The scripts and weights live in supplementary/dfe_study/transfer. Run tracking_report.py in that directory to regenerate phase_tracking.pdf and the table rows.
+Supplementary Section S9 report the paired continuous phase experiment and the separate matched mobility fits. The scripts and weights live in supplementary/dfe_study/transfer. Run tracking_report.py in that directory to regenerate phase_tracking.pdf and the table rows.
+
+## Focused decision-feedback revision
+
+Study D2 is the NumPy replication. The main article compares matched feedback inputs, states a conditional saturation penalty bound and shows the reference BER bounds. The supplement covers pilot sweeps, mobility, held-out profiles, the evidence summary, crossed bootstrap checks and the genie derivation. See ../../supplementary/dfe_study/transfer200/README.md for raw count formats and instructions. The original four-point transfer grid and enlarged reference sweep have different block budgets at 20 dB.

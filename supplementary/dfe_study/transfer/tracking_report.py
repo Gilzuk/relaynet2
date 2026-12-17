@@ -51,10 +51,10 @@ plt.rcParams.update({'font.size':8,'pdf.fonttype':42,'axes.spines.top':False,'ax
 fig,axes=plt.subplots(1,3,figsize=(7.1,2.86),sharey=True)
 for ax,p in zip(axes,['EPA','EVA','ETU']):
     for key,label,color,ls,m in [
-        ('pc_d','Learned, one estimate','#8d97a6','--','o'),
-        ('tpc_d','Learned, tracking','#16649b','-','s'),
-        ('rpc_d','Learned, tracking + refit','#008065','-','o'),
-        ('rls_d','LS, tracking + refit','#c05616','--','^'),
+        ('pc_d','Learned, one estimate','#87a9c8','--','o'),
+        ('tpc_d','Learned, tracking','#487eae','-','s'),
+        ('rpc_d','Learned, tracking + refit','#155db1','-','o'),
+        ('rls_d','LS, tracking + refit','#bb4e12','--','^'),
         ('raw_d','Tracked slicer','#804293','--','+'),
         ('diff_d','Differential','#262931',':','x')]:
         ax.plot(range(3),d.loc[p][key],ls=ls,color=color,marker=m,ms=4.5,lw=1.25,label=label,mfc='white' if key=='rls_d' else color)

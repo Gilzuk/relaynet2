@@ -19,3 +19,30 @@ To repeat scoring from the archived weights, use the following commands in a fre
     python analyze.py
 
 For full retraining, run python study.py train after extracting the weights and before scoring. The trainer only replaces seeds 4121 through 4300. Seeds 4101 through 4120 retain the original archived fits. Use the sibling transfer study to retrain those separately. The test uses the original C++ decision recursion compiled for the local CPU. Verification independently scores all four decision histories on one full block from each cell and checks the analytical two-hop BER relation.
+
+## Reference-channel bounds and enlarged sweep
+
+The files BER_bounds.csv, BER_bounds.pdf and BER_bounds.png cover the reference family alone. The original four-SNR, seven-condition data stay unchanged. The extension was selected after examining the first 200 blocks. It retains all 200 training pairs at every SNR. The SNR grid is exploratory and shared blocks induce dependence across SNRs.
+
+From this directory, reproduce the table and plot from archived counts with
+
+    python theory.py
+    python compare_bounds.py
+
+The two analytical bounds have no fitted receiver inputs. The perfect-relay floor uses the coherent Rayleigh BPSK error on the second hop. The genie bound conditions on all encoded symbols except the current one, the channel and phase. See the supplementary paper for the derivation. The columns ending in expected integrate only the second hop analytically, using the observed relay errors. The excess percentages use those conditional estimates. The paired difference, confidence interval and relative gain instead use observed destination errors. Intervals are pointwise, using 10,000 paired crossed bootstrap replicates. The variance calculation preserves the original probability mass of blocks where the paired count difference is zero for every training pair.
+
+The eight additional points below 10 dB use reference_N.npz with the same count layout as the original experiment. For 12, 14, 16, 18 and 20 dB, extended_N.npz stores the first training pair's counts and signed differences against it. The lossless sum base + delta reconstructs counts with axes (training pair, block, metric). Each archive includes identifiers. Each fit sees 19,790 scored bits per block, with 200, 1,000 or 20,000 test blocks according to the SNR. Input symbols, standardized noise and channel variables use the same seed 25100000 + block index across SNRs. Block identifiers are independent of training seeds.
+
+To regenerate from fits.npz in a clean copy, on Linux with GCC, AVX-512F and glibc with vector tanh, run
+
+    python bounds_sweep.py
+    python expand.py
+    python compare_bounds.py pack
+
+The first script checks selected original counts and scores added SNRs. The second uses a double-precision SIMD implementation across training pairs and verifies every count in the first 200 blocks of each expanded cell against the original scoring implementation. It resumes from part_N_B.npy checkpoints, so use a clean directory when changing inputs. Do not mix checkpoints across experiments. The final command packs all checkpoints and verifies exact reconstruction. The manuscript table is a rounded presentation of BER_bounds.csv.
+
+## Sensitivity checks and held-out mobility profiles
+
+Run python sensitivity.py for the Study D E1 sensitivity analysis and Study D2 SNR savings. These are exploratory. Run python -c "from sensitivity import asymmetric; asymmetric()" after packing the enlarged data for conditional unequal-SNR predictions. The second hop is integrated analytically. The measured relay bit error rates are kept fixed.
+
+Run python heldout.py in the sibling transfer directory to test the saved heldout_fits.npz weights. Run python heldout.py train there to refit before testing. Then run python sensitivity.py hold in this directory. Each excluded profile has 20 matched training runs. The two included profiles alternate within each Doppler with an alternating start across runs. The original three-profile training budget of nine 20,000-symbol blocks per run is retained. The test channel seeds (32100000 through 32100199) differ from those used for training and previous tracking experiments. The holdout study was added after inspection of the original three-profile results.

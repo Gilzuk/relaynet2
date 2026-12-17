@@ -43,7 +43,7 @@ print(val)
 expected=j0(2*np.pi*val.index.values[:,None]*np.array([0,500,2000,10000])[None,:]/1e6)
 print('expected',expected,'max error',np.max(abs(val.values-expected)))
 
-blue='#125c85'; red='#b64820'; gray='#404451'
+blue='#155db1'; red='#bb4e12'; gray='#404451'
 fig,axes=plt.subplots(2,3,figsize=(7.12,4.30),layout='constrained')
 for row,(data,key,labels,control) in enumerate([(mem,'L',['Static','1000','50','2'],'full_d'),(mob,'profile',['5','70','300'],'diff_d')]):
     for i,k in enumerate(data[key].unique()):
