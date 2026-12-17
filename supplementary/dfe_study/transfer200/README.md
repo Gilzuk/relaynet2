@@ -96,3 +96,21 @@ learned BER pointwise. The benchmark regenerates stress_timing.csv with
 host-dependent times. Its 36 exhaustive complex comparisons and the simulation's
 reference-count assertions should all pass. See the supplement for priors,
 preamble, decision updates, schedules and interpretation.
+
+### Pilot-free online neural adaptation and longer memory
+
+Run after stress.py in this directory. The report without --time only
+recomputes paired intervals and means from the archived counts.
+
+    g++ -O3 -ffast-math -march=native -fPIC -shared adapt.cpp -o libadapt.so
+    python adapt_check.py
+    python adapt.py
+    python adapt_report.py --time
+
+adapt_N.npz uses the same axis order, metrics, fit/block pairing, SNRs
+and scoring interval as stress_N.npz. Frozen and tracking controls must
+match the previous counts on all eight three-tap cases. Each neural mode
+resets weights per hop and uses released decisions only. The full IQ mode
+also adds eleven quadrature inputs with zero initial weights. The three
+longer channels extend positive reference taps with independent decaying
+postcursors. Timing is host-dependent. See the supplement for equations.

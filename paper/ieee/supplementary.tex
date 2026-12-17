@@ -666,10 +666,45 @@ Two turns & .19946 & .20551 & .00384 & .00388\\
 \end{table}
 
 \paragraph*{Interpretation}
-At 10~dB all eight pointwise intervals for blind tracking minus learned BER lie below zero. With two rotations the interval is $[-0.19839,-0.19280]$. Freezing even the true initial CSI gives 0.21128, compared with 0.00351 using instantaneous CSI. At 0~dB on the reference channel, blind tracking exceeds learned BER by $[0.00961,0.01604]$ (95\% interval), while the fixed nominal trellis scores 0.43364. Decisions can be unreliable inputs to adaptation. The experiment compares an adaptive trellis with a frozen network and leaves online neural adaptation open.
+At 10~dB all eight pointwise intervals for blind tracking minus learned BER lie below zero. With two rotations the interval is $[-0.19839,-0.19280]$. Freezing even the true initial CSI gives 0.21128, compared with 0.00351 using instantaneous CSI. At 0~dB on the reference channel, blind tracking exceeds learned BER by $[0.00961,0.01604]$ (95\% interval), while the fixed nominal trellis scores 0.43364. Decisions can be unreliable inputs to adaptation. The experiment compares an adaptive trellis with a frozen network and motivates the online comparison in Section~\ref{sec:online}.
 
 \paragraph*{Measured processing time}
 A single CPU stream on an AMD EPYC 9V74 ran double-precision C++ kernels compiled with GCC at optimization level 3, native target and fast math. We timed 100 reference blocks of 20,000 samples at 10~dB after ten warm-ups, averaging five calls per block in randomized receiver order. Timings include Python dispatch, initialization, preprocessing and detection, excluding simulation, training, differential decoding and radio airtime. Median nanoseconds per symbol (interquartile range) were 216.8 (211.1--226.4) for learned DFE, 21.3 (20.3--23.5) for fixed nominal Viterbi and 55.9 (53.5--59.0) for blind tracking. Pilot tracking took 55.2 (52.6--57.6). Each learned decision uses 168 real weight products and 12 hyperbolic tangents. The four-state trellis evaluates eight complex distances (16 real squares) and compares four path pairs. Tracking adds two real gain products per update. The implementation uses survivor bit registers. These throughput measurements depend on vectorization and the host. Five-symbol lookahead and initial buffering also affect streaming latency.
+
+
+\section{Decision-directed neural adaptation}\label{sec:online}
+We reuse the 200 paired trials of Section~\ref{sec:stress} at each SNR and give neither receiver pilots. All receivers use the same initial blind phase estimate and five-symbol lookahead. The neural receiver starts each hop with its original weights. For feature vector $x$, hidden vector $a=\tanh(W^\top x)$ and score $q=v^\top a$, release $d=\mathrm{sign}(q)$ before updating the trainable parameters $\theta$ by
+\[
+ \theta\leftarrow\theta+
+ \frac{0.04(d-q)\nabla_\theta q}{0.01+\|\nabla_\theta q\|^2}.
+\]
+The target is the receiver's own hard decision. No transmitted labels enter the update. The output-only variant updates $v$ with the original 13 inputs. The I/Q variant adds the 11 corresponding quadrature observations with zero initial weights and updates both $W$ and $v$. It has 300 weights. Thus it changes the available features as well as the update rule. Both retain two feedback decisions.
+
+For $L=5,7,9$, append taps $0.25(0.7)^{j-3}u_j$ at indices $j=3,\ldots,L-1$ before normalizing the reference vector. The $u_j$ are independent uniform draws on $[0.6,1.4]$. The trellis knows $L$ and initializes with $u_j=1$ and nominal leading taps. It tracks complementary branch means using the last $L$ decisions. The neural window, feedback depth and initial training remain fixed. The comparison therefore tests transfer to longer memory. We added nine taps after inspecting seven-tap timing. All comparisons are exploratory.
+
+\begin{table}[!t]\centering
+\caption{Pilot-free destination BER at 10~dB per hop. The first three columns of results use neural feedback. The last uses tracking Viterbi.}\label{tab:online}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}\toprule
+Channel & Frozen & Output & I/Q & Viterbi\\\midrule
+Reference & 0.02156 & 0.01890 & 0.01998 & 0.00971\\
+$A=0.7$ & 0.16132 & 0.19029 & 0.13377 & 0.07937\\
+$A=0.45$ & 0.33657 & 0.43451 & 0.32718 & 0.22800\\
+Hard clip & 0.01244 & 0.00477 & 0.00447 & 0.00108\\
+Signed & 0.39049 & 0.39295 & 0.33408 & 0.06490\\
+Complex & 0.35696 & 0.33117 & 0.24546 & 0.01965\\
+Quarter turn & 0.05129 & 0.02104 & 0.01139 & 0.00392\\
+Two turns & 0.19946 & 0.24523 & 0.05564 & 0.00384\\
+Five taps & 0.09167 & 0.07685 & 0.04849 & 0.01775\\
+Seven taps & 0.11344 & 0.08809 & 0.05717 & 0.02172\\
+Nine taps & 0.11919 & 0.09384 & 0.05774 & 0.02345\\
+\bottomrule\end{tabular}
+\end{table}
+
+At 10~dB, the I/Q update reduces mean BER relative to frozen feedback in all eleven cases. The pointwise paired 95\% interval includes zero at $A=0.45$. Under two rotations it is $[-0.14963,-0.13755]$. Tracking Viterbi retains lower mean BER across the table. At 0 and 5~dB on the reference channel, adaptation increases BER from 0.43629 to 0.46254 and from 0.21386 to 0.28573, respectively. Hard decision targets can reinforce errors.
+
+\paragraph*{Processing time versus memory}
+On the same CPU we timed 50 blocks after ten warm-ups with three calls per block in randomized order, including online updates. Median nanoseconds per symbol (I/Q neural receiver first, tracking Viterbi second) were 321.8/53.3, 320.4/78.1, 321.0/186.2, 318.6/701.1 for three, five, seven and nine taps, respectively. The neural implementation first runs faster among the tested lengths at nine taps. The trellis has $2^{L-1}$ states while the neural dimensions remain fixed. The measurements apply to these compiled implementations and exclude radio airtime. We checked 20 short tracking sequences against exhaustive prefix searches, 12 neural sequences against independent NumPy updates and all original three-tap control counts against the preceding experiment.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
