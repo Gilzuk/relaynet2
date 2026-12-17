@@ -219,6 +219,10 @@ CSVs before merging (Viterbi 35.8% and its interval, 0.24 dB [0.209, 0.265], 22.
   serif), the shared mapping blue = learned, orange = family-based, gray = exact-channel references
   in Fig. 4, and an amber RS2 in Fig. 11. All CSV and TeX outputs of the regenerated scripts were
   byte-identical; `provenance_audit.py` records each reviewed pair.
+- Figs. 4 and 11 were first regenerated in Inter, the container's Matplotlib default, embedded as
+  OpenType CFF; some PDF viewers garble that text (`pdffonts` reports "Mismatch between font type
+  and embedded font file"). `secondary.py` and `mobile_report.py` now pin DejaVu Sans; no figure in
+  either PDF uses Inter, and `pdffonts` reports no mismatch.
 - `provenance_audit.py` has REGISTRY rows for every `transfer200` script and `transfer/heldout.py`;
   `check_numbers.py` reads the `transfer200` rows and CSVs.
 

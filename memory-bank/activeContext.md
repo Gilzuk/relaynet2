@@ -18,6 +18,10 @@ _Last updated: 2026-12-18_
   (11 mult vs 171; CPU 21.3 vs 216.8 ns/symbol), exploratory labels, data-availability commits, ref [2] dropped,
   20 dB digits and eq. 13 moved to the supplement, hyphenation, damped -> fixed, sans fonts and shared colours,
   REGISTRY rows for all transfer200 scripts, check_numbers reads transfer200. Main 14 pp, supplement 20 pp.
+- Author asked "what is happening to the text": Figs. 4 and 11 had been regenerated in Inter (this
+  container's /etc/matplotlibrc default), embedded as OpenType CFF that some viewers garble. Both scripts
+  now pin DejaVu Sans. Gotcha: any figure script here must set font.family explicitly; check with
+  `pdffonts` for "Mismatch" or "Inter" before committing figures.
 - Still the author's call: framing of the Viterbi result in intro/contributions, IIoT citation + licence,
   moving VII-G to the supplement, AI-disclosure responsibility sentence, Zenodo DOI, venue (suggested TMLCN).
 

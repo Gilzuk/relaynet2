@@ -43,7 +43,7 @@ print(av.round(5).to_string())
 p=df.pivot(index=['profile','fd','snr'],columns='receiver',values='ber')
 print(p.idxmin(axis=1).value_counts())
 print(p.xs(10,level='snr').idxmin(axis=1).value_counts())
-plt.rcParams.update({'font.size':7,'pdf.fonttype':42,'axes.spines.right':False,'axes.spines.top':False})
+plt.rcParams.update({'font.size':7,'font.family':'DejaVu Sans','pdf.fonttype':42,'axes.spines.right':False,'axes.spines.top':False})
 fig,ax=plt.subplots(1,3,figsize=(7.1,2.9),sharey=True)
 for a,f in zip(ax,freq):
  t=av.xs(f,level='fd')

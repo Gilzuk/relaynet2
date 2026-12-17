@@ -501,13 +501,14 @@ REVIEWED_STALE.update({
     for f in ("review_checks_2_part_e.csv", "review_checks_2_part_t.csv", "review_checks_2_part_g.csv")})
 REVIEWED_STALE.update({
     ("paper/ieee/secondary.py", "paper/ieee/figures/" + f):
-        "colour-only changes (74d05ba; Fig. 4 recoloured 2026-12-18). " + _BYTE_SAME
+        "colour-only changes (74d05ba; Fig. 4 recoloured 2026-12-18) and the figure font pinned to "
+        "DejaVu Sans (2026-12-18). " + _BYTE_SAME
     for f in ("secondary.tex", "seed_rows.tex", "sat_rows.tex")})
 REVIEWED_STALE.update({
     ("paper/ieee/secondary.py", "paper/ieee/figures/" + f):
         "figure kept as rendered in 74d05ba, which already has the current colours; the only change "
-        "since recolours relay_comparison.pdf. A rerun here differs only in glyph rasterization "
-        "(Matplotlib 3.11)."
+        "since recolours relay_comparison.pdf and pins DejaVu Sans, which these figures already use. "
+        "A rerun here differs only in glyph rasterization (Matplotlib 3.11)."
     for f in ("block_tail.pdf", "saturation_sweep.pdf", "saturation_sweep.png")})
 REVIEWED_STALE.update({
     ("supplementary/dfe_study/" + "make_review2_assets.py", "supplementary/dfe_study/" + "paper/" + f):
@@ -528,7 +529,8 @@ REVIEWED_STALE.update({
               "tab_tests.tex", "tab_saturation.tex", "tab_low_snr.tex", "tab_low_snr_tests.tex", "values.tex")})
 REVIEWED_STALE.update({
     ("supplementary/dfe_study/" + "transfer200/mobile_report.py", "supplementary/dfe_study/" + "transfer200/" + f):
-        "colour-only change (RS2 amber, 2026-12-18), rerun in a scratch copy after mobile_pack.py "
+        "colour-only change (RS2 amber) and the figure font pinned to DejaVu Sans (2026-12-18), "
+        "rerun in a scratch copy after mobile_pack.py "
         "--restore. " + _BYTE_SAME
     for f in ("mobile_summary.csv", "mobile_summary_paired.csv", "replay_summary.csv")})
 

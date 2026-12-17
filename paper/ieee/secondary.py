@@ -47,7 +47,7 @@ for a,g in q.groupby(level=0):
     y=g.mean()
     rows.append((""+str(a) if np.isfinite(a) else r"$\infty$")+" & "+" & ".join(f"{y[k]:.5f}" for k in ["DFE damped","Nonlinear DFE midpoint","MLP frozen hard","MLP retrained hard"])+r"\\")
 (out/"sat_rows.tex").write_text("\n".join(rows)+"\n")
-plt.rcParams.update({"font.size":8,"pdf.fonttype":42,"axes.spines.top":False,"axes.spines.right":False})
+plt.rcParams.update({"font.size":8,"font.family":"DejaVu Sans","pdf.fonttype":42,"axes.spines.top":False,"axes.spines.right":False})
 blue,red="#155db1","#bb4e12"
 fig,(ax,bx)=plt.subplots(1,2,figsize=(7.05,2.53),layout="constrained")
 for x,color,style,label in [(m,blue,"-","Retrained MLP"),(d,red,"--","Nonlinear DFE")]:
