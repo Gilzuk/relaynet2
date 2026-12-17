@@ -623,6 +623,54 @@ At 10~dB, pointwise 95\% intervals for Viterbi minus learned DFE BER use the cro
 
 On 40,000 fresh blocks at 20~dB, blind phase with $-20$~dB tap NMSE produced 88 errors in only five blocks out of 791.6 million total bits. At $-10$~dB tap NMSE the BER was 0.02908. With 20 pilots per hop we observed no errors. For this sample we resample paired training runs together with their 200 distinct blocks. The concentration of errors makes bitwise independence particularly implausible.
 
+
+\section{Regularization, channel changes and timing}\label{sec:stress}
+\paragraph*{Regularizing noisy estimates}
+Returning to the crossed sample in Section~\ref{sec:partial}, we use $(1-\alpha)h_{\rm nom}+\alpha\hat h$ without normalization, with $\alpha\in\{0,1/8,1/2,1\}$ and blind phase on each hop. At 10~dB and $-10$~dB input NMSE the respective destination BERs are 0.01404, 0.01324, 0.01970 and 0.08299. The paired 95\% interval for $\alpha=1/8$ minus learned BER is $[-0.00939,-0.00791]$. In this narrow family, poor unregularized estimates can be discarded. The observed crossing in Fig.~\ref{fig:stress}(a) depends on this choice.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{../../supplementary/dfe_study/transfer200/stress.pdf}
+\caption{Two nonlinear hops at 10~dB each. (a) Raw, partially weighted and discarded estimates using the crossed sample. (b) One independent block per fit. The amplifier labels 0.7 and 0.45 give the true saturation parameter. Blind tracking starts at the nominal model. Pilot tracking uses 34 known symbols per hop.}\label{fig:stress}
+\end{figure*}
+
+\paragraph*{Independent paired trials}
+At each of 0, 5, 10 and 20~dB, we pair fit $4101+b$ with block $b=0,\ldots,199$ from the same study. This diagonal subset gives 200 independent pairs and 3,958,000 scored bits per cell. Its reference learned BER is 0.02156 at 10~dB, versus 0.02185 over the full crossed sample. We hold the learned weights fixed. Both nodes apply the same receiver independently. We reuse source bits and noise across conditions. The reference counts match earlier results block by block. Pointwise intervals resample the 200 pairs 10,000 times. All tests here are exploratory, including the choice to add decision-directed tracking after inspecting fixed estimates.
+
+\paragraph*{One change at a time}
+We replace the true Rapp parameter 1.2 by 0.7 or 0.45, or hard clip the real waveform at $\pm1.2$. The nominal model retains 1.2. In the signed and complex cases we draw the two postcursor magnitudes independently and uniformly on $[0.15,0.95]$ before normalizing the vector with first tap one. Their signs are independent equiprobable or their angles independent uniform on $[-\pi,\pi]$. Separate drift tests multiply the two reference postcursors by $\exp(\pm j2\pi ck/(N-1))$ for payload length $N$ and $c=1/4$ or 2. These are deterministic relative rotations with independent initial channels across hops. They do not model a specific Doppler spectrum. Complex signals use radial Rapp compression. The initial-CSI control freezes the true starting taps and phase with nominal amplifier. The matched control knows each instantaneous branch response.
+
+\paragraph*{Estimating and tracking branch means}
+All trellises use five-symbol lag. For each binary triple $j$ use branch cost $|y_k-\mu_j|^2$. Blind initialization rotates the nominal templates by the first 20 samples' squaring estimate. Pilot initialization instead repeats the binary cycle 00010111 to length 34 with bipolar mapping, ignoring the first two outputs. Each triple occurs four times. Subtract the complementary triple's sample mean and divide by two to exploit odd symmetry. We also test averaging this estimate equally with nominal templates aligned by complex correlation. The first two payload transitions use aligned nominal responses with zero initial memory. Two zeros separate pilots and payload, costing 72 extra uses over the two hops (0.18\% of airtime). Pilot noise is independent and the pilot channel equals the initial channel.
+
+For tracking, after deciding the triple ending at $k-5$ from the released symbols, update its mean for the next step by
+\[
+ \mu_j\leftarrow\mu_j+0.04(y_{k-5}-\mu_j),\qquad
+ \mu_{\bar j}\leftarrow-\mu_j .
+\]
+No payload labels enter the update. The fixed and tracking versions differ only in this recursion. We verified complex lag-five decisions against exhaustive prefix searches on 36 short time-varying examples.
+
+\begin{table}[!t]\centering
+\caption{Destination BER at 10~dB per hop. The two tracking columns start with nominal taps and blind phase (B) or 34 pilots (P). Fixed nominal Viterbi and learned DFE use no pilots.}\label{tab:stress}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}\toprule
+Channel & Learned & Nominal & Track B & Track P\\\midrule
+Reference & .02156 & .01404 & .00971 & .00967\\
+$A=0.7$ & .16132 & .13269 & .07937 & .07957\\
+$A=0.45$ & .33657 & .30035 & .22800 & .22723\\
+Hard clip & .01244 & .00787 & .00108 & .00108\\
+Signed & .39049 & .39563 & .06490 & .02180\\
+Complex & .35696 & .36164 & .01965 & .00508\\
+Quarter turn & .05129 & .05263 & .00392 & .00393\\
+Two turns & .19946 & .20551 & .00384 & .00388\\
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph*{Interpretation}
+At 10~dB all eight pointwise intervals for blind tracking minus learned BER lie below zero. With two rotations the interval is $[-0.19839,-0.19280]$. Freezing even the true initial CSI gives 0.21128, compared with 0.00351 using instantaneous CSI. At 0~dB on the reference channel, blind tracking exceeds learned BER by $[0.00961,0.01604]$ (95\% interval), while the fixed nominal trellis scores 0.43364. Decisions can be unreliable inputs to adaptation. The experiment compares an adaptive trellis with a frozen network and leaves online neural adaptation open.
+
+\paragraph*{Measured processing time}
+A single CPU stream on an AMD EPYC 9V74 ran double-precision C++ kernels compiled with GCC at optimization level 3, native target and fast math. We timed 100 reference blocks of 20,000 samples at 10~dB after ten warm-ups, averaging five calls per block in randomized receiver order. Timings include Python dispatch, initialization, preprocessing and detection, excluding simulation, training, differential decoding and radio airtime. Median nanoseconds per symbol (interquartile range) were 216.8 (211.1--226.4) for learned DFE, 21.3 (20.3--23.5) for fixed nominal Viterbi and 55.9 (53.5--59.0) for blind tracking. Pilot tracking took 55.2 (52.6--57.6). Each learned decision uses 168 real weight products and 12 hyperbolic tangents. The four-state trellis evaluates eight complex distances (16 real squares) and compares four path pairs. Tracking adds two real gain products per update. The implementation uses survivor bit registers. These throughput measurements depend on vectorization and the host. Five-symbol lookahead and initial buffering also affect streaming latency.
+
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 

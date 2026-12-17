@@ -76,3 +76,23 @@ symbols per hop. exact_5 and blind_5 have exact taps. See the supplement
 for the 221-template estimator. The CSV reports destination minus learned
 BER as delta. lo/hi are omitted for zero observed errors. The 20 dB fresh
 sample contains 200 separate blocks for each of 200 training runs.
+
+### Amplifier mismatch, tap drift, shrinkage and CPU timing
+
+Run in this directory after generating the cascade and partial CSI counts.
+The archived NPZ files suffice to run the report alone.
+
+    g++ -O3 -ffast-math -march=native -fPIC -shared stress.cpp -o libstress.so
+    python stress.py
+    python stress_timing.py
+    python stress_report.py
+
+stress_N.npz stores counts[block,case,method,metric] and
+reg[block,target NMSE,weight,metric]. Metrics are errors on hop 1, hop 2,
+both, and end to end. Use block index b=0,...,199 and fit seed 4101+b
+for the new stress cases. The shrinkage study uses the full crossed learned
+baseline from cascade_N.npz. lo/hi in stress_summary.csv bound method minus
+learned BER pointwise. The benchmark regenerates stress_timing.csv with
+host-dependent times. Its 36 exhaustive complex comparisons and the simulation's
+reference-count assertions should all pass. See the supplement for priors,
+preamble, decision updates, schedules and interpretation.
