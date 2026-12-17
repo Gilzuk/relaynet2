@@ -555,6 +555,23 @@ dB & Both nodes & $P_1$ & $P_2$ & $P_{12}$ & Destination & Paired change [interv
 At 10~dB, a control that keeps the learned relay and replaces the destination DFE by phase compensation, slicing and differential decoding gives 0.16863 BER. With an LS relay the corresponding control yields 0.17094. The control is deliberately simple and does not cancel ISI. We verified the first-hop error counts against the archived reference, checked main \eqref{M-eq:cascade} for every block and training run, and separately reconstructed 24 full receiver paths using all four feedback histories.
 
 \paragraph*{Additional 20 dB check} Only 19 of the initial 200 blocks produced any difference in destination error counts. We therefore evaluated 40,000 new independent channel pairs at 20~dB, allocating 200 distinct blocks to each of the original 200 training runs. Receivers within a run share both channel realizations. At 791.6 million scored source bits per method, the LS and learned destination BERs were $3.057\times10^{-6}$ and $0.766\times10^{-6}$. The difference was $-2.292\times10^{-6}$ (pointwise 95\% interval $[-2.744,-1.862]\times10^{-6}$, 10,000 resamples of paired runs with their own test sets). Error counts differed on 779 blocks. The learned chain won 168 runs, tied 21 and lost 11. The result is separate from the shared-block sweep.
+
+\section{Nonlinear Viterbi comparison}\label{sec:seq}
+Each receiver uses four states $(s_{k-1},s_{k-2})$ and tests both signs $a$ of the next symbol. With projected sample $z_k$ the branch cost is
+\[
+ \left[z_k-g_A(h_0a+h_1s_{k-1}+h_2s_{k-2})\right]^2.
+\]
+We initialize with zero channel memory and leave the final state free. The four-state recursion is exact for per-hop ML sequence estimation with true taps and phase and white Gaussian noise. It does not minimize end-to-end BER jointly. The blind variants substitute a phase estimate derived from the first 20 samples on each hop. The nominal variants also substitute normalized taps proportional to $(1,0.5,0.35)$. The lag-five variant selects the symbol at time $k$ by tracing the current best path back from $k+5$, using the available suffix at the end. It is a truncated, mismatched Viterbi receiver. The full-traceback variants wait for the full block. All variants use $A=1.2$ and eight possible transitions per symbol. We checked full and truncated decisions against exhaustive search on 36 short sequences each.
+
+The relay forwards the estimated encoded symbols starting at index 5, exactly as in the DFE cascade. Both hops use the same channel and noise draws across methods. The 200 common blocks are evaluated once per deterministic trellis variant. For the paired interval, we subtract each training run's learned DFE count from the Viterbi count on the same block and divide by 19,790. We independently resample runs and blocks 10,000 times. At 10~dB the learned DFE and the lag-five trellis have the same lookahead, but differ in prior information, history retained and computation. Providing exact taps further reduces full-traceback BER from 0.01401 to 0.00920 with blind phase. Exact phase reduces it to 0.00890.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{../../supplementary/dfe_study/transfer200/viterbi.pdf}
+\caption{Same detector at both nodes, 10~dB per hop. The four lower rows use the nonlinear branch metric. The last two use exact taps.}\label{fig:seq}
+\end{figure}
+
+The 20~dB follow-up pairs each deterministic trellis with the DFE on all 40,000 independent blocks from the additional check. Each variant has zero errors over 791.6 million scored bits. With independent blocks, the exact one-sided 95\% upper bound on the probability that a block has any error is $1-0.05^{1/40000}\approx7.49\times10^{-5}$ per variant. This also conservatively bounds expected BER. Treating the bits within each fading block as independent would overstate precision. We do not estimate a percentage gain from zero observed errors.
+
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 
