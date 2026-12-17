@@ -422,7 +422,7 @@ D, S1--S4 & Prior & Mean, win fraction, tail and outage & All supported. The mea
 D, G1--G4 & Prior & Changes under four distribution shifts & All eight two-sided contrasts resolved. G2 favors LS over learned feedback.\\
 D, ablation & Exploratory & Contribution of input representation & Largest step combines phase correction and dimension reduction.\\
 D2, reference & Prior for first 20 runs & Learned vs.\ LS at 10~dB & Lower mean for learned feedback. The 180 additional runs support the same direction.\\
-D2, extensions & Exploratory & SNR savings, transfer and unseen profiles & Gains depend on SNR and channel family. Held-out EVA favors learning.\\
+D2, extensions & Exploratory & SNR savings, transfer and unseen profiles & Gains depend on SNR and channel family. Held-out EVA favors learning. The two-DFE cascade favors learning on the reference family.\\
 \bottomrule\end{tabular}
 \end{table*}
 \section{Paired validation and channel shifts}\label{sec:validation}
@@ -512,7 +512,7 @@ The solid curves in main Fig.~\ref{M-fig:transfer} average over second-hop noise
 
 The enlarged sweep reuses the original test blocks and appends independent blocks from the same distribution. Each added block is shared by all paired training runs and, where applicable, across SNRs. The SNR grid and sample counts were chosen after the initial four-point comparison. The 20~dB row in Table~\ref{tab:snr200} uses only the original 200 blocks for comparability across shifts. Table~\ref{tab:dense} uses the extended reference sample. The intervals resample paired training runs and channel blocks independently while preserving receiver pairing. The number of scored bits per fit at 18 and 20~dB is 395.8 million.
 \begin{table*}[!t]\centering
-\caption{Reference channel. Simulated destination BER and theoretical lower bounds. The change and its pointwise 95\% crossed bootstrap interval are learned minus LS in units of $10^{-6}$. Wins count paired training runs with strictly lower learned BER.}\label{tab:dense}
+\caption{Reference channel. Simulated destination BER and theoretical lower bounds. The change and its pointwise 95\% crossed bootstrap interval are learned minus LS in units of $10^{-6}$. Wins count paired training runs with strictly lower learned BER.}\label{tab:dense}\renewcommand{\arraystretch}{0.94}
 \small\begin{tabular}{@{}rrrrrrrr@{}}\toprule
 dB & Blocks & $P_2$ & $L$ & LS-DFE & Learned DFE & Change [95\% interval] & Wins\\\midrule
 0 & 200 & 0.1464466 & 0.2632646 & 0.3785722 & 0.3731699 & $-5402.22\ [ -5915.46, -4890.05 ]$ & 200 \\
@@ -533,6 +533,28 @@ dB & Blocks & $P_2$ & $L$ & LS-DFE & Learned DFE & Change [95\% interval] & Wins
 20 & 20,000 & 0.0024814 & 0.0024814 & 0.0024813 & 0.0024802 & $-1.09\ [ -1.32, -0.88 ]$ & 192 \\
 \bottomrule\end{tabular}
 \end{table*}
+
+\section{Independent composite hops}\label{sec:cascade-check}
+The two-hop cascade is an exploratory extension of Study D2. At each SNR the first-hop observations, 200 training runs and 200 shared blocks are identical to the original four-point comparison. Hop two draws taps, phase and circular Gaussian noise independently. We pair these draws across receivers. The source block has 20,000 encoded symbols. At both nodes the DFE starts at local index 5 with two positive feedback decisions, zero-pads the right edge and estimates the local phase from the first 20 received samples. The relay transmits decisions at source indices 5 through 19,999. Hop two starts with zero channel memory. We score source indices 205 through 19,994 inclusive, giving 19,790 bits per block. Differential decoding uses adjacent decisions at each node. The relay does not pass an unencoded bitstream into a second differential decoder.
+
+\begin{table*}[!t]\centering
+\caption{Study D2, shared-block nonlinear cascade. $P_1$ is relay BER, $P_2$ is the error rate relative to the relay and $P_{12}$ counts simultaneous errors. The last column gives learned minus LS destination BER with a pointwise 95\% interval from 10,000 paired bootstrap resamples of runs and blocks.}\label{tab:casc}\renewcommand{\arraystretch}{0.92}
+\small\begin{tabular}{@{}rlrrrrl@{}}\toprule
+dB & Both nodes & $P_1$ & $P_2$ & $P_{12}$ & Destination & Paired change [interval]\\\midrule
+0 & LS-DFE & 0.32854 & 0.33446 & 0.11056 & 0.44187 & \\
+0 & Learned DFE & 0.32101 & 0.32693 & 0.10585 & 0.43623 & $-0.00564\ [-0.00635,-0.00492]$\\
+5 & LS-DFE & 0.12992 & 0.13297 & 0.01777 & 0.22735 & \\
+5 & Learned DFE & 0.12130 & 0.12322 & 0.01521 & 0.21410 & $-0.01326\ [-0.01439,-0.01211]$\\
+10 & LS-DFE & 0.01400 & 0.01467 & 0.00019 & 0.02828 & \\
+10 & Learned DFE & 0.01079 & 0.01129 & 0.00012 & 0.02185 & $-0.00643\ [-0.00724,-0.00564]$\\
+\midrule\multicolumn{7}{l}{At 20 dB, all rates and changes below are in units of $10^{-6}$.}\\
+20 & LS-DFE & 1.678 & 2.271 & 0 & 3.949 & \\
+20 & Learned DFE & 0.371 & 0.541 & 0 & 0.912 & $-3.037\ [-5.895,-0.864]$\\
+\bottomrule\end{tabular}
+\end{table*}
+At 10~dB, a control that keeps the learned relay and replaces the destination DFE by phase compensation, slicing and differential decoding gives 0.16863 BER. With an LS relay the corresponding control yields 0.17094. The control is deliberately simple and does not cancel ISI. We verified the first-hop error counts against the archived reference, checked main \eqref{M-eq:cascade} for every block and training run, and separately reconstructed 24 full receiver paths using all four feedback histories.
+
+\paragraph*{Additional 20 dB check} Only 19 of the initial 200 blocks produced any difference in destination error counts. We therefore evaluated 40,000 new independent channel pairs at 20~dB, allocating 200 distinct blocks to each of the original 200 training runs. Receivers within a run share both channel realizations. At 791.6 million scored source bits per method, the LS and learned destination BERs were $3.057\times10^{-6}$ and $0.766\times10^{-6}$. The difference was $-2.292\times10^{-6}$ (pointwise 95\% interval $[-2.744,-1.862]\times10^{-6}$, 10,000 resamples of paired runs with their own test sets). Error counts differed on 779 blocks. The learned chain won 168 runs, tied 21 and lost 11. The result is separate from the shared-block sweep.
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 

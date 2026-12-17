@@ -133,7 +133,7 @@ A source sends symbols $x[i]$ with $\mathbb{E}|x[i]|^2=P_s$ to a destination thr
 \begin{equation}
 \gamma=10^{\mathrm{SNR_{dB}}/10},\qquad \sigma^2=P_s/\gamma,\label{eq:snr}
 \end{equation}
-per hop, with equal nominal SNRs except in the fixed-effective-SNR sweep of Section~\ref{sec:effsnr}. The relay applies its function to a window of hop-1 observations, normalizes the output power and forwards it; the destination equalizes the second hop coherently and slices. The metric is the destination bit error rate (BER); for relays that forward hard decisions we also report the relay BER $P_R$, the fraction of forwarded bits that are wrong.
+per hop, with equal nominal SNRs except in the fixed-effective-SNR sweep of Section~\ref{sec:effsnr}. The relay applies its function to a window of hop-1 observations, normalizes the output power and forwards it; the destination uses coherent slicing except in the two-DFE experiment of Section~\ref{sec:cascade}. The metric is the destination bit error rate (BER); for relays that forward hard decisions we also report the relay BER $P_R$, the fraction of forwarded bits that are wrong.
 
 \subsection{Channels}
 \paragraph*{Memoryless, known (sanity check)} Gray-coded QPSK over i.i.d.\ Rayleigh fading on both hops, $y_R[i]=h_1[i]x[i]+n_1[i]$ with $h_1[i]\sim\mathcal{CN}(0,1)$ redrawn per symbol, zero-forcing equalization with receiver-side channel knowledge, and a symmetric window at the relay (Section~\ref{sec:res-memoryless}; Supplementary Section~\ref{S-sec:s-canonical}).
@@ -148,7 +148,7 @@ which keeps the trellis small enough for an exact Viterbi benchmark.
 \begin{equation}
 y_k=e^{j\phi}\,g_A\Big(\sum_{\ell=0}^{2}h_\ell s_{k-\ell}\Big)+n_{1,k},\quad g_A(v)=\frac{v}{\sqrt{1+v^2/A^2}},\label{eq:composite}
 \end{equation}
-where $s_k=b_ks_{k-1}$ is the DBPSK-encoded stream of information bits $b_k$, $\mathbf h$ is the normalized version of $(1,u_1,u_2)$ with $u_1\sim\mathcal U[0.3,0.7]$ and $u_2\sim\mathcal U[0.2,0.5]$, $\phi\sim\mathcal U[0,2\pi)$, and $A=1.2$ unless stated. Taps and phase are redrawn for every block of 20,000 bits, so every test block is an unseen realization; the amplifier is a fixed property of the family. The second hop is Rayleigh with coherent compensation, and the relay forwards information bits as BPSK. The study also varies $A$, the number of taps, the tap range and the SNR.
+where $s_k=b_ks_{k-1}$ is the DBPSK-encoded stream of information bits $b_k$, $\mathbf h$ is the normalized version of $(1,u_1,u_2)$ with $u_1\sim\mathcal U[0.3,0.7]$ and $u_2\sim\mathcal U[0.2,0.5]$, $\phi\sim\mathcal U[0,2\pi)$, and $A=1.2$ unless stated. Taps and phase are redrawn for every block of 20,000 bits, so every test block is an unseen realization; the amplifier is a fixed property of the family. In the reference experiment, the second hop is Rayleigh with coherent compensation and the relay forwards information bits as BPSK. Section~\ref{sec:cascade} instead uses independent composite channels on both hops. The study also varies $A$, the number of taps, the tap range and the SNR.
 
 \subsection{Information available to each detector}
 Table~\ref{tab:info} lists what each detector on the composite channel knows. Three points matter for what follows. First, no detector is channel-free: the learned relays and the trained DFEs know the channel family through labelled training data drawn from it, and the fixed DFE through two numbers chosen on development data. Second, ``the same information'' must be qualified. The least-squares (LS) DFE is trained with the true phase and the true past symbols of its training blocks, which the raw-input learned relay does not use, and at test it acquires the phase blindly from $Q=20$ samples and feeds its own decisions back; the feedback variant of the phase-compensated networks of Section~\ref{sec:arch} uses the same resources. Third, the oracle detectors know each block's taps, the amplifier and the noise variance; they are references, not competitors.
@@ -262,7 +262,7 @@ The amplifier also removes power. With $r_k=h_0s_k+v_k$ and $P_A=\mathbb E[g_A(r
 \text{LS-DFE:}\quad &\hat s_k=\sgn(\mathbf w^{\mathsf T}\mathbf u_k),\\
 \text{Learned DFE:}\quad &\hat s_k=\sgn\!\left(\mathbf v^{\mathsf T}\tanh(\mathbf W\mathbf u_k)\right).
 \end{align*}
-The learned DFE has $12\times13+12=168$ weights and no biases. Its output tanh preserves sign and is omitted above. Training uses true phases and true past symbols. At inference each DFE estimates phase blindly and feeds back its own decisions. Differential decoding gives $\hat x_k=\hat s_k\hat s_{k-1}$, cancelling a common sign ambiguity.
+The learned DFE has $12\times13+12=168$ weights and no biases. Its output tanh preserves sign and is omitted above. Training uses true phases and true past symbols. At inference each DFE estimates phase blindly and feeds back its own decisions. Differential decoding gives $\hat b_k=\hat s_k\hat s_{k-1}$, cancelling a common sign ambiguity.
 
 \section{Experimental Protocol}\label{sec:protocol}
 \paragraph*{Implementations} Study~T supplies thesis controls and coded results. Study~D retrains detectors and adds the analytic and learned feedback comparisons, including the PyTorch training runs. Study~D2 independently implements the paired comparison in NumPy and tests transfer. We compare methods within each study and keep their estimates separate.
@@ -377,7 +377,7 @@ Condition & LS-DFE & Learned & Difference & 95\% interval & Wins\\\midrule
 \bottomrule\end{tabular}}
 \end{table}
 \begin{figure*}[t]\centering
-\includegraphics[width=\textwidth]{../../supplementary/dfe_study/transfer200/BER_bounds.pdf}
+\includegraphics[width=.935\textwidth]{../../supplementary/dfe_study/transfer200/BER_bounds.pdf}
 \caption{Study D2, reference channel, 200 paired training runs. (a) Markers show simulated destination BER. Solid lines use measured relay BER in \eqref{eq:decomp} with the exact Rayleigh second-hop error. The dashed bound gives the relay the channel and all but one encoded symbol. The dotted floor assumes error-free forwarding at the relay. (b) Relative excess of each solid line over the genie bound, $100(P_{\mathrm{E2E}}/L-1)$.}\label{fig:transfer}
 \end{figure*}
 
@@ -388,13 +388,29 @@ Condition & LS-DFE & Learned & Difference & 95\% interval & Wins\\\midrule
 At 20~dB the two destination BER estimates are 0.0024813 (LS) and 0.0024802 (learned). The error counts differ for at least one training run on 1,063 of 20,000 blocks. Both empirical BERs lie slightly below the population floor because the shared second-hop noise is sampled. Integrating that hop analytically gives 0.0024829 and 0.0024818, respectively, both above the bound.
 
 \begin{figure*}[t]\centering
-\includegraphics[width=\textwidth]{../../supplementary/dfe_study/transfer200/gain_decomposition.pdf}
+\includegraphics[width=.935\textwidth]{../../supplementary/dfe_study/transfer200/gain_decomposition.pdf}
 \caption{Study D2. (a) Relative relay BER reduction and the fraction of baseline destination BER removable by perfect relay decisions. (b) Their product uses simulated relay BERs and the analytical second-hop error. Markers use simulated destination errors from the same runs. The peak is the largest observed on this grid.}\label{fig:gain}
 \end{figure*}
 \paragraph*{Why the gain peaks} In Fig.~\ref{fig:gain}, LS-DFE is the baseline of Proposition~\ref{prop:gain}. At 0~dB the relay gain is only 2.29\%. At 10~dB it reaches 22.89\% with $w=0.3645$, predicting 8.34\% at the destination against 8.37\% observed. At 20~dB the relay gain reaches 72.63\%, but only 0.061\% of the baseline destination BER is removable. The measured destination gain is 0.044\%. Across all 16 points the product differs from the simulation by at most 0.046 percentage points. This checks consistency on shared data. The excess over the genie bound in Fig.~\ref{fig:transfer} uses a different denominator.
 
 \paragraph*{Required SNR} For target destination BERs of 0.10, 0.05 and 0.01, learned feedback saves an estimated 0.21, 0.24 and 0.16~dB per hop. For BER 0.05, LS requires 9.12~dB and the learned DFE 8.88~dB (paired saving interval $[0.209,0.265]$~dB). These are log-BER interpolations between simulated points with equal SNR on both hops, conditional on the interpolation rule.
 
+
+\subsection{Cascading the same receiver on two nonlinear hops}\label{sec:cascade}
+We replace the Rayleigh second hop by an independent realization of \eqref{eq:composite} with the same nominal SNR and $A=1.2$. Each training run uses one frozen set of weights at both nodes. The relay forwards its hard encoded-symbol estimate $\hat s_k^{(1)}$ at unit power. This is equivalent to differentially re-encoding its bit decisions with a consistent initial sign. The destination applies the same DFE to its own observations, estimates phase independently, starts a new feedback history and returns $\hat b_k^{(2)}=\hat s_k^{(2)}\hat s_{k-1}^{(2)}$. No phase estimate or feedback state crosses the link.
+
+Let $E_1$ denote a relay bit error and $E_2$ a destination bit error relative to the relay's bit. The exact relation is
+\begin{equation}
+P_{\rm dest}=\Pr(E_1)+\Pr(E_2)-2\Pr(E_1\cap E_2).
+\label{eq:cascade}
+\end{equation}
+Independent channel realizations do not guarantee independent errors because the relay decisions drive hop two. We count joint errors directly. The Rayleigh floor and the gain factorization for a common second-hop error probability do not apply to this comparison.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.935\textwidth]{../../supplementary/dfe_study/transfer200/cascade.pdf}
+\caption{Two independent nonlinear ISI hops with the same receiver at both nodes. (a) Destination BER over 200 paired training runs and 200 shared blocks per point. Lines connect simulated points. (b) Hop-two errors are measured against the forwarded bits. End-to-end errors are measured against the source.}\label{fig:cascade}
+\end{figure*}
+At 10~dB per hop, replacing LS feedback at both nodes with learned feedback reduces destination BER from 0.02828 to 0.02185 (22.73\%, Fig.~\ref{fig:cascade}). Learned feedback wins 192 of 200 paired training runs. This compares two complete chains. It does not isolate the effect of changing the destination alone. Supplementary Section~\ref{S-sec:cascade-check} gives paired intervals and a separate high-SNR check.
 \subsection{Longer memory and mobility}\label{sec:dynamics}
 We evaluated the original 20 Study~D2 pairs on longer channels and on three multipath profiles at 5, 70 and 300~Hz. Frozen learned feedback has lower mean BER than LS for three and five positive taps but loses to LS and direct differential detection in all nine complex fading conditions. Continuous phase tracking improves both frozen receivers throughout. Training on all three profiles favors learned feedback on the vehicular and urban profiles and a tracked slicer on the pedestrian profile. These are within-mixture results. Supplementary Sections~\ref{S-sec:dynamics} and~\ref{S-sec:tracking} give the model, tracking rule and paired controls.
 
@@ -419,7 +435,7 @@ for the 208-MAC relay ($W=11$, $H=8$) of the thesis's coded study: the factorize
 \section{Discussion and Conclusion}\label{sec:conclusion}
 \paragraph*{When does learning improve two-hop relaying?} In the memoryless study, no learned relay shows a resolved improvement over symbol-wise DF. On the composite channel, a simple analytic feedback rule improves on the raw-input network with five real multiplications per symbol. With the same phase estimator, observation window and feedback inputs as the LS-DFE, a learned decision function reduces mean BER from \rvLs{} to \rvPcFb{} at 10~dB, at a cost of 171 versus 16 multiplications per symbol. At the strongest saturation tested, a separately retrained raw-input network reduces mean BER relative to a nonlinear DFE with nominal taps, even though that DFE wins most blocks. The distinction between average and typical performance matters when the channel varies by block. Both implementations favor learned feedback on average within the reference family. Changes to tap signs or phases can reverse the ranking. Direct differential detection outperforms both original fits under complex fading. When a mobility profile is withheld from training, learned feedback improves on LS for EVA, the difference is unresolved for ETU, and a tracked slicer leads on EPA.
 
-\paragraph*{Implications for evaluation} A comparison of a learned relay with classical detectors should state each side's information (Table~\ref{tab:info}), include a decision-feedback detector on channels with memory, report relay errors alongside destination errors and the second-hop floor, and separate distortion from power loss when nonlinearity is varied.
+The second hop matters. At 10~dB, learned feedback reduces BER relative to LS by 8.4\% with a common Rayleigh hop and by 22.7\% with two nonlinear hops and matched receivers. These experiments differ in both channel and receiver.
 
 \paragraph*{Limitations} (i) The simulations use single antennas and equal nominal SNRs except in the fixed-effective-SNR sweep. Supplementary Section~\ref{S-sec:more-snr} also evaluates unequal hop SNRs analytically. The mobility tests use one symbol rate, a fixed tracking window and simulated profiles. The within-mixture runs see all nine profile and speed combinations. The held-out runs exclude one profile but retain all three Doppler frequencies. (ii) The validation blocks of Section~\ref{sec:res-composite} had been used once, to test the fixed DFE; no coefficient of the new detectors was chosen on them. (iii) The transfer study uses a separate implementation and test set. Studies D and D2 differ in training runs and test blocks, so their difference cannot isolate an implementation effect. (iv) The oracle trellises use exact channel information and full-block delay, and no learned trellis detector such as ViterbiNet was run. (v) Study~T's Wilcoxon tests are uncorrected; Study~D's pre-specification is evidenced by the commit order of the project repository, which the author controls. (vi) No hardware latency, energy or runtime was measured. (vii) Study~T and Study~D are separate implementations; their numbers are not comparable with each other.
 
@@ -430,7 +446,7 @@ The author thanks the supervisors of the thesis, Dr.~Anatoly Khina and Prof.~Raj
 
 \noindent\textit{AI disclosure.} The author used Anthropic Claude and OpenAI ChatGPT to draft and revise portions of the manuscript and supplement, including the system model, analysis, experimental protocol and discussion. The tools also generated portions of the simulation, statistical analysis and plotting code used for the feedback, saturation and transfer experiments in Sections~\ref{sec:protocol} and~\ref{sec:results}. OpenAI ChatGPT additionally assisted with the bound derivation and numerical checks in Supplementary Section~\ref{S-sec:bounds}.
 
-\section*{Data and Code Availability} The same directory contains the extended sweep and bound calculations. The held-out analysis is in \texttt{transfer/heldout.py} and \texttt{transfer200/sensitivity.py}.
+\section*{Data and Code Availability} The same directory contains the extended sweep, bounds and two-DFE experiment (\texttt{cascade.py}). The held-out analysis is in \texttt{transfer/heldout.py} and \texttt{transfer200/sensitivity.py}.
 The repository \cite{relaynet2repo} contains the Study~T thesis sources at commit \texttt{d30bd82c} and the Study~D inputs at \texttt{ee3b7554} under \texttt{supplementary/dfe\_study}. The T1--T9 protocol and results are recorded at \texttt{446435a2} and \texttt{d7027cbf}, respectively. The accompanying \texttt{paper/ieee/secondary.py} generates the paired seed contrasts, absolute saturation results and distribution plots from the two committed block-level CSV files. The \texttt{transfer200} directory archives the expanded SNR study. The original \texttt{transfer} subdirectory contains the protocol (commit \texttt{b7631e1d}), fitted weights, error counts and analysis scripts for Sections~\ref{sec:transfer} and~\ref{sec:dynamics}. The memory and mobility protocols are recorded at \texttt{36209465} and \texttt{a22f01a2}. Tracking and refitting protocols appear at \texttt{f54cd38c} and \texttt{5a51ba7c}. Follow-up protocols, results and plots are archived at \texttt{58f57a51}, \texttt{856bcc5a} and \texttt{529f4a20}, respectively.
 
 \bibliographystyle{IEEEtran}
