@@ -29,7 +29,7 @@
 \newcommand{\dfemark}{\ensuremath{^{\dagger}}}
 \setlength{\emergencystretch}{1.5em}
 
-\hypersetup{pdftitle={Supplementary Material: When Does Learning Improve Two-Hop Relaying?},
+\hypersetup{pdftitle={Supplementary Material: Decision Feedback in Nonlinear Two-Hop Links},
   pdfauthor={Gil Zukerman}}
 
 \hyphenation{Mam-ba Trans-for-mer equal-izer equal-izers}
@@ -45,13 +45,14 @@
 \input{../../supplementary/dfe_study/paper/review_values.tex}
 \newcommand{\seedrows}{\csname @@input\endcsname figures/seed_rows.tex }
 \newcommand{\satrows}{\csname @@input\endcsname figures/sat_rows.tex }
+\input{figures/secondary.tex}
 \begin{document}
-\title{Supplementary Material for\\ ``When Does Learning Improve Two-Hop Relaying? The Role of Channel Knowledge, Model Mismatch, and Complexity''}
+\title{Supplementary Material for\\ ``What Does Learning Add to Decision Feedback in Nonlinear Two-Hop Links?''}
 \author{Gil~Zukerman}
-\markboth{Supplementary Material}{Zukerman: When Does Learning Improve Two-Hop Relaying?}
+\markboth{Supplementary Material}{Zukerman: Decision Feedback in Nonlinear Two-Hop Links}
 \maketitle
 
-\noindent This document collects the thesis-level detail that the main paper summarizes: the full memoryless comparison and its architectures (Section~\ref{sec:s-canonical}), coded block DF (Section~\ref{sec:s-coded}), the controls and linear and sequence-model comparisons on the fixed channels (Section~\ref{sec:s-controls}), the arithmetic and delay of the trellis on longer channels (Section~\ref{sec:s-cost}), the remaining DFE-study tables and figures (Section~\ref{sec:s-dfe}), an illustration of the composite channel (Section~\ref{sec:s-chain}) and the thesis's research questions and hypotheses (Section~\ref{sec:s-hyp}). Equation, table and figure numbers prefixed ``S'' refer to this document; the others refer to the main paper. Section~\ref{sec:dynamics} adds the memory and mobility grids. The earlier material is quoted from the thesis on the repository's main branch \cite{Zukerman2026Thesis} or generated from the committed data of the DFE study \cite{ZukermanDFE2026,relaynet2repo}.
+\noindent\textbf{Guide to the results.} For the paired DFE comparison, start with Sections~\ref{sec:validation}--\ref{sec:bounds}. For the independent two-hop experiments, see Sections~\ref{sec:cascade-check}--\ref{sec:partial}. Sections~\ref{sec:stress}--\ref{sec:mobile2} cover adaptation, CPU measurements and channel replay. The other sections provide the thesis controls \cite{Zukerman2026Thesis}, detector ablations, saturation and training details \cite{ZukermanDFE2026,relaynet2repo}. Numbers prefixed with S refer to this supplement. Other numbers refer to the article.
 
 \section{The Memoryless Comparison in Full}\label{sec:s-canonical}
 \subsection{Relay functions}
@@ -78,11 +79,11 @@ Every learned relay of the canonical comparison is trained once, for 100 epochs,
 \subsection{Results}
 \begin{figure}[!t]\centering
 \includegraphics[width=\columnwidth,trim=0 0 0 24,clip]{canonical_qpsk_rayleigh_ci.png}
-\caption{Canonical link (QPSK, i.i.d.\ Rayleigh fading on both hops): BER against $E_s/N_0$ for the eight relays with 95\% intervals, the closed form \eqref{M-eq:df} (dashed) and the single-hop floor $P$ (dotted), which a genie that recovered hop~1 perfectly would still incur on hop~2. AF is the block-normalized implementation.}\label{fig:canonical}
+\caption{Canonical link (QPSK, i.i.d.\ Rayleigh fading on both hops): BER against $E_s/N_0$ for the eight relays with 95\% intervals, the closed form \eqref{eq:df} (dashed) and the single-hop floor $P$ (dotted), which a genie that recovered hop~1 perfectly would still incur on hop~2. AF is the block-normalized implementation.}\label{fig:canonical}
 \end{figure}
 
 \begin{table*}[!t]\centering\footnotesize
-\caption{Canonical link: destination BER at native size (top) and at an equal budget of $\approx$3,000 parameters (bottom). ``DF th.'' is the closed form \eqref{M-eq:df}. The best measured relay in each row of the top panel is in bold.}\label{tab:canonical}
+\caption{Canonical link: destination BER at native size (top) and at an equal budget of $\approx$3,000 parameters (bottom). ``DF th.'' is the closed form \eqref{eq:df}. The best measured relay in each row of the top panel is in bold.}\label{tab:canonical}
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}r ccc cccccc@{}}\toprule
 SNR (dB) & AF & DF & DF th. & MLP & Hybrid & VAE & Transformer & Mamba-S6 & Mamba-2\\\midrule
@@ -103,7 +104,7 @@ SNR (dB) & AF & DF & DF th. & MLP & Hybrid & VAE & Transformer & Mamba-S6 & Mamb
 \end{tabular}
 \end{table*}
 
-\paragraph*{Calibration} Measured DF agrees with the closed form \eqref{M-eq:df} to within a few percent relative error at every tabulated SNR (1.0\% at 20~dB, 2.5\% at 16~dB, worst case 3.6\% at 12~dB; Table~\ref{tab:canonical}), once the $E_s/N_0$ axis is converted to $E_b/N_0$. No evaluated curve crosses the single-hop floor (Fig.~\ref{fig:canonical}).
+\paragraph*{Calibration} Measured DF agrees with the closed form \eqref{eq:df} to within a few percent relative error at every tabulated SNR (1.0\% at 20~dB, 2.5\% at 16~dB, worst case 3.6\% at 12~dB; Table~\ref{tab:canonical}), once the $E_s/N_0$ axis is converted to $E_b/N_0$. No evaluated curve crosses the single-hop floor (Fig.~\ref{fig:canonical}).
 
 \paragraph*{DF is not beaten} Symbol-wise DF has the lowest or tied-lowest BER at essentially every SNR. The three feedforward relays (MLP, Hybrid, VAE) stay within 0.004 of it in BER at every SNR, but they are not indistinguishable from it: paired over the ten shared trials, DF has the lower BER at seven of the eleven SNRs against the MLP and against the VAE, and at one against the Hybrid, and no feedforward relay is resolvably better than DF anywhere. At 8~dB the MLP has 0.1229 against DF's 0.1218. For a binary symbol in AWGN the posterior-mean denoiser $\tanh(y/\sigma^2)$ tends to the sign function, which is what DF computes, and this is one reading of why a learned relay at best matches DF. It is a motivation, not an isolated mechanism: on the zero-forced fading channel the Bayes target is a mixture over fading reliabilities, and the relays were trained on AWGN.
 
@@ -113,7 +114,7 @@ SNR (dB) & AF & DF & DF th. & MLP & Hybrid & VAE & Transformer & Mamba-S6 & Mamb
 
 \paragraph*{Equal budget} At $\approx$3,000 parameters (Table~\ref{tab:canonical}, bottom) the cross-model relative BER spread, $(\max-\min)/\max$, falls from 17.4\% at 0~dB to 4.1\% at 20~dB. Retraining each architecture in three training runs shows that the low-SNR separation is robust and the high-SNR convergence is not. Against DF, the per-seed SNR penalties are $+0.133$ to $+0.189$~dB for MLP-3K and $+1.082$ to $+1.123$~dB for the two Mamba models, while the Transformer-3K spread is at least 0.892~dB, larger than the roughly 0.18~dB that the 4.1\% high-SNR spread represents. Among eight Transformer initializations, seven cluster and one has both a higher final loss and a worse high-SNR BER; it tracks the others at 0~dB and separates as SNR rises, so an evaluation confined to low SNR would not detect it \cite{Zukerman2026Thesis}.
 
-\paragraph*{How small can the relay be?} A sweep over window $\{1,3,5,7\}$, depth $\{1,2,3\}$ and width 1 to 48, with three initializations per configuration, finds the smallest tested relay meeting each degradation budget against a window-5, 169-parameter MLP retrained on each channel, holding each candidate to its worst initialization (Table~\ref{tab:minsize}). Three of the five memoryless cases meet the zero-degradation criterion with four parameters (a single hidden unit and no window). The three-tap channels (Sections~\ref{M-sec:res-isi} and~\ref{sec:s-controls}) use 73 to 145 parameters and, except the composite, a window of 5 or 7 until a full decibel is conceded. Widening the window from 1 to 7 improves the required SNR by more than 8~dB on every three-tap channel (a lower bound, since no window-1 seed reaches every target), and added depth does not improve the best tested configuration. These are smallest \emph{tested} configurations under finite budgets, not lower bounds on architecture size. Nor does the sweep show the capacity-induced BER upturn that an overfitting explanation predicts, although no train/test-gap analysis was performed; the across-initialization spread ranges from a median of 0.008~dB on the canonical channel to 1.231~dB on the nonlinear-bias channel, so no single resolution threshold applies.
+\paragraph*{How small can the relay be?} A sweep over window $\{1,3,5,7\}$, depth $\{1,2,3\}$ and width 1 to 48, with three initializations per configuration, finds the smallest tested relay meeting each degradation budget against a window-5, 169-parameter MLP retrained on each channel, holding each candidate to its worst initialization (Table~\ref{tab:minsize}). Three of the five memoryless cases meet the zero-degradation criterion with four parameters (a single hidden unit and no window). The three-tap channels (Sections~\ref{sec:res-isi} and~\ref{sec:s-controls}) use 73 to 145 parameters and, except the composite, a window of 5 or 7 until a full decibel is conceded. Widening the window from 1 to 7 improves the required SNR by more than 8~dB on every three-tap channel (a lower bound, since no window-1 seed reaches every target), and added depth does not improve the best tested configuration. These are smallest \emph{tested} configurations under finite budgets, not lower bounds on architecture size. Nor does the sweep show the capacity-induced BER upturn that an overfitting explanation predicts, although no train/test-gap analysis was performed; the across-initialization spread ranges from a median of 0.008~dB on the canonical channel to 1.231~dB on the nonlinear-bias channel, so no single resolution threshold applies.
 
 \begin{table}[!t]\centering\footnotesize
 \caption{Smallest tested relay meeting a degradation budget against a window-5, 169-parameter MLP retrained on each channel (the 756-parameter coded MLP for the coded row), as parameters (p) and window (w), each candidate held to the worst of three initializations. A dash: no smaller configuration meets the budget.}\label{tab:minsize}
@@ -180,7 +181,7 @@ SNR & Block DF & Soft block DF & MLP hard & MLP soft & Oracle & Block DF\\
 \section{Controls on the Fixed Channels; Linear and Sequence-Model Comparators}\label{sec:s-controls}
 \begin{figure}[!t]\centering
 \includegraphics[width=0.95\columnwidth]{e6_unknown_channel.pdf}
-\caption{Fixed ISI channel \eqref{M-eq:isi}, Study~T: BER against SNR. AF and zero-threshold DF approach the floor of \eqref{M-eq:floor}; the 170-parameter MLP falls through the fixed-budget 16~dB point (higher-SNR MLP points omitted), and both Viterbi receivers lead it at every resolved point. Open markers are zero-error nominal $3/N$ bounds, not measured BERs. Values at 8 to 20~dB are in Table~\ref{M-tab:isi}.}\label{fig:s-isi}
+\caption{Fixed ISI channel \eqref{eq:isi}, Study~T: BER against SNR. AF and zero-threshold DF approach the floor of \eqref{eq:floor}; the 170-parameter MLP falls through the fixed-budget 16~dB point (higher-SNR MLP points omitted), and both Viterbi receivers lead it at every resolved point. Open markers are zero-error nominal $3/N$ bounds, not measured BERs. Values at 8 to 20~dB are in Table~\ref{tab:isi}.}\label{fig:s-isi}
 \end{figure}
 
 \begin{figure}[!t]\centering
@@ -188,9 +189,9 @@ SNR & Block DF & Soft block DF & MLP hard & MLP soft & Oracle & Block DF\\
 \caption{Composite channel \eqref{M-eq:composite}, Study~T, 10~dB, 10 pilots per block: payload BER of pilot-aided LS-MLSE and of the pilot-free MLP against block length, with the pilot overhead. The two show no detected payload-BER difference at any block length (both about 0.049), but the overhead grows to 25\% at 40 symbols. Blind CMA records 0.1723 at 40 symbols and 0.1653 at 1,000, against 0.0645 as its long-block reference.}\label{fig:s-blocks}
 \end{figure}
 
-Fig.~\ref{fig:s-isi} shows the fixed-ISI sweep summarized in Section~\ref{M-sec:res-isi}, and Fig.~\ref{fig:s-blocks} the block-length check behind the pilot-overhead figures of Section~\ref{M-sec:res-composite}.
+Fig.~\ref{fig:s-isi} shows the fixed-ISI sweep summarized in Section~\ref{sec:res-isi}, and Fig.~\ref{fig:s-blocks} the block-length check behind the pilot-overhead comparison of Fig.~\ref{fig:pilots}.
 
-\paragraph*{Controls} Three checks bound the result. (i) \emph{Unknown but memoryless} channels (an unknown phase on DBPSK, an unknown gain and a branch asymmetry, each redrawn per trial) do not defeat the chosen classical receivers: from 8~dB upward the MLP and the classical relay differ by at most 0.0013; below 8~dB the unknown-phase MLP trails differential detection, by up to 0.0106 at 0~dB, below its lowest training SNR. A memoryless channel can defeat zero-threshold DF by moving the decision boundary: on $y=\tanh(1.5x)+0.5+n$ at 8~dB, AF, DF and the MLP reach 0.0820, 0.0377 and 0.00108. (ii) \emph{QPSK} with an independent Rayleigh magnitude per symbol on top of the same taps, a change of channel as well as of modulation, reproduces the failure: AF and DF stay between 0.20 and 0.25, while a 193-parameter MLP reaches 0.0508 at 20~dB. A trellis given only the taps is mismatched to the fading and the MLP passes it above about 2~dB, but a trellis also given the fading gains leads the MLP everywhere (0.0001 at 20~dB). (iii) A \emph{composite} fixed channel cascading ISI, a Rapp amplifier \cite{Rapp1991} and an unknown phase on DBPSK keeps AF and differential detection near 0.25, while the 169-parameter MLP reaches $2.5\times10^{-3}$ at 20~dB from raw I/Q (Fig.~\ref{fig:composite}). The amplifier is what separates this channel from a linear one. With taps $\propto(1,0.6,0.4)$ the noiseless input for a current symbol $+1$ takes the levels \fvLvThreeA, \fvLvThreeB, \fvLvThreeC{} and~0, and saturation shrinks the largest by \fvLvThreeAshr\% and the smallest positive one by \fvLvThreeCshr\% (Fig.~\ref{M-fig:levels}b). The levels of any linear three-tap filter satisfy $A(+,+)+A(-,-)=A(+,-)+A(-,+)$; after saturation they do not, so no linear model reproduces them. A pilot-LS Viterbi receiver with differential decoding, whose linear model is therefore mismatched to the amplifier, has lower BER at 8~dB (0.0674 against 0.1073), and both round to 0.0025 at 20~dB, which does not establish equal reliability. A 1,153-parameter MLP has lower mid-SNR means (0.1016 against 0.1073 at 8~dB), a difference the historical intervals do not resolve.
+\paragraph*{Controls} Three checks bound the result. (i) \emph{Unknown but memoryless} channels (an unknown phase on DBPSK, an unknown gain and a branch asymmetry, each redrawn per trial) do not defeat the chosen classical receivers: from 8~dB upward the MLP and the classical relay differ by at most 0.0013; below 8~dB the unknown-phase MLP trails differential detection, by up to 0.0106 at 0~dB, below its lowest training SNR. A memoryless channel can defeat zero-threshold DF by moving the decision boundary: on $y=\tanh(1.5x)+0.5+n$ at 8~dB, AF, DF and the MLP reach 0.0820, 0.0377 and 0.00108. (ii) \emph{QPSK} with an independent Rayleigh magnitude per symbol on top of the same taps, a change of channel as well as of modulation, reproduces the failure: AF and DF stay between 0.20 and 0.25, while a 193-parameter MLP reaches 0.0508 at 20~dB. A trellis given only the taps is mismatched to the fading and the MLP passes it above about 2~dB, but a trellis also given the fading gains leads the MLP everywhere (0.0001 at 20~dB). (iii) A \emph{composite} fixed channel cascading ISI, a Rapp amplifier \cite{Rapp1991} and an unknown phase on DBPSK keeps AF and differential detection near 0.25, while the 169-parameter MLP reaches $2.5\times10^{-3}$ at 20~dB from raw I/Q (Fig.~\ref{fig:composite}). The amplifier is what separates this channel from a linear one. With taps $\propto(1,0.6,0.4)$ the noiseless input for a current symbol $+1$ takes the levels \fvLvThreeA, \fvLvThreeB, \fvLvThreeC{} and~0, and saturation shrinks the largest by \fvLvThreeAshr\% and the smallest positive one by \fvLvThreeCshr\% (Fig.~\ref{fig:levels}b). The levels of any linear three-tap filter satisfy $A(+,+)+A(-,-)=A(+,-)+A(-,+)$; after saturation they do not, so no linear model reproduces them. A pilot-LS Viterbi receiver with differential decoding, whose linear model is therefore mismatched to the amplifier, has lower BER at 8~dB (0.0674 against 0.1073), and both round to 0.0025 at 20~dB, which does not establish equal reliability. A 1,153-parameter MLP has lower mid-SNR means (0.1016 against 0.1073 at 8~dB), a difference the historical intervals do not resolve.
 
 \begin{figure}[!t]\centering
 \includegraphics[width=\columnwidth]{e6_composite.pdf}
@@ -214,7 +215,7 @@ Composite & $\mathbf{-2.08}$ (0.03) & $-1.76$ (0.03) & $-1.56$ (0.08) & $-1.60$ 
 \end{tabular}}
 \end{table}
 
-\paragraph*{Linear equalizers and sequence models} Beating memoryless relays shows only that the relay equalizes. Against an MMSE linear equalizer given the exact taps, per-SNR weights and up to 11 taps, the best size-sweep relay leads by 1.8 to 2.3~dB on every channel (1.4 to 2.3~dB at the median initialization; Table~\ref{tab:penalty}, top). Decision-feedback and reduced-state detectors were not part of that comparison; Section~\ref{M-sec:res-isi} of the paper adds the former. A sequence architecture does not help on channels with memory either (Table~\ref{tab:penalty}, bottom): at an equal budget and with shared training settings, the feedforward MLP has the best reported initialization on every channel, by 1.55 and 3.14~dB on the two ISI channels and 0.32~dB on the composite, and trains in 35--66~s per initialization against 217--609~s. The two Mamba relays scan causally and never see $y[n+1]$ and $y[n+2]$, which carry 42.5\% of the energy of $x[n]$ on the ISI taps; the Transformer sees the whole window and also trails. A rerun on another machine reproduced eleven of the twelve best values within 0.25~dB but not the spreads, so the ordering of the three sequence architectures is not resolved, and no per-architecture tuning was attempted.
+\paragraph*{Linear equalizers and sequence models} Beating memoryless relays shows only that the relay equalizes. Against an MMSE linear equalizer given the exact taps, per-SNR weights and up to 11 taps, the best size-sweep relay leads by 1.8 to 2.3~dB on every channel (1.4 to 2.3~dB at the median initialization; Table~\ref{tab:penalty}, top). Decision-feedback and reduced-state detectors were not part of that comparison; Section~\ref{sec:res-isi} of the paper adds the former. A sequence architecture does not help on channels with memory either (Table~\ref{tab:penalty}, bottom): at an equal budget and with shared training settings, the feedforward MLP has the best reported initialization on every channel, by 1.55 and 3.14~dB on the two ISI channels and 0.32~dB on the composite, and trains in 35--66~s per initialization against 217--609~s. The two Mamba relays scan causally and never see $y[n+1]$ and $y[n+2]$, which carry 42.5\% of the energy of $x[n]$ on the ISI taps; the Transformer sees the whole window and also trails. A rerun on another machine reproduced eleven of the twelve best values within 0.25~dB but not the spreads, so the ordering of the three sequence architectures is not resolved, and no per-architecture tuning was attempted.
 \section{Arithmetic and Delay of the Trellis on Longer Channels}\label{sec:s-cost}
 \begin{table}[!t]\centering\footnotesize
 \caption{Coded information BER at 12~dB on a three-tap channel ($h_k\propto0.7^k$; rate-1/2 $K=3$ code, QPSK, soft Viterbi at the destination) against structural decision delay and arithmetic; $D$ is the MLSE traceback depth. Delay is detector look-ahead only, not end-to-end latency. MLSE arithmetic is that of the exactly factorized detector, with the implemented joint trellis in parentheses. Mean of three seeds.}\label{tab:latency}
@@ -481,7 +482,7 @@ $A$ & Fixed DFE & Nonlinear DFE & Frozen MLP & Retrained MLP\\\midrule
 The original 200-block comparison in Table~\ref{tab:snr200} extends the 10~dB results in main Table~\ref{M-tab:transfer}. Each training pair is fitted once on the reference distribution at 5, 10 and 15~dB. Testing at 0 and 20~dB therefore probes performance outside the training SNR range. The same standardized noise realizations are scaled on both hops. Each SNR uses the same 200 independent training runs crossed with the same 200 independent test blocks. This pairing permits direct comparisons across conditions. Intervals resample training runs and test blocks independently with replacement (10,000 replicates). They describe each contrast separately.
 \begin{table*}[!t]\centering
 \caption{Destination BER for frozen feedback receivers. SNR is nominal per hop in dB. Differences are learned minus LS, with pointwise 95\% intervals. Wins count strictly lower learned BER averaged over blocks for each of 200 training runs.}\label{tab:snr200}
-\begin{tabular}{@{}rlrrrrr@{}}\toprule
+\footnotesize\begin{tabular}{@{}rlrrrrr@{}}\toprule
 SNR & Condition & LS-DFE & Learned DFE & Difference & Paired interval & Wins\\\midrule
 \csname @@input\endcsname ../../supplementary/dfe_study/transfer200/snr_rows.tex 
 \bottomrule\end{tabular}
@@ -513,7 +514,7 @@ The solid curves in main Fig.~\ref{M-fig:transfer} average over second-hop noise
 The enlarged sweep reuses the original test blocks and appends independent blocks from the same distribution. Each added block is shared by all paired training runs and, where applicable, across SNRs. The SNR grid and sample counts were chosen after the initial four-point comparison. The 20~dB row in Table~\ref{tab:snr200} uses only the original 200 blocks for comparability across shifts. Table~\ref{tab:dense} uses the extended reference sample. The intervals resample paired training runs and channel blocks independently while preserving receiver pairing. The number of scored bits per fit at 18 and 20~dB is 395.8 million.
 \begin{table*}[!t]\centering
 \caption{Reference channel. Simulated destination BER and theoretical lower bounds. The change and its pointwise 95\% crossed bootstrap interval are learned minus LS in units of $10^{-6}$. Wins count paired training runs with strictly lower learned BER.}\label{tab:dense}\renewcommand{\arraystretch}{0.94}
-\small\begin{tabular}{@{}rrrrrrrr@{}}\toprule
+\footnotesize\begin{tabular}{@{}rrrrrrrr@{}}\toprule
 dB & Blocks & $P_2$ & $L$ & LS-DFE & Learned DFE & Change [95\% interval] & Wins\\\midrule
 0 & 200 & 0.1464466 & 0.2632646 & 0.3785722 & 0.3731699 & $-5402.22\ [ -5915.46, -4890.05 ]$ & 200 \\
 1 & 200 & 0.1267335 & 0.2295654 & 0.3438870 & 0.3378849 & $-6002.11\ [ -6582.36, -5427.17 ]$ & 200 \\
@@ -557,6 +558,10 @@ At 10~dB, a control that keeps the learned relay and replaces the destination DF
 \paragraph*{Additional 20 dB check} Only 19 of the initial 200 blocks produced any difference in destination error counts. We therefore evaluated 40,000 new independent channel pairs at 20~dB, allocating 200 distinct blocks to each of the original 200 training runs. Receivers within a run share both channel realizations. At 791.6 million scored source bits per method, the LS and learned destination BERs were $3.057\times10^{-6}$ and $0.766\times10^{-6}$. The difference was $-2.292\times10^{-6}$ (pointwise 95\% interval $[-2.744,-1.862]\times10^{-6}$, 10,000 resamples of paired runs with their own test sets). Error counts differed on 779 blocks. The learned chain won 168 runs, tied 21 and lost 11. The result is separate from the shared-block sweep.
 
 \section{Nonlinear Viterbi comparison}\label{sec:seq}
+\paragraph*{Common-hop reanalysis}
+For Table~\ref{M-tab:common} of the article, we use the first-hop error counts from the cascade simulations. For each fitted receiver and block we divide by 19,790 and apply \eqref{M-eq:decomp} using \eqref{M-eq:ptwo}. The nominal lag-five trellis supplies one error count per block. We pair that count with each fit on the same block and apply the crossed bootstrap with 10,000 replicates. Conditional averaging removes second-hop Monte Carlo noise. The direct two-ISI-hop column uses the observed source--destination errors. This reanalysis introduces no additional trials.
+
+\paragraph*{Trellis calculation}
 Each receiver uses four states $(s_{k-1},s_{k-2})$ and tests both signs $a$ of the next symbol. With projected sample $z_k$ the branch cost is
 \[
  \left[z_k-g_A(h_0a+h_1s_{k-1}+h_2s_{k-2})\right]^2.
@@ -773,6 +778,215 @@ We checked sampled convolution against direct interpolation, RS2 against a separ
 Among the 120 profile, Doppler and SNR combinations, the smallest sample mean occurred 47 times for Slice+P, 41 for V4, 18 for RS2, ten for differential detection and four for IQ+P. These counts do not test statistical significance. In two of the four IQ+P cases (ETU at 300~Hz and 10~dB, TDL-E at 70~Hz and 20~dB), the paired interval against the runner-up includes zero. On TDL-D at 300~Hz and 20~dB, IQ+P scored 0.000127 versus 0.000509 for Slice+P, a paired difference of $-0.000383$ with pointwise 95\% interval $[-0.000571,-0.000221]$. These cases were selected after inspecting the grid. No adjustment for selection or multiplicity was made. IQ without continuous phase correction scored 0.39967 there. The gain therefore depends on the receiver front end.
 
 On the six measured responses at 10~dB, V4 ranges from 0.00507 to 0.00591 and IQ+P from 0.01020 to 0.01111. The two-state alternative is close to V4 on these snapshots. The CPU crossover observed with a nine-tap trellis does not apply to these short-memory approximations.
+
+\section{Baseline channels and evaluation protocol}
+\paragraph*{Memoryless and fixed channels}
+\paragraph*{Memoryless, known (sanity check)} Gray-coded QPSK over i.i.d.\ Rayleigh fading on both hops, $y_R[i]=h_1[i]x[i]+n_1[i]$ with $h_1[i]\sim\mathcal{CN}(0,1)$ redrawn per symbol, zero-forcing equalization with receiver-side channel knowledge, and a symmetric window at the relay (Section~\ref{sec:res-memoryless}; Section~\ref{sec:s-canonical}).
+
+\paragraph*{Fixed ISI} Real BPSK symbols through a fixed three-tap first hop and an AWGN second hop,
+\begin{equation}
+y[n]=\sum_{\ell=0}^{2}h_\ell\,x[n-\ell]+v[n],\qquad \mathbf h=\frac{(1,\,0.7,\,0.5)}{\|(1,\,0.7,\,0.5)\|},\label{eq:isi}
+\end{equation}
+which keeps the trellis small enough for an exact Viterbi benchmark.
+
+
+On two identical, independent coherent Rayleigh links with hard binary forwarding, the end-to-end error is
+\begin{equation}
+P_{\mathrm{DF}}=2P(1-P),\qquad P=\tfrac12\Big(1-\sqrt{\bar\gamma/(1+\bar\gamma)}\Big),\label{eq:df}
+\end{equation}
+with $\bar\gamma$ the per-hop average $E_b/N_0$. Equation \eqref{M-eq:decomp} holds for hard forwarding; a soft relay forwards an amplitude whose distribution, not only its sign, sets the second-hop error.
+\subsection{A floor for zero-threshold relays}\label{sec:floor}
+On the fixed channel \eqref{eq:isi}, with i.i.d.\ equiprobable BPSK and a zero-threshold slicer, conditioning on $x[n]=+1$ leaves four equiprobable interference patterns with effective amplitudes $A(s_1,s_2)=h_0+s_1h_1+s_2h_2$:
+\begin{equation}
+P_e(\gamma)=\tfrac14\!\!\sum_{s_1,s_2\in\{\pm1\}}\!\!\Phi\!\Big(\!-\frac{A(s_1,s_2)}{\sigma}\Big),\qquad \sigma^2=\frac{1}{2\gamma}.\label{eq:floor}
+\end{equation}
+For the taps of \eqref{eq:isi} the amplitudes are 1.6678, 0.9097, 0.6065 and $-0.1516$ (Fig.~\ref{fig:levels}a). As $\sigma\to0$ each term tends to 0 or 1 according to the sign of $A$, so the BER tends to the fraction of patterns with negative amplitude, here a floor of 0.25 approached from below; AF reaches the same floor, because a positive gain cannot change a sign. The floor belongs to the zero-threshold rule and this tap vector and vanishes when $h_0>|h_1|+|h_2|$. A detector removes it by moving the threshold with the past symbols, which is what decision feedback does.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{fig_levels.pdf}
+\caption{Noiseless relay input for a current symbol $+1$ under the four interference patterns. (a) Fixed ISI \eqref{eq:isi}: one pattern in four gives $\fvLvTwoD$, below the zero threshold at any SNR, hence the floor of \eqref{eq:floor}. (b) A composite channel with taps $\propto(1,0.6,0.4)$: the Rapp amplifier ($A=1.2$) squeezes the three positive levels, $\fvLvThreeA\to\fvLvThreeAout$, $\fvLvThreeB\to\fvLvThreeBout$ and $\fvLvThreeC\to\fvLvThreeCout$ (by \fvLvThreeAshr\%, \fvLvThreeBshr\% and \fvLvThreeCshr\%); the fourth pattern gives 0. The levels of any linear three-tap filter satisfy $A(+,+)+A(-,-)=A(+,-)+A(-,+)$; after saturation they do not.}\label{fig:levels}
+\end{figure}
+
+\paragraph*{Classical} AF forwards the power-normalized observation (block-normalized in the memoryless study; finite-power variants in Section~\ref{sec:s-canonical}). Symbol-wise DF is the per-symbol hard decision; it is not the block DF of the information-theoretic literature, which Section~\ref{sec:s-coded} measures with a convolutional code. On the fixed channel, Viterbi MLSE receives either the exact taps or a least-squares estimate from 200 pilots. On the composite channel, the thesis's model-based receiver fits three complex taps by least squares to $P$ pilots per block, a linear model that omits the amplifier, and runs MLSE with differential decoding (LS-MLSE). The blind references are CMA with segment-energy normalization and decision-directed blind MLSE.
+\paragraph*{Implementations} Study~T supplies thesis controls and coded results. Study~D retrains detectors and adds the analytic and learned feedback comparisons, including the PyTorch training runs. Study~D2 independently implements the paired comparison in NumPy and tests transfer. We compare methods within each study and keep their estimates separate.
+
+\paragraph*{Training} Study~T trains the memoryless relays once, for 100 epochs, on BPSK over AWGN at 5, 10 and 15~dB and applies them unchanged to the zero-forced QPSK observation; its fixed-ISI MLP is trained at 5, 10 and 15~dB with Adam at $3\times10^{-3}$ for 25 epochs on 120,000 samples, in three training runs. In Study~D the fixed-ISI MLP repeats these settings (120,000 windows, 25 epochs). On the composite channel the neural receivers and LS-DFE use 160,000 labelled samples from 12 channel draws per seed. We fit the LS-DFE by least squares and train the networks for 30 epochs with Adam at $3\times10^{-3}$ using mean squared error. Training SNRs of 5, 10 and 15~dB are nominal except for the networks retrained at each $A$ in the fixed-effective-SNR sweep, where they are effective. The frozen network retains its nominal training at $A=1.2$.
+
+\paragraph*{Evaluation} Study~T averages ten trials of 10,000 bits per SNR on the memoryless channel, 10 trials of 100,000 bits per seed on the fixed channel and 50 channel draws of 20,000 bits on the composite channel. Study~D scores \pvIsiBits{} bits per SNR on the fixed channel, 50 development blocks for the pilot and sensitivity studies, and \rvBlocks{} validation blocks of 19,790 scored bits each at 10~dB; the saturation study draws 200 new blocks per condition.
+
+\paragraph*{Statistics} Intervals are nominal 95\% Student-$t$ intervals, over trials, training runs or blocks as stated. Paired comparisons use block-level differences, averaged over training runs within a block. Study~T's Wilcoxon tests are uncorrected for multiplicity, and failure to reject is never read as equivalence. The directional hypotheses in Study~D cover the fixed DFE (H1--H3), low SNR (C1--C6) and Table~\ref{tab:tests} (T1--T9). We apply Holm--Bonferroni to the nine one-sided paired $t$-tests T1--T9. Their directions were recorded before the analysis run. T1--T5 reuse blocks from the fixed-DFE study. T6--T9 use new blocks. Seed-specific contrasts and distributional summaries are secondary analyses. Block intervals condition on the fitted models and do not quantify variation across future training runs. A separate Holm correction covers 15 follow-up tests (Table~\ref{tab:follow}). E1 uses paired training runs. Table~\ref{tab:claims} records which comparisons were specified before scoring and which were added after inspection. E2 and E3 use two one-sided tests over blocks with a prespecified absolute BER margin of 0.0005, about 1.4\% of 0.035.
+\subsection{Memoryless, known channel}\label{sec:res-memoryless}
+On memoryless Rayleigh links, symbol-wise DF agrees with \eqref{eq:df} to within 3.6\% relative error. No learned relay yields a resolved improvement. Sections~\ref{sec:s-canonical}--\ref{sec:s-coded} report the training budgets, modulation variants and coded comparison.
+
+\subsection{Fixed ISI}\label{sec:res-isi}
+\begin{table}[!t]\centering\footnotesize
+\caption{Fixed ISI \eqref{eq:isi}, Study~T: destination BER, BPSK, AWGN second hop. At 8~dB, AF, DF and the MLP come from the three-seed study and the Viterbi rows from a matched-protocol run; AF, DF and the MLP at 12 and 16~dB use $10^7$ and $10^8$ bits per checkpoint (three checkpoints).}\label{tab:isi}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Relay & 8 dB & 12 dB & 16 dB & 20 dB\\\midrule
+AF & 0.1813 & 0.1835 & 0.2075 & 0.2349\\
+Zero-threshold DF & 0.1802 & 0.2009 & 0.2280 & 0.2457\\
+MLP (170 p.) & 0.0065 & 1.456e$-$4 & 1.20e$-$7$^a$ & not validated\\
+Viterbi, genie CSI & 0.001354 & $<$3.0e$-$6$^b$ & $<$3.0e$-$8$^b$ & $<$3.0e$-$8$^b$\\
+Viterbi, 200-pilot LS & 0.001460 & $<$3.0e$-$6$^b$ & $<$3.0e$-$8$^b$ & $<$3.0e$-$8$^b$\\\bottomrule
+\multicolumn{5}{@{}p{0.95\columnwidth}@{}}{\scriptsize $^a$36 errors in $3\times10^8$ bits. $^b$No error observed; nominal rule-of-three bound at the bit budget ($10^6$ bits at 12~dB, $10^8$ at 16 and 20~dB), not a zero true BER.}
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]\centering\footnotesize
+\caption{Fixed ISI \eqref{eq:isi}, Study~D: destination BER and errors at 12~dB in \pvIsiBits{} bits, with real multiplications per symbol.}\label{tab:dfe-isi}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{\dfedir/tab_fixed_isi.tex}}
+\end{table}
+
+\paragraph*{Against model-free and matched classical relays} AF and zero-threshold DF approach the floor of \eqref{eq:floor}, and DF gets \emph{worse} with SNR beyond 8~dB (Table~\ref{tab:isi}); the closed form follows the measured DF curve with differences of order $10^{-3}$. The 170-parameter MLP, whose window spans the memory, restores the link: $1.456\times10^{-4}$ at 12~dB and $1.20\times10^{-7}$ at 16~dB. Viterbi MLSE with the exact taps stays ahead wherever both are resolved, 0.001354 against 0.0065 at 8~dB, and the MLP's required-SNR penalty grows from 0.26~dB at BER $10^{-1}$ to 2.53~dB at $10^{-4}$. Against an MMSE linear equalizer given the exact taps, per-SNR weights and up to 11 taps, the best relay of a size sweep leads by 1.8 to 2.3~dB in required SNR, and by 1.4 to 2.3~dB at the median initialization (Table~\ref{tab:penalty}). That comparison shows only that the relay equalizes better than a linear filter.
+
+\paragraph*{Against decision feedback} Adding two feedback taps to the linear equalizer reverses the ordering (Table~\ref{tab:dfe-isi}, Fig.~\ref{fig:dfe-isi}). From \pvIsiDfeFirst~dB upward both DFEs make fewer errors than the retrained MLP; at 12~dB the MLP has $\pvIsiRatioHardLs$ times the BER of the LS DFE, and from \pvIsiDfeZeroFrom~dB the DFEs make no errors in \pvIsiBits{} bits. At \pvIsiMlpLast~dB and below the MLP is better (at 4~dB, $\pvIsiMlpHardFour$ against $\pvIsiDfeLsFour$), where wrong past decisions feed wrong cancellations forward; a pre-specified check confirmed its lead at 5~dB on new draws ($\pvLoIsiFiveMlpHard$ against $\pvLoIsiFiveDfeLs$). The MLP sees the same 11 samples as the DFE's feed-forward part but not the past decisions, which, when correct, give the trailing interference exactly and so remove the floor of Section~\ref{sec:floor}, at a cost of 13 multiplications.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{fig_fixed_isi.pdf}
+\caption{Fixed ISI, Study~D: destination BER of the retrained MLP, linear equalizers and DFEs, \pvIsiBits{} bits per point; points with no errors are omitted.}\label{fig:dfe-isi}
+\end{figure}
+
+
+\section{Distortion and power loss}
+The amplifier also removes power. With $r_k=h_0s_k+v_k$ and $P_A=\mathbb E[g_A(r_k)^2]$ over the family, the effective hop-1 SNR is $\gamma P_A$; at a nominal 10~dB it is 1.09, 3.96, 6.71, 8.83 and 10.00~dB for $A=0.45$, 0.7, 1.2, 2.4 and $\infty$ (Table~\ref{tab:sat}). A sweep of $A$ at fixed nominal SNR therefore changes distortion and SNR together, and an advantage that grows with saturation may be an advantage at low SNR. Section~\ref{sec:res-sat} also fixes the effective SNR, by setting the noise variance to $P_A/\gamma_{\mathrm{eff}}$; this leaves the signal geometry, and so every fixed threshold, unchanged.
+
+\subsection{Saturation and low SNR}\label{sec:res-sat}
+\begin{table}[!t]\centering\footnotesize
+\caption{Saturation, Study~D: retrained MLP (hard) against the fixed and the nonlinear DFE, paired differences in destination BER. Left: nominal 10~dB per hop, with the effective hop-1 SNR in dB (200 new blocks, one trained network). Right: effective hop-1 SNR fixed at 10~dB, with the nominal SNR in dB (200 new blocks, three trained networks per $A$, interval on the last column); hop~2 at 10~dB throughout. Negative differences favor the first-named detector.}\label{tab:sat}
+\setlength{\tabcolsep}{2.4pt}
+\resizebox{\columnwidth}{!}{\input{\dfedir/tab_review_saturation.tex}}
+\end{table}
+
+\paragraph*{Distortion at fixed effective SNR} Table~\ref{tab:sat} separates nominal and effective SNR. At $A=0.45$ and $0.7$, retraining the MLP for each saturation level yields lower average BER than the fixed DFE even at a common effective first-hop SNR of 10~dB (T6, T7). Figure~\ref{fig:sweep} and Table~\ref{tab:absolute} also show the frozen network, trained at nominal SNRs and $A=1.2$. The comparison with retraining thus changes both the amplifier setting and the training SNR convention.
+
+Against the nonlinear DFE using the true $A$ and midpoint taps, the retrained MLP has lower mean BER at $A=0.45$ (MLP minus DFE, $-0.00393$ [$-0.00631,-0.00155$]). This reverses the observed ordering in the original nominal-SNR experiment (Table~\ref{tab:dfe-sat}). At $A=0.7$ the paired interval spans zero. Neither T8 nor T9 supports its pre-specified directional alternative. At $A=1.2$, $2.4$ and in the linear limit, the nonlinear DFE has lower mean BER. The five tested conditions do not identify a precise crossover.
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{saturation_sweep.pdf}
+\caption{Study D. Effective first-hop SNR and second-hop SNR are both 10~dB. (a) Destination BER averaged over 200 blocks per setting, with three training runs averaged within each block for the networks. Lines guide the eye across discrete settings. The linear limit is shown separately at the last tick. (b) Paired differences with the opposite sign to the last column of Table~\ref{tab:sat}. Bars in both panels are pointwise 95\% block intervals.}\label{fig:sweep}
+\end{figure*}
+
+\paragraph*{Which blocks drive the mean?} On 1,000 fresh blocks per level (Fig.~\ref{fig:tail}), the mean difference at $A=0.45$ shrinks to $-0.00083$ [$-0.00145,-0.00021$]. The nonlinear DFE wins 843 blocks, the MLP wins 156 and one is tied. Yet its worst decile averages 0.10365 versus 0.07902 for the MLP, and its BER exceeds 0.10 in 4.4\% versus 2.0\% of blocks. At $A=0.7$ the MLP has higher mean BER (0.02834 versus 0.02707) despite a smaller worst-decile mean (Table~\ref{tab:tails}).
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{fig_review2_tail.pdf}
+\caption{Block BER for the retrained MLP and midpoint nonlinear DFE at 10~dB effective first-hop SNR. Panels (a) and (b) show the cumulative distribution and upper tail for 1,000 fresh draws per level. Panel (c) pairs the receivers at $A=0.45$. Points below the diagonal favor the MLP.}\label{fig:tail}
+\end{figure*}
+
+\paragraph*{Low SNR and other departures} On the composite channel the DFEs keep their lead at 5~dB in every pre-specified comparison (LS DFE $\pvLoFiveLs$ against $\pvLoFiveMlpHard$, also against an MLP retrained at 5~dB). At 0~dB, where every relay leaves a destination BER above \pvLoZeroDestMin, an MLP retrained for that SNR beats the fixed DFE (DFE minus MLP, $\pvLoZeroCFourMean$), and an LS DFE also retrained for it beats that MLP ($\pvLoZeroCThreeMean$). With five or seven taps a DFE with feedback for every tap beats even a retrained MLP, although one restricted to two feedback taps loses to it; with twice the tap uncertainty the fixed DFE keeps its lead. These results come from a one-factor-at-a-time sweep on 50 blocks whose signs all reproduced on 200 new blocks per condition (\vNFrozenAgree{} of \vNCond{} and \vNMatchedAgree{} of \vNMatched{} comparisons; Section~\ref{sec:s-dfe}).
+
+
+\section{Additional receiver comparisons}
+Pilot access changes the ranking. At 10~dB, LS-MLSE with 20 pilots achieves 0.0335 versus 0.0486 for the pilot-free MLP in Study~T. In Study~D, initializing a DFE from family coefficients suffices to outperform the MLP with five pilots. Fig.~\ref{fig:pilots} gives both comparisons and the blind controls.
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{relay_comparison.pdf}
+\caption{Composite channel at 10~dB per hop, Study~D: relay BER on the \rvBlocks{} validation blocks, with the destination BER at the end of each bar and the multiplications per symbol in parentheses. Blue denotes learned receivers, gray family-based DFEs and orange references with exact taps. The second hop alone gives \rvIdeal{} at the destination.}\label{fig:relay}
+\end{figure}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.935\textwidth]{../../supplementary/dfe_study/transfer200/cascade.pdf}
+\caption{Two independent nonlinear ISI hops with the same receiver at both nodes. (a) Destination BER over 200 paired training runs and 200 shared blocks per point. Lines connect simulated points. (b) Hop-two errors are measured against the forwarded bits. End-to-end errors are measured against the source.}\label{fig:cascade}
+\end{figure*}
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{../../supplementary/dfe_study/transfer200/partial_csi.pdf}
+\caption{Nonlinear Viterbi on both hops at 10~dB per hop, with (a) imposed tap errors and blind phase estimation, (b) Gaussian phase errors and exact taps, or (c) joint estimation from pilots. Shading gives pointwise 95\% bootstrap intervals over 200 paired blocks for the green curve. Both horizontal references use no pilots. Settings are equally spaced for display. Vertical scales differ.}\label{fig:partial}
+\end{figure*}
+
+
+\subsection{Earlier mobility tests with a Rayleigh second hop}
+We evaluated the original 20 Study~D2 pairs on longer channels and on three multipath profiles at 5, 70 and 300~Hz. Frozen learned feedback has lower mean BER than LS for three and five positive taps but loses to LS and direct differential detection in all nine complex fading conditions. Continuous phase tracking improves both frozen receivers throughout. Training on all three profiles favors learned feedback on the vehicular and urban profiles and a tracked slicer on the pedestrian profile. These are within-mixture results. Sections~\ref{sec:dynamics} and~\ref{sec:tracking} give the model, tracking rule and paired controls.
+
+
+\paragraph*{Unseen profiles} We trained on two profiles and tested on the third at each Doppler, keeping 180,000 training symbols per run. On held-out EVA, learned feedback reduces BER by 0.00272--0.00328 relative to LS. All three paired intervals exclude zero. On held-out ETU the point estimates favor learning, but all intervals include zero. On held-out EPA, the tracked slicer leads and the learned receiver trails LS by 0.01391--0.01445 (Table~\ref{tab:hold}). These exploratory results limit the generality of the within-mixture ranking.
+
+
+\subsection{Arithmetic for the thesis receivers}
+\begin{table}[!t]\centering\footnotesize
+\caption{Inference cost per symbol, Study~D, counted analytically: real multiplications, tanh evaluations, stored coefficients, samples of look-ahead and per-block phase acquisition. $^*$One scale and two feedback ratios. The analytic DFE has the fixed DFE's structure without the scale (\rvAnalyticMult{} multiplications); PC-MLP and PC-MLP + feedback need \rvPcMult{} multiplications, 15 and 13 tanh evaluations and $Q=20$ samples for the phase.}\label{tab:originalcost}
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\input{\dfedir/tab_complexity.tex}}
+\end{table}
+
+\paragraph*{DFE and windowed relays} The trained DFEs need \pvCxRatioIsi{} and \pvCxRatioIq{} times fewer multiplications than the corresponding MLPs (Table~\ref{tab:originalcost}), and the fixed DFE needs \pvCxFixed; the information-matched learned relays cost about as much as MLP-IQ. The DFEs and the feedback learned relay add a serial dependency on their own decisions, which can limit throughput, whereas the windows of a feed-forward relay are independent and can be processed in parallel. The composite DFEs and the PC-MLPs also buffer $Q=20$ samples for the phase. None of these costs was measured on hardware.
+
+\paragraph*{Trellis arithmetic} MLSE over $M^{L-1}$ states performs an add-compare-select over $M^L$ branches per symbol. Counting one real multiplication per real squared residual, with real taps and circular noise a square-QAM trellis separates exactly into two $\sqrt M$-ary trellises with $2M^{L/2}$ residual metrics in total, $2^{L+1}$ for QPSK, whereas a windowed relay with $W$ complex inputs, $H$ hidden units and four outputs costs $2WH+4H$. The arithmetic crossover is
+\begin{equation}
+L^\star=\log_2\!\big(2WH+4H\big)-1=6.70\ \text{taps}\label{eq:lstar}
+\end{equation}
+for the 208-MAC relay ($W=11$, $H=8$) of the thesis's coded study: the factorized trellis is cheaper through six taps (16 multiplications at three taps, 256 at seven), and on that coded channel MLSE also has the lower measured BER at every tested memory. Its two-symbol traceback has less look-ahead than the window-11 relay's five symbols and a lower measured BER, so latency does not separate the two either (Section~\ref{sec:s-cost}). The implemented joint QPSK trellis costs $2M^L$ and would cross at 3.35 taps; that is a property of the implementation, not of matched detection.
+
+
+
+\section{Compact receivers and online acquisition}\label{sec:longonline}
+All comparisons here are exploratory. We reuse the reference protocol for the width experiment, then change the channel, pilot budget and input dimension for the acquisition study. Only the final experiment uses coding.
+
+\subsection{Reference sweep and width control}
+For each of the 16 SNRs we apply the same independent Rayleigh second-hop error probability to the measured relay error rates via the binary error composition rule. The nominal nonlinear trellis releases decisions after five future observations. The larger high-SNR sample in Fig.~\ref{fig:newreference_snr} is separate from the fixed 200-by-200 design for the width study. At 10~dB the integrated destination BERs are 0.03661 for LS, 0.03356 for learned feedback and 0.02980 for nominal Viterbi. The learned reduction relative to LS peaks at 8.34\% on this grid.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=.94\textwidth]{../../supplementary/dfe_study/transfer200/reference_snr.pdf}
+\caption{Reference sweep with a common Rayleigh second hop. Each point averages over the second-hop error analytically. For a very reliable relay, the same second-hop contribution dominates all three curves.}\label{fig:newreference_snr}
+\end{figure*}
+
+We train 200 independent bias-free networks for each additional configuration using the original Study D2 schedule (160,000 examples, 30 epochs, training identifiers 4101--4300). For input dimension $d$ and width $H$, the score has $(d+1)H$ weights. With one hidden unit, odd monotonicity makes the hard decision a linear separator. At width four, the paired destination BER difference for $d=13$ versus $d=11$ without feedback is $-0.00804$ at 10~dB. The larger input also adds eight weights.
+
+\subsection{Delay spread in symbols}
+We simulate independent nonlinear hops with differential binary signaling, Rapp saturation $A=1.2$, and 20,000 symbols per hop. We use the ETU and TDL-C delay and power profiles of the mobility experiment, including the $0.3~\mu$s TDL-C delay scaling. At 10~Msymbol/s the respective spans are 50 and 25.96 symbol intervals before pulse shaping. Increasing the symbol rate tenfold at fixed block length also shortens the observed time and changes normalized Doppler.
+
+Our third profile, Echo64, is a synthetic stress test. It has two endpoint delays at 0 and 10~$\mu$s and 62 fixed uniform draws between them (NumPy generator seed 6430). Powers are proportional to $\exp(-\tau/(3~\mu\mathrm{s}))$ and sum to unity. We apply independent 64-tone diffuse fading per path and hop, with a raised-cosine pulse of roll-off 0.25 truncated at 12 symbols on either side. This construction has no measured street geometry.
+
+\begin{table}[!t]\centering
+\caption{Destination BER at 10~dB, averaged equally over 5, 70 and 300~Hz, 200 paired blocks per condition. H12 uses the short frozen network with phase tracking. MF is a symbol matched filter with true time-varying coefficients at 10~Msymbol/s.}\label{tab:urblong}
+\small\begin{tabular}{@{}lrrr@{}}\toprule
+Profile & H12, 1~Msymbol/s & H12, 10~Msymbol/s & MF\\\midrule
+ETU & .32270 & .49395 & .22569\\
+TDL-C & .25283 & .49302 & .20258\\
+Echo64 & --- & .49982 & .28955\\\bottomrule
+\end{tabular}
+\end{table}
+The near-chance result in Table~\ref{tab:urblong} motivates the wider observation window. The matched filter is a diagnostic with additional channel information. It leaves intersymbol interference.
+
+\subsection{Online updates}
+The short DFE uses samples $t-5$ through $t+5$ and two past signs. The long receivers use both components of samples $t-16$ through $t+112$ with zero padding. The linear filter uses these 258 inputs alone. Feedback adds 100 preceding signs, using known signs at pilot positions and local decisions otherwise. Both hops start afresh in every block. With score $q$ and parameters $\theta$, we emit the decision before the update
+\[
+\theta\leftarrow\theta+\mu\frac{(b-q)\nabla_\theta q}
+{0.01+\|\nabla_\theta q\|^2}.
+\]
+The pilot target $b$ uses the known sign with $\mu=0.5$. The payload target uses the sign of $q$ with $\mu=0.05$ unless otherwise specified. Neural scores use a tanh hidden layer and a linear output. No true payload labels enter adaptation.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=.94\textwidth]{../../supplementary/dfe_study/transfer200/acquisition.pdf}
+\caption{Echo64 at 70~Hz and 10~dB. Left, pre-update relay errors within each pilot interval. Right, uncoded destination errors on common payload intervals. Shading marks pilot bursts and dotted lines mark first-hop changes.}\label{fig:newacquisition}
+\end{figure*}
+
+For 512, 2048 and 4096 prefix pilots we score symbols $[4096,19776)$ in every block. Long DFE destination BER falls from 0.19185 to 0.08105 to 0.07541 at 70~Hz. At 4096 pilots, the long linear filter gives 0.12284 and the four-unit network gives 0.07479. The pilot learning curve in Fig.~\ref{fig:newacquisition} measures acquisition on known inputs. It does not estimate payload performance.
+
+\subsection{Online supervision and abrupt changes}
+We compare 4096 prefix pilots against 2048 initial pilots and eight bursts of 256 beginning at $4096+2048j$, $0\leq j<8$. We exclude burst positions for both schedules, leaving 13,632 common scored symbols. A parallel adaptive DFE can supply its hard decision to the neural update. Gating skips labels with teacher magnitude below 0.65. Correction also replaces the student's decision when its magnitude is below 0.35 and the gate accepts.
+
+In the abrupt trial, starting at symbol 7600 on hop one, we multiply delay bins of at least ten symbols by $-0.8$. From 13700 we instead multiply the original bins below 22 symbols by 0.15 and the rest by $\mathrm{i}$, without renormalization. Both phase and received power can change. A deterministic variant uses fixed path phases $(0.47+0.61h)(k+1)^2$ for zero-based hop and path indices $h,k$, with random data and noise.
+
+\begin{table}[!t]\centering
+\caption{Distributed pilots, uncoded destination BER at 10~dB. Neural columns use four units. Labels, gate and correction each require the parallel DFE.}\label{tab:teachlong}
+\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+Channel & DFE & Self & Labels & Gate & Correction\\\midrule
+ETU, 70 Hz & .0688 & .0689 & .0682 & .0804 & .0803\\
+Echo64, 70 Hz & .0874 & .0872 & .0870 & .1035 & .1035\\
+Abrupt, 70 Hz & .3515 & .3714 & .3363 & .3392 & .3451\\
+Fixed, abrupt & .3436 & .3605 & .3256 & .3267 & .3360\\
+Echo64, 300 Hz & .3890 & .3750 & .3729 & .3819 & .3825\\\bottomrule
+\end{tabular}
+\end{table}
+On the abrupt fading channel, DFE labels change BER by $-0.03511$ relative to self-training (paired block bootstrap 95\% interval $[-0.03778,-0.03246]$, 10,000 resamples). Table~\ref{tab:teachlong} shows that direct correction can give up part of this gain.
+
+\subsection{Standalone coded experiment}
+Each hop uses 4096 prefix pilots, 38 interleaved frames of 404 coded bits and 552 padding symbols. Each frame encodes 200 information bits followed by two zero tail bits using generators $(7,5)_8$. We permute within a frame using one fixed permutation (seed 44772) before differential encoding. The relay decodes, re-encodes and remodulates. The destination scores 7600 information bits per block. The nominal SNR applies to transmitted symbols on each hop. Comparisons with uncoded BER would require accounting for rate, pilots, padding and both slots.
+
+We deinterleave products of adjacent real equalizer scores, using the known final pilot sign at the boundary. Soft Viterbi maximizes correlation with these heuristic scores, hard Viterbi uses their signs. Neither metric is calibrated to the residual channel. For the learned decoder, take the 18 coded signs in a nine-step window centered on an information bit. Enumerate subsets of size two through six whose binary generator masks sum modulo two to the target bit's unit vector. Each of the 15 resulting features multiplies $\tanh(3z)$ over selected scores $z$. Missing prior coded signs are $+1$ and unavailable future evidence contributes zero. A linear combination followed by a sign decision replaces the trellis. We fit logistic loss on 800 independent codewords with additive Gaussian noise of standard deviation drawn uniformly from $[0.25,1.1]$ per word. The readout stays fixed on both hops. Computing the parity features, buffering and adapting the equalizer have costs beyond the 15 coefficients.
+
+For each service target we report the first sampled SNR satisfying the mean or empirical block criterion. At 14~dB on gradual Echo64, 186 of 200 blocks pass $10^{-3}$ with NN2 and the parity readout. The mean is $5.79\times10^{-4}$. Blocks share channel draws across methods and SNRs. Selecting the first crossing provides no simultaneous confidence guarantee. The archived curves include the uncoded grid (0 to 25~dB in 5~dB steps), the coded gradual grid and coded stress tests at 10, 15 and 20~dB.
+\section{Experiment history}
+The repository \cite{relaynet2repo} contains the Study~T thesis sources at commit \texttt{d30bd82c} and the Study~D inputs at \texttt{ee3b7554} under \texttt{supplementary/dfe\_study}. The T1--T9 protocol and results are recorded at \texttt{446435a2} and \texttt{d7027cbf}, respectively. The accompanying \texttt{paper/ieee/secondary.py} generates the paired seed contrasts, absolute saturation results and distribution plots from the two committed block-level CSV files. The \texttt{transfer200} directory archives the SNR sweep, bounds, cascade and nonlinear Viterbi tests. See also \texttt{transfer/heldout.py} and \texttt{transfer200/sensitivity.py}. The original \texttt{transfer} subdirectory contains the protocol (commit \texttt{b7631e1d}), fitted weights, error counts and analysis scripts for Sections~\ref{M-sec:transfer} and~\ref{sec:dynamics}. The memory and mobility protocols are recorded at \texttt{36209465} and \texttt{a22f01a2}. Tracking and refitting protocols appear at \texttt{f54cd38c} and \texttt{5a51ba7c}. Follow-up protocols, results and plots are archived at \texttt{58f57a51}, \texttt{856bcc5a} and \texttt{529f4a20}, respectively.
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 

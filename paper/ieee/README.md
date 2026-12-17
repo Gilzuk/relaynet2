@@ -1,4 +1,4 @@
-# IEEE journal paper: "When Does Learning Improve Two-Hop Relaying?"
+# What Does Learning Add to Decision Feedback in Nonlinear Two-Hop Links?
 
 `main.tex` is an IEEEtran journal manuscript (two columns) built from
 the M.Sc. thesis *Deep Learning Architectures for Two-Hop Relay Communication* and the later
@@ -12,31 +12,9 @@ Run `python paper/ieee/secondary.py` from the repository root with NumPy, SciPy,
 
 The fixed-effective-SNR figure uses the 200 existing blocks per setting. The paired difference in panel (b) is retrained MLP minus nonlinear DFE, opposite the sign of the last column in the original saturation table. The intervals describe variation across blocks conditional on fitted networks. The follow-up study is separate. Run python supplementary/dfe_study/make_review2_assets.py to regenerate its plots and tables from the archived CSVs and summary. The study comes from 529f4a20. In the merged version integer error totals identify a tie in block 267 at A=0.45. The corrected S2 sign test uses 843 of 999 non-tied blocks. The 20 PyTorch pairs include the initial three seeds. Keep them separate from the 20 NumPy transfer pairs.
 
-## Structure (revision of 2026-12-16, after an external review)
+## Structure, 17 December 2026
 
-The review asked for the contribution to be framed as *when* learning helps, with the DFE result
-central rather than an added baseline, and for a 12-13 page TCOM/TMLCN-style layout. The paper now
-has: I Introduction; II Related Work, with a positioning table (ViterbiNet, Meta-ViterbiNet, neural
-and Bayesian DFEs, AF-gain learning); III System Model, with a table of the information each
-detector uses; IV Analytical Insights (relay/second-hop decomposition
-$P_{E2E}=P_2+(1-2P_2)P_R$, the zero-threshold floor, Proposition 1 on the exact DFE threshold under
-saturation, and distortion versus power loss); V Relay Architectures; VI Experimental Protocol
-(Study T = thesis implementation, Study D = re-implementation; pre-specified tests, Holm
-correction); VII Numerical Results (memoryless sanity check, fixed ISI, random composite channel,
-saturation and low SNR); VIII Complexity and Decision Delay; IX Discussion and Conclusion.
-
-Moved to the supplement, text unchanged from commit `5ed1496b` apart from cross-references:
-the full memoryless comparison (relay table, canonical figure and table, size sweep, Hybrid,
-16-QAM), coded block DF, the fixed-channel controls with the linear-equalizer and sequence-model
-tables, the latency and memory tables, the remaining DFE-study tables and figures, the composite
-chain figure, and the thesis's research questions and hypotheses. The two documents cross-reference
-each other with `xr-hyper` (prefixes `S-` in the paper and `M-` in the supplement), so build both.
-
-New Study-D content comes from `supplementary/dfe_study/review_checks.py` (protocol committed in
-`446435a2` before the run; results in `d7027cbf`) through `make_review_assets.py`, which writes
-`review_values.tex` (macros `\rv...`), `tab_review_composite.tex`, `tab_review_saturation.tex` and
-`fig_review_relay.pdf`. T4 and T8 came out against their pre-specified direction and T9 is
-unresolved; the paper reports them as not supported.
+The main paper isolates the contribution of learned feedback, then tests the limits of the comparison. Section VIII evaluates acquisition and a separate standalone coded receiver. The supplement includes the secondary studies and detailed online protocol. See [FOCUSED.md](../../supplementary/dfe_study/transfer200/FOCUSED.md) for replication, including the per-SNR results and service targets.
 
 ## Where the numbers come from
 
@@ -123,9 +101,9 @@ model-driven deep learning (He et al.) and Benedetto-Biglieri on nonlinear equal
 
 ## Open points for the authors
 
-- Single author; whether the acknowledgment thanks both supervisors or only Dr. Khina is still open.
+- Verify the acknowledgment and AI disclosure before submission.
 - Still open after the six channel shifts: unequal per-hop
-  SNR, a ViterbiNet baseline and measured CPU runtime. The hybrid-DFE archive on
+  SNR, a ViterbiNet baseline and hardware evaluation of the coded receiver. The hybrid-DFE archive on
   `chatgpt/hybrid-dfe` is incomplete and was not used.
 - No e-mail addresses are given.
 - The DFE manuscript is cited as unpublished; replace it once it has a public version.
@@ -133,11 +111,11 @@ model-driven deep learning (He et al.) and Benedetto-Biglieri on nonlinear equal
 
 ## Independent training draws and channel shifts
 
-Section VII uses 200 NumPy training pairs crossed with 200 test blocks at four SNRs. See ../../supplementary/dfe_study/transfer200/README.md for the expanded study. The original 20 pairs are retained for the separate mobility and tracking experiments.
+The reference transfer study uses 200 NumPy training pairs crossed with 200 test blocks at four SNRs. See ../../supplementary/dfe_study/transfer200/README.md for the expanded study. The original 20 pairs are retained for the separate mobility and tracking experiments.
 
-Supplementary Section S8 use the transfer directory's dynamics.pdf and memory_rows.tex and mobility_rows.tex. See the transfer README for the two simulation protocols and the numerical checks.
+The dynamics experiments use the transfer directory's dynamics.pdf and memory_rows.tex and mobility_rows.tex. See the transfer README for the two simulation protocols and the numerical checks.
 
-Supplementary Section S9 report the paired continuous phase experiment and the separate matched mobility fits. The scripts and weights live in supplementary/dfe_study/transfer. Run tracking_report.py in that directory to regenerate phase_tracking.pdf and the table rows.
+The supplement reports the paired continuous phase experiment and the separate matched mobility fits. The scripts and weights live in supplementary/dfe_study/transfer. Run tracking_report.py in that directory to regenerate phase_tracking.pdf and the table rows.
 
 ## Focused decision-feedback revision
 
