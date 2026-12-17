@@ -411,10 +411,17 @@ def summarize(E, T, G):
     pt = {}
     for A, g in T.groupby('saturation'):
         mlp = bm(g, 'MLP retrained hard'); nld = bm(g, 'Nonlinear DFE midpoint')
+        # Compare integer error totals before division. Each seed uses the same bits.
+        assert g.groupby('block').bits.nunique().eq(1).all()
+        def totals(method):
+            return g[g.method == method].groupby('block').errors.agg(['sum', 'size'])
+        m, d = totals('MLP retrained hard'), totals('Nonlinear DFE midpoint')
+        assert m.index.equals(d.index)
+        gap = m['sum'] * d['size'] - d['sum'] * m['size']
         e = dict(nominal_snr=float(g.hop1_nominal_snr.iloc[0]),
                  metrics={k: tail_metrics(bm(g, k)) for k in dict.fromkeys(g.method)},
-                 mlp_minus_nl=ci(mlp - nld), blocks_mlp_lower=int((mlp < nld).sum()),
-                 blocks_nl_lower=int((nld < mlp).sum()), ties=int((mlp == nld).sum()))
+                 mlp_minus_nl=ci(mlp - nld), blocks_mlp_lower=int((gap < 0).sum()),
+                 blocks_nl_lower=int((gap > 0).sum()), ties=int((gap == 0).sum()))
         pt[f'{A:g}'] = e
         if abs(A - .45) < 1e-9:
             T_['S1'] = t_test(mlp - nld, '<')

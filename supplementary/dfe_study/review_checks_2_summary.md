@@ -67,7 +67,7 @@ Self-check: generator: identical to RelayNet_Composite_DFE.data; feedback traine
 | 0.45 | DFE damped | 0.26211 | 0.26191 | 0.27398 | 0.27644 | 0.29066 | 0.27918 | 1.000 | 1.000 |
 | 0.45 | Nonlinear DFE midpoint | 0.03351 | 0.02424 | 0.05228 | 0.09003 | 0.17575 | 0.10365 | 0.105 | 0.044 |
 | 0.45 | MLP retrained hard | 0.03269 | 0.02650 | 0.04841 | 0.06973 | 0.12853 | 0.07902 | 0.092 | 0.020 |
-| 0.45 | blocks: MLP lower 157, nonlinear DFE lower 843, ties 0 | | | | | | | | |
+| 0.45 | blocks: MLP lower 156, nonlinear DFE lower 843, ties 1 | | | | | | | | |
 | 0.7 | DFE midpoint | 0.28319 | 0.28157 | 0.29848 | 0.30078 | 0.30469 | 0.30151 | 1.000 | 1.000 |
 | 0.7 | DFE damped | 0.05594 | 0.05597 | 0.05916 | 0.06026 | 0.06176 | 0.06052 | 0.990 | 0.000 |
 | 0.7 | Nonlinear DFE midpoint | 0.02707 | 0.02419 | 0.03363 | 0.04618 | 0.07574 | 0.05058 | 0.036 | 0.002 |
@@ -132,7 +132,7 @@ Self-check: generator: identical to RelayNet_Composite_DFE.data; feedback traine
 | E2 | TOST, margin 0.0005 | -0.00043 | [-0.00060, -0.00026] | 2.06e-01 | 2.06e-01 | False |
 | E3 | TOST, margin 0.0005 | +0.00006 | [-0.00026, +0.00037] | 2.75e-03 | 8.25e-03 | True |
 | S1 | paired t (<) | -0.00083 | [-0.00145, -0.00021] | 4.26e-03 | 8.51e-03 | True |
-| S2 | sign test (>) | +0.84300 |  | 2.34e-114 | 2.58e-113 | True |
+| S2 | sign test (>) | +0.84384 |  | 7.35e-115 | 8.09e-114 | True |
 | S3 | paired bootstrap (<) | -0.02463 | [-0.02962, -0.01950] | 1.00e-04 | 5.00e-04 | True |
 | S4 | exact McNemar (<) | -0.02400 |  | 5.96e-08 | 4.17e-07 | True |
 | G1a | paired t (!=) | -0.03191 | [-0.03243, -0.03139] | 0.00e+00 | 0.00e+00 | True |

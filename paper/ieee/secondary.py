@@ -48,7 +48,7 @@ for a,g in q.groupby(level=0):
     rows.append((""+str(a) if np.isfinite(a) else r"$\infty$")+" & "+" & ".join(f"{y[k]:.5f}" for k in ["DFE damped","Nonlinear DFE midpoint","MLP frozen hard","MLP retrained hard"])+r"\\")
 (out/"sat_rows.tex").write_text("\n".join(rows)+"\n")
 plt.rcParams.update({"font.size":8,"pdf.fonttype":42,"axes.spines.top":False,"axes.spines.right":False})
-blue,red="#135784","#ae4715"
+blue,red="#155db1","#bb4e12"
 fig,(ax,bx)=plt.subplots(1,2,figsize=(7.05,2.53),layout="constrained")
 for x,color,style,label in [(m,blue,"-","Retrained MLP"),(d,red,"--","Nonlinear DFE")]:
     ax.step(np.r_[0,np.sort(x)],np.arange(200,-1,-1)/200,where="post",color=color,ls=style,label=label,lw=1.55)
@@ -96,7 +96,7 @@ assert list(levels)==[.45,.7,1.2,2.4,np.inf]
 idx=np.arange(5)
 for k,label,color,marker,style in [
     ("DFE damped","Fixed DFE","#575964","s","--"),
-    ("MLP frozen hard","Frozen MLP","#94609b","^",":"),
+    ("MLP frozen hard","Frozen MLP","#689acb","^",":"),
     ("Nonlinear DFE midpoint","Nonlinear DFE",red,"D","-."),
     ("MLP retrained hard","Retrained MLP",blue,"o","-")]:
     y,lo,hi=np.array([ci(q.loc[a,k]) for a in levels]).T

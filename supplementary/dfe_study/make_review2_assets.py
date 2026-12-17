@@ -29,10 +29,10 @@ import pandas as pd
 
 O = Path(__file__).resolve().parent
 OUT = O / 'paper'
-plt.rcParams.update({'font.size': 9, 'axes.spines.top': False, 'axes.spines.right': False,
+plt.rcParams.update({'font.size': 8, 'axes.spines.top': False, 'axes.spines.right': False,
                      'font.family': 'DejaVu Serif', 'pdf.fonttype': 42})
 SAVE = dict(metadata={'CreationDate': None, 'ModDate': None})
-COL = {'learned': '#9B7040', 'family': '#1B4D79', 'oracle': '#167D79', 'grey': '#8A8A8A'}
+COL = {'learned': '#155db1', 'family': '#bb4e12', 'oracle': '#167D79', 'grey': '#8A8A8A'}
 
 
 def f5(x):
@@ -101,10 +101,6 @@ def main():
     v['rbSeedDiffMin'], v['rbSeedDiffMax'] = sgn5(min(d)), sgn5(max(d))
     v['rbLsSeedLo'], v['rbLsSeedHi'] = f5(min(p['ls'] for p in ps)), f5(max(p['ls'] for p in ps))
     v['rbFbSeedLo'], v['rbFbSeedHi'] = f5(min(p['fb'] for p in ps)), f5(max(p['fb'] for p in ps))
-    # Relative reduction of the 20-seed mean (LS DFE -> PC-MLP + feedback) and seeds with a negative point estimate.
-    ls20, fb20 = pe['LS DFE']['destination']['mean'], pe['PC-MLP + feedback']['destination']['mean']
-    v['rbSeedRel'] = f"{100 * (ls20 - fb20) / ls20:.1f}"
-    v['rbSeedsNegPoint'] = str(sum(x < 0 for x in d))
     de = res['descriptive_e']
     v['rbFbLs'], v['rbFbLsLo'], v['rbFbLsHi'] = (sgn5(de['fb20_minus_ls20'][k]) for k in ('mean', 'low', 'high'))
     v['rbFbLsThree'] = sgn5(de['fb3_minus_ls3']['mean'])
@@ -222,7 +218,7 @@ def main():
         v[f'rbG{tag}FbNl'] = sgn5(e['fb_minus_nl_exact']['mean'])
 
     # ------------------------------------------------ tests table
-    hyp = {'E1': r'PC-MLP + FB $-$ LS DFE $<0$, over 20 seeds',
+    hyp = {'E1': r'PC-MLP + FB $-$ LS DFE $<0$, over 20 training runs',
            'E2': r'$|$PC-MLP + FB $-$ NL DFE, exact taps$|<\delta$',
            'E3': r'$|$analytic DFE $-$ fixed DFE$|<\delta$',
            'S1': r'$A=0.45$: MLP $-$ NL DFE $<0$ (mean)',

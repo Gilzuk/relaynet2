@@ -1,17 +1,16 @@
 # IEEE journal paper: "When Does Learning Improve Two-Hop Relaying?"
 
-`main.tex` is an IEEEtran journal manuscript (two columns, 15 pages including references) built from
+`main.tex` is an IEEEtran journal manuscript (two columns) built from
 the M.Sc. thesis *Deep Learning Architectures for Two-Hop Relay Communication* and the later
 decision-feedback study (`supplementary/dfe_study/`). `supplementary.tex` is its Supplementary
-Material (10 pages): the thesis-level detail the paper summarizes and the memory, mobility and
-phase-tracking detail of the second implementation. `main.pdf` and
+Material: the thesis-level detail the paper summarizes. `main.pdf` and
 `supplementary.pdf` are the compiled documents.
 
 ## Saturation and training-seed analyses
 
-Run `python paper/ieee/secondary.py` from the repository root with NumPy, SciPy, pandas and Matplotlib to regenerate `figures/secondary.tex` (the `\sec...` macros), `seed_rows.tex`, `sat_rows.tex` and the figures `saturation_sweep.pdf` (Fig. 7 of the merged paper), `block_tail.pdf` and `relay_comparison.pdf` (the last two and the two row files are not used by the merged paper; Fig. 8 and Fig. 5 come from `make_review2_assets.py` and `make_review_assets.py`). The source CSVs are the two review_checks_part files under supplementary/dfe_study at ee3b7554. Compile both documents as below. The generated tables and vector figures are included for builds without Python.
+Run `python paper/ieee/secondary.py` from the repository root with NumPy, SciPy, pandas and Matplotlib to regenerate the original secondary tables and saturation sweep. The source CSVs are the two review_checks_part files under supplementary/dfe_study at ee3b7554. Compile both documents as below. The generated tables and vector figures are included for builds without Python.
 
-The fixed-effective-SNR figure uses the 200 existing blocks per setting. The paired difference in panel (b) is retrained MLP minus nonlinear DFE, opposite the sign of the last column in the original saturation table. The intervals describe variation across blocks conditional on fitted networks. Seed-level contrasts, the exact-tap comparison interval and the tail analysis are exploratory. No new simulation draws or training runs were added.
+The fixed-effective-SNR figure uses the 200 existing blocks per setting. The paired difference in panel (b) is retrained MLP minus nonlinear DFE, opposite the sign of the last column in the original saturation table. The intervals describe variation across blocks conditional on fitted networks. The follow-up study is separate. Run python supplementary/dfe_study/make_review2_assets.py to regenerate its plots and tables from the archived CSVs and summary. The study comes from 529f4a20. In the merged version integer error totals identify a tie in block 267 at A=0.45. The corrected S2 sign test uses 843 of 999 non-tied blocks. The 20 PyTorch pairs include the initial three seeds. Keep them separate from the 20 NumPy transfer pairs.
 
 ## Structure (revision of 2026-12-16, after an external review)
 
@@ -38,82 +37,6 @@ New Study-D content comes from `supplementary/dfe_study/review_checks.py` (proto
 `review_values.tex` (macros `\rv...`), `tab_review_composite.tex`, `tab_review_saturation.tex` and
 `fig_review_relay.pdf`. T4 and T8 came out against their pre-specified direction and T9 is
 unresolved; the paper reports them as not supported.
-
-## Second review (2026-12-16, second round)
-
-The second review asked for four experiments (10-20 training seeds, 1,000 new blocks under strong
-saturation, unseen channel families, an ablation) and a list of wording fixes. The experiments are
-`supplementary/dfe_study/review_checks_2.py` (protocol and self-check committed in `58f57a51`
-before any new block was drawn; results in `856bcc5a`), whose outputs `make_review2_assets.py`
-turns into `review2_values.tex` (macros `\rb...`), `tab_review2_{tests,ablation,tail,ood}.tex`
-and `fig_review2_{seeds,tail}.pdf`. Fifteen pre-specified tests, Holm-corrected; all new blocks.
-
-- **Seeds (E1).** Over 20 seeds PC-MLP + feedback is below its paired LS DFE by -0.00261
-  [-0.00350, -0.00171]; 17 seeds resolved lower, 2 unresolved (66, 209), 1 resolved higher (154).
-  The earlier sentence "one of [three networks] is no better than the LS DFE" compared one network
-  with the LS DFE's three-seed mean; paired by seed all three are better. It is replaced.
-- **Equivalence (E2, E3; TOST, delta = 5e-4).** Analytic and fixed DFE: equivalent. PC-MLP +
-  feedback and the exact-tap nonlinear DFE: not shown, because the 20-seed learned receiver is lower
-  by 0.00043 [-0.00060, -0.00026]; the paper no longer says "matches" or "level with".
-- **Ablation.** Phase compensation gives 92% of the MLP-IQ -> PC-MLP gain; the symbol target with
-  differential decoding and the removal of the biases raise the BER slightly.
-- **Tail (S1-S4).** At A = 0.45 and fixed effective SNR the retrained MLP has the lower mean,
-  CVaR10 and outage, while the nonlinear DFE is lower in 843 of 1000 blocks; the mean advantage is
-  smaller than on the first 200 blocks.
-- **Unseen families (G1-G4).** No detector is robust; orderings reverse in G2 (negative tap) and,
-  for the fixed DFE against MLP-IQ, in G4 (A = 0.8).
-
-Text fixes: abstract adapted from the reviewer's draft, five index terms, $u_k$ as the full
-amplifier input and $P_A=\mathbb E g_A(u_k)^2$, Proposition 1's assumptions stated, Corollary 1
-(Walsh-Hadamard expansion; the cubic coefficient for four taps is computed in
-`make_review2_assets.py`), LS fitted by least squares rather than Adam, previously used versus new
-blocks, "= MLSE" removed from Fig. 5, absolute BERs in Table VIII, the equal-SNR exception, the
-outlook and the data-availability commits. The novelty check of Proposition 1 was a literature
-search that found no statement of it; the paper says so without claiming priority for the
-expansion itself.
-
-## Merge with `chatgpt/ieee-saturation-revision` (2026-12-17)
-
-That branch revised the paper from the same base (`ee3b7554`) in parallel with the second-review
-revision: secondary analyses of the first review checks (`secondary.py`), and a second, NumPy
-implementation with 20 paired training runs, six frozen channel shifts, a memory and multipath
-Doppler grid, continuous blind phase tracking and refits on mobility data
-(`supplementary/dfe_study/transfer/`, protocols committed before each run). The merge keeps both
-studies and drops nothing numerical:
-
-- Before merging, every number in that branch's text was checked against its CSVs, and its analysis
-  scripts were rerun here (`verify.py`, `analyze.py`, `check_dynamics.py`, `dynamic_summary.py`,
-  `check_tracking.py`, `tracking_report.py`, `secondary.py`): all CSV and TeX outputs reproduced
-  byte-identically and all self-checks passed. The figures differ only in font rendering (a newer
-  Matplotlib), so the committed figures were kept.
-- Base text: the second-review revision (Proposition 1 with its assumptions, Corollary 1, the
-  ablation, the 20-seed check E1, the TOST tests, the 1,000-block tail analysis and the unseen
-  families G1–G4). Where the two revisions overlapped, the pre-specified analysis is primary and the
-  secondary one is cited through its macro: the three-seed paired table and the 200-block tail
-  figure are replaced by E1 and Fig. 8, and the exploratory "cannot isolate phase compensation" and
-  "no equivalence margin was specified" are superseded by the ablation and E2.
-- Added from that branch: the saturation sweep figure with the frozen MLP (Fig. 7) and the caveat
-  that retraining also changes the training-SNR convention; the 16-QAM wording ("five of six joint
-  classifiers within 0.0019 of DF; none with a resolved advantage"), which matches the thesis; the
-  second implementation as Sections VII-E to VII-G (Table X, Figs. 9 and 10; the memory and
-  mobility figure moved to Supplementary Fig. S7 to keep the paper at 15 pages); and its limitations
-  and outlook.
-- Corrected while merging: the sentence "a relay BER of 0.00440 against at least 0.01201 for every
-  symbol-wise detector" was wrong, since the nonlinear DFE with exact taps reaches 0.01171 (true
-  phase) and 0.01197 (blind phase); it now lists the four relay BERs.
-- New macros `\rbSeedRel` (7.0, the relative reduction of the 20-seed mean in E1) and
-  `\rbSeedsNegPoint` (18 seeds with a negative point estimate) in `make_review2_assets.py`.
-- `check_numbers.py` now also reads the transfer directory's generated rows, `figures/*.tex`, and
-  the transfer CSVs up to the paper's rounding. Unmatched in `main.tex`, all explained: `9.1`
-  (0.036429 → 0.033117 in `transfer/summary.csv`, a 9.09% reduction), `4101` and `4120` (seeds in
-  `transfer/PROTOCOL.md`), `36.101` (3GPP TS number), `2.7` and `162` (km/h at 2 GHz for 5 and
-  300 Hz), `127` (the 128-sample window in the tracker equation), `3620946` (a commit hash), plus
-  the earlier `1,0.5`, `160,000`, `3.5`, `0.95`, `446435` and `856`. In `supplementary.tex`, beyond
-  `0.95` and `1.05`: the ETSI document numbers, path delays (410, 2510, 5000 ns), lag 2000, the
-  test seeds 28100000–28100199, the tap vector entry `0.50`, 180,000 training examples and batch
-  1,024, all constants of `mobility.py`, `memory.py` and `refit.py`.
-- `provenance_audit.py` has REGISTRY rows for every script of the second implementation and for
-  `secondary.py`.
 
 ## Where the numbers come from
 
@@ -178,8 +101,7 @@ number that does not appear verbatim in those sources. Against `d30bd82c` it rep
 `main.tex`: `3.5` (`\tabcolsep`), `0.95` (table-footnote width), `0.325` (minipage width),
 `1,0.5` (the midpoint taps $(1,0.5,0.35)$ of the ranges $\mathcal U[0.3,0.7]$ and
 $\mathcal U[0.2,0.5]$) and `160,000` (Study D's composite training set, 53,334 + 53,333 + 53,333
-samples per seed in `RelayNet_Composite_DFE.py`, `review_checks.py`), and `446435` and `856`
-(the commit hashes `446435a` and `856bcc5` in the data-availability section); for `supplementary.tex`:
+samples per seed in `RelayNet_Composite_DFE.py`, `review_checks.py`); for `supplementary.tex`:
 `0.95` and `1.05` (widths).
 
 `python provenance_audit.py` passes on this branch and on main.
@@ -197,14 +119,13 @@ Needs the IEEEtran class (`texlive-publishers`). `refs.bib` is main's
 (the thesis itself, the repository, the DFE manuscript, Belfiore-Park, Qureshi, Rapp, Adam,
 Widrow-Hoff), and for the review revision Meta-ViterbiNet, the Bayesian DFE (Chen, Mulgrew and
 McLaughlin), the neural DFE of Siu, Gibson and Cowan, model-based deep learning (Shlezinger et al.),
-model-driven deep learning (He et al.) and Benedetto-Biglieri on nonlinear equalization, and for
-the second review O'Donnell's *Analysis of Boolean Functions* (Corollary 1).
+model-driven deep learning (He et al.) and Benedetto-Biglieri on nonlinear equalization.
 
 ## Open points for the authors
 
 - Single author; whether the acknowledgment thanks both supervisors or only Dr. Khina is still open.
-- Not done from the reviews' experiment lists: unequal per-hop SNR, a ViterbiNet baseline and
-  measured CPU runtime. The hybrid-DFE archive on
+- Still open after the six channel shifts: unequal per-hop
+  SNR, a ViterbiNet baseline and measured CPU runtime. The hybrid-DFE archive on
   `chatgpt/hybrid-dfe` is incomplete and was not used.
 - No e-mail addresses are given.
 - The DFE manuscript is cited as unpublished; replace it once it has a public version.
@@ -212,8 +133,12 @@ the second review O'Donnell's *Analysis of Boolean Functions* (Corollary 1).
 
 ## Independent training draws and channel shifts
 
-Section VII includes 20 additional matched fits on 200 new shared blocks per condition. See ../../supplementary/dfe_study/transfer/README.md for regeneration. The table and vector plot are supplied in that directory. Build from the complete branch to retain the relative paths.
+Section VII uses 200 NumPy training pairs crossed with 200 test blocks at four SNRs. See ../../supplementary/dfe_study/transfer200/README.md for the expanded study. The original 20 pairs are retained for the separate mobility and tracking experiments.
 
-Section VII-F and Supplementary Section S8 use the transfer directory's dynamics.pdf and memory_rows.tex and mobility_rows.tex. See the transfer README for the two simulation protocols and the numerical checks.
+Supplementary Section S8 use the transfer directory's dynamics.pdf and memory_rows.tex and mobility_rows.tex. See the transfer README for the two simulation protocols and the numerical checks.
 
-Section VII-G and Supplementary Section S9 report the paired continuous phase experiment and the separate matched mobility fits. The scripts and weights live in supplementary/dfe_study/transfer. Run tracking_report.py in that directory to regenerate phase_tracking.pdf and the table rows.
+Supplementary Section S9 report the paired continuous phase experiment and the separate matched mobility fits. The scripts and weights live in supplementary/dfe_study/transfer. Run tracking_report.py in that directory to regenerate phase_tracking.pdf and the table rows.
+
+## Focused decision-feedback revision
+
+Study D2 is the NumPy replication. The main article compares matched feedback inputs, states a conditional saturation penalty bound and shows the reference BER bounds. The supplement covers pilot sweeps, mobility, held-out profiles, the evidence summary, crossed bootstrap checks and the genie derivation. See ../../supplementary/dfe_study/transfer200/README.md for raw count formats and instructions. The original four-point transfer grid and enlarged reference sweep have different block budgets at 20 dB.

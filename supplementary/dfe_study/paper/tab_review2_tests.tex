@@ -1,10 +1,10 @@
 \begin{tabular}{@{}l l r c c c@{}}\toprule
  & Hypothesis & Estimate & Interval & Holm $p$ & Outcome\\\midrule
-E1 & PC-MLP + FB $-$ LS DFE $<0$, over 20 seeds & $-$0.00261 & [$-$0.00350, $-$0.00171] & $2.1\times10^{-5}$ & supported\\
+E1 & PC-MLP + FB $-$ LS DFE $<0$, over 20 training runs & $-$0.00261 & [$-$0.00350, $-$0.00171] & $2.1\times10^{-5}$ & supported\\
 E2 & $|$PC-MLP + FB $-$ NL DFE, exact taps$|<\delta$ & $-$0.00043 & [$-$0.00057, $-$0.00029]$^\dagger$ & 0.206 & not shown\\
 E3 & $|$analytic DFE $-$ fixed DFE$|<\delta$ & $+$0.00006 & [$-$0.00021, $+$0.00032]$^\dagger$ & 0.008 & equivalent\\
 S1 & $A=0.45$: MLP $-$ NL DFE $<0$ (mean) & $-$0.00083 & [$-$0.00145, $-$0.00021] & 0.009 & supported\\
-S2 & $A=0.45$: NL DFE lower in most blocks & 843/1000 &  & $2.6\times10^{-113}$ & supported\\
+S2 & $A=0.45$: NL DFE lower in most blocks & 843/999 &  & $8.1\times10^{-114}$ & supported\\
 S3 & $A=0.45$: CVaR$_{10}$, MLP $-$ NL DFE $<0$ & $-$0.02463 & [$-$0.02962, $-$0.01950] & $5.0\times10^{-4}$ & supported\\
 S4 & $A=0.45$: $P_{\mathrm{out}}(0.1)$, MLP $-$ NL DFE $<0$ & $-$0.02400 &  & $4.2\times10^{-7}$ & supported\\
 G1a & G1: PC-MLP + FB $-$ LS DFE $\neq0$ & $-$0.03191 & [$-$0.03243, $-$0.03139] & $<10^{-300}$ & supported\\

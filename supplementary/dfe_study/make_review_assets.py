@@ -130,15 +130,6 @@ def main():
     v['rvPcSeedLo'], v['rvPcSeedHi'] = f5(seeds['PC-MLP'].min()), f5(seeds['PC-MLP'].max())
     v['rvPcFbSeedLo'], v['rvPcFbSeedHi'] = f5(seeds['PC-MLP + feedback'].min()), f5(seeds['PC-MLP + feedback'].max())
     v['rvPcParams'], v['rvPcFbParams'] = str(PARAMS['PC-MLP']), str(PARAMS['PC-MLP + feedback'])
-    # seed-paired: each PC-MLP + feedback against the LS DFE fitted to the same training draws
-    pair = []
-    for sd in sorted(R.seed[R.method == 'PC-MLP + feedback'].unique()):
-        g = R[R.seed == sd].pivot_table(index='block', columns='method', values='ber')
-        pair.append(g['PC-MLP + feedback'] - g['Blind warm DFE (20 samples)'])
-    pm = [x.mean() for x in pair]
-    assert all(x < 0 for x in pm)
-    v['rvPairMin'], v['rvPairMax'] = f'{min(abs(x) for x in pm):.5f}', f'{max(abs(x) for x in pm):.5f}'
-    v['rvPairSeeds'] = str(len(pm))
     T = res['tests']
     word = dict(zip('123456789', ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']))
     for k in T:
@@ -190,22 +181,19 @@ def main():
     (OUT / 'tab_review_composite.tex').write_text('\n'.join(L) + '\n')
 
     # ---------------------------------------------------------------- table: saturation
-    L = [r'\begin{tabular}{@{}l rccc rcccccc@{}}\toprule',
-         r' & \multicolumn{4}{c}{Fixed nominal hop-1 SNR 10~dB (one network)} & \multicolumn{7}{c}{Fixed effective hop-1 SNR 10~dB (three networks)}\\\cmidrule(lr){2-5}\cmidrule(l){6-12}',
-         r'$A$ & Eff. & Fixed DFE & MLP & MLP $-$ fixed & Nominal & Fixed DFE & Nonlinear DFE & MLP & MLP $-$ fixed & '
-         r'Nonlinear $-$ MLP & 95\% interval\\\midrule']
+    L = [r'\begin{tabular}{@{}l rc rcc@{}}\toprule',
+         r' & \multicolumn{2}{c}{Fixed nominal 10~dB} & \multicolumn{3}{c}{Fixed effective 10~dB}\\\cmidrule(lr){2-3}\cmidrule(l){4-6}',
+         r'$A$ & Eff. & Retrained $-$ damped & Nominal & Retrained $-$ damped & Nonlinear $-$ retrained\\\midrule']
     for A, key in [('0.45', 'A'), ('0.7', 'B'), ('1.2', 'C'), ('2.4', 'D'), ('inf', 'E')]:
-        e = S[A]; b = e['ber']; row = nominal[A]
-        if A == '1.2':                      # the base MLP is the network trained for A = 1.2
-            mlp_nom, dnom = row['mlp_frozen_hard'], sgn5(row['mlp_frozen_hard'] - row['dfe_damped'])
+        e = S[A]
+        if A == '1.2':
+            nom = r'\multicolumn{1}{c}{(reference)}'
         else:
-            q = row['MLP matched hard']['fresh']; mlp_nom, dnom = row['dfe_damped'] - q['mean'], sgn5(-q['mean'])
+            q = nominal[A]['MLP matched hard']['fresh']; nom = f"{sgn5(-q['mean'])}"
         rd, nr = e['retrained_minus_damped'], e['nonlinear_minus_retrained']
         Alab = r'$\infty$' if A == 'inf' else A
-        L.append(f"{Alab} & {eff_nominal[A]:.2f} & {f5(row['dfe_damped'])} & {f5(mlp_nom)} & {dnom} & "
-                 f"{e['hop1_nominal_snr']:.2f} & {f5(b['DFE damped']['mean'])} & {f5(b['Nonlinear DFE midpoint']['mean'])} & "
-                 f"{f5(b['MLP retrained hard']['mean'])} & {sgn5(rd['mean'])} & {sgn5(nr['mean'])} & "
-                 f"[{sgn5(nr['low'])}, {sgn5(nr['high'])}]\\\\")
+        L.append(f"{Alab} & {eff_nominal[A]:.2f} & {nom} & {e['hop1_nominal_snr']:.2f} & "
+                 f"{sgn5(rd['mean'])} & {sgn5(nr['mean'])} [{sgn5(nr['low'])}, {sgn5(nr['high'])}]\\\\")
     L.append(r'\bottomrule\end{tabular}')
     (OUT / 'tab_review_saturation.tex').write_text('\n'.join(L) + '\n')
     for A, key in [('0.45', 'A'), ('0.7', 'B'), ('2.4', 'D'), ('inf', 'E')]:
@@ -220,7 +208,7 @@ def main():
             ('Blind warm DFE (20 samples)', 'DFE, LS-trained', 'family'),
             ('PC-MLP + feedback', 'PC-MLP + feedback', 'learned'),
             ('Oracle nonlinear DFE, blind phase', 'Nonlinear DFE, exact taps', 'oracle'),
-            ('Oracle bit-MAP BCJR', 'Bit-MAP BCJR', 'oracle')]
+            ('Oracle bit-MAP BCJR', 'Bit-MAP BCJR (= MLSE)', 'oracle')]
     col = {'learned': '#9B7040', 'family': '#1B4D79', 'oracle': '#167D79'}
     fig, ax = plt.subplots(figsize=(3.45, 2.55))
     for i, (meth, label, grp) in enumerate(bars):
