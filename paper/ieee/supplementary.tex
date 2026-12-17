@@ -291,7 +291,7 @@ Elsewhere the DFE keeps its lead: the fixed DFE beats the frozen MLP at every SN
 \paragraph*{Hypotheses revisited} H1 and H2 are supported within the canonical comparison. H3 is not: the size sweep shows no capacity-induced BER upturn, and its overfitting explanation is not established. H4 does not hold across SNR: the low-SNR gap between the model families persists, and the high-SNR convergence is not robust across seeds. H5 is supported against AF and zero-threshold DF, which the chosen taps defeat analytically; the informative evidence is against model-based detectors, where matched MLSE keeps penalties of 0.26--2.53~dB depending on the target, and the MLP leads LS-plus-MLSE at five pilots and blind CMA up to 12~dB. Similar rounded BERs and overlapping intervals elsewhere do not establish equivalence.
 
 \section{Channel memory and mobility experiments}\label{sec:dynamics}
-The two experiments use the frozen model pairs of main Section~\ref{M-sec:transfer}. We share symbols, path innovations and both noise realizations across the cells of each grid, with independent base blocks across grids. Each block contributes 19,790 scored bits. Bootstrap intervals use the same paired two-axis procedure as in the main transfer study. All contrasts here are exploratory.
+The two experiments use the first 20 frozen model pairs (4101--4120) of main Section~\ref{M-sec:transfer}. We share symbols, path innovations and both noise realizations across the cells of each grid, with independent base blocks across grids. Each block contributes 19,790 scored bits. Bootstrap intervals use the same paired two-axis procedure as in the main transfer study. All contrasts here are exploratory.
 
 \paragraph*{Positive taps} Let $m=(0.50,0.35,0.25,0.18,0.13,0.09)$ and $d=(0.20,0.15,0.10,0.075,0.055,0.04)$. For postcursor $j$ use $a_j[k]=m_j+d_j(2\Phi(Z_j[k])-1)$, where $\Phi$ is the standard normal CDF. Each $Z_j$ is an independent stationary unit-variance Gaussian AR(1) process with lag-one coefficient $\exp(-1/T)$ or a fixed standard normal draw. Thus $T$ is the latent correlation time in symbols. Normalize $(1,a_1[k],\ldots,a_{L-1}[k])$ to unit Euclidean norm at each output time. For the full-feedback control, let $b$ contain the first $L-1$ entries of $(0.30,0.20,0.15,0.105,0.075,0.05)$. It slices $z_k\sqrt{1+\|b\|^2}-\sum_j b_j\hat s_{k-j}$ with the same blind phase estimate.
 \begin{table}[t]\centering
@@ -396,6 +396,16 @@ $A$ & Fixed DFE & Nonlinear DFE & Frozen MLP & Retrained MLP\\\midrule
 \begin{table*}[!t]\centering
 \caption{Destination BER under frozen PyTorch fits. Bold marks the lowest mean among the six pilot-free receivers without exact taps. NL exact uses true taps and amplifier setting with blind phase. The two feedback fits trained from data use 20 seeds, the feedforward networks three. Stars indicate two-sided differences after Holm adjustment ($p<0.05$).}\label{tab:shifts}
 \resizebox{\textwidth}{!}{\input{\dfedir/tab_review2_ood.tex}}
+\end{table*}
+
+\section{Frozen transfer across SNRs}\label{sec:more-snr}
+Table~\ref{tab:snr200} extends the 10~dB results in main Table~\ref{M-tab:transfer}. Each training pair is fitted once on the reference distribution at 5, 10 and 15~dB. Testing at 0 and 20~dB therefore probes performance outside the training SNR range. The same standardized noise realizations are scaled on both hops. Each SNR uses the same 200 independent training draws crossed with the same 200 independent test blocks. This pairing permits direct comparisons across conditions. Intervals resample training draws and test blocks independently with replacement (10,000 replicates). They describe each contrast separately.
+\begin{table*}[!t]\centering
+\caption{Destination BER for frozen feedback receivers. SNR is nominal per hop in dB. Differences are learned minus LS, with pointwise 95\% intervals. Wins count strictly lower learned BER averaged over blocks for each of 200 training draws.}\label{tab:snr200}
+\begin{tabular}{@{}rlrrrrr@{}}\toprule
+SNR & Condition & LS-DFE & Learned DFE & Difference & Paired interval & Wins\\\midrule
+\csname @@input\endcsname ../../supplementary/dfe_study/transfer200/snr_rows.tex 
+\bottomrule\end{tabular}
 \end{table*}
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
