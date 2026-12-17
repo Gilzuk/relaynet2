@@ -193,6 +193,49 @@ REGISTRY = {
          "supplementary/dfe_study/paper/fig_review2_seeds.pdf",
          "supplementary/dfe_study/paper/fig_review2_tail.pdf"],
         ["IEEE paper Sections IV and VII"]),
+    # Second implementation (NumPy, branch chatgpt/ieee-saturation-revision, merged 2026-12-17).
+    "DFE study, second implementation: 20 paired fits and frozen transfer": (
+        "supplementary/dfe_study/transfer/study.py",
+        ["supplementary/dfe_study/transfer/counts.csv"] + ["supplementary/dfe_study/transfer/models/%d.npz" % s for s in range(4101, 4121)],
+        ["protocol committed in b7631e1", "IEEE paper Section VII-E"]),
+    "DFE study, second implementation: transfer analysis": (
+        "supplementary/dfe_study/transfer/analyze.py",
+        ["supplementary/dfe_study/transfer/summary.csv", "supplementary/dfe_study/transfer/seeds.csv", "supplementary/dfe_study/transfer/transfer_rows.tex",
+         "supplementary/dfe_study/transfer/transfer.pdf", "supplementary/dfe_study/transfer/transfer.png"],
+        ["IEEE paper Table X and Fig. 9"]),
+    "DFE study, second implementation: memory-length grid": (
+        "supplementary/dfe_study/transfer/memory.py",
+        ["supplementary/dfe_study/transfer/memory_counts.csv.gz"],
+        ["protocol committed in 3620946", "IEEE paper Section VII-F"]),
+    "DFE study, second implementation: multipath Doppler grid": (
+        "supplementary/dfe_study/transfer/mobility.py",
+        ["supplementary/dfe_study/transfer/mobility_counts.csv.gz", "supplementary/dfe_study/transfer/correlation.csv"],
+        ["protocol committed in a22f01a", "IEEE paper Section VII-F"]),
+    "DFE study, second implementation: memory and mobility summary": (
+        "supplementary/dfe_study/transfer/dynamic_summary.py",
+        ["supplementary/dfe_study/transfer/memory_summary.csv", "supplementary/dfe_study/transfer/memory_rows.tex", "supplementary/dfe_study/transfer/mobility_summary.csv",
+         "supplementary/dfe_study/transfer/mobility_rows.tex", "supplementary/dfe_study/transfer/dynamics.pdf", "supplementary/dfe_study/transfer/dynamics.png"],
+        ["Supplementary Tables S12, S13 and Fig. S7"]),
+    "DFE study, second implementation: continuous phase tracking": (
+        "supplementary/dfe_study/transfer/tracking.py",
+        ["supplementary/dfe_study/transfer/tracking_counts.csv.gz"],
+        ["protocol committed in f54cd38", "IEEE paper Section VII-G"]),
+    "DFE study, second implementation: refits on mobility data": (
+        "supplementary/dfe_study/transfer/refit.py",
+        ["supplementary/dfe_study/transfer/refit_counts.csv.gz"] + ["supplementary/dfe_study/transfer/tracked_models/%d.npz" % i for i in range(20)],
+        ["protocol committed in 5a51ba7", "IEEE paper Section VII-G"]),
+    "DFE study, second implementation: tracking and refit summary": (
+        "supplementary/dfe_study/transfer/tracking_report.py",
+        ["supplementary/dfe_study/transfer/tracking_results.csv", "supplementary/dfe_study/transfer/refit_results.csv", "supplementary/dfe_study/transfer/tracking_rows.tex",
+         "supplementary/dfe_study/transfer/tracking_delta.tex", "supplementary/dfe_study/transfer/phase_tracking.pdf", "supplementary/dfe_study/transfer/phase_tracking.png"],
+        ["IEEE paper Fig. 10", "Supplementary Tables S14, S15"]),
+    "DFE study: secondary analyses of the first review checks": (
+        "paper/ieee/secondary.py",
+        ["paper/ieee/figures/secondary.tex", "paper/ieee/figures/seed_rows.tex",
+         "paper/ieee/figures/sat_rows.tex", "paper/ieee/figures/block_tail.pdf",
+         "paper/ieee/figures/relay_comparison.pdf", "paper/ieee/figures/saturation_sweep.pdf",
+         "paper/ieee/figures/saturation_sweep.png"],
+        ["IEEE paper Fig. 7 (saturation_sweep.pdf) and the \\sec macros of Section VII"]),
     "DFE study: review-check paper assets": (
         "supplementary/dfe_study/make_review_assets.py",
         ["supplementary/dfe_study/paper/review_values.tex",
@@ -331,6 +374,15 @@ REVIEWED_STALE.update({
         "fixed-DFE rows. Rerun after that change, this output reproduced byte-identically, so git "
         "recorded no change to it and its last commit (856bcc5) predates the script edit."
     for f in ("review2_values.tex", "tab_review2_tests.tex", "tab_review2_ablation.tex",
+              "tab_review2_ood.tex", "fig_review2_seeds.pdf", "fig_review2_tail.pdf")})
+
+REVIEWED_STALE.update({
+    ("supplementary/dfe_study/make_review2_assets.py", "supplementary/dfe_study/paper/" + f):
+        "additive change (merge of chatgpt/ieee-saturation-revision, 2026-12-17): the script now also "
+        "writes \\rbSeedRel and \\rbSeedsNegPoint into review2_values.tex. Rerun after that change, this "
+        "output reproduced byte-identically, so git recorded no change to it and its last commit "
+        "predates the script edit. An earlier layout-only change (2cd9dd8) was reviewed the same way."
+    for f in ("tab_review2_tests.tex", "tab_review2_ablation.tex", "tab_review2_tail.tex",
               "tab_review2_ood.tex", "fig_review2_seeds.pdf", "fig_review2_tail.pdf")})
 
 REVIEWED_STALE.update({

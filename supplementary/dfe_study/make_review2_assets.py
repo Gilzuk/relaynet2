@@ -101,6 +101,10 @@ def main():
     v['rbSeedDiffMin'], v['rbSeedDiffMax'] = sgn5(min(d)), sgn5(max(d))
     v['rbLsSeedLo'], v['rbLsSeedHi'] = f5(min(p['ls'] for p in ps)), f5(max(p['ls'] for p in ps))
     v['rbFbSeedLo'], v['rbFbSeedHi'] = f5(min(p['fb'] for p in ps)), f5(max(p['fb'] for p in ps))
+    # Relative reduction of the 20-seed mean (LS DFE -> PC-MLP + feedback) and seeds with a negative point estimate.
+    ls20, fb20 = pe['LS DFE']['destination']['mean'], pe['PC-MLP + feedback']['destination']['mean']
+    v['rbSeedRel'] = f"{100 * (ls20 - fb20) / ls20:.1f}"
+    v['rbSeedsNegPoint'] = str(sum(x < 0 for x in d))
     de = res['descriptive_e']
     v['rbFbLs'], v['rbFbLsLo'], v['rbFbLsHi'] = (sgn5(de['fb20_minus_ls20'][k]) for k in ('mean', 'low', 'high'))
     v['rbFbLsThree'] = sgn5(de['fb3_minus_ls3']['mean'])

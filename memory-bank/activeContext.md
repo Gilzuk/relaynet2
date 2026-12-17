@@ -1,6 +1,27 @@
 # Active Context (update this file first, every session)
 
-_Last updated: 2026-12-16_
+_Last updated: 2026-12-17_
+
+### 2026-12-17: merged the author's `chatgpt/ieee-saturation-revision` into the paper
+- Author asked to check "the latest paper" and merge it, keeping it professional and publishable. That branch
+  (9 commits, forked from ee3b7554 like the second-review revision) adds `paper/ieee/secondary.py` (\sec macros,
+  saturation_sweep.pdf with the frozen MLP) and a second, NumPy implementation in
+  `supplementary/dfe_study/transfer/`: 20 paired fits (seeds 4101-4120; protocol b7631e1 before training),
+  six frozen shifts, memory/time-varying taps (3620946), EPA/EVA/ETU x 5/70/300 Hz (a22f01a), continuous blind
+  phase tracking (f54cd38) and refits on mobility data (5a51ba7).
+- Review of that branch: all its text numbers match its CSVs; its scripts rerun here reproduce every CSV/TeX
+  output byte-identically (figures differ only by Matplotlib font rendering; committed ones kept); it had no
+  REGISTRY rows (now added). Its reference result: learned DFE < LS DFE in 20/20 runs, -9.1% (our E1: -7.0%,
+  18/20 point estimates negative, 17 resolved, seed 154 resolved higher). Negated h1 and complex taps reverse
+  the gain (consistent with our G2). Frozen receivers lose to differential detection under Doppler; tracking
+  helps all nine cells; refits make the learned DFE best on EVA/ETU, tracked slicer best on EPA.
+- Merge (main 15 pp, supplement 10 pp, clean build): our text is the base; their sections added as VII-E
+  (transfer + G1-G4), VII-F (memory/mobility; figure moved to Supp. Fig. S7), VII-G (tracking/refit), plus
+  Fig. 7 (sweep) and the 16-QAM wording. Superseded secondary items replaced by pre-specified ones (E1, Fig. 8,
+  ablation, E2). Abstract rewritten (248 words). Fixed our wrong sentence "relay BER 0.00440 against at least
+  0.01201 for every symbol-wise detector" (NL DFE exact taps is 0.01171). New macros \rbSeedRel, \rbSeedsNegPoint.
+  check_numbers.py extended to the transfer outputs (rounding-aware for CSVs); provenance REGISTRY rows added.
+- Still open: acknowledgment (both supervisors or Khina only); ViterbiNet, unequal hop SNR, CPU runtime.
 
 ### 2026-12-16, second round (second external review; review_checks_2 run; paper revised)
 - Author pasted a second review (Major Revision, positive leaning, target TMLCN). It found a real error of

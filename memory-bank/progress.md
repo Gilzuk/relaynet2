@@ -403,7 +403,10 @@ proxy. Worth one verification pass before submission.
   prediction, T9 unresolved) and IEEE paper rewritten per external review (10 pp + 8 pp supplement).
 - [x] 2026-12-16 second review: review_checks_2 (protocol 58f57a51 before run; results 856bcc5a): 20 seeds,
   TOST, ablation, saturation tail on 1000 new blocks, 4 unseen families; paper revised (12 pp + 8 pp).
-- [ ] Review items not run: unequal per-hop SNR, ViterbiNet baseline, CPU runtime (OOD families done 2026-12-16).
+- [x] 2026-12-17: merged `chatgpt/ieee-saturation-revision` (second NumPy implementation: 20 paired fits, six frozen
+      shifts, memory/mobility grids, phase tracking, mobility refits; secondary.py). Outputs reproduced byte-identically;
+      REGISTRY rows added; paper 15 pp + supplement 10 pp.
+- [ ] Review items not run: unequal per-hop SNR, ViterbiNet baseline, CPU runtime (OOD families done 2026-12-16; six shifts and mobility 2026-12-17).
 - [ ] Regenerate the provenance ledger below from a full clone (it predates the low-SNR, paper, v27 and seminar rows).
 - [ ] Gilzuk/relaynet2#191 awaits review/merge by the author.
 - [ ] No hardware latency measurements: slide 24's counts are analytical.
