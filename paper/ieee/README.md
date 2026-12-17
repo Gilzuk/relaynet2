@@ -1,4 +1,4 @@
-# What Does Learning Add to Decision Feedback in Nonlinear Two-Hop Links?
+# Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links
 
 `main.tex` is an IEEEtran journal manuscript (two columns) built from
 the M.Sc. thesis *Deep Learning Architectures for Two-Hop Relay Communication* and the later

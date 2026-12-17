@@ -12,6 +12,7 @@ Run here on Linux with Python 3.11, NumPy, SciPy, pandas, Matplotlib and GCC. Us
     python urban_report.py
     python operating.py
     python coded_plot.py
+    python coded_margin.py
 
 The original 200 by 200 reference counts and extended high-SNR counts must be present. The width files are stored separately. The three experiment ZIPs include training weights, the nominal Viterbi sweep and all follow-up channel counts. Running experiments_pack.py without arguments repacks the current count files.
 
@@ -35,3 +36,5 @@ The long-memory study uses 200 independent trials per condition with shared rand
 NN2+NN uses a two-hidden-unit equalizer and a code-specific weighted parity readout. NN2+soft retains Viterbi channel decoding. DFE+soft uses the linear adaptive DFE and the same decoder. Soft metrics use adjacent score products. A code decoder and a channel sequence equalizer solve different problems.
 
 qos_curve.csv gives the mean and fraction of blocks meeting each target. qos_targets.csv gives first sampled crossings and optional log-BER interpolations. Empty cells indicate no qualifying crossing or no valid interpolation bracket. The paper uses sampled crossings. These simulations do not establish hardware speedups, field reliability or support for other codes.
+
+The coded_margin.csv analysis resamples block IDs jointly across SNRs and chains on the gradual 64-path profile. It reports the sensitivity of the first sampled mean BER crossing at 0.001 to block selection. The baseline is the linear DFE followed by soft Viterbi.

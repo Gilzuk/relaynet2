@@ -29,7 +29,7 @@
 \newcommand{\dfemark}{\ensuremath{^{\dagger}}}
 \setlength{\emergencystretch}{1.5em}
 
-\hypersetup{pdftitle={Supplementary Material: Decision Feedback in Nonlinear Two-Hop Links},
+\hypersetup{pdftitle={Supplementary Material: Compact Neural Receivers for Two-Hop Links},
   pdfauthor={Gil Zukerman}}
 
 \hyphenation{Mam-ba Trans-for-mer equal-izer equal-izers}
@@ -47,12 +47,12 @@
 \newcommand{\satrows}{\csname @@input\endcsname figures/sat_rows.tex }
 \input{figures/secondary.tex}
 \begin{document}
-\title{Supplementary Material for\\ ``What Does Learning Add to Decision Feedback in Nonlinear Two-Hop Links?''}
+\title{Supplementary Material for\\ ``Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links''}
 \author{Gil~Zukerman}
-\markboth{Supplementary Material}{Zukerman: Decision Feedback in Nonlinear Two-Hop Links}
+\markboth{Supplementary Material}{Zukerman: Compact Neural Receivers for Two-Hop Links}
 \maketitle
 
-\noindent\textbf{Guide to the results.} For the paired DFE comparison, start with Sections~\ref{sec:validation}--\ref{sec:bounds}. For the independent two-hop experiments, see Sections~\ref{sec:cascade-check}--\ref{sec:partial}. Sections~\ref{sec:stress}--\ref{sec:mobile2} cover adaptation, CPU measurements and channel replay. The other sections provide the thesis controls \cite{Zukerman2026Thesis}, detector ablations, saturation and training details \cite{ZukermanDFE2026,relaynet2repo}. Numbers prefixed with S refer to this supplement. Other numbers refer to the article.
+\noindent\textbf{Guide to the results.} For the acquisition, coding and service results, see Section~\ref{sec:longonline}. For the paired DFE comparison, start with Sections~\ref{sec:validation}--\ref{sec:bounds}. For the independent two-hop experiments, see Sections~\ref{sec:cascade-check}--\ref{sec:partial}. Sections~\ref{sec:stress}--\ref{sec:mobile2} cover adaptation, CPU measurements and channel replay. The other sections provide the thesis controls \cite{Zukerman2026Thesis}, detector ablations, saturation and training details \cite{ZukermanDFE2026,relaynet2repo}. Numbers prefixed with S refer to this supplement. Other numbers refer to the article.
 
 \section{The Memoryless Comparison in Full}\label{sec:s-canonical}
 \subsection{Relay functions}
@@ -985,6 +985,9 @@ Each hop uses 4096 prefix pilots, 38 interleaved frames of 404 coded bits and 55
 We deinterleave products of adjacent real equalizer scores, using the known final pilot sign at the boundary. Soft Viterbi maximizes correlation with these heuristic scores, hard Viterbi uses their signs. Neither metric is calibrated to the residual channel. For the learned decoder, take the 18 coded signs in a nine-step window centered on an information bit. Enumerate subsets of size two through six whose binary generator masks sum modulo two to the target bit's unit vector. Each of the 15 resulting features multiplies $\tanh(3z)$ over selected scores $z$. Missing prior coded signs are $+1$ and unavailable future evidence contributes zero. A linear combination followed by a sign decision replaces the trellis. We fit logistic loss on 800 independent codewords with additive Gaussian noise of standard deviation drawn uniformly from $[0.25,1.1]$ per word. The readout stays fixed on both hops. Computing the parity features, buffering and adapting the equalizer have costs beyond the 15 coefficients.
 
 For each service target we report the first sampled SNR satisfying the mean or empirical block criterion. At 14~dB on gradual Echo64, 186 of 200 blocks pass $10^{-3}$ with NN2 and the parity readout. The mean is $5.79\times10^{-4}$. Blocks share channel draws across methods and SNRs. Selecting the first crossing provides no simultaneous confidence guarantee. The archived curves include the uncoded grid (0 to 25~dB in 5~dB steps), the coded gradual grid and coded stress tests at 10, 15 and 20~dB.
+\paragraph*{Uncertainty in the sampled crossing}
+For gradual Echo64 at a mean BER target of $10^{-3}$, we draw 10,000 bootstrap samples of 200 block indices with replacement. Each sample uses the same indices at every SNR and for every chain. We recompute each first crossing on the original grid, then subtract the first crossing of the linear DFE with soft Viterbi in the same resample. All resampled curves reach the target. NN2 with soft Viterbi needs a higher grid point in 57.9\% of resamples. The corresponding fraction with the parity readout is 100\%. These descriptive frequencies assess the sensitivity of a discrete threshold to block sampling. They do not estimate a continuous SNR gap or the probability of superiority on another channel. The readout weights and profile remain fixed. The archived script \texttt{coded\_margin.py} reproduces the quantiles.
+
 \section{Experiment history}
 The repository \cite{relaynet2repo} contains the Study~T thesis sources at commit \texttt{d30bd82c} and the Study~D inputs at \texttt{ee3b7554} under \texttt{supplementary/dfe\_study}. The T1--T9 protocol and results are recorded at \texttt{446435a2} and \texttt{d7027cbf}, respectively. The accompanying \texttt{paper/ieee/secondary.py} generates the paired seed contrasts, absolute saturation results and distribution plots from the two committed block-level CSV files. The \texttt{transfer200} directory archives the SNR sweep, bounds, cascade and nonlinear Viterbi tests. See also \texttt{transfer/heldout.py} and \texttt{transfer200/sensitivity.py}. The original \texttt{transfer} subdirectory contains the protocol (commit \texttt{b7631e1d}), fitted weights, error counts and analysis scripts for Sections~\ref{M-sec:transfer} and~\ref{sec:dynamics}. The memory and mobility protocols are recorded at \texttt{36209465} and \texttt{a22f01a2}. Tracking and refitting protocols appear at \texttt{f54cd38c} and \texttt{5a51ba7c}. Follow-up protocols, results and plots are archived at \texttt{58f57a51}, \texttt{856bcc5a} and \texttt{529f4a20}, respectively.
 \bibliographystyle{IEEEtran}
