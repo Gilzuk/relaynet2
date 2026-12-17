@@ -231,6 +231,22 @@ Expanding \eqref{eq:tau} about $v=0$ gives the first-order rule $c_\ell\approx g
 \end{equation}
 Indeed $0\le1-g'_A(u)\le 3u^2/(2A^2)$. Integrating the resulting bound on $1-\tau_A'(u)$ from zero to $|v|$ gives $|v-\tau_A(v)|\le |v|(v^2+3h_0^2)/(2A^2)$. The two equiprobable Gaussian tails give $R'(\tau_A)=0$ and $|R''(t)|\le1/(\sigma^2\sqrt{2\pi e})$ by maximizing the absolute derivative of the standard normal density. Taylor's theorem gives the result. This weak-saturation bound concerns a single decision with correct history and can be loose for small $A$.
 
+\subsection{How relay improvements reach the destination}
+\begin{proposition}\label{prop:gain}
+Consider two hard binary relays with error probabilities $r>0$ (baseline) and $s$ (alternative) on the same independent, symmetric second hop with error probability $p<1/2$. Let $E(r)$ and $E(s)$ denote their destination BERs. Then
+\begin{equation}
+\underbrace{1-\frac{E(s)}{E(r)}}_{G_{\rm dest}}=
+\underbrace{\left(1-\frac{s}{r}\right)}_{G_{\rm relay}}\,
+\underbrace{\frac{(1-2p)r}{p+(1-2p)r}}_{w}.
+\label{eq:gainproduct}
+\end{equation}
+The weight $0\le w\le1$ is the fraction of baseline destination BER removable by perfect relay decisions.
+\end{proposition}
+\begin{IEEEproof}
+Subtract the two instances of \eqref{eq:decomp} and divide by $E(r)>0$. Factoring out $r$ yields \eqref{eq:gainproduct}. Since $E(0)=p$, the removable fraction is $1-p/E(r)=w$.
+\end{IEEEproof}
+When $s\le r$ and $r/p\to0$, the destination gain vanishes even if the relative relay gain approaches one. The identity alone does not imply a unique maximum as SNR varies.
+
 \subsection{Distortion and power loss}\label{sec:effsnr}
 The amplifier also removes power. With $r_k=h_0s_k+v_k$ and $P_A=\mathbb E[g_A(r_k)^2]$ over the family, the effective hop-1 SNR is $\gamma P_A$; at a nominal 10~dB it is 1.09, 3.96, 6.71, 8.83 and 10.00~dB for $A=0.45$, 0.7, 1.2, 2.4 and $\infty$ (Table~\ref{tab:sat}). A sweep of $A$ at fixed nominal SNR therefore changes distortion and SNR together, and an advantage that grows with saturation may be an advantage at low SNR. Section~\ref{sec:res-sat} also fixes the effective SNR, by setting the noise variance to $P_A/\gamma_{\mathrm{eff}}$; this leaves the signal geometry, and so every fixed threshold, unchanged.
 
@@ -241,7 +257,12 @@ The amplifier also removes power. With $r_k=h_0s_k+v_k$ and $P_A=\mathbb E[g_A(r
 
 \paragraph*{Full-knowledge references} Given each block's taps, phase, $A$ and noise variance: a \emph{linear DFE with exact taps}, which ignores the amplifier; a \emph{nonlinear DFE with exact taps}, with the true or the blind phase; Viterbi \emph{MLSE} over four states with full-block traceback; and \emph{bit-MAP BCJR} on the differential information bit. Only the trellis references require the full observation block in these implementations.
 
-\paragraph*{Learned relays} In the memoryless study an MLP with a five-sample window, 24 ReLU hidden units \cite{He2015DelvingRectifiers} and a tanh output (169 parameters), applied per axis, is compared with a VAE \cite{KingmaWelling2014VAE,Higgins2017betaVAE}, a Transformer \cite{Vaswani2017Attention}, Mamba-S6 \cite{gu2023mamba}, Mamba-2 SSD \cite{DaoGu2024TransformersSSM} and an MLP/DF hybrid, at native size (169 to 26,179 parameters) and at an equal budget of about 3,000 (Supplementary Section~\ref{S-sec:s-canonical}). On the fixed channel the learned relay is an $11\to13\to1$ tanh MLP (170 parameters). On the composite channel, \emph{MLP-IQ} ($22\to7\to1$, 169 parameters) maps a raw I/Q window of 11 samples to the information bit, with no phase estimate and no feedback. Two information-matched variants are added. \emph{PC-MLP} ($11\to14\to1$, tanh, \rvPcParams{} parameters) receives the same 11 phase-compensated samples as the DFE and predicts the encoded symbol, followed by differential decoding. \emph{PC-MLP + feedback} ($13\to12\to1$, \rvPcFbParams{} parameters) also receives its two past symbol decisions: true past symbols in training, its own decisions at test, as for the DFE. It is a learned DFE in the sense of \cite{SiuGibsonCowan1990NeuralDFE}. Both variants have no biases, so their decision is odd in the input and the $\pi$ ambiguity of $\hat\phi$ is removed by differential decoding exactly as for the DFE; both are trained like the LS DFE, with the true phases of the training blocks.
+\paragraph*{Learned relays} In the memoryless study an MLP with a five-sample window, 24 ReLU hidden units \cite{He2015DelvingRectifiers} and a tanh output (169 parameters), applied per axis, is compared with a VAE \cite{KingmaWelling2014VAE,Higgins2017betaVAE}, a Transformer \cite{Vaswani2017Attention}, Mamba-S6 \cite{gu2023mamba}, Mamba-2 SSD \cite{DaoGu2024TransformersSSM} and an MLP/DF hybrid, at native size (169 to 26,179 parameters) and at an equal budget of about 3,000 (Supplementary Section~\ref{S-sec:s-canonical}). On the fixed channel the learned relay is an $11\to13\to1$ tanh MLP (170 parameters). On the composite channel, \emph{MLP-IQ} ($22\to7\to1$, 169 parameters) maps a raw I/Q window of 11 samples to the information bit, with no phase estimate and no feedback. Two information-matched variants are added. \emph{Phase-compensated multilayer perceptron (PC-MLP)} denotes a bias-free $11\to14\to1$ tanh network with \rvPcParams{} parameters. Its only inputs are the real phase-corrected samples $z_{k-5},\ldots,z_{k+5}$. The \emph{learned DFE} (PC-MLP + feedback) uses 12 hidden units and adds two past encoded-symbol decisions. With $\mathbf u_k=(z_{k-5},\ldots,z_{k+5},\hat s_{k-1},\hat s_{k-2})^{\mathsf T}$, the matched rules are
+\begin{align*}
+\text{LS-DFE:}\quad &\hat s_k=\sgn(\mathbf w^{\mathsf T}\mathbf u_k),\\
+\text{Learned DFE:}\quad &\hat s_k=\sgn\!\left(\mathbf v^{\mathsf T}\tanh(\mathbf W\mathbf u_k)\right).
+\end{align*}
+The learned DFE has $12\times13+12=168$ weights and no biases. Its output tanh preserves sign and is omitted above. Training uses true phases and true past symbols. At inference each DFE estimates phase blindly and feeds back its own decisions. Differential decoding gives $\hat x_k=\hat s_k\hat s_{k-1}$, cancelling a common sign ambiguity.
 
 \section{Experimental Protocol}\label{sec:protocol}
 \paragraph*{Implementations} Study~T supplies thesis controls and coded results. Study~D retrains detectors and adds the analytic and learned feedback comparisons, including the PyTorch training runs. Study~D2 independently implements the paired comparison in NumPy and tests transfer. We compare methods within each study and keep their estimates separate.
@@ -365,6 +386,12 @@ Condition & LS-DFE & Learned & Difference & 95\% interval & Wins\\\midrule
 \paragraph*{Distance from the bound} We extended the reference sweep to 200 blocks per integer SNR from 0 through 10~dB, 1,000 at 12, 14 and 16~dB and 20,000 at 18 and 20~dB (Fig.~\ref{fig:transfer}). On this grid, the largest relative improvement occurs at 10~dB. The genie lower bound there is 0.02487, compared with 0.03648 for LS and 0.03343 for learned feedback. Both approach the second-hop floor at high SNR (Supplementary Section~\ref{S-sec:bounds}).
 
 At 20~dB the two destination BER estimates are 0.0024813 (LS) and 0.0024802 (learned). The error counts differ for at least one training run on 1,063 of 20,000 blocks. Both empirical BERs lie slightly below the population floor because the shared second-hop noise is sampled. Integrating that hop analytically gives 0.0024829 and 0.0024818, respectively, both above the bound.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{../../supplementary/dfe_study/transfer200/gain_decomposition.pdf}
+\caption{Study D2. (a) Relative relay BER reduction and the fraction of baseline destination BER removable by perfect relay decisions. (b) Their product uses simulated relay BERs and the analytical second-hop error. Markers use simulated destination errors from the same runs. The peak is the largest observed on this grid.}\label{fig:gain}
+\end{figure*}
+\paragraph*{Why the gain peaks} In Fig.~\ref{fig:gain}, LS-DFE is the baseline of Proposition~\ref{prop:gain}. At 0~dB the relay gain is only 2.29\%. At 10~dB it reaches 22.89\% with $w=0.3645$, predicting 8.34\% at the destination against 8.37\% observed. At 20~dB the relay gain reaches 72.63\%, but only 0.061\% of the baseline destination BER is removable. The measured destination gain is 0.044\%. Across all 16 points the product differs from the simulation by at most 0.046 percentage points. This checks consistency on shared data. The excess over the genie bound in Fig.~\ref{fig:transfer} uses a different denominator.
 
 \paragraph*{Required SNR} For target destination BERs of 0.10, 0.05 and 0.01, learned feedback saves an estimated 0.21, 0.24 and 0.16~dB per hop. For BER 0.05, LS requires 9.12~dB and the learned DFE 8.88~dB (paired saving interval $[0.209,0.265]$~dB). These are log-BER interpolations between simulated points with equal SNR on both hops, conditional on the interpolation rule.
 
