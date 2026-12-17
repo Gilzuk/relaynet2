@@ -58,3 +58,21 @@ Arrays index training run, block, receiver and metric. For cascade_fresh.npz, th
 ## Nonlinear MLSE and mismatched Viterbi cascades
 
 Run python nonlinear_viterbi.py and then python viterbi_report.py from this directory with g++, Python, NumPy, SciPy, pandas and Matplotlib. Compare the same 200 blocks per SNR and the 40,000 separate paired blocks at 20 dB with the two DFE cascades. The Viterbi receivers are deterministic and evaluated once per channel pair. Each npz indexes block, mode and error type. Only the exact-taps, exact-phase, full traceback implementation is matched per-hop MLSE. The five-symbol lookahead uses the same nominal tap model as nominal full traceback. All four variants precompute Rapp branch amplitudes and share the original cascade timing. Viterbi minus learned destination BER is negative when the trellis is better. Crossed intervals reuse a deterministic comparator on the same block across runs. For the fresh sample resample training runs with their nested test blocks. Zero observed trellis errors do not imply zero population BER, and percent reductions are omitted in those cells. At 20 dB the empirical bootstrap cannot capture unobserved trellis errors.
+
+### Imperfect CSI on both hops
+
+After generating the cascade and Viterbi files above, run
+```
+OPENBLAS_NUM_THREADS=1 python partial_csi.py
+OPENBLAS_NUM_THREADS=1 python csi_report.py
+```
+The second command alone regenerates partial_csi.csv and the PDF/PNG from
+the included counts. Each csi_*.npz records matched block IDs, error counts
+and squared tap and phase errors (rad², modulo pi). All new modes use
+five-symbol traceback and the correct amplifier. tap-N means target -N dB
+tap NMSE with known phase, blind-N repeats with blind phase, phaseN gives
+phase SD in degrees with exact taps, and pilotN uses N pilots plus two guard
+symbols per hop. exact_5 and blind_5 have exact taps. See the supplement
+for the 221-template estimator. The CSV reports destination minus learned
+BER as delta. lo/hi are omitted for zero observed errors. The 20 dB fresh
+sample contains 200 separate blocks for each of 200 training runs.

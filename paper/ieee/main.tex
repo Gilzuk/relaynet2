@@ -426,7 +426,15 @@ Viterbi, exact taps, blind phase & 0.43073 & 0.19047 & 0.00920\\
 MLSE, exact taps and phase & 0.41442 & 0.18406 & 0.00890\\
 \bottomrule\end{tabular}
 \end{table}
-At 20~dB all four trellis variants recorded zero destination errors on 40,000 fresh blocks. This observation does not establish zero population BER (Supplementary Section~\ref{S-sec:seq}).
+At 20~dB the four original trellis variants recorded zero destination errors on 40,000 fresh blocks. This observation does not establish zero population BER (Supplementary Section~\ref{S-sec:seq}).
+
+\paragraph*{Imperfect channel estimates}
+With five-symbol lookahead at both nodes, the effect of tap uncertainty depends on how the receiver uses its channel prior (Fig.~\ref{fig:partial}). At 10~dB per hop, adding independent Gaussian tap errors with $-20$~dB normalized mean square error (NMSE) gives a destination BER of 0.01214 with blind phase estimation, below the learned DFE's 0.02185. At $-15$~dB the paired difference is unresolved, and at $-10$~dB Viterbi BER rises to 0.08299. These perturbations can produce taps outside the simulated family. Constraining the estimate to that family and using ten pilots per hop gives 0.01434, close to the pilot-free nominal trellis (0.01404). Supplementary Section~\ref{S-sec:partial} gives paired intervals and overhead.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{../../supplementary/dfe_study/transfer200/partial_csi.pdf}
+\caption{Nonlinear Viterbi on both hops at 10~dB per hop, with (a) imposed tap errors and blind phase estimation, (b) Gaussian phase errors and exact taps, or (c) joint estimation from pilots. Shading gives pointwise 95\% bootstrap intervals over 200 paired blocks for the green curve. Both horizontal references use no pilots. Settings are equally spaced for display. Vertical scales differ.}\label{fig:partial}
+\end{figure*}
 
 \subsection{Longer memory and mobility}\label{sec:dynamics}
 We evaluated the original 20 Study~D2 pairs on longer channels and on three multipath profiles at 5, 70 and 300~Hz. Frozen learned feedback has lower mean BER than LS for three and five positive taps but loses to LS and direct differential detection in all nine complex fading conditions. Continuous phase tracking improves both frozen receivers throughout. Training on all three profiles favors learned feedback on the vehicular and urban profiles and a tracked slicer on the pedestrian profile. These are within-mixture results. Supplementary Sections~\ref{S-sec:dynamics} and~\ref{S-sec:tracking} give the model, tracking rule and paired controls.

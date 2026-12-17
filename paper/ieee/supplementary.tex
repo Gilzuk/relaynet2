@@ -572,6 +572,57 @@ The relay forwards the estimated encoded symbols starting at index 5, exactly as
 
 The 20~dB follow-up pairs each deterministic trellis with the DFE on all 40,000 independent blocks from the additional check. Each variant has zero errors over 791.6 million scored bits. With independent blocks, the exact one-sided 95\% upper bound on the probability that a block has any error is $1-0.05^{1/40000}\approx7.49\times10^{-5}$ per variant. This also conservatively bounds expected BER. Treating the bits within each fading block as independent would overstate precision. We do not estimate a percentage gain from zero observed errors.
 
+
+\section{Sensitivity to partial CSI on both hops}\label{sec:partial}
+This exploratory test fixes Viterbi lookahead at five symbols, the channel length at three taps and the known Rapp parameter at $A=1.2$. The two nodes estimate their local channels independently. Each uses its estimate for the entire block. We reuse the payloads, per-hop noise and channels of Section~\ref{sec:seq}, with common estimation noise draws across settings and SNRs. The second hop carries the actual decisions of the first receiver.
+
+\paragraph*{Controlled errors}
+For true unit-norm taps $h$ we supply
+\[
+ \hat h=h+\sqrt{10^{m/10}/3}\,u,\qquad u\sim{\cal N}(0,I_3).
+\]
+Thus $m$ is the target tap NMSE in dB. We neither normalize nor clip the result. We test each level with exact phase and with the blind squaring estimator on the first 20 received samples. A separate test holds taps exact and adds a zero-mean Gaussian offset to the true phase, constant over each hop. The archive reports realized tap NMSE and phase root mean square error modulo $\pi$ across both hops.
+
+\paragraph*{Joint estimation from pilots}
+Each node receives a known $L$-symbol BPSK preamble with fresh noise at payload SNR and the same channel as the payload. The six lengths use prefixes of one fixed sequence. Two zero symbols clear channel memory before each payload. For pilot convolution matrix $X$ and complex pilot observations $y_p$, form $t_h=g_A(Xh)$ for normalized vectors proportional to $(1,a,b)$ with $a\in[0.3,0.7]$ and $b\in[0.2,0.5]$ in steps of 0.025. Profiling out phase gives
+\[
+ \hat h=\arg\min_h\{\|t_h\|^2-2|t_h^\top y_p|\},\quad
+ \hat\phi=\arg(t_{\hat h}^\top y_p).
+\]
+This requires 221 template comparisons per hop. Pilots and guards occupy $2(L+2)/(39995+2(L+2))$ of total channel uses, about 0.060\% at $L=10$ and 1.00\% at $L=200$. BER excludes this overhead. Only the pilot-assisted trellis receives these extra symbols. The learned DFE and nominal trellis remain pilot-free.
+
+\begin{table}[!t]\centering
+\caption{Destination BER of lag-five Viterbi on 200 common blocks at each per-hop SNR. Tap error levels denote target NMSE. Phase-only rows use true taps. Zero denotes no observed errors in 3,958,000 bits.}\label{tab:pcsi}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}\toprule
+Estimate & 0 dB & 5 dB & 10 dB & 20 dB\\\midrule
+Exact CSI & 0.41453 & 0.18433 & 0.00894 & 0\\
+Exact taps, blind phase & 0.43072 & 0.19077 & 0.00923 & 0\\
+Nominal, blind phase & 0.43364 & 0.20116 & 0.01404 & 0\\
+$-30$ dB, blind phase & 0.43107 & 0.19120 & 0.00947 & 0\\
+$-25$ dB, blind phase & 0.43148 & 0.19267 & 0.01002 & 0\\
+$-20$ dB, blind phase & 0.43239 & 0.19705 & 0.01214 & 0\\
+$-15$ dB, blind phase & 0.43533 & 0.21182 & 0.02163 & 3.5e-06\\
+$-10$ dB, blind phase & 0.44397 & 0.25906 & 0.08299 & 0.02734\\
+$-5$ dB, blind phase & 0.45991 & 0.34868 & 0.25055 & 0.20877\\
+Phase SD $5^\circ$ & 0.41525 & 0.18619 & 0.00927 & 0\\
+Phase SD $10^\circ$ & 0.41782 & 0.19208 & 0.01045 & 0\\
+Phase SD $20^\circ$ & 0.42775 & 0.21809 & 0.02268 & 0.00174\\
+Phase SD $30^\circ$ & 0.44168 & 0.26238 & 0.06752 & 0.02306\\
+5 pilots & 0.44969 & 0.23906 & 0.02338 & 0\\
+10 pilots & 0.43872 & 0.21792 & 0.01434 & 0\\
+20 pilots & 0.42573 & 0.20400 & 0.01243 & 0\\
+50 pilots & 0.42110 & 0.19402 & 0.01016 & 0\\
+100 pilots & 0.41832 & 0.18982 & 0.00963 & 0\\
+200 pilots & 0.41665 & 0.18728 & 0.00933 & 0\\
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph*{Paired comparisons}
+At 10~dB, pointwise 95\% intervals for Viterbi minus learned DFE BER use the crossed bootstrap of Section~\ref{sec:seq}. With blind phase and $-15$~dB tap NMSE the interval is $[-0.00184,0.00149]$. With true taps and $20^\circ$ phase standard deviation it is $[-0.00311,0.00548]$. Neither establishes equivalence. Five pilots give $[-0.00036,0.00350]$, while ten give $[-0.00874,-0.00632]$. The nominal receiver already has a realized tap NMSE of $-18.93$~dB, close to $-19.04$~dB with ten pilots. These results depend on the restricted tap family and do not identify a universal pilot requirement.
+
+On 40,000 fresh blocks at 20~dB, blind phase with $-20$~dB tap NMSE produced 88 errors in only five blocks out of 791.6 million total bits. At $-10$~dB tap NMSE the BER was 0.02908. With 20 pilots per hop we observed no errors. For this sample we resample paired training runs together with their 200 distinct blocks. The concentration of errors makes bitwise independence particularly implausible.
+
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 
