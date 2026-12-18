@@ -50,6 +50,12 @@ _Last updated: 2026-12-18_
   Decision errors (M2) not the main cause: genie gap still +0.39 [0.28, 0.50]. At equal mu/E DFE22 still +0.10-0.19
   at all Doppler. Best steps at 70 Hz: 0.2 (D46, 97.87%), 0.1 (D22, 98.26%); larger steps cost at 5 Hz. D-sweep
   at 70 Hz is an inverted U peaking at D=16-22. Archive's DFE46 is not the best linear baseline at 70 Hz.
+- Author: "yes" to network vs DFE22 with per-Doppler step. tuned_steps.py (protocol 30ef7c33 first): every receiver
+  (DFE22, DFE46, NN22, NN94) tuned on trials 2600-4599 over mu {0.0125..0.2}, tested on new 4600-6599. Chosen (5/20/70):
+  DFE22 .0125/.05/.1, DFE46 .025/.05/.2, NN22 .05/.05/.2, NN94 .025/.05/.2 (networks at grid edge at 70 Hz, still
+  rising: untested beyond 0.2). Primary NN94* - DFE22*: 5 Hz +0.14 [0.06, 0.23] better (BER diff n.s.), 20 Hz +0.03
+  equal (BER worse), 70 Hz -2.36 [-2.83, -1.91] worse (BER 10.45 vs 2.94e-3). Cost 264 vs 75 slots (3.5x).
+  DFE22* - DFE46* +0.50 [0.34, 0.67] at 70 Hz (third replication). Tuning helps NN94 +0.80 at 70 Hz, DFE22 +0.23.
 
 ### 2026-12-18: feedback on the author's focused paper, second merge and fixes
 - Author uploaded RelayNet_IEEE_Mobility.pdf (= paper/ieee/main.pdf at origin/chatgpt/ieee-saturation-revision

@@ -294,6 +294,61 @@ At 70 Hz, BER is 3.59 against 5.36 ×10⁻³ and soft-output MSE 0.077 against 0
 - The neural receivers' 70 Hz deficit is a separate effect. NN22 uses the same 6 decisions, and it
   loses to the 46-input DFE by as much as NN2 does (`small_net.py`).
 
+## Neural receivers against the 22-input DFE, every step tuned (`tuned_steps.py`, protocol 30ef7c33)
+
+At the author's request: the network against the 22-input DFE, with the step adapted to each Doppler
+value. For fairness every receiver got the same tuning.
+
+**Design.**
+- Grid: decision-directed step μ ∈ {0.0125, 0.025, 0.05, 0.1, 0.2}.
+- Tuning on trials 2600–4599: per receiver and Doppler value, the μ with the most correct frames.
+- Test on new trials 4600–6599.
+- Choosing μ per Doppler value assumes the receiver knows the Doppler. That is the best case,
+  given to every receiver alike.
+- Checks: on the tuning trials, DFE22 and DFE46 reproduce `dfe_inputs_frames.npz` at every step.
+  NN94 and NN22 at μ 0.05 reproduce the committed frames of trials 600–699.
+
+**Chosen steps** (5 / 20 / 70 Hz):
+- DFE22: 0.0125 / 0.05 / 0.1.
+- DFE46: 0.025 / 0.05 / 0.2.
+- NN22: 0.05 / 0.05 / 0.2.
+- NN94: 0.025 / 0.05 / 0.2.
+
+At 70 Hz both networks and DFE46 chose the edge of the grid. The networks' tuning curves were still
+rising there (NN94: 95.62 → 96.10 → 96.36% at 0.05, 0.1, 0.2), so a larger step might help them
+more. This was not tested.
+
+**Test, trials 4600–6599, tuned steps** (correct relay frames %, BER ×10⁻³; `tuned_steps_summary.csv`):
+
+| Doppler | DFE22 (75 slots) | DFE46 (147) | NN22 (144) | NN94 (264) | NN94* − DFE22* (points) [95% CI] | runs > 0 |
+|---|---|---|---|---|---|---|
+| 5 Hz | 99.13 / 0.67 | 99.16 / 0.66 | 99.21 / 0.78 | 99.27 / 0.83 | +0.14 [+0.06, +0.23] | 9/10 |
+| 20 Hz | 99.01 / 0.95 | 99.02 / 0.97 | 98.99 / 1.09 | 99.04 / 1.15 | +0.03 [−0.07, +0.13] | 6/10 |
+| 70 Hz | 98.33 / 2.94 | 97.84 / 4.64 | 96.05 / 9.78 | 95.97 / 10.45 | −2.36 [−2.83, −1.91] | 0/10 |
+
+**Reading, per the protocol.**
+- NN94 against DFE22, correct frames: better at 5 Hz, as good at 20 Hz, worse at 70 Hz.
+- NN94 − DFE22 BER ×10⁻³: +0.16 [−0.01, +0.40] at 5 Hz (includes zero), +0.20 [0.06, 0.37] at 20 Hz
+  and +7.51 [5.87, 9.27] at 70 Hz.
+
+**Secondary.**
+- NN22 − DFE22: +0.08 [0.01, 0.15] at 5 Hz, −0.02 [−0.11, +0.07] at 20 Hz and −2.28 [−2.74, −1.85]
+  at 70 Hz. BER is higher at 20 and 70 Hz.
+- DFE22 − DFE46, both tuned: −0.03 [−0.10, +0.03] at 5 Hz, −0.01 [−0.09, +0.06] at 20 Hz and
+  +0.50 [0.34, 0.67] at 70 Hz (10 of 10 runs). This is the third set of trials on which the smaller
+  DFE is ahead at 70 Hz, now with both DFEs at their best step.
+- What tuning gives at 70 Hz: +0.80 [0.62, 1.00] points for NN94 and +0.23 [0.12, 0.34] for DFE22.
+  At 5 and 20 Hz it gives nothing that the intervals separate from zero.
+
+**What this means.**
+- With every receiver at its own best step, the 94-weight network beats the cheap DFE only at
+  5 Hz: +0.14 points of correct frames, with no separable difference in BER, at 3.5 times the
+  operations.
+- At 20 Hz the two are equal in correct frames, and the network's BER is higher.
+- At 70 Hz the network is 2.4 points behind with 3.5 times the BER. The gap is larger than against
+  the archive's 46-input DFE, because the linear receiver improves more from a better
+  configuration than the network does.
+
 ## Wording this supports
 
 Supported, from the simulated timing: "Counted from the receiver code, the 94-weight network needs
@@ -309,10 +364,15 @@ the DFE's count) costs 0.98 of the DFE per symbol. On 2,000 new trials it matche
 frames at 5 and 20 Hz (+0.08 and −0.04 points, intervals include zero) and has 1.84 points fewer at
 70 Hz. Its relay BER is higher at all three Doppler values."
 
+Supported, from the tuned-step test: "With every receiver's step tuned to the Doppler value on separate
+trials, the 94-weight network has 0.14 points more correct frames than a 22-input DFE at 5 Hz, the same
+at 20 Hz and 2.36 fewer at 70 Hz, at 3.5 times the operations per symbol."
+
 Not supported:
 
 - any wall-clock pass percentage as a property of the receivers;
 - that a neural receiver at the DFE's cost detects better than the DFE;
+- that the archive's 46-input DFE is the best linear baseline (a 22-input DFE is as good or better);
 - that pipelining makes the network approach the classical receiver (pipelining relaxes the
   deadline for both);
 - FR2 conclusions about mobility. The channel and Doppler grid are the same for both FR labels;

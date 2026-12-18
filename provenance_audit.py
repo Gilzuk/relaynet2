@@ -370,6 +370,10 @@ REGISTRY = {
         "supplementary/dfe_study/streaming/dfe_inputs.py",
         ["supplementary/dfe_study/streaming/dfe_inputs_frames.npz", "supplementary/dfe_study/streaming/dfe_inputs_variants.csv", "supplementary/dfe_study/streaming/dfe_inputs_tests.csv", "supplementary/dfe_study/streaming/dfe_inputs_position.csv"],
         ["exploratory; VERIFY.md"]),
+    "Streaming relay: neural receivers vs the 22-input DFE, steps tuned per Doppler (protocol 30ef7c33)": (
+        "supplementary/dfe_study/streaming/tuned_steps.py",
+        ["supplementary/dfe_study/streaming/tuned_steps_frames.npz", "supplementary/dfe_study/streaming/tuned_steps_curves.csv", "supplementary/dfe_study/streaming/tuned_steps_choice.csv", "supplementary/dfe_study/streaming/tuned_steps_summary.csv", "supplementary/dfe_study/streaming/tuned_steps_tests.csv"],
+        ["exploratory; VERIFY.md"]),
     "DFE study: secondary analyses of the first review checks": (
         "paper/ieee/secondary.py",
         ["paper/ieee/figures/secondary.tex", "paper/ieee/figures/seed_rows.tex",
