@@ -1,0 +1,4 @@
+hz,trials,original_pp,pooled_pp,ci95_low,ci95_high,verdict,runs_positive,runs_negative,runs_excluding_zero,ber_dfe,ber_nn2,in_time_pp,in_time_ci95_low,in_time_ci95_high
+5,2000,0.276316,0.159211,0.0960526,0.228947,replicated,9,1,4,0.00163493,0.00185855,0.159211,0.0973684,0.228947
+20,2000,0.078947,0.025,-0.0644737,0.107895,consistent,5,5,5,0.00214697,0.00256309,0.025,-0.0644737,0.106579
+70,2000,-1.22368,-1.85789,-2.22105,-1.51049,replicated,0,10,10,0.00462428,0.010102,-5.73553,-6.05526,-5.42234

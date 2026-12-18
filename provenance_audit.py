@@ -345,6 +345,13 @@ REGISTRY = {
         "supplementary/dfe_study/streaming/repeat_timing.py",
         ["supplementary/dfe_study/streaming/repeat_timing_trials.csv.gz", "supplementary/dfe_study/streaming/repeat_timing_runs.csv", "supplementary/dfe_study/streaming/repeat_timing_summary.csv"],
         ["exploratory; VERIFY.md"]),
+    "Streaming relay: new-seed replication, trials 600-2599 (protocol c1362e51)": (
+        "supplementary/dfe_study/streaming/new_seeds.py",
+        ["supplementary/dfe_study/streaming/new_seeds_trials.csv.gz", "supplementary/dfe_study/streaming/new_seeds_runs.csv", "supplementary/dfe_study/streaming/new_seeds_summary.csv"],
+        ["exploratory; VERIFY.md"]),
+    "Streaming relay: new-seed replication, post hoc BER": (
+        "supplementary/dfe_study/streaming/new_seeds_posthoc.py", ["supplementary/dfe_study/streaming/new_seeds_posthoc.csv"],
+        ["exploratory, post hoc; VERIFY.md"]),
     "DFE study: secondary analyses of the first review checks": (
         "paper/ieee/secondary.py",
         ["paper/ieee/figures/secondary.tex", "paper/ieee/figures/seed_rows.tex",

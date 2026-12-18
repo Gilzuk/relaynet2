@@ -1,4 +1,4 @@
-# Streaming FR1/FR2 experiment: verification on a second host and ten repetitions
+# Streaming FR1/FR2 experiment: verification, timing repetitions and new-seed replication
 
 `README.md`, the scripts, `stream.cpp` and the CSVs at this level are the author's archive
 `RelayNet_Streaming_FR1_FR2.zip`, committed unchanged. Status: **exploratory**, not
@@ -81,11 +81,45 @@ author's value) and `repeat_timing_trials.csv.gz` (per trial).
   tell which.
 - **Pipelined.** At least 198 of 200 in every run and cell, for both receivers.
 
+## New channels and noise: 2,000 fresh trials (`new_seeds.py`)
+
+The ten repetitions above reuse the same seeds and test timing only. To test whether the detection
+result is chance, `new_seeds.py` ran trials 600–2599: ten runs of 200, with channels, bits and
+noise never used before (all earlier runs used IDs ≤ 599). The protocol, metric and verdict rule
+were committed before the first run (`c1362e51`). Outputs: `new_seeds_trials.csv.gz`,
+`new_seeds_runs.csv`, `new_seeds_summary.csv`.
+
+Primary metric: NN2 − DFE in correct relay frames (percentage points of 38), pooled, with paired
+bootstrap 95% intervals.
+
+| Doppler | Original, trials 400–599 | New, trials 600–2599 | Runs with NN2 ahead | Verdict |
+|---|---|---|---|---|
+| 5 Hz | +0.28 [0.01, 0.58] | +0.16 [0.10, 0.23] | 9 of 10 | replicated |
+| 20 Hz | +0.08 [−0.42, 0.54] | +0.03 [−0.06, 0.11] | 5 of 10 | consistent (no difference) |
+| 70 Hz | −1.22 [−2.34, −0.38] | −1.86 [−2.22, −1.51] | 0 of 10 | replicated (all 10 runs exclude zero) |
+
+**Post hoc** (`new_seeds_posthoc.py`, added after reading the result, because frame counts and BER
+disagree at 5 Hz):
+
+- Relay BER on the new trials. The learned receiver is higher at every Doppler:
+  - 5 Hz: 1.86e-3 vs 1.63e-3, difference [3.1e-5, 4.7e-4];
+  - 20 Hz: 2.56e-3 vs 2.15e-3, difference [1.3e-4, 7.8e-4];
+  - 70 Hz: 1.01e-2 vs 4.6e-3.
+- Most trials have no errors at all: 96–97% at 5 and 20 Hz, and 87–91% at 70 Hz. The worst 5% of
+  trials hold 93–100% of all errors.
+- At 5 Hz the learned receiver has fewer bit errors in 54 trials and more in 22. Its losses are
+  larger, so it wins more often but loses more bits overall.
+- Per run, BER varies by a factor of up to 70 at 5 Hz (6.1e-5 to 4.2e-3 for the DFE). A single
+  200-trial run is a noisy estimate.
+- Frames correct and ready by the quarter-coherence limit fall 5.7 points at 70 Hz on these runs,
+  against 11.1 and 14.6 on earlier runs. This metric depends on host timing.
+
 ## Wording this supports
 
 Supported: "On one CPU thread, the 94-weight network needs 1–19% more time per symbol than the
-10 Msymbol/s stream allows, depending on host and run, while the linear DFE keeps pace. Its
-detection matches the DFE at 5 and 20 Hz and is 1.2 points worse at 70 Hz. When forwarding is
+10 Msymbol/s stream allows, depending on host and run, while the linear DFE keeps pace. On 2,000
+new trials it has slightly more correct frames than the DFE at 5 Hz (+0.16 points), equal at 20 Hz,
+and fewer at 70 Hz (−1.86), but a higher relay BER at all three Doppler values (post hoc). When forwarding is
 scheduled after the receive burst, both meet the deadline. Without pipelining, the network's pass
 rate depends on whether its per-symbol time stays below the slot threshold (108.7 ns at 120 kHz),
 so it varies from 36% to 94% between runs on the same machine."

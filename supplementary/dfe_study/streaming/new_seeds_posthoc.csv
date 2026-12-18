@@ -1,0 +1,4 @@
+hz,trials,ber_dfe,ber_nn2,ber_diff,ber_diff_ci95_low,ber_diff_ci95_high,trials_nn2_fewer_bit_errors,trials_nn2_more_bit_errors,trials_tied,trials_nn2_more_correct_frames,trials_nn2_fewer_correct_frames,worst5pct_share_dfe,worst5pct_share_nn2
+5,2000,0.00163493,0.00185855,0.000223618,3.05263e-05,0.000469748,54,22,1924,48,12,1,1
+20,2000,0.00214697,0.00256309,0.000416118,0.000130459,0.000779936,47,35,1918,45,25,1,1
+70,2000,0.00462428,0.010102,0.00547776,0.00430913,0.00674646,26,236,1738,33,205,0.994878,0.930551

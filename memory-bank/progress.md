@@ -408,7 +408,7 @@ proxy. Worth one verification pass before submission.
       REGISTRY rows added; paper 15 pp + supplement 10 pp.
 - [x] 2026-12-18: second merge of `chatgpt/ieee-saturation-revision` (focused 14-page paper, Study D2 follow-ups) and
   fixes from the review of it (Table X with Viterbi cost, exploratory labels, data availability, tooling for transfer200).
-- [x] 2026-12-18: streaming FR1/FR2 experiment (author's archive) committed under supplementary/dfe_study/streaming/, verified, rerun on a second host; VERIFY.md + decompose.py; REGISTRY rows. Not yet in paper/thesis. Ten timing repetitions (repeat_timing.py): pass rates of the learned receiver are run-to-run chance (36-94% FR2), its slowness is systematic.
+- [x] 2026-12-18: streaming FR1/FR2 experiment (author's archive) committed under supplementary/dfe_study/streaming/, verified, rerun on a second host; VERIFY.md + decompose.py; REGISTRY rows. Not yet in paper/thesis. Ten timing repetitions (repeat_timing.py): pass rates of the learned receiver are run-to-run chance (36-94% FR2), its slowness is systematic. New-seed replication (trials 600-2599, pre-specified): 5 Hz +0.16 pp and 70 Hz -1.86 pp replicated, 20 Hz no difference; post hoc BER worse for NN2 at all Doppler.
 - [ ] Review items not run: ViterbiNet baseline (unequal hop SNR now analytical, CPU timing now measured by the author's branch).
 - [ ] Regenerate the provenance ledger below from a full clone (it predates the low-SNR, paper, v27 and seminar rows).
 - [ ] Gilzuk/relaynet2#191 awaits review/merge by the author.

@@ -22,6 +22,11 @@ _Last updated: 2026-12-18_
   101.2-111.5). Chance: NN2 one-slot pass 36-94% FR2, 81.5-100% FR1 on the same machine (DFE 98.5-100%); run speed
   ranks FR2 pass (Spearman -0.92); FR2 threshold 108.7 ns/symbol, FR1 126.6. Author's run outside all 10 in every
   cell. Pipelined >=198/200 always.
+- Author then asked for new seeds: new_seeds.py (protocol committed first, c1362e51) ran trials 600-2599 (10 x 200,
+  never-used channels/noise). NN2 - DFE correct relay frames: 5 Hz +0.16 [0.10, 0.23] replicated (9/10 runs +),
+  20 Hz +0.03 [-0.06, 0.11] consistent, 70 Hz -1.86 [-2.22, -1.51] replicated (10/10 runs exclude 0). Post hoc
+  (new_seeds_posthoc.py): relay BER higher for NN2 at all Doppler (5 Hz 1.86e-3 vs 1.63e-3, CI excludes 0):
+  NN2 wins more trials, loses bigger; 96-97% of trials error-free at 5/20 Hz (87-91% at 70 Hz); per-run BER varies up to 70x.
 
 ### 2026-12-18: feedback on the author's focused paper, second merge and fixes
 - Author uploaded RelayNet_IEEE_Mobility.pdf (= paper/ieee/main.pdf at origin/chatgpt/ieee-saturation-revision
