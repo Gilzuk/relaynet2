@@ -27,6 +27,13 @@ _Last updated: 2026-12-18_
   20 Hz +0.03 [-0.06, 0.11] consistent, 70 Hz -1.86 [-2.22, -1.51] replicated (10/10 runs exclude 0). Post hoc
   (new_seeds_posthoc.py): relay BER higher for NN2 at all Doppler (5 Hz 1.86e-3 vs 1.63e-3, CI excludes 0):
   NN2 wins more trials, loses bigger; 96-97% of trials error-free at 5/20 Hz (87-91% at 70 Hz); per-run BER varies up to 70x.
+- Author: "I don't want to depend on actual run time, only simulated run time." sim_timing.py: op counts from
+  stream.cpp (slots = mult/add/compare/MAC; DFE 147/symbol, NN2 264, frame decode 6464 = 16/symbol; tanh, div 4)
+  + model processor S slots/s, same chunks/look-ahead; no wall clock. Deterministic: deadline met by all trials or
+  none. Needed speed (G slots/s) DFE vs NN2: keep pace 1.63/2.80, FR1 one-slot 1.26/2.19, FR2 1.48/2.55,
+  pipelined 0.71-0.77/1.23-1.34; ratio 1.73 (1.63-1.90 over tanh/div 1-16). Detection-only in-time diff when both
+  keep pace: +0.17 / +0.03 / -0.59 pp (5/20/70 Hz, 2200 trials). frame_errors.py rebuilt per-frame errors for
+  600-2599 by batch decoding (matches new_seeds totals). Wall-clock hosts = 2.35-2.77 G slots/s (cross-check only).
 
 ### 2026-12-18: feedback on the author's focused paper, second merge and fixes
 - Author uploaded RelayNet_IEEE_Mobility.pdf (= paper/ieee/main.pdf at origin/chatgpt/ieee-saturation-revision

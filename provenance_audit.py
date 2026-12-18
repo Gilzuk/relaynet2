@@ -352,6 +352,13 @@ REGISTRY = {
     "Streaming relay: new-seed replication, post hoc BER": (
         "supplementary/dfe_study/streaming/new_seeds_posthoc.py", ["supplementary/dfe_study/streaming/new_seeds_posthoc.csv"],
         ["exploratory, post hoc; VERIFY.md"]),
+    "Streaming relay: per-frame errors, trials 600-2599 (batch decoding)": (
+        "supplementary/dfe_study/streaming/frame_errors.py", ["supplementary/dfe_study/streaming/frames_600_2599.npz"],
+        ["exploratory; input to sim_timing.py"]),
+    "Streaming relay: simulated timing (operation counts, model processor)": (
+        "supplementary/dfe_study/streaming/sim_timing.py",
+        ["supplementary/dfe_study/streaming/sim_timing_ops.csv", "supplementary/dfe_study/streaming/sim_timing_thresholds.csv", "supplementary/dfe_study/streaming/sim_timing_grid.csv", "supplementary/dfe_study/streaming/sim_timing_detection.csv"],
+        ["exploratory; VERIFY.md"]),
     "DFE study: secondary analyses of the first review checks": (
         "paper/ieee/secondary.py",
         ["paper/ieee/figures/secondary.tex", "paper/ieee/figures/seed_rows.tex",

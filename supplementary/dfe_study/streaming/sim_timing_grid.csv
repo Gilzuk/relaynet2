@@ -1,0 +1,13 @@
+gslots,method,last_ready_ms,one_slot_FR1_30kHz,pipelined_FR1_30kHz,one_slot_FR2_120kHz,pipelined_FR2_120kHz,frames_in_time_5Hz,frames_in_time_20Hz,frames_in_time_70Hz
+1,DFE,3.11209,False,True,False,True,38,38,13
+1,NN2,5.3875,False,False,False,False,38,37,3
+1.5,DFE,2.08976,True,True,True,True,38,38,24
+1.5,NN2,3.5942,False,True,False,True,38,38,10
+2,DFE,1.95666,True,True,True,True,38,38,26
+2,NN2,2.69755,False,True,False,True,38,38,17
+2.5,DFE,1.95452,True,True,True,True,38,38,27
+2.5,NN2,2.15956,True,True,False,True,38,38,23
+3,DFE,1.9531,True,True,True,True,38,38,27
+3,NN2,1.95704,True,True,True,True,38,38,26
+4,DFE,1.95133,True,True,True,True,38,38,27
+4,NN2,1.95428,True,True,True,True,38,38,27

@@ -1,4 +1,4 @@
-# Streaming FR1/FR2 experiment: verification, timing repetitions and new-seed replication
+# Streaming FR1/FR2 experiment: verification, replication and simulated timing
 
 `README.md`, the scripts, `stream.cpp` and the CSVs at this level are the author's archive
 `RelayNet_Streaming_FR1_FR2.zip`, committed unchanged. Status: **exploratory**, not
@@ -114,19 +114,65 @@ disagree at 5 Hz):
 - Frames correct and ready by the quarter-coherence limit fall 5.7 points at 70 Hz on these runs,
   against 11.1 and 14.6 on earlier runs. This metric depends on host timing.
 
+## Simulated timing, no wall clock (`sim_timing.py`)
+
+At the author's request, timing is now modelled rather than measured. Decisions do not depend on
+time, so they are reused unchanged: frames for trials 400–599 come from `stream_frames.csv`, and
+for 600–2599 from `frames_600_2599.npz`. `frame_errors.py` recomputed those by batch decoding and
+asserts they match `new_seeds_trials.csv.gz` for every trial.
+
+**Model.**
+- Work is counted from `stream.cpp` in slots. One slot is one multiply, add, compare or MAC.
+- Each symbol costs 147 slots for the DFE (143 plus a division) and 264 for NN2 (252, plus a
+  division and two tanh).
+- Each 404-symbol frame costs 6,464 slots for both receivers, mostly the Viterbi decoder. That is
+  16 slots per payload symbol.
+- tanh and division cost 4 slots each by default.
+- A model processor runs S slots per second. Symbols arrive at 10 Msymbol/s in the same chunks
+  and with the same look-ahead as the code.
+- Every trial has the same timeline, so each deadline is met by all trials or by none.
+
+**Processor speed each receiver needs** (G slots/s; tanh and division at 4 slots):
+
+| Criterion | DFE | NN2 | NN2 / DFE |
+|---|---|---|---|
+| Keep pace with the stream | 1.63 | 2.80 | 1.72 |
+| One-slot deadline, FR1 30 kHz | 1.26 | 2.19 | 1.73 |
+| One-slot deadline, FR2 120 kHz | 1.48 | 2.55 | 1.73 |
+| Pipelined, FR1 30 kHz | 0.71 | 1.23 | 1.73 |
+| Pipelined, FR2 120 kHz | 0.77 | 1.34 | 1.73 |
+
+With tanh and division each set to 1, 4 or 16 slots, the ratio stays between 1.63 and 1.90. All
+thresholds scale linearly with the symbol rate. The table is in `sim_timing_thresholds.csv`.
+
+**What follows.**
+- On any processor between 1.48 and 2.55 G slots/s, the DFE meets the FR2 one-slot deadline in
+  every trial and NN2 in none. Above 2.55 both meet it; below 1.48 neither does.
+- Pipelining halves the speed both receivers need. It does not close the 1.73× gap.
+- Correct frames ready by the quarter-coherence limit (2,200 trials, `sim_timing_detection.csv`):
+  - When each receiver keeps pace, the difference is the detection difference alone:
+    +0.17 [0.11, 0.24] points at 5 Hz, +0.03 [−0.06, 0.12] at 20 Hz, and −0.59 [−0.76, −0.44] at
+    70 Hz, where only the first 27 frames can arrive in time.
+  - At 70 Hz on slower processors, the frames that miss the limit dominate: −10.6 points at
+    2.5 G slots/s and −23.2 at 2.0 (`sim_timing_grid.csv`).
+
+**Cross-check only, not used above.** The wall-clock runs put NN2 at 101–119 ns per symbol, which
+in this model is 2.35–2.77 G slots/s. That range straddles NN2's FR2 threshold of 2.55, which is
+why the measured pass rates swung between runs.
+
 ## Wording this supports
 
-Supported: "On one CPU thread, the 94-weight network needs 1–19% more time per symbol than the
-10 Msymbol/s stream allows, depending on host and run, while the linear DFE keeps pace. On 2,000
-new trials it has slightly more correct frames than the DFE at 5 Hz (+0.16 points), equal at 20 Hz,
-and fewer at 70 Hz (−1.86), but a higher relay BER at all three Doppler values (post hoc). When forwarding is
-scheduled after the receive burst, both meet the deadline. Without pipelining, the network's pass
-rate depends on whether its per-symbol time stays below the slot threshold (108.7 ns at 120 kHz),
-so it varies from 36% to 94% between runs on the same machine."
+Supported, from the simulated timing: "Counted from the receiver code, the 94-weight network needs
+264 operations per symbol against 147 for the linear DFE, plus 16 per symbol for decoding in both,
+so every deadline needs a processor 1.73 times faster. At 10 Msymbol/s with a one-slot deadline at 120 kHz, the network
+needs a 2.55 G op/s processor and the DFE 1.48. Pipelined forwarding lowers both requirements by
+about half. On 2,000 new trials, the network has 0.16 points more correct frames than the DFE at
+5 Hz, the same at 20 Hz, and 1.86 fewer at 70 Hz. Its relay BER is higher at all three Doppler
+values (post hoc)."
 
 Not supported:
 
-- the pass percentages as properties of the receivers;
+- any wall-clock pass percentage as a property of the receivers;
 - that pipelining makes the network approach the classical receiver (pipelining relaxes the
   deadline for both);
 - FR2 conclusions about mobility. The channel and Doppler grid are the same for both FR labels;
