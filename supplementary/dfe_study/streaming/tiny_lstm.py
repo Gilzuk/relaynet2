@@ -157,19 +157,38 @@ def job(args):
     return model, hz, entries, err.astype(np.uint16)
 
 
+def _cache_file(m, hz, ent):
+    """Each job's frame errors are kept in WORKDIR/tiny_lstm_cache, so a run stopped by a container
+    restart resumes where it stopped. A job is deterministic, so a cached result equals a recomputed one."""
+    import hashlib
+    key = hashlib.sha1(repr((m, hz, [(int(b), float(mu)) for b, mu in ent])).encode()).hexdigest()[:20]
+    return CACHE / f"{m}_{hz}_{key}.npy"
+
+
 def batch(entries_by_key):
     jobs = [(m, hz, e[i:i + CHUNK]) for (m, hz), e in entries_by_key.items() for i in range(0, len(e), CHUNK)]
-    out = {}
+    out, todo = {}, []
+    for m, hz, ent in jobs:
+        f = _cache_file(m, hz, ent)
+        if f.exists():
+            for (b, mu), e in zip(ent, np.load(f)):
+                out[m, hz, b, mu] = e
+        else:
+            todo.append((m, hz, ent))
+    print(f"{len(jobs) - len(todo)}/{len(jobs)} jobs from the cache", flush=True)
     with Pool(4) as pool:
-        for k, (m, hz, ent, err) in enumerate(pool.imap_unordered(job, jobs)):
+        for k, (m, hz, ent, err) in enumerate(pool.imap_unordered(job, todo)):
+            np.save(_cache_file(m, hz, ent), err)
             for (b, mu), e in zip(ent, err):
                 out[m, hz, b, mu] = e
-            print(f"{k + 1}/{len(jobs)} jobs", flush=True)
+            print(f"{k + 1}/{len(todo)} jobs", flush=True)
     return out
 
 
 if __name__ == "__main__":
     work = Path(sys.argv[1]).resolve()
+    CACHE = work / "tiny_lstm_cache"
+    CACHE.mkdir(exist_ok=True)
     os.chdir(work)
     sys.path.insert(0, str(work))
     from factory_link import pair, c          # noqa: E402
