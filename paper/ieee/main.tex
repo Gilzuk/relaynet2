@@ -35,7 +35,7 @@
 \setlength{\emergencystretch}{1.5em}
 
 \hypersetup{pdftitle={Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links},
-  pdfauthor={Gil Zukerman}}
+  pdfsubject={2026-12-18 / DICHASUS CA02 Robot Route + 3GPP Indoor Factory / Revision 1}, pdfauthor={Gil Zukerman}}
 
 \hyphenation{Mam-ba Trans-for-mer equal-izer equal-izers}
 
@@ -43,7 +43,7 @@
 % Author manuscript. Omit empty publication metadata in the class.
 \makeatletter
 \def\ps@review{\let\@oddhead\@empty\let\@evenhead\@empty
- \def\@oddfoot{\hfil\footnotesize\thepage\hfil}\let\@evenfoot\@oddfoot}
+ \def\@oddfoot{\hbox to\textwidth{\scriptsize\sffamily DICHASUS CA02 Robot Route + 3GPP Indoor Factory\hfil 2026-12-18 / R1\hfil\footnotesize\thepage}}\let\@evenfoot\@oddfoot}
 \let\@revised\@empty
 \patchcmd{\@maketitle}{\fi.\space\ifx\@editor}{\fi\space\ifx\@editor}{}{}
 \makeatother
@@ -57,7 +57,7 @@
 \corresp{Corresponding author, Gil Zukerman}
 \markboth{Zukerman, Compact Neural Receivers for Two-Hop Links}{Zukerman, Compact Neural Receivers for Two-Hop Links}
 \begin{abstract}
-We measure how replacing the equalizer and decoder in a nonlinear two-hop link changes the signal-to-noise ratio (SNR) required to meet a destination error target. We first isolate the value of learned decision feedback on a three-tap channel with amplifier saturation. At 10~dB per hop, a neural score reduces relay bit error rate (BER) from 0.01400 to 0.01079 relative to least squares. A four-state sequence detector with nominal taps and the amplifier law reaches 0.00685. We then test online adaptation and convolutional decoding on two independently fading hops. On a simulated 64-path channel at 70~Hz maximum Doppler, a two-unit neural equalizer and a linear decision-feedback equalizer both first meet a mean destination information BER of $10^{-3}$ at 12~dB per hop with soft Viterbi decoding. At that SNR, 89\% and 93.5\% of the respective blocks meet the target. Replacing the decoder as well with a learned combination of 15 code-specific parity estimates raises the first mean crossing to 14~dB on a 1~dB grid. At 14~dB, fitting the parity weights reduces BER by 30.5\% relative to equal weighting. The parity stage runs faster than the four-state decoder on the test CPU, but online equalization makes the complete neural receiver 57\% slower than the linear baseline. Pilot-triggered retraining improves recovery after abrupt changes while leaving substantial residual error.
+We measure how replacing the equalizer and decoder in a nonlinear two-hop link changes the signal-to-noise ratio (SNR) required to meet a destination error target. We first isolate the value of learned decision feedback on a three-tap channel with amplifier saturation. At 10~dB per hop, a neural score reduces relay bit error rate (BER) from 0.01400 to 0.01079 relative to least squares. A four-state sequence detector with nominal taps and the amplifier law reaches 0.00685. We then test online adaptation and convolutional decoding on two independently fading hops. On a simulated 64-path channel at 70~Hz maximum Doppler, a two-unit neural equalizer and a linear decision-feedback equalizer both first meet a mean destination information BER of $10^{-3}$ at 12~dB per hop with soft Viterbi decoding. At that SNR, 89\% and 93.5\% of the respective blocks meet the target. Replacing the decoder as well with a learned combination of 15 code-specific parity estimates raises the first mean crossing to 14~dB on a 1~dB grid. At 14~dB, fitting the parity weights reduces BER by 30.5\% relative to equal weighting. The parity stage runs faster than the four-state decoder on the test CPU, but online equalization makes the complete neural receiver 57\% slower than the linear baseline. In a replay using measured first-hop responses along one factory robot route, a single fade accounts for over 97\% of errors in each short receiver at 14~dB.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -418,6 +418,44 @@ Hop 1 & Hop 2 & DFE + soft & NN2 + soft & NN2 + parity\\\midrule
 \end{table}
 The 100-symbol delay span is a stress condition. A fixed gateway link does not imply a constant impulse response in service. The earlier industrial snapshots test static propagation only. Field qualification would require time-stamped links, packet deadlines, a retransmission policy and measured energy per delivered report.
 
+\subsection{Shorter equalizers in industrial channels}\label{sec:factory}
+We tested whether fewer inputs would improve acquisition with the same 4096 pilots. We reduced the window from 129 complex samples to 17 (offsets $-4$ to $+12$) and the feedback history from 100 signs to 12. This leaves 46 linear coefficients or 94 NN2 weights, down from 718 neural weights. The parity stage retains its 15 additional weights. The change affects both lookahead and feedback, so the experiment cannot isolate either effect.
+
+\paragraph*{Simulated factories}
+We used the Indoor Factory delay-spread laws in \cite{FactoryTR}, Tables~7.5-6 and~7.8-7, in a reduced single-antenna model. A moving non-line-of-sight access link starts with 25 clusters of 20 rays each. The independent line-of-sight TDL-D second hop stays fixed within a block. Both halls are 10~m high. We omit spatial consistency, blockage and absolute path loss. After inspecting 200 initial trials, we tested the shorter window on 200 fresh paired trials per condition at 10, 14 and 18~dB. We reuse trial IDs across conditions.
+
+\begin{table}[!t]\centering
+\caption{Short equalizers with soft Viterbi decoding at 14~dB per hop. Mean destination information BER is scaled by $10^3$. Wins, ties and losses count blocks for NN2 relative to the linear DFE.}\label{tab:inf}
+\footnotesize\begin{tabular}{@{}lrrrr@{}}\toprule
+Hall (m) & Hz & DFE & NN2 & Wins/ties/losses\\\midrule
+$120\times60$ & 5 & 0.242 & 0.121 & 9/189/2\\
+&20 & 0.562 & 0.607 & 5/188/7\\
+&70 & 8.567 & 13.597 & 9/171/20\\
+$300\times150$ &5 & 0.329 & 0.199 & 10/190/0\\
+&20 & 0.691 & 0.728 & 4/190/6\\
+&70 & 6.657 & 13.104 & 5/168/27\\\bottomrule
+\end{tabular}
+\end{table}
+At 14~dB, NN2 has lower mean BER at 5~Hz in both halls, although at least 189 pairs tie in each hall (Table~\ref{tab:inf}). At 20~Hz the pointwise paired 95\% bootstrap intervals for the differences include zero. At 70~Hz the DFE has lower mean BER in both halls and neither receiver meets the mean target. These comparisons are exploratory.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=.96\textwidth]{../../supplementary/dfe_study/transfer200/robot_route.pdf}
+\caption{Robot trajectory at ARENA2036, Stuttgart, from DICHASUS CA02 \cite{CA02}. (a) The line connects 32,234 recorded positions in time order. Dots mark the 200 snapshots used for replay. Colors progress from purple to yellow with elapsed time in both panels. (b) Projected first-hop energy relative to its mean across snapshots. The star marks snapshot 32 (zero-based), the deepest sampled fade, at 249.3~s. Connecting lines guide the eye. The simulation uses only the marked samples.}\label{fig:robot}
+\end{figure*}
+\paragraph*{Replay along one robot route}
+We selected 200 records equally spaced by chronological rank from a single 22.4-minute line-of-sight trip (Fig.~\ref{fig:robot}). We inverse-transformed 1024 tones from antenna zero, aligned the strongest tap, and projected the response onto a 10~Msymbol/s grid with a raised-cosine pulse. A common root-mean-square calibration preserves relative energy. We restarted each receiver and held the measured first-hop response fixed for one 2~ms slot. The second hop, payload, noise and amplifier distortion were simulated. The snapshots describe one route and cannot establish continuous tracking or independent field reliability.
+
+\begin{table}[!t]\centering
+\caption{CA02 replay at nominal 14~dB per hop, 46 inputs. Each receiver scores 1.52 million information bits. A block passes at BER $\leq 10^{-3}$. The last column counts errors at snapshot 32 divided by total errors.}\label{tab:ca02}
+\footnotesize\begin{tabular}{@{}lrrr@{}}\toprule
+Receiver & Mean BER & Passes & Errors at 32 / all\\\midrule
+DFE + soft & .002076 & 199/200 & 3149/3155\\
+NN2 + soft & .002428 & 199/200 & 3689/3690\\
+NN2 + parity & .002516 & 195/200 & 3735/3825\\\bottomrule
+\end{tabular}
+\end{table}
+Shortening NN2 with learned parity reduced mean BER from 0.005208 to 0.002516. All three short receivers still missed the mean target (Table~\ref{tab:ca02}). One snapshot, 15.1~dB below mean channel power, accounted for over 97\% of each receiver's errors. Elsewhere, DFE and NN2 with soft decoding incurred six errors and one error, respectively. Normalizing every snapshot separately yielded zero observed errors for these three chains at 14~dB. That normalization removes the power variation driving the observed failures.
+
 \subsection{Pilot cost and reacquisition}
 \begin{figure*}[!t]\centering
 \includegraphics[width=.94\textwidth]{../../supplementary/dfe_study/transfer200/service_tradeoff.pdf}
@@ -467,18 +505,18 @@ The service requirement determines whether a compact neural receiver is a viable
 
 The short-channel results explain why this tradeoff depends on the baseline. A learned score improves on LS when both have the same observations and feedback. A sequence detector with the amplifier law and nominal taps performs better at the same lookahead. On the longer channels, observation span and pilot acquisition limit performance even with online adaptation.
 
-For periodic industrial telemetry, the linear DFE with soft decoding is the preferred implementation among those tested on this CPU. The learned parity stage merits separate evaluation on parallel hardware, but replacing both stages increases processing time and frame loss. Pilot reuse improves recovery at a high overhead. These results do not establish suitability for closed-loop control.
+On the factory simulations the 94-weight equalizer improves mean BER at 5~Hz and 14~dB, but loses that advantage at 70~Hz. The robot replay shows why a block pass rate alone can conceal severe errors during a fade. For periodic industrial telemetry, the linear DFE with soft decoding is the preferred implementation among those tested on this CPU. The learned parity stage merits separate evaluation on parallel hardware, but replacing both stages increases processing time and frame loss. Pilot reuse improves recovery at a high overhead. These results do not establish suitability for closed-loop control.
 
 
 \section*{Acknowledgment}
 The reference experiments extend the author's thesis and decision-feedback study \cite{Zukerman2026Thesis,ZukermanDFE2026}. The author thanks the supervisors of the thesis, Dr.~Anatoly Khina and Prof.~Raja Giryes of Tel Aviv University, for their guidance and support throughout this research.
 
-\noindent\textit{AI disclosure.} The author used Anthropic Claude and OpenAI ChatGPT to draft and revise portions of the manuscript and supplement, including the system model, analysis, experimental protocol, organization and discussion. The tools also generated portions of the simulation, statistical analysis and plotting code used for the feedback, saturation, transfer, mobility and common-hop comparisons in Sections~\ref{sec:protocol} and~\ref{sec:results}. OpenAI ChatGPT also generated portions of the online adaptation, coding and paired resampling code for Sections~\ref{sec:standalone} and~\ref{sec:cost}, including the implementation benchmarks and asymmetric mobility tests, and assisted with the bound derivation and numerical checks in Supplementary Section~\ref{S-sec:bounds}.
+\noindent\textit{AI disclosure.} The author used Anthropic Claude and OpenAI ChatGPT to draft and revise portions of the manuscript and supplement, including the system model, analysis, experimental protocol, organization and discussion. The tools also generated portions of the simulation, statistical analysis and plotting code used for the feedback, saturation, transfer, mobility and common-hop comparisons in Sections~\ref{sec:protocol} and~\ref{sec:results}. OpenAI ChatGPT also generated portions of the online adaptation, coding and paired resampling code for Sections~\ref{sec:standalone} and~\ref{sec:cost}, including the implementation benchmarks and asymmetric mobility tests, factory simulations, robot replay and trajectory figure, and assisted with the bound derivation and numerical checks in Supplementary Section~\ref{S-sec:bounds}.
 
 \section*{Data and Code Availability}
 The study repository \cite{relaynet2repo} provides the training and evaluation code. In \path{supplementary/dfe_study/transfer200}, \texttt{common\_hop.py} computes Table~\ref{tab:common} and paired intervals from the archived counts. The supplement gives the experiment history, channel definitions, replay source and additional results.
 
-The same directory includes the count archives and reproduction instructions in \texttt{FOCUSED.md} for the exploratory width, acquisition and coding experiments.
+The replication package includes the derived CA02 inputs, trial counts and \texttt{reproduce.sh}. See \texttt{FIELD.md} for data provenance, external file verification and replay instructions. The original recording remains with DaRUS \cite{CA02}. The same directory includes the count archives and reproduction instructions in \texttt{FOCUSED.md} for the exploratory width, acquisition and coding experiments.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

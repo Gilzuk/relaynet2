@@ -1,5 +1,9 @@
 # Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links
 
+**Current IEEE manuscript** · [CA02 Robot Route + 3GPP Indoor Factory, R1](RelayNet_IEEE_2026-12-18_CA02_Robot_Route_3GPP_Indoor_Factory_R1.pdf) · 14 pages · 18 December 2026
+
+[Latest PDF](main.pdf) and the named snapshot above are identical at release. See the [experiment history](EXPERIMENTS.md) and [replication guide](REPRODUCE.md). This article is maintained separately from the thesis.
+
 `main.tex` is an IEEE Open Journals manuscript (two columns) built from
 the M.Sc. thesis *Deep Learning Architectures for Two-Hop Relay Communication* and the later
 decision-feedback study (`supplementary/dfe_study/`). `supplementary.tex` is its Supplementary
