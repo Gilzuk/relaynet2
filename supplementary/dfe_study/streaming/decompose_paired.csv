@@ -1,0 +1,13 @@
+host,hz,metric,trials,nn2_minus_dfe_pp,ci95_low,ci95_high
+author,5,"correct frames, any time",200,0.276316,0.0131579,0.578947
+author,5,correct frames ready by quarter coherence,200,0.276316,0.0131579,0.578947
+author,20,"correct frames, any time",200,0.0789474,-0.421053,0.539474
+author,20,correct frames ready by quarter coherence,200,0.0263158,-0.513158,0.539474
+author,70,"correct frames, any time",200,-1.22368,-2.34211,-0.381579
+author,70,correct frames ready by quarter coherence,200,-14.5658,-16.6579,-12.4605
+container,5,"correct frames, any time",200,0.276316,0.0131579,0.578947
+container,5,correct frames ready by quarter coherence,200,0.276316,0.0131579,0.578947
+container,20,"correct frames, any time",200,0.0789474,-0.421053,0.539474
+container,20,correct frames ready by quarter coherence,200,0.0789474,-0.421053,0.552632
+container,70,"correct frames, any time",200,-1.22368,-2.34211,-0.381579
+container,70,correct frames ready by quarter coherence,200,-11.0789,-12.2763,-9.96053

@@ -2,6 +2,22 @@
 
 _Last updated: 2026-12-18_
 
+### 2026-12-18: streaming FR1/FR2 experiment verified (supplementary/dfe_study/streaming/)
+- Author ran a streaming relay benchmark with 5G NR slot deadlines (archive RelayNet_Streaming_FR1_FR2.zip, built on
+  transfer200 at ca42e5e0 of chatgpt/ieee-saturation-revision; factory trials 400-599, 14 dB, 5/20/70 Hz,
+  10 Msymbol/s synthetic stream, 46-input linear DFE vs NN2 = 2 tanh units, 94 weights). Archive committed unchanged.
+- Every number in the author's tables matches the traces; nr_budget.py reproduces its CSVs byte for byte.
+- Rerun on this container (rerun_container/): bit errors, locks and correct frames identical frame by frame;
+  timing differs. One-slot deadline, learned: FR1 85-88.5% here vs 68.5-72.5% there, FR2 36.5-42% vs 8.5-17%;
+  classical 99-100% vs 88.5-96.5%; pipelined 100% here vs 97-99.5% there (misses there = 2-8 ms host stalls).
+- decompose.py: classical keeps pace (100.4 ns/symbol = the 100 ns period); NN2 needs 112 (here) to 117-119 ns
+  (author) per symbol, so its backlog grows (234 / 324-368 us at burst end). Detection: NN2 - DFE correct
+  frames +0.28 pp [0.01, 0.58] at 5 Hz, +0.08 at 20 Hz, -1.22 [-2.34, -0.38] at 70 Hz; at 70 Hz the
+  quarter-coherence loss (-14.6 / -11.1 pp) is mostly timing. Median lock 512 symbols = earliest possible.
+- Caveats for any paper text (VERIFY.md): pass rates are host properties; pipelining relaxes the deadline for both
+  receivers; FR1/FR2 share one channel and Doppler grid (70 Hz = 22 km/h at 3.5 GHz, 2.7 km/h at 28 GHz); no
+  Viterbi comparator. Paper and thesis not changed (author's word).
+
 ### 2026-12-18: feedback on the author's focused paper, second merge and fixes
 - Author uploaded RelayNet_IEEE_Mobility.pdf (= paper/ieee/main.pdf at origin/chatgpt/ieee-saturation-revision
   13b0bb41, 14 pp): focused rewrite plus 10 same-day commits (8fbdef0..13b0bb4) with 200 D2 training runs,

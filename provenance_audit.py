@@ -323,6 +323,24 @@ REGISTRY = {
         "supplementary/dfe_study/transfer200/mobile_check.py",
         ["supplementary/dfe_study/transfer200/mobile_time.csv"],
         ["Supplementary Table S18 (last row)"]),
+    "Streaming relay, NR slot deadlines: batch reference counts (trials 400-599, 14 dB)": (
+        "supplementary/dfe_study/streaming/compact_factory.py", ["supplementary/dfe_study/streaming/factory_46.csv"],
+        ["exploratory; not in the paper or thesis"]),
+    "Streaming relay, NR slot deadlines: traces, author's host": (
+        "supplementary/dfe_study/streaming/run_stream.py", ["supplementary/dfe_study/streaming/stream_results.csv", "supplementary/dfe_study/streaming/stream_frames.csv"],
+        ["exploratory; not in the paper or thesis"]),
+    "Streaming relay, NR slot deadlines: traces, session-container rerun": (
+        "supplementary/dfe_study/streaming/run_stream.py", ["supplementary/dfe_study/streaming/rerun_container/stream_results.csv", "supplementary/dfe_study/streaming/rerun_container/stream_frames.csv"],
+        ["exploratory; VERIFY.md"]),
+    "Streaming relay, NR slot deadlines: deadline tables, author's host": (
+        "supplementary/dfe_study/streaming/nr_budget.py", ["supplementary/dfe_study/streaming/nr_summary.csv", "supplementary/dfe_study/streaming/pipeline_30.csv", "supplementary/dfe_study/streaming/pipeline_120.csv"],
+        ["exploratory; author's result tables"]),
+    "Streaming relay, NR slot deadlines: deadline tables, session-container rerun": (
+        "supplementary/dfe_study/streaming/nr_budget.py", ["supplementary/dfe_study/streaming/rerun_container/nr_summary.csv", "supplementary/dfe_study/streaming/rerun_container/pipeline_30.csv", "supplementary/dfe_study/streaming/rerun_container/pipeline_120.csv"],
+        ["exploratory; VERIFY.md"]),
+    "Streaming relay: detection vs timing on two hosts": (
+        "supplementary/dfe_study/streaming/decompose.py", ["supplementary/dfe_study/streaming/decompose_summary.csv", "supplementary/dfe_study/streaming/decompose_paired.csv"],
+        ["exploratory; VERIFY.md"]),
     "DFE study: secondary analyses of the first review checks": (
         "paper/ieee/secondary.py",
         ["paper/ieee/figures/secondary.tex", "paper/ieee/figures/seed_rows.tex",
