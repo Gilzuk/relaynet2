@@ -341,6 +341,10 @@ REGISTRY = {
     "Streaming relay: detection vs timing on two hosts": (
         "supplementary/dfe_study/streaming/decompose.py", ["supplementary/dfe_study/streaming/decompose_summary.csv", "supplementary/dfe_study/streaming/decompose_paired.csv"],
         ["exploratory; VERIFY.md"]),
+    "Streaming relay: ten timing repetitions on one host": (
+        "supplementary/dfe_study/streaming/repeat_timing.py",
+        ["supplementary/dfe_study/streaming/repeat_timing_trials.csv.gz", "supplementary/dfe_study/streaming/repeat_timing_runs.csv", "supplementary/dfe_study/streaming/repeat_timing_summary.csv"],
+        ["exploratory; VERIFY.md"]),
     "DFE study: secondary analyses of the first review checks": (
         "paper/ieee/secondary.py",
         ["paper/ieee/figures/secondary.tex", "paper/ieee/figures/seed_rows.tex",

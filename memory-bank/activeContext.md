@@ -17,6 +17,11 @@ _Last updated: 2026-12-18_
 - Caveats for any paper text (VERIFY.md): pass rates are host properties; pipelining relaxes the deadline for both
   receivers; FR1/FR2 share one channel and Doppler grid (70 Hz = 22 km/h at 3.5 GHz, 2.7 km/h at 28 GHz); no
   Viterbi comparator. Paper and thesis not changed (author's word).
+- Author asked for 10 Monte Carlo repetitions "to see if it is chance": repeat_timing.py reran the benchmark 10x here
+  (same seeds; errors identical). Systematic: DFE 100.4 ns/symbol every run, NN2 never keeps pace (run medians
+  101.2-111.5). Chance: NN2 one-slot pass 36-94% FR2, 81.5-100% FR1 on the same machine (DFE 98.5-100%); run speed
+  ranks FR2 pass (Spearman -0.92); FR2 threshold 108.7 ns/symbol, FR1 126.6. Author's run outside all 10 in every
+  cell. Pipelined >=198/200 always.
 
 ### 2026-12-18: feedback on the author's focused paper, second merge and fixes
 - Author uploaded RelayNet_IEEE_Mobility.pdf (= paper/ieee/main.pdf at origin/chatgpt/ieee-saturation-revision

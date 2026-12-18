@@ -1,4 +1,4 @@
-# Streaming FR1/FR2 experiment: verification on a second host
+# Streaming FR1/FR2 experiment: verification on a second host and ten repetitions
 
 `README.md`, the scripts, `stream.cpp` and the CSVs at this level are the author's archive
 `RelayNet_Streaming_FR1_FR2.zip`, committed unchanged. Status: **exploratory**, not
@@ -53,12 +53,42 @@ with these files copied in (see `README.md`). `factory_link.py`, `compact_factor
   54.5 µs vs 61.5–69 µs difference is processing lag, not faster convergence. 9–11 trials per cell
   never meet the lock criterion.
 
+## Ten repetitions on one host (`repeat_timing.py`)
+
+The author asked whether the gap between the two hosts is chance. `repeat_timing.py` reran the
+benchmark ten times on the session container: same code, same 1,200 trials, same seeds, one
+process per run. Bit errors were identical in every run (asserted), so only timing varies. Outputs
+are `repeat_timing_runs.csv` (per run), `repeat_timing_summary.csv` (range over runs and the
+author's value) and `repeat_timing_trials.csv.gz` (per trial).
+
+- **Systematic in every run.** The classical receiver keeps pace: 100.37–100.42 ns per symbol
+  against the 100 ns period. The learned receiver never does: its run medians range from 101.2 to
+  111.5 ns per symbol.
+- **Chance, for the learned receiver's deadline percentages.** On the same machine its one-slot
+  pass rate ranges over 36–94% (median 69%) for FR2 at 120 kHz and 81.5–100% (median 98%) for FR1
+  at 30 kHz. The classical receiver stays at 98.5–100% in both. A run's speed moves all three
+  Doppler values together, within 2.1 ns per symbol, and its speed ranks its FR2 pass count
+  (Spearman −0.92). This points to the host's state during the run, not the channel. 190–194 of
+  the 200 trials miss the FR2 deadline in some runs and pass in others.
+- **Why the learned receiver is so sensitive.** Backlogged from the start, its last frame is ready
+  after about 19,460 symbols × its per-symbol time. The FR2 deadline therefore holds up to
+  108.7 ns per symbol and the FR1 deadline up to 126.6. The learned receiver runs at 101–119 ns,
+  across the FR2 threshold, so a few percent of CPU speed decides the outcome. The classical
+  receiver is far below either threshold.
+- **The author's run lies outside all ten runs in every cell.** Learned FR2 passed 17–34 trials,
+  against a minimum of 72–77 here. Classical one-slot passed 177–193, against a minimum of 197. The
+  author's host was systematically slower or busier during that run. One run on one machine cannot
+  tell which.
+- **Pipelined.** At least 198 of 200 in every run and cell, for both receivers.
+
 ## Wording this supports
 
-Supported: "On one CPU thread, the 94-weight network falls behind a 10 Msymbol/s stream by 12–19%
-per symbol, while the linear DFE keeps pace. Its detection matches the DFE at 5 and 20 Hz and is
-1.2 points worse at 70 Hz. When forwarding is scheduled after the receive burst, both meet the
-deadline. Deadline percentages without pipelining depend on the processor."
+Supported: "On one CPU thread, the 94-weight network needs 1–19% more time per symbol than the
+10 Msymbol/s stream allows, depending on host and run, while the linear DFE keeps pace. Its
+detection matches the DFE at 5 and 20 Hz and is 1.2 points worse at 70 Hz. When forwarding is
+scheduled after the receive burst, both meet the deadline. Without pipelining, the network's pass
+rate depends on whether its per-symbol time stays below the slot threshold (108.7 ns at 120 kHz),
+so it varies from 36% to 94% between runs on the same machine."
 
 Not supported:
 
