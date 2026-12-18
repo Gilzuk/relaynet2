@@ -385,6 +385,10 @@ REGISTRY = {
         "supplementary/dfe_study/streaming/tiny_transformer.py",
         ["supplementary/dfe_study/streaming/tiny_transformer_tuning.csv", "supplementary/dfe_study/streaming/tiny_transformer_frames.npz", "supplementary/dfe_study/streaming/tiny_transformer_summary.csv", "supplementary/dfe_study/streaming/tiny_transformer_tests.csv"],
         ["exploratory; VERIFY.md"]),
+    "Streaming relay: smallest LSTM block, one-directional and bidirectional": (
+        "supplementary/dfe_study/streaming/tiny_lstm.py",
+        ["supplementary/dfe_study/streaming/tiny_lstm_tuning.csv", "supplementary/dfe_study/streaming/tiny_lstm_frames.npz", "supplementary/dfe_study/streaming/tiny_lstm_summary.csv", "supplementary/dfe_study/streaming/tiny_lstm_tests.csv"],
+        ["exploratory; VERIFY.md"]),
     "DFE study: secondary analyses of the first review checks": (
         "paper/ieee/secondary.py",
         ["paper/ieee/figures/secondary.tex", "paper/ieee/figures/seed_rows.tex",

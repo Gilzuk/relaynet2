@@ -446,6 +446,73 @@ heads, once with an attention mask and once without.
 - **Interpretation (not tested here).** This is consistent with what the earlier sections found:
   receivers with more adaptive parameters track a fast-changing channel more slowly under this
   update rule.
+  - The LSTM test below limits this reading. The bidirectional LSTM has 369 parameters and still has
+    more correct frames than the 94-weight network at 70 Hz. So the parameter count alone does not set
+    how fast a receiver tracks.
+
+## The smallest LSTM block, one-directional and bidirectional (`tiny_lstm.py`, protocol d0dc6f70)
+
+At the author's request, after the transformer: a small LSTM block.
+
+**Design.**
+- **Inputs, training and trials.** The same as the transformer: the same 14 tokens of the 22 inputs,
+  the same online rule, step grid, tuning trials (2600–2799) and test trials (4600–6599, paired).
+- **Model.**
+  - One LSTM layer with hidden size 4 per direction, the transformer's width.
+  - The state is reset at every symbol, so the window is the only memory.
+  - Weights are drawn uniformly in ±0.5 (torch.nn.LSTM's default) from a fixed seed; the forget-gate
+    bias is 1.
+  - A linear read-out over all 14 hidden states starts at zero. There is no linear skip from the
+    inputs.
+- **Variants.**
+  - LSTM: one direction, in time order; 185 parameters, about 11,542 slots per symbol.
+  - BiLSTM: both directions, the sliding bidirectional detector of Farsad and Goldsmith; 369
+    parameters, about 23,070 slots.
+- **Checks.**
+  - The batched model gives the hidden states of torch.nn.LSTM to 2.8 × 10⁻¹⁷.
+  - The harness check against the C++ kernel passed again.
+- **Run.** A container restart stopped the first run after 12 of 18 tuning jobs. Nothing from that run
+  was looked at. The script then gained a per-job cache (0ba90020; method unchanged) and the run was
+  repeated from the start. It took 45 minutes.
+
+**Results, correct relay frames, percentage points of 38** (`tiny_lstm_tests.csv`; 2,000 paired
+trials, 95% CI):
+
+| Doppler | LSTM* − DFE22* | BiLSTM* − DFE22* | LSTM* − NN94* | BiLSTM* − NN94* | BiLSTM* − LSTM* |
+|---|---|---|---|---|---|
+| 5 Hz | −0.32 [−0.45, −0.21] | −0.21 [−0.29, −0.13] | −0.46 [−0.63, −0.31] | −0.35 [−0.47, −0.24] | +0.11 [0.04, 0.19] |
+| 20 Hz | −0.53 [−0.70, −0.37] | −0.33 [−0.46, −0.22] | −0.56 [−0.75, −0.39] | −0.36 [−0.52, −0.22] | +0.20 [0.11, 0.29] |
+| 70 Hz | −3.21 [−3.75, −2.69] | −1.77 [−2.17, −1.39] | −0.85 [−1.30, −0.41] | **+0.59 [0.17, 1.02]** | +1.44 [1.13, 1.76] |
+
+- **Against the transformers.** LSTM* − TF_causal* is +0.39, +0.74 and +2.45. BiLSTM* − TF_full* is
+  +0.22, +0.50 and +3.04. Every interval excludes zero.
+- **Runs.** Every difference against DFE22 is negative in all 10 runs. BiLSTM beats NN94 at 70 Hz in
+  8 of 10 runs.
+- **BER.** Relay BER is higher than DFE22's for both variants at every Doppler value. For BiLSTM it is
+  0.00091, 0.00138 and 0.0080, against 0.00067, 0.00095 and 0.0029.
+- **Tuned steps.**
+  - Most are inside the grid: 0.025 at 5 and 20 Hz, 0.05 at 70 Hz.
+  - The exception is the one-directional LSTM at 20 Hz. Steps 0.0125, 0.025 and 0.05 tied on correct
+    frames, and the BER rule picked 0.0125, the bottom of the grid.
+
+**Correct frames at 70 Hz, all tuned receivers on the same trials** (`tiny_lstm_summary.csv`):
+
+| DFE22 | DFE46 | BiLSTM | NN22 | NN94 | LSTM | TF_full | TF_causal |
+|---|---|---|---|---|---|---|---|
+| 98.33% | 97.84% | 96.56% | 96.05% | 95.98% | 95.12% | 93.52% | 92.68% |
+
+**What this means.**
+- **Against the DFE.** Neither LSTM reaches the 22-input DFE at any Doppler value. The bidirectional
+  one comes closest: 0.21 points behind at 5 Hz and 1.77 at 70 Hz, at about 300 times the operations
+  per symbol.
+- **Among the neural receivers.**
+  - The LSTMs are better than the transformers of the same width at every Doppler value.
+  - Reading the window in both directions helps at every Doppler value, most at 70 Hz.
+  - The bidirectional LSTM is the only neural receiver tested so far that beats the 94-weight network
+    anywhere: at 70 Hz, by 0.59 points.
+- **On the interpretation.** That result has 369 parameters beating 94. So "more parameters, slower
+  tracking" does not explain all of these results. How the parameters enter the output matters too.
+  This was not tested further.
 
 ## Wording this supports
 
@@ -476,6 +543,11 @@ two heads of size 2), given the same 22 inputs and trained online by the same ru
 frames than the 22-input DFE at every Doppler value, from 0.43 points at 5 Hz to 4.8 at 70 Hz without
 an attention mask, and more with a causal mask, at about 300 times the operations per symbol."
 
+Supported, from the LSTM test: "A one-layer LSTM with hidden size 4, on the same inputs and trained by
+the same rule, also has fewer correct frames than the 22-input DFE at every Doppler value. The
+bidirectional version comes closest (0.21 points behind at 5 Hz, 1.77 at 70 Hz) and beats the
+94-weight network at 70 Hz by 0.59 points, at about 300 times the DFE's operations per symbol."
+
 Not supported:
 
 - any wall-clock pass percentage as a property of the receivers;
@@ -483,6 +555,11 @@ Not supported:
 - that a small transformer encoder, with or without mask, detects as well as the DFE in this
   online setting (it was worse at every Doppler value; its smallest step was at the grid edge at
   5 and 20 Hz);
+- that the transformer or LSTM receivers detect as well as the 22-input DFE in this online setting
+  at 14 dB. They were worse at every Doppler value. Only the 94-weight network had more correct frames
+  than DFE22 (+0.14 at 5 Hz), and its BER was higher;
+- that the parameter count alone explains how fast a receiver tracks (the 369-parameter
+  bidirectional LSTM beats the 94-weight network at 70 Hz);
 - that the archive's 46-input DFE is the best linear baseline (a 22-input DFE is as good or better);
 - that pipelining makes the network approach the classical receiver (pipelining relaxes the
   deadline for both);

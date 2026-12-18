@@ -72,7 +72,14 @@ _Last updated: 2026-12-18_
 - Author: "and also lstm block". tiny_lstm.py (protocol d0dc6f70 first; online_harness.py unchanged, models
   registered from the script): LSTM (one direction) and BiLSTM over the same 14 tokens, hidden 4/direction, state
   reset each symbol, forget bias 1, zero read-out; 185 / 369 params, 11,542 / 23,070 slots. Unit check vs
-  torch.nn.LSTM 2.8e-17. Same tune/test trials; compares with DFE22*, NN94*, TF_causal*, TF_full*. RUNNING.
+  torch.nn.LSTM 2.8e-17. Same tune/test trials; compares with DFE22*, NN94*, TF_causal*, TF_full*.
+  First run stopped by a container restart (12/18 tuning jobs, nothing looked at); per-job cache added (0ba90020),
+  rerun from scratch, 45 min. Correct frames vs DFE22*: LSTM -0.32/-0.53/-3.21, BiLSTM -0.21/-0.33/-1.77 (all CIs
+  exclude 0, 0/10 runs +); BER worse everywhere. vs NN94*: LSTM worse at all; BiLSTM worse at 5/20 Hz but +0.59
+  [0.17, 1.02] at 70 Hz (8/10 runs). LSTMs beat same-width transformers everywhere; BiLSTM > LSTM everywhere.
+  70 Hz ranking: DFE22 98.33 > DFE46 97.84 > BiLSTM 96.56 > NN22 96.05 > NN94 95.98 > LSTM 95.12 > TF_full 93.52 >
+  TF_causal 92.68. This limits the "more parameters = slower tracking" reading (369-param BiLSTM beats 94-weight NN).
+  Tuned mu interior except LSTM 20 Hz (3-way tie, BER rule -> 0.0125).
 
 ### 2026-12-18: feedback on the author's focused paper, second merge and fixes
 - Author uploaded RelayNet_IEEE_Mobility.pdf (= paper/ieee/main.pdf at origin/chatgpt/ieee-saturation-revision
