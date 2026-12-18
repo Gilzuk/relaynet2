@@ -381,6 +381,10 @@ REGISTRY = {
     "Streaming relay: SNR sweep figure": (
         "supplementary/dfe_study/streaming/snr_sweep_plot.py", ["supplementary/dfe_study/streaming/snr_sweep.png"],
         ["exploratory; VERIFY.md"]),
+    "Streaming relay: smallest transformer encoder, with and without mask": (
+        "supplementary/dfe_study/streaming/tiny_transformer.py",
+        ["supplementary/dfe_study/streaming/tiny_transformer_tuning.csv", "supplementary/dfe_study/streaming/tiny_transformer_frames.npz", "supplementary/dfe_study/streaming/tiny_transformer_summary.csv", "supplementary/dfe_study/streaming/tiny_transformer_tests.csv"],
+        ["exploratory; VERIFY.md"]),
     "DFE study: secondary analyses of the first review checks": (
         "paper/ieee/secondary.py",
         ["paper/ieee/figures/secondary.tex", "paper/ieee/figures/seed_rows.tex",

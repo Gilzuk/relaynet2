@@ -62,6 +62,17 @@ _Last updated: 2026-12-18_
   better 10-14 (peak +0.39), equal 15-20; 70 Hz worse at all 21 SNRs (-7.11 at 5 dB to -0.32 at 20 dB). BER never
   lower for NN94 (worse 53/63, equal 10). DFE22 > DFE46 at every SNR at 70 Hz. Networks' step at grid edge 0.2 at
   70 Hz from 11 dB. Figure snr_sweep.png (snr_sweep_plot.py from CSVs).
+- Author: "smallest transformer encoder, small heads, with and without mask". online_harness.py = batched PyTorch
+  online receivers (same normalized-gradient rule as the kernel; reproduces C++ DFE22/NN22 frame for frame).
+  tiny_transformer.py (protocol 9c67f485 first): 14 tokens of the 22 inputs, d_model 4, 2 heads x 2, 1 layer, FF 8,
+  pre-norm, zero read-out over all tokens, 241 params, ~22,182 slots/symbol (~300x DFE22). Tune 2600-2799, test
+  4600-6599. Correct frames vs DFE22*: TF_full -0.43/-0.84/-4.81 pp, TF_causal -0.71/-1.27/-5.66 (5/20/70 Hz, all
+  CIs exclude 0, 0/10 runs +); worse than NN94* too; BER worse everywhere; no mask beats causal mask (+0.29/+0.43/
+  +0.84). Step at grid bottom 0.0125 at 5/20 Hz (smaller untried). Results commit after 9c67f485.
+- Author: "and also lstm block". tiny_lstm.py (protocol d0dc6f70 first; online_harness.py unchanged, models
+  registered from the script): LSTM (one direction) and BiLSTM over the same 14 tokens, hidden 4/direction, state
+  reset each symbol, forget bias 1, zero read-out; 185 / 369 params, 11,542 / 23,070 slots. Unit check vs
+  torch.nn.LSTM 2.8e-17. Same tune/test trials; compares with DFE22*, NN94*, TF_causal*, TF_full*. RUNNING.
 
 ### 2026-12-18: feedback on the author's focused paper, second merge and fixes
 - Author uploaded RelayNet_IEEE_Mobility.pdf (= paper/ieee/main.pdf at origin/chatgpt/ieee-saturation-revision

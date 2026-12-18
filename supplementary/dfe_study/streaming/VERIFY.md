@@ -393,6 +393,60 @@ by runs of neighbouring SNRs, not by single cells):
   window the two are equal.
 - All of this costs 3.5 times the operations per symbol.
 
+## The smallest transformer encoder, with and without mask (`tiny_transformer.py`, protocol 9c67f485)
+
+At the author's request: a transformer encoder made as small as possible, with small attention
+heads, once with an attention mask and once without.
+
+**Design.**
+- **Model.** The model is in `online_harness.py`; the deviations from the thesis transformer are
+  listed in the script's docstring.
+  - Input: the same 22 inputs as DFE22, as 14 tokens (6 past decisions, then the samples y[t−1..t+6]).
+  - Size: d_model 4, 2 heads of size 2, one layer, feed-forward width 8, pre-norm.
+  - Output: a linear read-out over all tokens, starting at zero. 241 parameters.
+  - TF_full has no mask, as in the thesis model. TF_causal has a causal mask in time order.
+- **Training.** The kernel's own online rule, applied to all parameters: 0.5 on pilots, then
+  decision-directed with step μ.
+  - The PyTorch harness reproduces the C++ DFE22 and NN22 frame for frame on trials 4600–4609 at
+    all three Doppler values. This is asserted at the start of the run.
+- **Step and test.** μ is tuned on trials 2600–2799 (200 trials, because the model is slow to
+  simulate). The test uses trials 4600–6599 at 14 dB, paired with the tuned receivers of
+  `tuned_steps.py`.
+  - Those receivers were tuned on 2,000 trials; their μ is in `tuned_steps_choice.csv`.
+  - The `tuned_mu` column of `tiny_transformer_summary.csv` is filled for the transformers only.
+- **Run.** The run took 49 minutes on 4 CPUs.
+
+**Results, correct relay frames, percentage points of 38** (`tiny_transformer_tests.csv`;
+2,000 paired trials, 95% CI):
+
+| Doppler | TF_full* − DFE22* | TF_causal* − DFE22* | TF_full* − NN94* | TF_full* − TF_causal* |
+|---|---|---|---|---|
+| 5 Hz | −0.43 [−0.60, −0.28] | −0.71 [−0.94, −0.51] | −0.57 [−0.76, −0.40] | +0.29 [0.14, 0.44] |
+| 20 Hz | −0.84 [−1.08, −0.62] | −1.27 [−1.58, −1.00] | −0.87 [−1.13, −0.64] | +0.43 [0.25, 0.64] |
+| 70 Hz | −4.81 [−5.51, −4.14] | −5.66 [−6.41, −4.93] | −2.46 [−3.12, −1.80] | +0.84 [0.47, 1.24] |
+
+- **Runs.** Every difference against DFE22 or NN94 is negative in all 10 runs of 200 trials. TF_full
+  beats TF_causal in 9, 9 and 10 runs.
+- **BER.** Relay BER is higher than DFE22's for both variants at every Doppler value. For TF_full it
+  is 0.00105, 0.00186 and 0.0179, against 0.00067, 0.00095 and 0.0029 for DFE22.
+- **Cost.** About 22,182 slots per symbol (the backward pass counted as twice the forward). That is
+  about 300 times DFE22 (75) and 84 times NN94 (264).
+- **Grid edge.** At 5 and 20 Hz both variants chose the smallest step on the grid, 0.0125, so a
+  smaller step was not tried there. On the tuning trials, going from 0.025 to 0.0125 gained 0.18 to
+  0.43 points. A smaller step might narrow the gap at those two Doppler values; this run cannot say
+  by how much. At 70 Hz both chose 0.05, inside the grid.
+
+**What this means.**
+- A one-layer transformer with 241 parameters, on the same 22 inputs and trained by the same online
+  rule, is worse than the 22-input DFE at all three Doppler values.
+  - It is also worse than the 94-weight network.
+  - Its loss grows with Doppler: under half a point at 5 Hz, almost 5 points at 70 Hz.
+- Without the mask the transformer is better than with it at every Doppler value. So letting each
+  token attend to later tokens helps, but not enough to reach the DFE.
+- **Interpretation (not tested here).** This is consistent with what the earlier sections found:
+  receivers with more adaptive parameters track a fast-changing channel more slowly under this
+  update rule.
+
 ## Wording this supports
 
 Supported, from the simulated timing: "Counted from the receiver code, the 94-weight network needs
@@ -417,10 +471,18 @@ network has more correct frames than a 22-input DFE only between 9 and 16 dB at 
 14 dB at 20 Hz (at most 0.67 points). It has fewer below that range and at every SNR at 70 Hz, and its
 relay BER is never lower."
 
+Supported, from the transformer test: "A one-layer transformer encoder with 241 parameters (d_model 4,
+two heads of size 2), given the same 22 inputs and trained online by the same rule, has fewer correct
+frames than the 22-input DFE at every Doppler value, from 0.43 points at 5 Hz to 4.8 at 70 Hz without
+an attention mask, and more with a causal mask, at about 300 times the operations per symbol."
+
 Not supported:
 
 - any wall-clock pass percentage as a property of the receivers;
 - that a neural receiver at the DFE's cost detects better than the DFE;
+- that a small transformer encoder, with or without mask, detects as well as the DFE in this
+  online setting (it was worse at every Doppler value; its smallest step was at the grid edge at
+  5 and 20 Hz);
 - that the archive's 46-input DFE is the best linear baseline (a 22-input DFE is as good or better);
 - that pipelining makes the network approach the classical receiver (pipelining relaxes the
   deadline for both);

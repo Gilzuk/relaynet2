@@ -1,0 +1,22 @@
+hz,comparison,metric,estimate,ci95_low,ci95_high,runs_positive
+5,TF_full* - DFE22*,correct_pp,-0.428947,-0.598684,-0.281579,0
+5,TF_causal* - DFE22*,correct_pp,-0.714474,-0.942105,-0.505263,0
+5,TF_full* - NN94*,correct_pp,-0.568421,-0.759211,-0.402632,0
+5,TF_causal* - NN94*,correct_pp,-0.853947,-1.10526,-0.628947,0
+5,TF_full* - TF_causal*,correct_pp,0.285526,0.139474,0.444737,9
+5,TF_full* - DFE22*,ber,0.000378553,0.000202696,0.000590066,10
+5,TF_causal* - DFE22*,ber,0.000646447,0.000370722,0.000980789,10
+20,TF_full* - DFE22*,correct_pp,-0.838158,-1.08421,-0.623684,0
+20,TF_causal* - DFE22*,correct_pp,-1.27237,-1.57632,-0.997368,0
+20,TF_full* - NN94*,correct_pp,-0.865789,-1.125,-0.638158,0
+20,TF_causal* - NN94*,correct_pp,-1.3,-1.61316,-1.00658,0
+20,TF_full* - TF_causal*,correct_pp,0.434211,0.246053,0.639507,9
+20,TF_full* - DFE22*,ber,0.000913026,0.000531248,0.00136507,10
+20,TF_causal* - DFE22*,ber,0.00130928,0.000852301,0.00183296,10
+70,TF_full* - DFE22*,correct_pp,-4.81184,-5.50526,-4.14342,0
+70,TF_causal* - DFE22*,correct_pp,-5.65526,-6.40661,-4.9276,0
+70,TF_full* - NN94*,correct_pp,-2.45526,-3.12105,-1.79605,0
+70,TF_causal* - NN94*,correct_pp,-3.29868,-3.9974,-2.62368,0
+70,TF_full* - TF_causal*,correct_pp,0.843421,0.469737,1.23687,10
+70,TF_full* - DFE22*,ber,0.0149357,0.0125134,0.0175098,10
+70,TF_causal* - DFE22*,ber,0.0170286,0.0143786,0.0197959,10
