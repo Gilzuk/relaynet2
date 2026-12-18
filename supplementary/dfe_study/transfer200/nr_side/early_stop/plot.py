@@ -1,0 +1,20 @@
+import pandas as pd,numpy as np, matplotlib.pyplot as plt
+d=pd.read_csv('results.csv')
+f=plt.figure(figsize=(8.3,9.3)); ink='#123045';teal='#006d67';red='#b84421'
+f.text(.08,.945,'RELAYNET    /    NR SIDE STUDY                                      LDPC    /    BG2    /    Z = 112',color=teal,weight='bold',size=10)
+f.text(.08,.888,'A threshold matches the neural stopping rule',size=18,weight='bold',color=ink)
+f.text(.08,.84,'Relay decoder work per successfully delivered information bit. Lower is better.\nEach setting uses 1,000 held-out paired blocks of 1,032 payload bits.',size=11,color=ink)
+for i,((k,s),g) in enumerate(d.groupby(['scs','snr'])):
+ ax=f.add_axes([.235+.467*(i%2),.568-.29*(i//2),.26,.192])
+ y=np.arange(6);vals=g.units_per_bit.to_numpy()
+ ax.barh(y,vals,color=['#62798a','#809aab','#3d7a9e',teal,'#86aca1',red],height=.64)
+ ax.set_yticks(y,['8 iterations','Syndrome','CRC','Threshold','Linear','Neural'],fontsize=9)
+ for j,v in enumerate(vals):ax.text(v+45,j,f'{v:,.1f}',va='center',size=8,color=ink)
+ ax.set_xlim(0,4700);ax.invert_yaxis();ax.set_xticks([])
+ ax.tick_params(length=0)
+ for a in ax.spines.values():a.set_visible(False)
+ ax.set_title(f'FR{1 if k==30 else 2}   /   {k} kHz   /   {s} dB',weight='bold',color=ink,size=11,loc='left')
+f.text(.08,.205,'What the savings cost',color=teal,weight='bold',size=13)
+f.text(.08,.112,'At 5 dB, the threshold and neural rules each lost one additional block per 1,000\nin each band relative to eight iterations. At 14 dB neither added a failure.\nThe threshold counts weak bit reliabilities after two iterations. The neural rule\nuses three features and four hidden units. Both can abandon a block early.',color=ink,size=10.5,linespacing=1.45)
+f.text(.08,.042,'Equal-weight operation model, including stopping checks. Excludes radio front end, destination compute,\ntraining and retransmissions. Timing and energy are not inferred. See README.md for scope and verification.',size=8.8,color='#455d70')
+f.savefig('LDPC_Early_Stop.pdf');f.savefig('report.png',dpi=75)

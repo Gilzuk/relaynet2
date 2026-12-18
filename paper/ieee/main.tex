@@ -35,7 +35,7 @@
 \setlength{\emergencystretch}{1.5em}
 
 \hypersetup{pdftitle={Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links},
-  pdfsubject={2026-12-18 / DICHASUS CA02 Robot Route + 3GPP Indoor Factory / Revision 1}, pdfauthor={Gil Zukerman}}
+  pdfsubject={2026-12-18 / CA02 Robot Route / FR1 and FR2 / Adaptive NLMS and QoS / Revision 2}, pdfauthor={Gil Zukerman}}
 
 \hyphenation{Mam-ba Trans-for-mer equal-izer equal-izers}
 
@@ -43,7 +43,7 @@
 % Author manuscript. Omit empty publication metadata in the class.
 \makeatletter
 \def\ps@review{\let\@oddhead\@empty\let\@evenhead\@empty
- \def\@oddfoot{\hbox to\textwidth{\scriptsize\sffamily DICHASUS CA02 Robot Route + 3GPP Indoor Factory\hfil 2026-12-18 / R1\hfil\footnotesize\thepage}}\let\@evenfoot\@oddfoot}
+ \def\@oddfoot{\hbox to\textwidth{\scriptsize\sffamily CA02 Robot Route / FR1 and FR2 / Adaptive NLMS and QoS\hfil 2026-12-18 / R2\hfil\footnotesize\thepage}}\let\@evenfoot\@oddfoot}
 \let\@revised\@empty
 \patchcmd{\@maketitle}{\fi.\space\ifx\@editor}{\fi\space\ifx\@editor}{}{}
 \makeatother
@@ -57,7 +57,7 @@
 \corresp{Corresponding author, Gil Zukerman}
 \markboth{Zukerman, Compact Neural Receivers for Two-Hop Links}{Zukerman, Compact Neural Receivers for Two-Hop Links}
 \begin{abstract}
-We measure how replacing the equalizer and decoder in a nonlinear two-hop link changes the signal-to-noise ratio (SNR) required to meet a destination error target. We first isolate the value of learned decision feedback on a three-tap channel with amplifier saturation. At 10~dB per hop, a neural score reduces relay bit error rate (BER) from 0.01400 to 0.01079 relative to least squares. A four-state sequence detector with nominal taps and the amplifier law reaches 0.00685. We then test online adaptation and convolutional decoding on two independently fading hops. On a simulated 64-path channel at 70~Hz maximum Doppler, a two-unit neural equalizer and a linear decision-feedback equalizer both first meet a mean destination information BER of $10^{-3}$ at 12~dB per hop with soft Viterbi decoding. At that SNR, 89\% and 93.5\% of the respective blocks meet the target. Replacing the decoder as well with a learned combination of 15 code-specific parity estimates raises the first mean crossing to 14~dB on a 1~dB grid. At 14~dB, fitting the parity weights reduces BER by 30.5\% relative to equal weighting. The parity stage runs faster than the four-state decoder on the test CPU, but online equalization makes the complete neural receiver 57\% slower than the linear baseline. In a replay using measured first-hop responses along one factory robot route, a single fade accounts for over 97\% of errors in each short receiver at 14~dB.
+We study when a compact neural receiver can replace classical equalization or decoding in nonlinear two-hop links. On a saturated three-tap channel at 10~dB per hop, learned decision feedback reduces relay bit error rate (BER) from 0.01400 to 0.01079 relative to least squares. A four-state detector with nominal taps and the amplifier law reaches 0.00685. On a simulated 64-path channel at 70~Hz, a two-unit neural equalizer and a linear decision-feedback equalizer with soft Viterbi decoding first meet a mean destination BER of $10^{-3}$ at 12~dB per hop. Only 89\% of neural blocks meet the target versus 93.5\% of classical blocks. Replacing the decoder with a learned parity readout raises the mean crossing to 14~dB. In a replay of one factory robot route, one fade accounts for over 97\% of errors for each short receiver at 14~dB. We then test whether learning can reduce the arithmetic cost of selective adaptation. In 19 of 35 scenario--target pairs both controller families meet the mean and block requirements on fresh trials. In all 19, the selected classical controller uses fewer modeled relay operations per correct destination bit, with a median neural premium of 4.31\%. The benefit of skipping updates therefore requires a separate comparison with classical skipping.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -78,6 +78,9 @@ We derive a conditional threshold for a saturating three-tap channel and bound t
 \paragraph*{What does replacement cost?}
 We increase the channel memory and train each receiver online on both hops. We vary the acquisition interval and compare adaptation from local decisions with supervision from a parallel DFE. Finally, we remove the supervising DFE and replace the equalizer and convolutional decoder in successive steps. For each receiver we measure the first tested signal-to-noise ratio (SNR) meeting a mean BER target and the first meeting that target on at least 90\% of blocks. The coded experiment is exploratory and has a separate pilot budget and symbol rate.
 
+
+\paragraph*{Does the gain survive a simpler control?}
+We hold the destination fixed, distinguish processing deadlines from decision delay, and test whether a learned update policy improves on classical skipping at a common error target. A separate coded waveform experiment compares neural and threshold-based stopping under the same decoder.
 
 \section{Related Work}\label{sec:related}
 \paragraph*{Nonlinear and Bayesian equalization} Multilayer-perceptron DFEs were compared with LMS DFEs in the early neural-equalization literature \cite{SiuGibsonCowan1990NeuralDFE}. The Bayesian DFE \cite{ChenMulgrewMcLaughlin1993BayesianDFE} makes the MAP symbol decision given past decisions and has the structure of a radial-basis-function network; Proposition~\ref{prop:threshold} is its decision rule specialized to equal priors, Gaussian noise and a known memoryless nonlinearity after a three-tap filter, where it becomes exactly linear in the past decisions. Nonlinear equalization of channels with a saturating amplifier is classical in satellite links \cite{BenedettoBiglieri1983NonlinearEq}; we use the Rapp model \cite{Rapp1991}.
@@ -500,23 +503,65 @@ NN2 + parity, 16-bit projections & 4.40 & 741\\\bottomrule
 \end{table}
 In Table~\ref{tab:impl} the faster parity decoder offsets only a small part of the cost of the neural equalizer. The latter doubles the number of input projections and their weight updates. The complete neural receiver takes 1.57 times as long as the classical chain. Even the fastest serial implementation exceeds the 100~ns symbol interval. Quantizing the hidden projections while maintaining floating-point updates adds conversion cost on this CPU. On Echo64, 8-bit projections give BER 0.000689 at 14~dB. On TDL-C the same ranges raise BER from 0.01595 to 0.04323. Increasing the weight range reduces it to 0.01677. Range selection is therefore material to this comparison.
 
+\section{What does learning add under a common budget?}\label{sec:budget}
+\subsection{Holding the destination fixed}
+Table~\ref{tab:inf} changes both receivers. To isolate the relay, we ran 200 new paired blocks per setting with the same 46 inputs, 12-symbol lookahead, 4096 pilots and soft Viterbi decoder. The destination always uses the linear DFE. At 5~Hz the small differences in Table~\ref{tab:fixednew} are compatible with either ordering. At 70~Hz the neural relay increases the mean error rate in both halls. On the recorded route, the relay alone makes 3690 errors with NN2 and 3155 with the DFE over the same 1.52 million bits.
+
+\begin{table}[!t]\centering
+\caption{Fixed classical destination at 14~dB per hop. Mean information BER and pointwise paired 95\% intervals for NN2 minus DFE, all multiplied by $10^3$.}\label{tab:fixednew}
+\footnotesize\begin{tabular}{@{}lrrrr@{}}\toprule
+Hall (m)&Hz&DFE&NN2&Difference interval\\\midrule
+$120\times60$&5&.511&.502&$[-.157,.181]$\\
+&20&.605&.866&$[-.201,.949]$\\
+&70&7.444&9.886&$[.082,6.180]$\\
+$300\times150$&5&.325&.318&$[-.030,.015]$\\
+&20&.382&.529&$[-.121,.497]$\\
+&70&7.201&9.078&$[.126,5.053]$\\\bottomrule
+\end{tabular}
+\end{table}
+
+Equal lookahead does not ensure equal processing latency. At 70~Hz, with a readiness budget of $0.423/(4f_D)=1.51$~ms measured from the start of reception, streaming produced 25.095 correct frames per block for the DFE and 19.560 for NN2 out of 38. A buffered implementation needs 2~ms for reception alone. Supplementary Section~\ref{S-sec:extended} separates these host measurements from FR1 and FR2 slot budgets.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=.98\textwidth]{figures/qos_front.pdf}
+\caption{Eleven relay policies on 600 fresh paired blocks per panel. Smaller values are preferable on each axis. Lines join nondominated sample means, without imposing the block constraint. Each panel varies one condition from 20~Hz, 14~dB per hop and $A=1.2$. Strong saturation uses $A=0.65$. The phase change is $45^\circ$. Vertical scales differ.}\label{fig:policy}
+\end{figure*}
+\subsection{Correcting decisions or controlling adaptation}
+We next remove coding to isolate the relay update. Both nodes use a 46-input normalized least-mean-square (NLMS) DFE and hard BPSK decisions. A four-unit residual trained on pilots increased relay BER in 12 of 14 settings. We therefore kept the sign decision and gave a frozen 25-parameter network control of the NLMS step. Under strong first-hop saturation ($A=0.65$, 20~Hz, 14~dB), 1000 fresh blocks gave relay BER 0.005904 versus 0.006044 with a fixed step. The paired difference per million bits was $-140$ with pointwise 95\% interval $[-376,-7]$.
+
+A cheaper alternative skips updates when the squared decision error is small relative to its running average. On 2000 further blocks under strong saturation, the balanced neural policy reduced destination BER from 0.005773 to 0.005710 relative to skipping alone. Its estimated relay cost rose from 201.4 to 213.7 operation units per correct destination bit. Both cost less than updating on every symbol (242.8 units).
+
+
+
+\subsection{Selecting a policy at a common service target}
+For each scenario and receiver family we selected the least costly calibration policy meeting two requirements. Mean destination BER must be at most $b$ and at least a fraction $p$ of blocks must have BER at most $b$. We tested $(b,p)$ equal to $(.001,.9)$, $(.005,.9)$, $(.01,.9)$, $(.01,.8)$ and $(.02,.6)$. Selection assumes the operating scenario is known. Each test block supplies 15,904 payload bits. We count relay arithmetic, including pilots and control, with equal primitive weights and a running energy sum. Memory traffic and destination arithmetic are excluded.
+
+Neural policies lie on the empirical cost--BER frontier in four of seven scenarios (Fig.~\ref{fig:policy}). After imposing both requirements, the two families passed in 19 of 35 scenario--target pairs. Only the classical family passed in one more and neither cleared both stages in 15. In all 19 joint successes the selected neural policy cost more, by 3.52--5.59\% (median 4.31\%). Recomputing input energy preserved this ordering. The targets share blocks and are descriptive comparisons. These counts cannot establish a service guarantee.
+
+\subsection{A separate coded waveform check}
+With a custom OFDM pilot grid and 5G New Radio (NR) low-density parity-check (LDPC) coding, fitting a nonlinear pilot correction changed end-to-end failures by at most one block in 200 per condition. In a separate decoder replay, a simple count of weak bit metrics after two iterations matched the neural stopping rule in total failures at all four operating points and required slightly fewer modeled operations. This comparison concerns early termination of an existing decoder. It provides no evidence that a neural network can replace LDPC decoding. Supplementary Section~\ref{S-sec:extended} reports the counts and controls.
+
 \section{Discussion and conclusion}\label{sec:conclusion}
 The service requirement determines whether a compact neural receiver is a viable substitute. On gradual Echo64, retaining soft Viterbi decoding with a two-unit equalizer meets the mean $10^{-3}$ target at the same sampled SNR as a linear DFE. Requiring 90\% of blocks to pass costs one additional decibel. Eliminating the decoding trellis with a code-specific parity readout costs two decibels relative to the linear DFE and soft decoder under either criterion.
 
 The short-channel results explain why this tradeoff depends on the baseline. A learned score improves on LS when both have the same observations and feedback. A sequence detector with the amplifier law and nominal taps performs better at the same lookahead. On the longer channels, observation span and pilot acquisition limit performance even with online adaptation.
 
-On the factory simulations the 94-weight equalizer improves mean BER at 5~Hz and 14~dB, but loses that advantage at 70~Hz. The robot replay shows why a block pass rate alone can conceal severe errors during a fade. For periodic industrial telemetry, the linear DFE with soft decoding is the preferred implementation among those tested on this CPU. The learned parity stage merits separate evaluation on parallel hardware, but replacing both stages increases processing time and frame loss. Pilot reuse improves recovery at a high overhead. These results do not establish suitability for closed-loop control.
+When both receivers change, the 94-weight equalizer has lower observed mean BER at 5~Hz and 14~dB. With the destination fixed, the low-Doppler intervals include zero. At 70~Hz the classical relay performs better in both halls. The robot replay shows why a block pass rate alone can conceal severe errors during a fade. For periodic industrial telemetry, the linear DFE with soft decoding is the preferred implementation among those tested on this CPU. The learned parity stage merits separate evaluation on parallel hardware, but replacing both stages increases processing time and frame loss. Pilot reuse improves recovery at a high overhead. These results do not establish suitability for closed-loop control.
 
+
+The most useful role for the small network in these tests is selective adjustment of the adaptation step under strong saturation. Even there, the observed reduction in errors over skipping alone costs extra arithmetic. For the service targets studied, we would first implement classical update skipping and test any learned correction against that baseline.
 
 \section*{Acknowledgment}
 The reference experiments extend the author's thesis and decision-feedback study \cite{Zukerman2026Thesis,ZukermanDFE2026}. The author thanks the supervisors of the thesis, Dr.~Anatoly Khina and Prof.~Raja Giryes of Tel Aviv University, for their guidance and support throughout this research.
 
-\noindent\textit{AI disclosure.} The author used Anthropic Claude and OpenAI ChatGPT to draft and revise portions of the manuscript and supplement, including the system model, analysis, experimental protocol, organization and discussion. The tools also generated portions of the simulation, statistical analysis and plotting code used for the feedback, saturation, transfer, mobility and common-hop comparisons in Sections~\ref{sec:protocol} and~\ref{sec:results}. OpenAI ChatGPT also generated portions of the online adaptation, coding and paired resampling code for Sections~\ref{sec:standalone} and~\ref{sec:cost}, including the implementation benchmarks and asymmetric mobility tests, factory simulations, robot replay and trajectory figure, and assisted with the bound derivation and numerical checks in Supplementary Section~\ref{S-sec:bounds}.
+\noindent\textit{AI disclosure.} The author used Anthropic Claude and OpenAI ChatGPT to draft and revise portions of the manuscript and supplement, including the system model, analysis, experimental protocol, organization and discussion. The tools also generated portions of the simulation, statistical analysis and plotting code used for the feedback, saturation, transfer, mobility and common-hop comparisons in Sections~\ref{sec:protocol} and~\ref{sec:results}. OpenAI ChatGPT also generated portions of the online adaptation, coding and paired resampling code for Sections~\ref{sec:standalone} and~\ref{sec:cost}, including the implementation benchmarks and asymmetric mobility tests, factory simulations, robot replay and trajectory figure, as well as the scheduling, OFDM, LDPC and selective adaptation studies in Section~\ref{sec:budget}, and assisted with the bound derivation and numerical checks in Supplementary Section~\ref{S-sec:bounds}.
 
 \section*{Data and Code Availability}
 The study repository \cite{relaynet2repo} provides the training and evaluation code. In \path{supplementary/dfe_study/transfer200}, \texttt{common\_hop.py} computes Table~\ref{tab:common} and paired intervals from the archived counts. The supplement gives the experiment history, channel definitions, replay source and additional results.
 
 The replication package includes the derived CA02 inputs, trial counts and \texttt{reproduce.sh}. See \texttt{FIELD.md} for data provenance, external file verification and replay instructions. The original recording remains with DaRUS \cite{CA02}. The same directory includes the count archives and reproduction instructions in \texttt{FOCUSED.md} for the exploratory width, acquisition and coding experiments.
+
+The accompanying R2 archive contains the fixed-destination, streaming, OFDM, residual and step-control studies in \path{matched_relay}, \path{streaming_nr}, \path{nr_side}, \path{residual_pilot} and \path{step_control}. The final calibration choices and held-out results are in \path{step_control/adaptive_qos/pareto}.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

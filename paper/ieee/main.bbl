@@ -1,0 +1,195 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{#1}
+\csname url@rmstyle\endcsname
+\providecommand{\newblock}{\relax}
+\providecommand{\bibinfo}[2]{#2}
+\providecommand\BIBentrySTDinterwordspacing{\spaceskip=0pt\relax}
+\providecommand\BIBentryALTinterwordstretchfactor{4}
+\providecommand\BIBentryALTinterwordspacing{\spaceskip=\fontdimen2\font plus
+\BIBentryALTinterwordstretchfactor\fontdimen3\font minus
+  \fontdimen4\font\relax}
+\providecommand\BIBforeignlanguage[2]{{%
+\expandafter\ifx\csname l@#1\endcsname\relax
+\typeout{** WARNING: IEEEtran.bst: No hyphenation pattern has been}%
+\typeout{** loaded for the language `#1'. Using the pattern for}%
+\typeout{** the default language instead.}%
+\else
+\language=\csname l@#1\endcsname
+\fi
+#2}}
+
+\bibitem{curtinfactory}
+A.~Curtin, D.~Novotny, R.~Candell, G.~Koepke, P.~Papazian, J.~Quimby, and
+  C.~Remley, ``Fading due to static and dynamic features in a factory
+  environment on wireless channels,'' National Institute of Standards and
+  Technology,
+  \url{https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=923624}, 2018.
+
+\bibitem{CoverGamal1979RelayChannel}
+T.~M. Cover and A.~A. El~Gamal, ``Capacity theorems for the relay channel,''
+  \emph{IEEE Transactions on Information Theory}, vol.~25, no.~5, pp. 572--584,
+  1979.
+
+\bibitem{Laneman2004CooperativeDiversity}
+J.~N. Laneman, D.~N. Tse, and G.~W. Wornell, ``Cooperative diversity in
+  wireless networks: Efficient protocols and outage behavior,'' \emph{IEEE
+  Transactions on Information Theory}, vol.~50, no.~12, pp. 3062--3080, 2004.
+
+\bibitem{RankovWittneben2007HalfDuplexRelay}
+B.~Rankov and A.~Wittneben, ``Spectral efficient protocols for half-duplex
+  fading relay channels,'' \emph{IEEE Journal on Selected Areas in
+  Communications}, vol.~25, no.~2, pp. 379--389, 2007.
+
+\bibitem{SiuGibsonCowan1990NeuralDFE}
+S.~Siu, G.~J. Gibson, and C.~F.~N. Cowan, ``Decision feedback equalisation
+  using neural network structures and performance comparison with standard
+  architecture,'' \emph{IEE Proceedings I (Communications, Speech and Vision)},
+  vol. 137, no.~4, pp. 221--225, 1990.
+
+\bibitem{ChenMulgrewMcLaughlin1993BayesianDFE}
+S.~Chen, B.~Mulgrew, and S.~McLaughlin, ``Adaptive {Bayesian} equalizer with
+  decision feedback,'' \emph{IEEE Transactions on Signal Processing}, vol.~41,
+  no.~9, pp. 2918--2927, 1993.
+
+\bibitem{BenedettoBiglieri1983NonlinearEq}
+S.~Benedetto and E.~Biglieri, ``Nonlinear equalization of digital satellite
+  channels,'' \emph{IEEE Journal on Selected Areas in Communications}, vol.~1,
+  no.~1, pp. 57--62, 1983.
+
+\bibitem{Rapp1991}
+C.~Rapp, ``Effects of {HPA}-nonlinearity on a 4-{DPSK}/{OFDM}-signal for a
+  digital sound broadcasting system,'' in \emph{Proc. 2nd European Conf.
+  Satellite Communications}, Li\`ege, Belgium, 1991, pp. 179--184.
+
+\bibitem{Forney1972MLSE}
+G.~D. Forney, ``Maximum-likelihood sequence estimation of digital sequences in
+  the presence of intersymbol interference,'' \emph{IEEE Transactions on
+  Information Theory}, vol.~18, no.~3, pp. 363--378, 1972.
+
+\bibitem{BahlCockeJelinekRaviv1974BCJR}
+L.~R. Bahl, J.~Cocke, F.~Jelinek, and J.~Raviv, ``Optimal decoding of linear
+  codes for minimizing symbol error rate,'' \emph{IEEE Transactions on
+  Information Theory}, vol.~20, no.~2, pp. 284--287, 1974.
+
+\bibitem{EyuboqluQureshi1988RSSE}
+M.~V. Eyubo{\u{g}}lu and S.~U.~H. Qureshi, ``Reduced-state sequence estimation
+  with set partitioning and decision feedback,'' \emph{IEEE Transactions on
+  Communications}, vol.~36, no.~1, pp. 13--20, 1988.
+
+\bibitem{RaheliPolydorosTzou1995PSP}
+R.~Raheli, A.~Polydoros, and C.-K. Tzou, ``Per-survivor processing: A general
+  approach to {MLSE} in uncertain environments,'' \emph{IEEE Transactions on
+  Communications}, vol.~43, no. 2/3/4, pp. 354--364, 1995.
+
+\bibitem{Godard1980SelfRecovering}
+D.~N. Godard, ``Self-recovering equalization and carrier tracking in
+  two-dimensional data communication systems,'' \emph{IEEE Transactions on
+  Communications}, vol.~28, no.~11, pp. 1867--1875, 1980.
+
+\bibitem{TreichlerAgee1983CMA}
+J.~R. Treichler and B.~G. Agee, ``A new approach to multipath correction of
+  constant modulus signals,'' \emph{IEEE Transactions on Acoustics, Speech, and
+  Signal Processing}, vol.~31, no.~2, pp. 459--472, 1983.
+
+\bibitem{Ding1991IllConvergence}
+Z.~Ding, R.~A. Kennedy, B.~D.~O. Anderson, and C.~R. Johnson, ``Ill-convergence
+  of {Godard} blind equalizers in data communication systems,'' \emph{IEEE
+  Transactions on Communications}, vol.~39, no.~9, pp. 1313--1327, 1991.
+
+\bibitem{BelfiorePark1979DFE}
+C.~A. Belfiore and J.~H. Park, ``Decision feedback equalization,'' \emph{Proc.
+  IEEE}, vol.~67, no.~8, pp. 1143--1156, 1979.
+
+\bibitem{Qureshi1985Adaptive}
+S.~U.~H. Qureshi, ``Adaptive equalization,'' \emph{Proc. IEEE}, vol.~73, no.~9,
+  pp. 1349--1387, 1985.
+
+\bibitem{ProakisSalehi2008DigitalComm}
+J.~G. Proakis and M.~Salehi, \emph{Digital Communications}, 5th~ed.\hskip 1em
+  plus 0.5em minus 0.4em\relax McGraw-Hill, 2008.
+
+\bibitem{YeLiJuang2018OFDMDL}
+H.~Ye, G.~Y. Li, and B.~H. Juang, ``Power of deep learning for channel
+  estimation and signal detection in {OFDM} systems,'' \emph{IEEE Wireless
+  Communications Letters}, vol.~7, no.~1, pp. 114--117, 2018.
+
+\bibitem{SamuelDiskinWunder2019MIMODetect}
+N.~Samuel, T.~Diskin, and A.~Wiesel, ``Learning to detect,'' \emph{IEEE
+  Transactions on Signal Processing}, vol.~67, no.~10, pp. 2554--2564, 2019.
+
+\bibitem{OSheaHoydis2017PhysicalLayer}
+T.~O'Shea and J.~Hoydis, ``An introduction to deep learning for the physical
+  layer,'' \emph{IEEE Transactions on Cognitive Communications and Networking},
+  vol.~3, no.~4, pp. 563--575, 2017.
+
+\bibitem{Dorner2018OverTheAirDL}
+S.~Dorner, S.~Cammerer, J.~Hoydis, and S.~ten Brink, ``Deep learning based
+  communication over the air,'' \emph{IEEE Journal of Selected Topics in Signal
+  Processing}, vol.~12, no.~1, pp. 132--143, 2018.
+
+\bibitem{Honkala2021DeepRx}
+M.~Honkala, D.~Korpi, and J.~M.~J. Huttunen, ``{DeepRx}: Fully convolutional
+  deep learning receiver,'' \emph{IEEE Transactions on Wireless
+  Communications}, vol.~20, no.~6, pp. 3925--3940, 2021.
+
+\bibitem{FarsadGoldsmith2018NNDetection}
+N.~Farsad and A.~Goldsmith, ``Neural network detection of data sequences in
+  communication systems,'' \emph{IEEE Transactions on Signal Processing},
+  vol.~66, no.~21, pp. 5663--5678, 2018.
+
+\bibitem{Shlezinger2020ViterbiNet}
+N.~Shlezinger, N.~Farsad, Y.~C. Eldar, and A.~J. Goldsmith, ``{ViterbiNet}: A
+  deep learning based {Viterbi} algorithm for symbol detection,'' \emph{IEEE
+  Transactions on Wireless Communications}, vol.~19, no.~5, pp. 3319--3331,
+  2020.
+
+\bibitem{Raviv2021MetaViterbiNet}
+T.~Raviv, S.~Park, N.~Shlezinger, O.~Simeone, Y.~C. Eldar, and J.~Kang,
+  ``{Meta-ViterbiNet}: Online meta-learned {Viterbi} equalization for
+  non-stationary channels,'' in \emph{Proc. IEEE Int. Conf. Commun. Workshops
+  (ICC Workshops)}, 2021.
+
+\bibitem{TsaiTeng2020BCJRNet}
+W.-C. Tsai, C.-F. Teng, H.-M. Ou, and A.-Y. Wu, ``Neural network-aided {BCJR}
+  algorithm for joint symbol detection and channel decoding,'' in \emph{Proc.
+  IEEE Workshop on Signal Processing Systems (SiPS)}, 2020.
+
+\bibitem{ParkSimeone2021MetaDemod}
+S.~Park, H.~Jang, O.~Simeone, and J.~Kang, ``Learning to demodulate from few
+  pilots via offline and online meta-learning,'' \emph{IEEE Transactions on
+  Signal Processing}, vol.~69, pp. 226--239, 2021.
+
+\bibitem{He2019ModelDriven}
+H.~He, S.~Jin, C.-K. Wen, F.~Gao, G.~Y. Li, and Z.~Xu, ``Model-driven deep
+  learning for physical layer communications,'' \emph{IEEE Wireless
+  Communications}, vol.~26, no.~5, pp. 77--83, 2019.
+
+\bibitem{Shlezinger2023ModelBasedDL}
+N.~Shlezinger, J.~Whang, Y.~C. Eldar, and A.~G. Dimakis, ``Model-based deep
+  learning,'' \emph{Proceedings of the IEEE}, vol. 111, no.~5, pp. 465--499,
+  2023.
+
+\bibitem{masseythreshold}
+J.~L. Massey, \emph{Threshold Decoding}.\hskip 1em plus 0.5em minus 0.4em\relax
+  Cambridge, MA, USA: MIT Press, 1963.
+
+\bibitem{FactoryTR}
+3GPP, \emph{Study on Channel Model for Frequencies from 0.5 to 100 GHz}, TR 38.901, V17.0.0, 2022.
+
+\bibitem{CA02}
+F.~Euchner and M.~Gauger, \emph{CSI Dataset dichasus-ca0x: Industrial Environment LoS Day 1}, DaRUS, V1, 2022, doi: 10.18419/DARUS-2507.
+
+\bibitem{Zukerman2026Thesis}
+G.~Zukerman, ``Deep learning architectures for two-hop relay communication: A
+  comparative study of classical and neural network relay strategies,'' M.Sc.
+  thesis, Tel Aviv University, Tel Aviv, Israel, 2026.
+
+\bibitem{ZukermanDFE2026}
+------, ``Decision-feedback equalization versus a learned relay on two-hop
+  links with channel memory,'' 2026, manuscript, Tel Aviv University.
+
+\bibitem{relaynet2repo}
+------, ``{relaynet2}: Simulation code, data and thesis sources,''
+  \url{https://github.com/Gilzuk/relaynet2}, 2026.
+
+\end{thebibliography}

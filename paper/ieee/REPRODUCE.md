@@ -1,6 +1,6 @@
 # RelayNet replication guide
 
-Start at the extracted archive root. Verify the untouched files with sha256sum -c SHA256SUMS. Work in a second copy because simulations replace derived outputs. The main article is paper/ieee/main.pdf. Figure 7 is on page 12. The supplementary PDF uses the same bibliography and cross-references.
+Start at the repository root. For the standalone archive, verify the untouched files with sha256sum -c SHA256SUMS. Work in a second copy because simulations replace derived outputs. The main article is paper/ieee/main.pdf. Figure 7 is on page 12. The supplementary PDF uses the same bibliography and cross-references.
 
 ## Reproduce the industrial study offline
 
@@ -37,15 +37,10 @@ Paths below are relative to supplementary/dfe_study/transfer200. Follow each nam
 
 Some earlier simulations require AVX-512 and GNU libmvec. Historical results quoted from the thesis require the referenced source revision for full retraining. Saved counts let readers inspect results without retraining. Original large measurement files stay with their publishers.
 
+## R2 controls
+
+Under supplementary/dfe_study/transfer200 follow the local README in matched_relay for the fixed destination, streaming_nr for slot budgets, nr_side for OFDM and nr_side/early_stop for decoder replay. Use residual_pilot for the residual study and its sensitivity subdirectory for the lower learning rate. Follow step_control, periodic and adaptive_qos for step policies. For the final results run python pareto.py in step_control/adaptive_qos/pareto with the supplied CSV files. Run python qos_fig.py from paper/ieee to redraw Figure 9.
+
 ## Rebuild both papers
 
-Use TeX Live with IEEEtran, IEEEoj, BibTeX and the fonts listed in paper/ieee/README.md. Keep the directory layout. From the archive root run
-
-    cd paper/ieee
-    pdflatex supplementary
-    pdflatex main
-    bibtex main
-    bibtex supplementary
-    for name in main supplementary main supplementary main; do pdflatex "$name"; done
-
-Check both logs for undefined references. The plot is included. To regenerate it from the same positions and power values before compiling, run python robot_route.py in transfer200.
+From paper/ieee run bash build_R2.sh with pdfLaTeX and the supplied .bbl files. Check both logs for undefined references. The plot is included. To regenerate it from the same positions and power values before compiling, run python robot_route.py in transfer200.

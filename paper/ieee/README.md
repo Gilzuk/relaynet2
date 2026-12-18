@@ -1,6 +1,8 @@
 # Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links
 
-**Current IEEE manuscript** · [CA02 Robot Route + 3GPP Indoor Factory, R1](RelayNet_IEEE_2026-12-18_CA02_Robot_Route_3GPP_Indoor_Factory_R1.pdf) · 14 pages · 18 December 2026
+**Current IEEE manuscript** · [CA02, FR1/FR2, adaptive NLMS and QoS, R2](RelayNet_IEEE_R2_CA02_FR1_FR2_NLMS_QoS.pdf) · 16 pages · 18 December 2026
+
+[Supplement R2](RelayNet_IEEE_R2_Supplement.pdf) · 32 pages. Run `bash build_R2.sh` in this directory with the supplied bibliographies.
 
 [Latest PDF](main.pdf) and the named snapshot above are identical at release. See the [experiment history](EXPERIMENTS.md) and [replication guide](REPRODUCE.md). This article is maintained separately from the thesis.
 
@@ -96,7 +98,7 @@ pdflatex supplementary && pdflatex main && bibtex main && bibtex supplementary
 pdflatex main && pdflatex supplementary && pdflatex main && pdflatex supplementary
 ```
 
-Use IEEEoj.cls (2020-06-19 v1.0) from the IEEE Open Journals template for the main article. The supplement needs the IEEEtran class (`texlive-publishers`). `refs.bib` is main's
+Use IEEEoj.cls (2020-06-19 v1.0) from the IEEE Open Journals template for the main article. R2 uses IEEEoj for both documents. `refs.bib` is main's
 `thesis/chapters/references.bib`, unchanged, followed by the entries added for this version
 (the thesis itself, the repository, the DFE manuscript, Belfiore-Park, Qureshi, Rapp, Adam,
 Widrow-Hoff), and for the review revision Meta-ViterbiNet, the Bayesian DFE (Chen, Mulgrew and

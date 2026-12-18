@@ -1,7 +1,7 @@
 % Supplementary material for paper/ieee/main.tex: thesis-level detail moved out of the main paper
 % (2026-12-16, review response). Text, tables and figures are those of commit 5ed1496b, regrouped.
 % Build: pdflatex supplementary && bibtex supplementary && pdflatex supplementary && pdflatex supplementary
-\documentclass[journal]{IEEEtran}
+\documentclass{IEEEoj}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -46,13 +46,28 @@
 \newcommand{\seedrows}{\csname @@input\endcsname figures/seed_rows.tex }
 \newcommand{\satrows}{\csname @@input\endcsname figures/sat_rows.tex }
 \input{figures/secondary.tex}
+\usepackage{etoolbox}
+% Author manuscript. Omit empty publication metadata in the class.
+\makeatletter
+\def\ps@review{\let\@oddhead\@empty\let\@evenhead\@empty
+ \def\@oddfoot{\hbox to\textwidth{\scriptsize\sffamily Supplement / Factory channels, scheduling, LDPC and QoS\hfil 2026-12-18 / R2\hfil\footnotesize\thepage}}\let\@evenfoot\@oddfoot}
+\let\@revised\@empty
+\patchcmd{\@maketitle}{\fi.\space\ifx\@editor}{\fi\space\ifx\@editor}{}{}
+\makeatother
 \begin{document}
-\title{Supplementary Material for\\ ``Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links''}
-\author{Gil~Zukerman}
-\markboth{Supplementary Material}{Zukerman: Compact Neural Receivers for Two-Hop Links}
-\maketitle
+\pagestyle{review}
 
-\noindent\textbf{Guide to the results.} For the acquisition, coding and service results, see Section~\ref{sec:longonline}. For the paired DFE comparison, start with Sections~\ref{sec:validation}--\ref{sec:bounds}. For the independent two-hop experiments, see Sections~\ref{sec:cascade-check}--\ref{sec:partial}. Sections~\ref{sec:stress}--\ref{sec:mobile2} cover adaptation, CPU measurements and channel replay. The other sections provide the thesis controls \cite{Zukerman2026Thesis}, detector ablations, saturation and training details \cite{ZukermanDFE2026,relaynet2repo}. Numbers prefixed with S refer to this supplement. Other numbers refer to the article.
+
+\title{Supplementary Material (R2) for\\ ``Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links''}
+\JournalAcronym{OJCOMS}
+\author{Gil Zukerman\affilmark{1}}
+\affil{Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University, Tel Aviv, Israel}
+\corresp{Corresponding author, Gil Zukerman}
+
+\markboth{Supplementary Material}{Zukerman: Compact Neural Receivers for Two-Hop Links}
+\maketitle\thispagestyle{review}
+
+\noindent\textbf{Guide to the results.} For the factory relay controls, NR timing and adaptive policies, see Section~\ref{sec:extended}. For the acquisition, coding and service results, see Section~\ref{sec:longonline}. For the paired DFE comparison, start with Sections~\ref{sec:validation}--\ref{sec:bounds}. For the independent two-hop experiments, see Sections~\ref{sec:cascade-check}--\ref{sec:partial}. Sections~\ref{sec:stress}--\ref{sec:mobile2} cover adaptation, CPU measurements and channel replay. The other sections provide the thesis controls \cite{Zukerman2026Thesis}, detector ablations, saturation and training details \cite{ZukermanDFE2026,relaynet2repo}. Numbers prefixed with S refer to this supplement. Other numbers refer to the article.
 
 \section{The Memoryless Comparison in Full}\label{sec:s-canonical}
 \subsection{Relay functions}
@@ -410,7 +425,7 @@ EVA & 300 & 0.15637 & 0.15123 & 0.14208 & 0.13935 & $-0.00272\ [-0.00399,-0.0014
 
 \begin{table*}[!t]\centering
 \caption{Evidence for the main comparisons. Prior means a direction or comparison was recorded in the authors' repository before the corresponding analysis. It does not imply external registration. Exploratory results are descriptive. The H labels here refer to Study D, independently of the thesis hypotheses.}\label{tab:claims}
-\scriptsize\begin{tabular}{@{}p{.14\textwidth}p{.14\textwidth}p{.32\textwidth}p{.33\textwidth}@{}}\toprule
+\scriptsize\begin{tabular}{@{}p{.14\textwidth}p{.14\textwidth}p{.32\textwidth}p{.32\textwidth}@{}}\toprule
 Study / tests & Timing & Question & Result\\\midrule
 T & Secondary control & Learned gain over memoryless DF & No resolved improvement.\\
 D, H1--H3 & Prior & Fixed DFE vs.\ raw MLP and nominal feedback. Fresh vs.\ exploratory BER. & H1, H3 supported. H2 interval includes zero. Equivalence was not tested.\\
@@ -424,6 +439,9 @@ D, G1--G4 & Prior & Changes under four distribution shifts & All eight two-sided
 D, ablation & Exploratory & Contribution of input representation & Largest step combines phase correction and dimension reduction.\\
 D2, reference & Prior for first 20 runs & Learned vs.\ LS at 10~dB & Lower mean for learned feedback. The 180 additional runs support the same direction.\\
 D2, extensions & Exploratory & SNR savings, transfer and unseen profiles & Gains depend on SNR and channel family. Held-out EVA favors learning. The two-DFE cascade favors learning on the reference family.\\
+Factory & Exploratory & Fixed destination and robot replay & No resolved 5~Hz gain. One route snapshot dominates errors.\\
+LDPC & Exploratory & Reject after two failed CRC checks & The weak-count rule and the MLP yield the same total losses.\\
+Selective NLMS & Exploratory, held-out test & Relay arithmetic at matched service & Classical policies cost less in all 19 joint successes.\\
 \bottomrule\end{tabular}
 \end{table*}
 \section{Paired validation and channel shifts}\label{sec:validation}
@@ -1006,6 +1024,71 @@ At prefix lengths 2048, 4096 and 6144 the coded experiment packs 43, 38 and 33 c
 In the uncoded recovery test we use a 4096-symbol prefix followed by 512 known signs starting at $4096+2048j$ for $j=0,\dots,7$. Each hop makes its own alarm decision. On an alarm the DFE uses step 0.8 after the first 128 signs and throughout three additional passes. The neural reset restores the initial weights after the first pass and repeats the pilot burst three times at step 0.5. Keeping neural weights and using the DFE step schedule instead yields BER 0.24479. Without extra passes NN2 gives 0.27582 and the DFE gives 0.22153. Reset changes NN2 BER by $-0.17719$ with paired interval $[-0.18422,-0.16990]$. In gradual 70~Hz fading neither adaptive rule triggers. At 300~Hz the reset BER remains 0.20932.
 
 We score 11,584 payload positions before index 19,776. From each change to the next change or the end of scoring, we partition each contiguous payload run into nonoverlapping 256-symbol windows, discarding partial windows. We measure elapsed transmitted symbols to the end of the first adjacent pair with each BER at most 0.05. This diagnostic uses truth only for evaluation. Medians condition on success and include waiting for pilots, excluding computation. For the first change, 193 reset trials recover with median 3664 symbols and 198 DFE replay trials with median 2384. For the second, the respective totals are 152 and 171, each with median 3708. Missing recoveries are censored. The fixed schedule places the first post-change pilots 592 and 636 symbols after the changes. These delays cannot be generalized to arbitrary event times.
+
+\section{Industrial relay controls and coded waveform tests}\label{sec:extended}
+These exploratory tests separate the effect of changing the relay from the effects of scheduling, decision feedback and decoder termination. Trial indices are paired within a condition and may recur across conditions. The coded single-carrier, uncoded single-carrier and coded multicarrier tests have distinct payloads and denominators.
+
+\subsection{Relay readiness and scheduling}
+The six fixed-destination comparisons use trials 400--599 per cell and 7600 information bits per block. We resample the 200 paired blocks 20,000 times and report percentile limits. The CA02 contrast uses the recorded relay counts alone. Temporal dependence along the route precludes interpreting those snapshots as independent trips.
+
+At 5~Hz a separate buffered benchmark on one pinned CPU core gave median processing times of 1.099 and 2.484~ms for the DFE and NN2, measured after reception through reencoding. Table~\ref{tab:readyR2} uses new timings. The illustrative quarter-coherence budget is $0.423/(4f_D)$ seconds. In the buffered case the clock starts once the input is available. Charging reception adds 2~ms, which alone exceeds the 70~Hz budget. In the streaming case the clock starts at the first sample. The implementation processes chunks of 64 pilots or 101 payload symbols plus lookahead at a simulated 10~Msymbol/s. It credits only correct frames ready by the deadline. These times exclude second-hop transmission and destination processing.
+
+\begin{table}[!t]\centering
+\caption{Correct frames ready per block, out of 38. Each pair lists DFE and NN2. Buffered and streaming clocks start at different instants.}\label{tab:readyR2}
+\footnotesize\begin{tabular}{rrrr}\toprule
+Hz & Budget (ms)&Buffered & Streaming\\\midrule
+5&21.15&37.350 / 37.455&37.350 / 37.455\\
+20&5.29&37.310 / 36.580&37.285 / 37.295\\
+70&1.51&35.195 / 0&25.095 / 19.560\\\bottomrule
+\end{tabular}\end{table}
+
+We also overlay slot lengths $T=15/\Delta f$ ms for subcarrier spacing $\Delta f$ in kHz. We sweep gaps of 1, 2, 4 and 8 slots and margins of 0, 1 and 2 average symbol periods. For one slot and one period the whole-buffer limit is $2+T-T/14$ ms. At 70~Hz the DFE and NN2 respectively meet it in 190 and 137 of 200 blocks at 30~kHz (FR1), and 177 and 17 at 120~kHz (FR2). Allowing each outgoing frame to wait until its own transmit offset, with a preloaded preamble, raises the counts to 199 and 198, and 198 and 194. These are timing counts irrespective of errors. This exercise uses single-carrier samples and illustrative scheduling assumptions.
+
+\subsection{OFDM with NR coding}
+We use the numerology, coding and payload selection conventions of 3GPP TS~38.211 (Secs.~4--5), TS~38.212 (Secs.~5.3.2, 5.4.2) and TS~38.214 (Sec.~5.1.3). We separately simulate QPSK at 3.5~GHz with 30~kHz spacing and 28~GHz with 120~kHz spacing. A 256-point transform carries 96 occupied tones and 14 symbols including full-band pilots at indices 2 and 11. The mobile access speed is 1.5~m/s. A static independent TDL-D link carries the second transmission. Nominal SNR is per occupied tone before compression. We use \texttt{py3gpp} 0.6.0, a 1032-bit payload, CRC16, base graph 2, lifting factor 112, 2304 rate-matched bits and eight normalized min-sum iterations. Custom pilots, perfect synchronization and omission of scheduling, beam tracking and retransmissions limit the interpretation. Carrier, sampling resolution and Doppler vary together.
+
+The baseline smooths pilot LS estimates in frequency and interpolates in time. A ridge fit on pilots combines $\tanh(x)$ and $\tanh(3x)$ to correct each real component. The destination retains LS and a relay CRC failure counts as a lost block. At 5 and 14~dB, baseline versus corrected failure counts per 200 blocks were 117 versus 116 and 9 versus 9 at 30~kHz, and 112 versus 113 and 1 versus 1 at 120~kHz. Only one pair differs at each low-SNR point and none at high SNR. The correction adds 15,362 real products, 10,366 additions, 2691 divisions and 5376 hyperbolic tangents per block to the metric calculation. Common processing uses 13,440 products and 5760 additions.
+
+\begin{table}[!t]\centering
+\caption{Decoder primitives per successfully delivered information bit. The last column gives losses per 1000 blocks for CRC stopping and for each predictive rule.}\label{tab:stopR2}
+\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{rrrrrrrrr}\toprule
+kHz&dB&Fixed&Synd.&CRC&Count&Linear&MLP&Losses\\\midrule
+30&5&3779&2884&2583&1381&1398&1393&556/557\\
+30&14&1759&486&424&373&371&374&46/46\\
+120&5&3540&2857&2560&1492&1501&1495&526/527\\
+120&14&1698&465&404&393&394&394&12/12\\\bottomrule
+\end{tabular}\end{table}
+
+We replay decoder prefixes with 400 training, 400 calibration and 1000 held-out blocks per setting. Fixed decoding uses eight iterations. Syndrome stopping checks CRC at zero syndrome. CRC stopping checks after each iteration. After two failed checks, the count rule rejects a block if more than 174 of 1048 log-likelihood ratios have magnitude below one. The linear predictor and 21-parameter network use both weak counts and the number of changed hard decisions. Cutoffs use validation survivors that later pass CRC. Table~\ref{tab:stopR2} counts 215,936 primitives per iteration plus applicable checks and features, excluding the front end. The two additional low-SNR losses across the two settings illustrate the risk of early rejection. Identical aggregate counts cannot establish equivalence.
+
+\subsection{Single-carrier residual and step control}
+All uncoded tests use 4096 pilots followed by 15,904 signs. The 46 inputs match the short factory equalizer. NLMS uses step 0.5 on pilots and 0.05 on decisions. The pilot residual uses the last 3072 pilots, the current score, two complex observations and three past signs. Four hidden tanh units and a linear output give 36 weights. The frozen residual is clipped to $\pm0.5$ and applied at score magnitude below 0.5 before feedback. Controls include plain, linear-residual and cubic-feature DFEs. Each of 14 settings has 200 paired blocks. Reducing the neural learning rate from 0.006 to 0.0006 in eight settings gave no pointwise 95\% paired interval entirely favoring the network over plain DFE.
+
+The step controller instead estimates the expected product of the decision and true sign, clipped to $[0,1]$. The four inputs are score magnitude, smoothed squared decision error, smoothed fraction of low scores and input energy. The network has four rectified hidden units and one output. We trained on 80 blocks per setting across nine conditions and calibrated on 60 per setting. The single fit reached the 60-epoch cap. We screened 14 settings with 400 paired blocks each against fixed, variable, margin and affine steps. At strong saturation the 1000-block follow-up gave a relay BER difference against the variable step of $-134$ per million with interval $[-373,0.44]$. Evidence of improvement depends on the comparator.
+
+On another 1000 strong-saturation blocks, holding the multiplier for 8, 16 or 32 decisions yielded destination BER 0.006633, 0.006666 and 0.006637 versus 0.006579 with per-symbol calls. Calling only below score magnitude 0.5 gave 0.006588 with 1645 calls on average. A separate 1000-block repeat gave 0.005835 versus 0.005838 for per-symbol calls. The archive separates these samples from the nominal three-Doppler screen.
+
+\subsection{Selective adaptation and matched service}
+Fast and slow exponential averages of squared error use weights $1/32$ and $1/512$. If fast exceeds twice slow we disable skipping and double the step. Otherwise we skip when squared error falls below 0.16, 0.64 or 1.96 times the slow average. The corresponding score gates use thresholds $\min(0.9,c+1.5\,\mathrm{fast})$ with $c=0.45,0.30,0.15$. For retained updates below threshold the multiplier is either $\min(1,2|q|)$ for score $q$ or the learned value. The three skip-only, three margin and fixed policies form the classical family. Three learned policies and the earlier low-score controller form the neural family. The destination keeps fixed-step NLMS.
+
+In the separate 2000-block repeat, the balanced neural policy skipped 57.4\% of updates. Its destination BER difference per million against skipping alone was $-63.4$ with paired 95\% interval $[-101.4,-27.6]$, versus $-20.9$ with interval $[-61.7,18.2]$ against fixed NLMS. We used 10,000 paired bootstrap draws.
+
+For the final selection experiment we froze policies using 400 calibration blocks per condition, increased to 1000 under strong saturation. A phase perturbation reaches $45^\circ$ at symbol index 12,000 over one 50-symbol interpolation interval. The seven scenarios reuse the same 600 fresh trial indices. Each baseline symbol costs 279 primitives including 92 for energy and 94 for updating. Running energy replaces 92 by five operations on every symbol. A skipped update then saves 94. The count includes tracking, gating and 47 operations per neural invocation. Under recomputation the median neural premium is 3.64\%.
+
+\begin{table}[!t]\centering
+\caption{Held-out neural cost premium (\%) with running energy. Columns give BER ceiling in percent and required block pass percentage. C indicates classical only. A dash indicates neither family cleared both stages.}\label{tab:qoscells}
+\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+Condition&0.1/90&0.5/90&1/90&1/80&2/60\\\midrule
+5 Hz&--&4.3&4.3&4.3&4.3\\
+20 Hz&--&4.3&4.3&4.3&4.3\\
+70 Hz&--&--&--&C&4.7\\
+Strong&--&--&--&5.1&5.1\\
+Phase change&--&--&--&5.6&4.9\\
+10 dB&--&--&--&--&5.2\\
+18 dB&3.5&4.0&4.0&4.0&4.0\\\bottomrule
+\end{tabular}\end{table}
+
+At 70~Hz and $(.01,.8)$, the selected classical policy passes on 89.5\% of blocks. No neural candidate qualified in calibration. In 18 of the 19 joint successes in Table~\ref{tab:qoscells}, both families also clear separate one-sided 95\% limits using 3000 block resamples for mean BER and a Wilson lower bound for the pass rate. These limits have no simultaneous coverage guarantee.
 
 \section{Experiment history}
 The repository \cite{relaynet2repo} contains the Study~T thesis sources at commit \texttt{d30bd82c} and the Study~D inputs at \texttt{ee3b7554} under \texttt{supplementary/dfe\_study}. The T1--T9 protocol and results are recorded at \texttt{446435a2} and \texttt{d7027cbf}, respectively. The accompanying \texttt{paper/ieee/secondary.py} generates the paired seed contrasts, absolute saturation results and distribution plots from the two committed block-level CSV files. The \texttt{transfer200} directory archives the SNR sweep, bounds, cascade and nonlinear Viterbi tests. See also \texttt{transfer/heldout.py} and \texttt{transfer200/sensitivity.py}. The original \texttt{transfer} subdirectory contains the protocol (commit \texttt{b7631e1d}), fitted weights, error counts and analysis scripts for Sections~\ref{M-sec:transfer} and~\ref{sec:dynamics}. The memory and mobility protocols are recorded at \texttt{36209465} and \texttt{a22f01a2}. Tracking and refitting protocols appear at \texttt{f54cd38c} and \texttt{5a51ba7c}. Follow-up protocols, results and plots are archived at \texttt{58f57a51}, \texttt{856bcc5a} and \texttt{529f4a20}, respectively.

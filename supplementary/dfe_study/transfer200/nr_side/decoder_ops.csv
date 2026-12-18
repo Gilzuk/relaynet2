@@ -1,0 +1,11 @@
+item,per_decode
+edge_visits,176512
+LLR_add_sub,353024
+min_comparisons,277760
+minimum_scalings,75264
+sign_tests,176512
+hard_decisions,8960
+absolute_values_in_source,529536
+dense_sign_matrix_muls,19769344
+dense_sign_matrix_adds,19592832
+elementwise_sign_muls,176512
