@@ -349,6 +349,50 @@ more. This was not tested.
   the archive's 46-input DFE, because the linear receiver improves more from a better
   configuration than the network does.
 
+## The tuned comparison at every SNR from 0 to 20 dB (`snr_sweep.py`, protocol 8eca7ce4)
+
+At the author's request: the tuned-step comparison at every whole-number SNR from 0 to 20 dB.
+
+**Design.**
+- Same receivers, kernels and step grid as `tuned_steps.py`.
+- The step is tuned per SNR, Doppler value and receiver on trials 2600–3599. The test uses new
+  trials 6600–8599.
+- Each trial has the same channel, data and noise at every SNR. Only the noise scale changes, as
+  in `factory_link.py`.
+- Check: at 14 dB the tuning trials reproduce `tuned_steps_frames.npz` for all 20 receiver–step
+  variants.
+- The figure is `snr_sweep.png`, drawn by `snr_sweep_plot.py` from the committed CSVs.
+
+**Primary: NN94 − DFE22, both tuned, correct relay frames** (`snr_sweep_tests.csv`; 63 cells, read
+by runs of neighbouring SNRs, not by single cells):
+
+| Doppler | Network worse | As good | Network better | As good | Extremes [95% CI] |
+|---|---|---|---|---|---|
+| 5 Hz | 0–7 dB | 8 dB | 9–16 dB | 17–20 dB | −4.26 [−4.58, −3.94] at 4 dB; +0.67 [0.46, 0.88] at 10 dB |
+| 20 Hz | 0–8 dB | 9 dB | 10–14 dB | 15–20 dB | −4.64 [−5.00, −4.29] at 5 dB; +0.39 [0.22, 0.58] at 12 dB |
+| 70 Hz | 0–20 dB | — | — | — | −7.11 [−7.57, −6.66] at 5 dB; −0.32 [−0.50, −0.17] at 20 dB |
+
+- **BER.** The network never has a lower BER than DFE22 in any of the 63 cells. It is higher in 53
+  and the same in 10: at 14 and 16–20 dB at 5 Hz, and at 16 and 18–20 dB at 20 Hz. So even in the
+  SNR range where the network has more error-free frames, its frames with errors carry more of them.
+- **NN22 − DFE22.** Same pattern with a smaller window. Better at 10–17 dB at 5 Hz (peak +0.37
+  [0.20, 0.55] at 11 dB) and at 12–13 dB at 20 Hz. Worse at every SNR at 70 Hz.
+- **DFE22 − DFE46, both tuned.** The 22-input DFE is better at every SNR at 70 Hz (21 of 21;
+  largest +1.58 points at 5 dB) and at low SNR at 5 and 20 Hz. It is the same at high SNR, apart from
+  one isolated cell: −0.14 [−0.28, −0.01] at 11 dB, 5 Hz.
+- **Grid edges.** The tuned step sat at the top of the grid (0.2) in these cells:
+  - both networks at 70 Hz from 11 dB, and in two cells each at 20 Hz;
+  - DFE46 at 70 Hz from 14 dB, and DFE22 at 70 Hz from 16 dB.
+  
+  At those SNRs a larger step was not tried, for any receiver.
+
+**What this means.**
+- The network's only advantage is a window of mid SNR: 9–16 dB at 5 Hz and 10–14 dB at 20 Hz. It is
+  at most 0.67 points of correct frames, with BER no better.
+- Below that window the network loses up to 4–5 points. At 70 Hz it loses at every SNR. Above the
+  window the two are equal.
+- All of this costs 3.5 times the operations per symbol.
+
 ## Wording this supports
 
 Supported, from the simulated timing: "Counted from the receiver code, the 94-weight network needs
@@ -367,6 +411,11 @@ frames at 5 and 20 Hz (+0.08 and −0.04 points, intervals include zero) and has
 Supported, from the tuned-step test: "With every receiver's step tuned to the Doppler value on separate
 trials, the 94-weight network has 0.14 points more correct frames than a 22-input DFE at 5 Hz, the same
 at 20 Hz and 2.36 fewer at 70 Hz, at 3.5 times the operations per symbol."
+
+Supported, from the SNR sweep: "Between 0 and 20 dB, with steps tuned per SNR and Doppler value, the
+network has more correct frames than a 22-input DFE only between 9 and 16 dB at 5 Hz and between 10 and
+14 dB at 20 Hz (at most 0.67 points). It has fewer below that range and at every SNR at 70 Hz, and its
+relay BER is never lower."
 
 Not supported:
 

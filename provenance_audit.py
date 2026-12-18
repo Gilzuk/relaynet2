@@ -374,6 +374,13 @@ REGISTRY = {
         "supplementary/dfe_study/streaming/tuned_steps.py",
         ["supplementary/dfe_study/streaming/tuned_steps_frames.npz", "supplementary/dfe_study/streaming/tuned_steps_curves.csv", "supplementary/dfe_study/streaming/tuned_steps_choice.csv", "supplementary/dfe_study/streaming/tuned_steps_summary.csv", "supplementary/dfe_study/streaming/tuned_steps_tests.csv"],
         ["exploratory; VERIFY.md"]),
+    "Streaming relay: tuned-step comparison at every SNR 0-20 dB (protocol 8eca7ce4)": (
+        "supplementary/dfe_study/streaming/snr_sweep.py",
+        ["supplementary/dfe_study/streaming/snr_sweep_tuning.csv", "supplementary/dfe_study/streaming/snr_sweep_test.npz", "supplementary/dfe_study/streaming/snr_sweep_summary.csv", "supplementary/dfe_study/streaming/snr_sweep_tests.csv"],
+        ["exploratory; VERIFY.md"]),
+    "Streaming relay: SNR sweep figure": (
+        "supplementary/dfe_study/streaming/snr_sweep_plot.py", ["supplementary/dfe_study/streaming/snr_sweep.png"],
+        ["exploratory; VERIFY.md"]),
     "DFE study: secondary analyses of the first review checks": (
         "paper/ieee/secondary.py",
         ["paper/ieee/figures/secondary.tex", "paper/ieee/figures/seed_rows.tex",

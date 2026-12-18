@@ -56,6 +56,12 @@ _Last updated: 2026-12-18_
   rising: untested beyond 0.2). Primary NN94* - DFE22*: 5 Hz +0.14 [0.06, 0.23] better (BER diff n.s.), 20 Hz +0.03
   equal (BER worse), 70 Hz -2.36 [-2.83, -1.91] worse (BER 10.45 vs 2.94e-3). Cost 264 vs 75 slots (3.5x).
   DFE22* - DFE46* +0.50 [0.34, 0.67] at 70 Hz (third replication). Tuning helps NN94 +0.80 at 70 Hz, DFE22 +0.23.
+- Author: "check at every SNR up to 20". snr_sweep.py (protocol 8eca7ce4 first): 0-20 dB in 1 dB steps, steps tuned per
+  SNR x Doppler x receiver on 2600-3599, test 6600-8599; 14 dB reproduces tuned_steps. NN94* - DFE22* correct frames:
+  5 Hz worse 0-7 dB (to -4.26), better 9-16 dB (peak +0.67 at 10 dB), equal 17-20; 20 Hz worse 0-8 (to -4.64),
+  better 10-14 (peak +0.39), equal 15-20; 70 Hz worse at all 21 SNRs (-7.11 at 5 dB to -0.32 at 20 dB). BER never
+  lower for NN94 (worse 53/63, equal 10). DFE22 > DFE46 at every SNR at 70 Hz. Networks' step at grid edge 0.2 at
+  70 Hz from 11 dB. Figure snr_sweep.png (snr_sweep_plot.py from CSVs).
 
 ### 2026-12-18: feedback on the author's focused paper, second merge and fixes
 - Author uploaded RelayNet_IEEE_Mobility.pdf (= paper/ieee/main.pdf at origin/chatgpt/ieee-saturation-revision
