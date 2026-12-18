@@ -34,6 +34,14 @@ _Last updated: 2026-12-18_
   pipelined 0.71-0.77/1.23-1.34; ratio 1.73 (1.63-1.90 over tanh/div 1-16). Detection-only in-time diff when both
   keep pace: +0.17 / +0.03 / -0.59 pp (5/20/70 Hz, 2200 trials). frame_errors.py rebuilt per-frame errors for
   600-2599 by batch decoding (matches new_seeds totals). Wall-clock hosts = 2.35-2.77 G slots/s (cross-check only).
+- Author: "test a network with fewer weights at 1.0x the operations". small_net.py (protocol 68cbff93 committed
+  before any run): NN22 = 2 tanh units x 22 inputs = 46 weights, 144 slots/symbol vs DFE 147 (0.98x; 5D+22+V+2T).
+  Same kernel/steps, nothing tuned. Six 22-input layouts, selected on trials 400-599 (B and F tied exactly, rule -> B:
+  y[t-1..t+6] + 6 decisions); tested on 600-2599. Correct relay frames NN22 - DFE46: 5 Hz +0.08 [-0.02, 0.16],
+  20 Hz -0.04 [-0.14, 0.06] (both as good), 70 Hz -1.84 [-2.21, -1.50] (worse). BER worse at all three. NN22 = NN94
+  at 20/70 Hz (70 Hz loss is not size), loses NN2's 5 Hz edge (-0.08 [-0.18, -0.02]). Timing 0.94-0.98x DFE (tanh<=4
+  slots), 1.12-1.13x at tanh 16. Post hoc (small_net_posthoc.py): layout F same as B; a linear DFE on the same 22
+  inputs (75 slots) beats DFE46 at 70 Hz, +0.66 [0.50, 0.84] pp, BER 3.37e-3 vs 4.62e-3 -- hypothesis only.
 
 ### 2026-12-18: feedback on the author's focused paper, second merge and fixes
 - Author uploaded RelayNet_IEEE_Mobility.pdf (= paper/ieee/main.pdf at origin/chatgpt/ieee-saturation-revision

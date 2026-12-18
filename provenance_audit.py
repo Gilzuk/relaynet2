@@ -359,6 +359,13 @@ REGISTRY = {
         "supplementary/dfe_study/streaming/sim_timing.py",
         ["supplementary/dfe_study/streaming/sim_timing_ops.csv", "supplementary/dfe_study/streaming/sim_timing_thresholds.csv", "supplementary/dfe_study/streaming/sim_timing_grid.csv", "supplementary/dfe_study/streaming/sim_timing_detection.csv"],
         ["exploratory; VERIFY.md"]),
+    "Streaming relay: equal-cost neural receiver, 2 tanh units x 22 inputs (protocol 68cbff93)": (
+        "supplementary/dfe_study/streaming/small_net.py",
+        ["supplementary/dfe_study/streaming/small_net_selection.csv", "supplementary/dfe_study/streaming/small_net_frames_600_2599.npz", "supplementary/dfe_study/streaming/small_net_summary.csv", "supplementary/dfe_study/streaming/small_net_runs.csv", "supplementary/dfe_study/streaming/small_net_timing.csv"],
+        ["exploratory; VERIFY.md"]),
+    "Streaming relay: equal-cost neural receiver, post hoc (layout F, 22-input DFE)": (
+        "supplementary/dfe_study/streaming/small_net_posthoc.py", ["supplementary/dfe_study/streaming/small_net_posthoc.csv"],
+        ["exploratory, post hoc; VERIFY.md"]),
     "DFE study: secondary analyses of the first review checks": (
         "paper/ieee/secondary.py",
         ["paper/ieee/figures/secondary.tex", "paper/ieee/figures/seed_rows.tex",

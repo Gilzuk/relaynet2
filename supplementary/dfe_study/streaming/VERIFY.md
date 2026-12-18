@@ -160,6 +160,69 @@ thresholds scale linearly with the symbol rate. The table is in `sim_timing_thre
 in this model is 2.35–2.77 G slots/s. That range straddles NN2's FR2 threshold of 2.55, which is
 why the measured pass rates swung between runs.
 
+## A neural receiver at the DFE's cost (`small_net.py`, protocol 68cbff93)
+
+At the author's request: a network with fewer weights and the same operation count as the DFE.
+
+**Design.**
+- 2 tanh units and 22 inputs: 46 weights, the same number as the DFE.
+- Cost in the model above: 5D + 22 + V + 2T = 144 slots per symbol, against the DFE's 147 (0.98×).
+  D = 22 is the largest input count that does not cost more than the DFE.
+- Same kernel, initialisation, step sizes and decoder as NN2. Only the input vector changes. Nothing
+  is tuned.
+- Six 22-input layouts were fixed in the protocol before any of them was run. Selection on trials
+  400–599 by mean correct frames over the three Doppler values.
+- Layouts B and F tied exactly (22,266 of 22,800 frames). The tie rule chose B: 8 samples
+  y[t−1..t+6] and 6 past decisions. On that mean all six layouts were within 0.08 points of each other. At 70 Hz
+  all six reached 96.25–96.45% against the DFE's 97.62%.
+- Check: the same build with the 46-input layout reproduces `stream_frames.csv` (trials 400–599)
+  and `frames_600_2599.npz` (trials 600–2599) frame by frame.
+
+**Test on trials 600–2599** (correct relay frames, %; `small_net_summary.csv`):
+
+| Doppler | DFE, 46 inputs | NN2, 94 weights | NN22, 46 weights | DFE, same 22 inputs | NN22 − DFE46 (points) [95% CI] | runs > 0 |
+|---|---|---|---|---|---|---|
+| 5 Hz | 98.62 | 98.78 | 98.69 | 98.61 | +0.08 [−0.02, +0.16] | 8/10 |
+| 20 Hz | 98.54 | 98.57 | 98.51 | 98.57 | −0.04 [−0.14, +0.06] | 5/10 |
+| 70 Hz | 97.47 | 95.61 | 95.63 | 98.14 | −1.84 [−2.21, −1.50] | 0/10 |
+
+Relay BER ×10⁻³, same column order:
+- 5 Hz: 1.63, 1.86, 1.86, 1.65.
+- 20 Hz: 2.15, 2.56, 2.59, 2.06.
+- 70 Hz: 4.62, 10.10, 9.96, 3.37.
+
+NN22 − DFE46 BER ×10⁻³: +0.22 [0.03, 0.46], +0.44 [0.14, 0.83], +5.33 [4.19, 6.56].
+
+**Reading, per the protocol.**
+- Correct frames: as good as the DFE at 5 Hz and at 20 Hz; worse at 70 Hz.
+- BER: worse at all three Doppler values.
+- Shrinking NN2 to the DFE's cost loses its small edge at 5 Hz: NN22 − NN94 = −0.08
+  [−0.18, −0.02]. Elsewhere the two networks are equal: −0.06 [−0.16, +0.01] at 20 Hz and
+  +0.02 [−0.16, +0.19] at 70 Hz. The 70 Hz loss therefore does not come from network size.
+- Against a linear DFE on the same 22 inputs, NN22 is +0.08 [0.03, 0.15] at 5 Hz,
+  −0.07 [−0.16, +0.02] at 20 Hz and −2.50 [−2.95, −2.09] at 70 Hz.
+
+**Timing** (`small_net_timing.csv`).
+- With tanh and division at 4 slots, NN22 needs 0.98× the DFE's processor for every criterion:
+  - FR2 one-slot deadline: 1.45 against 1.48 G slots/s;
+  - keeping pace: 1.60 against 1.63.
+- With tanh at 1 or 4 slots the ratio is 0.94–0.98. At 16 slots per tanh it is 1.12–1.13.
+
+**Post hoc** (`small_net_posthoc.py`, written after the results above were seen):
+- Layout F on the test trials gives the same result as B. F − B is between −0.09 and −0.01 points,
+  and every interval includes zero. NN22F − DFE46 is +0.07 [−0.03, +0.16], −0.07 [−0.17, +0.02]
+  and −1.93 [−2.29, −1.58]. The tie-break did not decide anything.
+- The 22-input linear DFE costs 75 slots per symbol, about half the 46-input DFE's 147. Against the
+  46-input DFE:
+  - 5 Hz: −0.01 [−0.09, +0.06] points;
+  - 20 Hz: +0.03 [−0.04, +0.09] points;
+  - 70 Hz: +0.66 [0.50, 0.84] points, positive in 10 of 10 runs. BER 3.37 against 4.62 ×10⁻³,
+    difference −1.26 [−1.71, −0.86] ×10⁻³.
+  
+  So at 70 Hz the 46-input DFE is not the best linear receiver here: fewer weights track the
+  fast channel better. This comparison was not planned. It is a hypothesis for a pre-registered
+  test, not a result.
+
 ## Wording this supports
 
 Supported, from the simulated timing: "Counted from the receiver code, the 94-weight network needs
@@ -170,9 +233,15 @@ about half. On 2,000 new trials, the network has 0.16 points more correct frames
 5 Hz, the same at 20 Hz, and 1.86 fewer at 70 Hz. Its relay BER is higher at all three Doppler
 values (post hoc)."
 
+Supported, from the equal-cost test: "A two-unit tanh receiver with 22 inputs (46 weights,
+the DFE's count) costs 0.98 of the DFE per symbol. On 2,000 new trials it matches the DFE's correct
+frames at 5 and 20 Hz (+0.08 and −0.04 points, intervals include zero) and has 1.84 points fewer at
+70 Hz. Its relay BER is higher at all three Doppler values."
+
 Not supported:
 
 - any wall-clock pass percentage as a property of the receivers;
+- that a neural receiver at the DFE's cost detects better than the DFE;
 - that pipelining makes the network approach the classical receiver (pipelining relaxes the
   deadline for both);
 - FR2 conclusions about mobility. The channel and Doppler grid are the same for both FR labels;
