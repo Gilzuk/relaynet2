@@ -42,6 +42,14 @@ _Last updated: 2026-12-18_
   at 20/70 Hz (70 Hz loss is not size), loses NN2's 5 Hz edge (-0.08 [-0.18, -0.02]). Timing 0.94-0.98x DFE (tanh<=4
   slots), 1.12-1.13x at tanh 16. Post hoc (small_net_posthoc.py): layout F same as B; a linear DFE on the same 22
   inputs (75 slots) beats DFE46 at 70 Hz, +0.66 [0.50, 0.84] pp, BER 3.37e-3 vs 4.62e-3 -- hypothesis only.
+- Author: "check why the DFE improves with fewer inputs". dfe_inputs.py (protocol c9638037 first), new trials
+  2600-4599. Replicated: DFE22 - DFE46 +0.68 [0.51, 0.88] pp at 70 Hz (10/10 runs), 0 at 5/20 Hz. Cause, by the
+  protocol rules: mostly adaptation speed (M1): NLMS divides mu by E; 12 decisions give 12 of E=20.3 (DFE22 E=9.9);
+  DFE46 at mu 0.1 (same mu/E) closes 0.72 [0.64, 0.81] of the gap; gap grows along the burst (+0.22 frames 1-5 ->
+  +1.23 frames 30-38). Which inputs (M3): fewer decisions 12->6 gives +0.63, shorter sample window +0.05 (n.s.).
+  Decision errors (M2) not the main cause: genie gap still +0.39 [0.28, 0.50]. At equal mu/E DFE22 still +0.10-0.19
+  at all Doppler. Best steps at 70 Hz: 0.2 (D46, 97.87%), 0.1 (D22, 98.26%); larger steps cost at 5 Hz. D-sweep
+  at 70 Hz is an inverted U peaking at D=16-22. Archive's DFE46 is not the best linear baseline at 70 Hz.
 
 ### 2026-12-18: feedback on the author's focused paper, second merge and fixes
 - Author uploaded RelayNet_IEEE_Mobility.pdf (= paper/ieee/main.pdf at origin/chatgpt/ieee-saturation-revision

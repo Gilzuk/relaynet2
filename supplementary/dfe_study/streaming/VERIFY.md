@@ -223,6 +223,77 @@ NN22 − DFE46 BER ×10⁻³: +0.22 [0.03, 0.46], +0.44 [0.14, 0.83], +5.33 [4.1
   fast channel better. This comparison was not planned. It is a hypothesis for a pre-registered
   test, not a result.
 
+## Why the DFE does better with fewer inputs (`dfe_inputs.py`, protocol c9638037)
+
+The post hoc finding above was tested on 2,000 new trials, 2600–4599. Three explanations were
+tested, with reading rules fixed in the protocol. All variants are the committed DFE kernel. Only
+the inputs, the decision-directed step μ, or the source of past decisions and targets change. The
+base 46- and 22-input builds reproduce the committed frames of trials 600–699.
+
+**Replicated.** 22-input DFE − 46-input DFE, correct relay frames:
+- 70 Hz: +0.68 [0.51, 0.88] points, positive in 10 of 10 runs.
+- 5 Hz: 0.00 [−0.05, +0.05].
+- 20 Hz: +0.03 [−0.02, +0.09].
+
+At 70 Hz, BER is 3.59 against 5.36 ×10⁻³ and soft-output MSE 0.077 against 0.082.
+
+**M1, adaptation speed: the main cause.**
+- NLMS divides the step by the input energy E. Each past decision adds 1 to E. With 46 inputs
+  E = 20.3, and the 12 decisions supply 12 of it. With 22 inputs E = 9.9. So at the same μ, each
+  weight of the 46-input DFE moves about half as far per symbol.
+- Doubling the 46-input DFE's step (μ 0.1, the same μ/E as the 22-input DFE at 0.05) recovers
+  +0.49 [0.36, 0.64] points at 70 Hz.
+- That is a closure fraction of 0.72 [0.64, 0.81]. The lower bound is above 0.5, so by the protocol
+  the gap is mostly adaptation speed.
+- The gap grows along the burst, as slow tracking predicts. Averaged from
+  `dfe_inputs_position.csv`, it is +0.22 points in frames 1–5, +0.41 in frames 11–19 and +1.23 in
+  frames 30–38. The pilots are only at the start.
+
+**M3, which inputs: the decisions.**
+- Cutting the past decisions from 12 to 6 gives +0.63 [0.48, 0.80] points at 70 Hz.
+- Cutting the sample window from 17 to 8 gives +0.05 [−0.01, +0.10].
+- 17 samples with 6 decisions (97.91%) does as well as the 22-input DFE (97.97%).
+- In this channel 96% of a symbol's energy lands in the samples 0–3 symbols after it (measured
+  before `small_net.py`, trials 600–639). For a window that starts at y[t−4], the decisions 8–12
+  symbols back therefore have almost nothing to cancel. They raise E, which slows adaptation, and
+  add weights that only wander.
+
+**M2, decision errors: not the main cause.**
+- With genie decisions (true past symbols and true training targets, same steps), the 22-input DFE
+  is still ahead by +0.39 [0.28, 0.50] points at 70 Hz. By the protocol, the gap exists without
+  decision errors.
+- Decision errors cost the 46-input DFE more: +1.19 points from the genie, against +0.90 for the
+  22-input DFE. That accounts for roughly 0.3 of the 0.68.
+
+**What is left.**
+- At equal μ/E (46 inputs at μ 0.1 against 22 inputs at μ 0.05), the 22-input DFE is still ahead:
+  - 70 Hz: +0.19 [0.11, 0.27] points;
+  - 5 Hz: +0.12 [0.06, 0.19];
+  - 20 Hz: +0.10 [0.05, 0.16].
+- The rest is consistent with the extra, nearly useless weights adding noise. This part was not
+  tested separately.
+
+**Step curves** (descriptive; `dfe_inputs_variants.csv`).
+- At 70 Hz both DFEs want a larger step: the best is μ 0.2 for 46 inputs (97.87%) and μ 0.1 for 22
+  inputs (98.26%).
+- At 5 Hz a larger step costs: μ 0.1 is 0.12 points below μ 0.05 for 46 inputs.
+- The committed μ = 0.05 is therefore a compromise across Doppler values.
+- Across input counts at μ 0.05, the result is an inverted U at 70 Hz:
+  - D = 11: 97.41% (too short a window; also 1.2 points worse at 5 Hz);
+  - D = 16: 97.92%;
+  - D = 22: 97.97%;
+  - D = 30: 97.81%;
+  - D = 38: 97.57%;
+  - D = 46: 97.29%.
+
+**What this means for the comparisons above.**
+- The 46-input DFE in the archive is not the best linear receiver at 70 Hz. Its step is slow for
+  that Doppler, and half of its past decisions add cost without information.
+- A 22-input DFE costs half as much (75 slots per symbol) and is as good or better at every
+  Doppler value tested.
+- The neural receivers' 70 Hz deficit is a separate effect. NN22 uses the same 6 decisions, and it
+  loses to the 46-input DFE by as much as NN2 does (`small_net.py`).
+
 ## Wording this supports
 
 Supported, from the simulated timing: "Counted from the receiver code, the 94-weight network needs

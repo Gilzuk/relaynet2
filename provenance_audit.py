@@ -366,6 +366,10 @@ REGISTRY = {
     "Streaming relay: equal-cost neural receiver, post hoc (layout F, 22-input DFE)": (
         "supplementary/dfe_study/streaming/small_net_posthoc.py", ["supplementary/dfe_study/streaming/small_net_posthoc.csv"],
         ["exploratory, post hoc; VERIFY.md"]),
+    "Streaming relay: why the DFE does better with fewer inputs, trials 2600-4599 (protocol c9638037)": (
+        "supplementary/dfe_study/streaming/dfe_inputs.py",
+        ["supplementary/dfe_study/streaming/dfe_inputs_frames.npz", "supplementary/dfe_study/streaming/dfe_inputs_variants.csv", "supplementary/dfe_study/streaming/dfe_inputs_tests.csv", "supplementary/dfe_study/streaming/dfe_inputs_position.csv"],
+        ["exploratory; VERIFY.md"]),
     "DFE study: secondary analyses of the first review checks": (
         "paper/ieee/secondary.py",
         ["paper/ieee/figures/secondary.tex", "paper/ieee/figures/seed_rows.tex",
