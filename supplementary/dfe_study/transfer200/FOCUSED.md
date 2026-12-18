@@ -38,3 +38,25 @@ NN2+NN uses a two-hidden-unit equalizer and a code-specific weighted parity read
 qos_curve.csv gives the mean and fraction of blocks meeting each target. qos_targets.csv gives first sampled crossings and optional log-BER interpolations. Empty cells indicate no qualifying crossing or no valid interpolation bracket. The paper uses sampled crossings. These simulations do not establish hardware speedups, field reliability or support for other codes.
 
 The coded_margin.csv analysis resamples block IDs jointly across SNRs and chains on the gradual 64-path profile. It reports the sensitivity of the first sampled mean BER crossing at 0.001 to block selection. The baseline is the linear DFE followed by soft Viterbi.
+
+## Deployment experiments, 18 December 2026
+
+Use the restoration and compilation steps above. Run from this directory on Linux. The archived timings use Python 3.12, NumPy 2.3.5 and GCC 14.2. To regenerate just the deployment summary tables and figure from saved trials, run the following command.
+
+    OPENBLAS_NUM_THREADS=1 python svc_report.py
+
+To rerun the trials in a separate copy, use the following sequence. Only run timing.py on an otherwise idle machine. Its medians depend on the processor. It pins the process to the first allowed CPU. The generated C++ source is included.
+
+    export OPENBLAS_NUM_THREADS=1
+    python implementation.py
+    g++ -O3 -std=c++17 -march=native -ffast-math -shared -fPIC implementation.cpp -o impl2.so
+    python service.py
+    python wider.py
+    python asymmetric.py
+    python recovery.py
+    python timing.py
+    python svc_report.py
+
+The svc files contain destination bit and frame counts, indexed by trial and method. For wide files the order is 8 and 16 bits. The first range test was followed by a wider clipping range after observing the TDL-C results. For asymmetric.npz the three counts are relay bit, destination bit and destination frame errors. A frozen hop repeats its initial impulse response for that block. All repeat counts are 200 per condition. The receiver is causal with the declared lookahead. No simulation constitutes testing a particular industrial product.
+
+In replay_jump, replay_slow, replay_fixed and replay_fast, unpack bits on axis 2 with NumPy. Positions outside the scoring mask are zero. The mask and method order are defined in recovery.py and svc_report.py. The alarms array records the number of wrong pre-update signs in the first 128 pilots of each burst by trial, method, hop and burst. Method order is DFE, DFE replay, NN2, NN2 replay and NN2 reset. The replay.npz file without a suffix belongs to the earlier static industrial measurements.

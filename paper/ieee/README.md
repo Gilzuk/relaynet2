@@ -1,6 +1,6 @@
 # Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links
 
-`main.tex` is an IEEEtran journal manuscript (two columns) built from
+`main.tex` is an IEEE Open Journals manuscript (two columns) built from
 the M.Sc. thesis *Deep Learning Architectures for Two-Hop Relay Communication* and the later
 decision-feedback study (`supplementary/dfe_study/`). `supplementary.tex` is its Supplementary
 Material: the thesis-level detail the paper summarizes. `main.pdf` and
@@ -12,7 +12,7 @@ Run `python paper/ieee/secondary.py` from the repository root with NumPy, SciPy,
 
 The fixed-effective-SNR figure uses the 200 existing blocks per setting. The paired difference in panel (b) is retrained MLP minus nonlinear DFE, opposite the sign of the last column in the original saturation table. The intervals describe variation across blocks conditional on fitted networks. The follow-up study is separate. Run python supplementary/dfe_study/make_review2_assets.py to regenerate its plots and tables from the archived CSVs and summary. The study comes from 529f4a20. In the merged version integer error totals identify a tie in block 267 at A=0.45. The corrected S2 sign test uses 843 of 999 non-tied blocks. The 20 PyTorch pairs include the initial three seeds. Keep them separate from the 20 NumPy transfer pairs.
 
-## Structure, 17 December 2026
+## Structure, 18 December 2026
 
 The main paper isolates the contribution of learned feedback, then tests the limits of the comparison. Section VIII evaluates acquisition and a separate standalone coded receiver. The supplement includes the secondary studies and detailed online protocol. See [FOCUSED.md](../../supplementary/dfe_study/transfer200/FOCUSED.md) for replication, including the per-SNR results and service targets.
 
@@ -92,7 +92,7 @@ pdflatex supplementary && pdflatex main && bibtex main && bibtex supplementary
 pdflatex main && pdflatex supplementary && pdflatex main && pdflatex supplementary
 ```
 
-Needs the IEEEtran class (`texlive-publishers`). `refs.bib` is main's
+Use IEEEoj.cls (2020-06-19 v1.0) from the IEEE Open Journals template for the main article. The supplement needs the IEEEtran class (`texlive-publishers`). `refs.bib` is main's
 `thesis/chapters/references.bib`, unchanged, followed by the entries added for this version
 (the thesis itself, the repository, the DFE manuscript, Belfiore-Park, Qureshi, Rapp, Adam,
 Widrow-Hoff), and for the review revision Meta-ViterbiNet, the Bayesian DFE (Chen, Mulgrew and
