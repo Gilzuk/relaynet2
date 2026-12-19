@@ -61,3 +61,4 @@ _test_*.py
 
 # The defense material lives in the private repo Gilzuk/relaynet2-defense-notes (2026-12-08); see DEFENSE_PRIVATE.md
 defense/
+paper/ieee/*.build

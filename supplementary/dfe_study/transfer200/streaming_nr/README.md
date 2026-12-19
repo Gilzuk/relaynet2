@@ -1,0 +1,13 @@
+# Streaming relay and NR timing sensitivity
+
+Use python nr_budget.py with pandas and NumPy to analyze the included timing traces. The reference counts are from the matched factory test, 14 dB, 120 by 60 metres, 200 paired trials per Doppler. IDs 400–599 recur across settings. The 20,000 paired bootstrap resamples concern correct frames ready by the quarter-coherence proxy. The host timing distribution need not transfer to other CPUs.
+
+For a fresh benchmark use a separate working copy of supplementary/dfe_study/transfer200 from Gilzuk/relaynet2 commit ca42e5e085e44fbbbe6bee4887800d5f7dcc26a4. Follow FIELD.md to install dependencies and run bash reproduce.sh build. Copy the contents of this archive into that working copy, replacing the factory drivers and counts there only. Then run
+
+    g++ -O3 -ffast-math -march=native -shared -fPIC stream.cpp -o stream.so
+    OPENBLAS_NUM_THREADS=1 python run_stream.py
+    python nr_budget.py
+
+stream.cpp specializes the original 46-input kernels and the four-state decoder. The pinned thread waits for 64 pilot or 101 payload samples plus 12 lookahead symbols per chunk at a synthetic 10 Msymbol/s rate. Wall time starts at slot start. Frame times include deinterleaving, soft Viterbi, reencoding and differential mapping. The benchmark checks reencoding and checks warmup output against batch decoding. Output is ready for the relay, not received at the destination. Initial acquisition means at most one pre-update sign error per 128 pilots over three consecutive windows. Failed locks are blank. This is not proof of stable convergence. Neither receiver stops adapting after lock.
+
+TS 38.211 Tables 4.2-1 and 4.3.2-1 give the NR time grid. TS 38.104 section 5.3 describes channel bandwidth configurations. Normal CP uses 14 symbols per slot. The modeled 2 ms receive and 2 ms transmit bursts use the original waveform. No NR OFDM, LDPC, scheduling grant, HARQ, beam switching, RF hardware or destination delay is simulated. Slot gaps of 1, 2, 4, 8 and margins of zero, one or two average OFDM symbols are scenarios, not mandatory NR delays. In nr_summary.csv the entire payload must be ready by 2 ms + gap minus margin. The median_tx_end_ms and tx_end_by_quarter columns separately assume rescheduling to the earliest available slot after that minimum one-slot gap. Timing success ignores bit errors. Pipeline CSVs assume the known 4096-symbol outgoing preamble is preloaded and allow processing during forwarding. Every frame must be ready before its own transmission offset minus the margin. The quarter-coherence limit 0.423/(4 fD) applies separately from time zero and is an engineering proxy. No actual radio measurements are implied.

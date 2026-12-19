@@ -1,0 +1,5 @@
+chain,first_dB,delta_dB,p025_delta,p975_delta,fraction_above_baseline,pass_blocks_at_12,pass_blocks_at_14
+DFE+soft,12.0,0.0,0.0,0.0,0.0,187,198
+NN2+soft,12.0,0.0,0.0,1.0,0.579,178,197
+NN2+hard,14.0,2.0,2.0,3.0,1.0,70,180
+NN2+NN,14.0,2.0,2.0,3.0,1.0,82,186

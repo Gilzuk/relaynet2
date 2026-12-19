@@ -1,0 +1,231 @@
+case,method,target,first_mean_db,interpolated_mean_db,first_90pct_db
+slow,DFE,0.1,10.0,9.50792585238166,15.0
+slow,DFE,0.05,15.0,10.98078682925059,15.0
+slow,DFE,0.01,15.0,13.805924540625233,15.0
+slow,DFE,0.001,20.0,17.983849257128547,20.0
+slow,DFE,0.0001,25.0,24.67923377267925,
+slow,pilots only,0.1,15.0,10.445171065387985,15.0
+slow,pilots only,0.05,15.0,12.030432633495979,15.0
+slow,pilots only,0.01,20.0,15.782634657277177,20.0
+slow,pilots only,0.001,25.0,23.133384844543265,
+slow,pilots only,0.0001,,,
+slow,self,0.1,10.0,9.497849419102845,15.0
+slow,self,0.05,15.0,10.986533853181022,15.0
+slow,self,0.01,15.0,13.843436425391902,15.0
+slow,self,0.001,20.0,18.104581306449866,20.0
+slow,self,0.0001,,,
+slow,teacher,0.1,10.0,9.486899724416933,15.0
+slow,teacher,0.05,15.0,10.983738415161977,15.0
+slow,teacher,0.01,15.0,13.841207147015153,15.0
+slow,teacher,0.001,20.0,18.103777954073085,20.0
+slow,teacher,0.0001,,,
+slow,gated,0.1,15.0,10.067714140281842,15.0
+slow,gated,0.05,15.0,11.425276265058345,15.0
+slow,gated,0.01,15.0,14.577437903131894,20.0
+slow,gated,0.001,20.0,19.226580770242936,25.0
+slow,gated,0.0001,,,
+slow,corrected,0.1,15.0,10.067363272755323,15.0
+slow,corrected,0.05,15.0,11.425267309485122,15.0
+slow,corrected,0.01,15.0,14.578222842529005,20.0
+slow,corrected,0.001,20.0,19.226723291082426,25.0
+slow,corrected,0.0001,,,
+coded_slow,DFE+soft,0.1,8.0,,8.0
+coded_slow,DFE+soft,0.05,8.0,,9.0
+coded_slow,DFE+soft,0.01,10.0,9.194441746719484,10.0
+coded_slow,DFE+soft,0.001,12.0,11.111234208301386,12.0
+coded_slow,DFE+soft,0.0001,14.0,13.319172303413831,14.0
+coded_slow,NN2+soft,0.1,8.0,,9.0
+coded_slow,NN2+soft,0.05,9.0,8.180002077166865,9.0
+coded_slow,NN2+soft,0.01,10.0,9.664172295406448,11.0
+coded_slow,NN2+soft,0.001,12.0,11.769250461470946,13.0
+coded_slow,NN2+soft,0.0001,15.0,14.395062293231973,14.0
+coded_slow,NN2+hard,0.1,9.0,8.621788439915818,10.0
+coded_slow,NN2+hard,0.05,10.0,9.494290680880141,11.0
+coded_slow,NN2+hard,0.01,12.0,11.247889880922898,12.0
+coded_slow,NN2+hard,0.001,14.0,13.726184954792377,14.0
+coded_slow,NN2+hard,0.0001,17.0,16.958876419362714,16.0
+coded_slow,NN2+NN,0.1,9.0,8.374723282389445,10.0
+coded_slow,NN2+NN,0.05,10.0,9.278773426714798,11.0
+coded_slow,NN2+NN,0.01,11.0,10.984834433989278,12.0
+coded_slow,NN2+NN,0.001,14.0,13.392588655095649,14.0
+coded_slow,NN2+NN,0.0001,17.0,16.337328337601285,16.0
+ETU,DFE,0.1,10.0,8.750827718612506,15.0
+ETU,DFE,0.05,15.0,10.627881583930025,15.0
+ETU,DFE,0.01,15.0,13.798645081272651,20.0
+ETU,DFE,0.001,20.0,19.1039836476123,20.0
+ETU,DFE,0.0001,,,
+ETU,pilots only,0.1,10.0,9.774415886984542,15.0
+ETU,pilots only,0.05,15.0,11.59245601287585,15.0
+ETU,pilots only,0.01,20.0,15.895087009860589,20.0
+ETU,pilots only,0.001,,,
+ETU,pilots only,0.0001,,,
+ETU,self,0.1,10.0,8.757130258731905,15.0
+ETU,self,0.05,15.0,10.64702333172217,15.0
+ETU,self,0.01,15.0,13.895711525520023,20.0
+ETU,self,0.001,25.0,20.08286002880777,20.0
+ETU,self,0.0001,,,
+ETU,teacher,0.1,10.0,8.719038475710832,15.0
+ETU,teacher,0.05,15.0,10.627999674660437,15.0
+ETU,teacher,0.01,15.0,13.885418044689807,20.0
+ETU,teacher,0.001,20.0,19.87433436428459,20.0
+ETU,teacher,0.0001,,,
+ETU,gated,0.1,10.0,9.195008433484647,15.0
+ETU,gated,0.05,15.0,11.061082108254672,15.0
+ETU,gated,0.01,15.0,14.659360659055793,20.0
+ETU,gated,0.001,25.0,24.38838201423932,25.0
+ETU,gated,0.0001,,,
+ETU,corrected,0.1,10.0,9.192371334756388,15.0
+ETU,corrected,0.05,15.0,11.057027161500955,15.0
+ETU,corrected,0.01,15.0,14.64652685834921,20.0
+ETU,corrected,0.001,25.0,24.141600092508966,25.0
+ETU,corrected,0.0001,,,
+coded_ETU,DFE+soft,0.1,8.0,,9.0
+coded_ETU,DFE+soft,0.05,9.0,8.03255692250027,10.0
+coded_ETU,DFE+soft,0.01,11.0,10.724140268379202,12.0
+coded_ETU,DFE+soft,0.001,,,14.0
+coded_ETU,DFE+soft,0.0001,,,16.0
+coded_ETU,NN2+soft,0.1,8.0,,10.0
+coded_ETU,NN2+soft,0.05,9.0,8.473236078005794,11.0
+coded_ETU,NN2+soft,0.01,12.0,11.32908289597741,12.0
+coded_ETU,NN2+soft,0.001,,,14.0
+coded_ETU,NN2+soft,0.0001,,,16.0
+coded_ETU,NN2+hard,0.1,9.0,8.449317936553323,11.0
+coded_ETU,NN2+hard,0.05,10.0,9.70274016198972,12.0
+coded_ETU,NN2+hard,0.01,13.0,12.957768181016304,14.0
+coded_ETU,NN2+hard,0.001,,,17.0
+coded_ETU,NN2+hard,0.0001,,,
+coded_ETU,NN2+NN,0.1,9.0,8.154816451451191,11.0
+coded_ETU,NN2+NN,0.05,10.0,9.394939803705011,12.0
+coded_ETU,NN2+NN,0.01,13.0,12.43449588452555,14.0
+coded_ETU,NN2+NN,0.001,,,16.0
+coded_ETU,NN2+NN,0.0001,,,
+jump,DFE,0.1,,,
+jump,DFE,0.05,,,
+jump,DFE,0.01,,,
+jump,DFE,0.001,,,
+jump,DFE,0.0001,,,
+jump,pilots only,0.1,,,
+jump,pilots only,0.05,,,
+jump,pilots only,0.01,,,
+jump,pilots only,0.001,,,
+jump,pilots only,0.0001,,,
+jump,self,0.1,,,
+jump,self,0.05,,,
+jump,self,0.01,,,
+jump,self,0.001,,,
+jump,self,0.0001,,,
+jump,teacher,0.1,,,
+jump,teacher,0.05,,,
+jump,teacher,0.01,,,
+jump,teacher,0.001,,,
+jump,teacher,0.0001,,,
+jump,gated,0.1,,,
+jump,gated,0.05,,,
+jump,gated,0.01,,,
+jump,gated,0.001,,,
+jump,gated,0.0001,,,
+jump,corrected,0.1,,,
+jump,corrected,0.05,,,
+jump,corrected,0.01,,,
+jump,corrected,0.001,,,
+jump,corrected,0.0001,,,
+coded_jump,DFE+soft,0.1,,,
+coded_jump,DFE+soft,0.05,,,
+coded_jump,DFE+soft,0.01,,,
+coded_jump,DFE+soft,0.001,,,
+coded_jump,DFE+soft,0.0001,,,
+coded_jump,NN2+soft,0.1,,,
+coded_jump,NN2+soft,0.05,,,
+coded_jump,NN2+soft,0.01,,,
+coded_jump,NN2+soft,0.001,,,
+coded_jump,NN2+soft,0.0001,,,
+coded_jump,NN2+hard,0.1,,,
+coded_jump,NN2+hard,0.05,,,
+coded_jump,NN2+hard,0.01,,,
+coded_jump,NN2+hard,0.001,,,
+coded_jump,NN2+hard,0.0001,,,
+coded_jump,NN2+NN,0.1,,,
+coded_jump,NN2+NN,0.05,,,
+coded_jump,NN2+NN,0.01,,,
+coded_jump,NN2+NN,0.001,,,
+coded_jump,NN2+NN,0.0001,,,
+fixed,DFE,0.1,,,
+fixed,DFE,0.05,,,
+fixed,DFE,0.01,,,
+fixed,DFE,0.001,,,
+fixed,DFE,0.0001,,,
+fixed,pilots only,0.1,,,
+fixed,pilots only,0.05,,,
+fixed,pilots only,0.01,,,
+fixed,pilots only,0.001,,,
+fixed,pilots only,0.0001,,,
+fixed,self,0.1,,,
+fixed,self,0.05,,,
+fixed,self,0.01,,,
+fixed,self,0.001,,,
+fixed,self,0.0001,,,
+fixed,teacher,0.1,,,
+fixed,teacher,0.05,,,
+fixed,teacher,0.01,,,
+fixed,teacher,0.001,,,
+fixed,teacher,0.0001,,,
+fixed,gated,0.1,,,
+fixed,gated,0.05,,,
+fixed,gated,0.01,,,
+fixed,gated,0.001,,,
+fixed,gated,0.0001,,,
+fixed,corrected,0.1,,,
+fixed,corrected,0.05,,,
+fixed,corrected,0.01,,,
+fixed,corrected,0.001,,,
+fixed,corrected,0.0001,,,
+fast,DFE,0.1,,,
+fast,DFE,0.05,,,
+fast,DFE,0.01,,,
+fast,DFE,0.001,,,
+fast,DFE,0.0001,,,
+fast,pilots only,0.1,,,
+fast,pilots only,0.05,,,
+fast,pilots only,0.01,,,
+fast,pilots only,0.001,,,
+fast,pilots only,0.0001,,,
+fast,self,0.1,,,
+fast,self,0.05,,,
+fast,self,0.01,,,
+fast,self,0.001,,,
+fast,self,0.0001,,,
+fast,teacher,0.1,,,
+fast,teacher,0.05,,,
+fast,teacher,0.01,,,
+fast,teacher,0.001,,,
+fast,teacher,0.0001,,,
+fast,gated,0.1,,,
+fast,gated,0.05,,,
+fast,gated,0.01,,,
+fast,gated,0.001,,,
+fast,gated,0.0001,,,
+fast,corrected,0.1,,,
+fast,corrected,0.05,,,
+fast,corrected,0.01,,,
+fast,corrected,0.001,,,
+fast,corrected,0.0001,,,
+coded_fast,DFE+soft,0.1,,,
+coded_fast,DFE+soft,0.05,,,
+coded_fast,DFE+soft,0.01,,,
+coded_fast,DFE+soft,0.001,,,
+coded_fast,DFE+soft,0.0001,,,
+coded_fast,NN2+soft,0.1,,,
+coded_fast,NN2+soft,0.05,,,
+coded_fast,NN2+soft,0.01,,,
+coded_fast,NN2+soft,0.001,,,
+coded_fast,NN2+soft,0.0001,,,
+coded_fast,NN2+hard,0.1,,,
+coded_fast,NN2+hard,0.05,,,
+coded_fast,NN2+hard,0.01,,,
+coded_fast,NN2+hard,0.001,,,
+coded_fast,NN2+hard,0.0001,,,
+coded_fast,NN2+NN,0.1,,,
+coded_fast,NN2+NN,0.05,,,
+coded_fast,NN2+NN,0.01,,,
+coded_fast,NN2+NN,0.001,,,
+coded_fast,NN2+NN,0.0001,,,

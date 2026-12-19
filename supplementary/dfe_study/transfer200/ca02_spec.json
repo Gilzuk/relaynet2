@@ -1,0 +1,113 @@
+{
+	"antennas": [
+		{
+			"assignments": [
+				[
+					0,
+					13,
+					31,
+					29,
+					3,
+					7,
+					1,
+					12
+				],
+				[
+					30,
+					26,
+					21,
+					25,
+					24,
+					8,
+					22,
+					15
+				],
+				[
+					28,
+					5,
+					10,
+					14,
+					6,
+					2,
+					16,
+					18
+				],
+				[
+					19,
+					4,
+					23,
+					17,
+					20,
+					11,
+					9,
+					27
+				]
+			],
+			"direction": [
+				-0.86082768,
+				-0.50889655,
+				0
+			],
+			"location": [
+				-2.6706,
+				7.878075,
+				1.457425
+			],
+			"name": "Main Array",
+			"spacingX": 0.118,
+			"spacingY": 0.118,
+			"type": "array"
+		}
+	],
+	"bandwidth": 50000000.0,
+	"format": {
+		"csi": {
+			"description": "Channel coefficients for all antennas, over all subcarriers, real and imaginary parts",
+			"type": "tensor"
+		},
+		"gt-interp-age-tachy": {
+			"description": "Time in seconds to closest known tachymeter position. Indicates quality of linear interpolation.",
+			"type": "float32"
+		},
+		"pos-tachy": {
+			"description": "Position of transmitter determined by a tachymeter pointed at a prism mounted on top of the antenna, in meters (X / Y / Z coordinates)",
+			"type": "tensor64"
+		},
+		"snr": {
+			"description": "Signal-to-Noise ratio estimates for all antennas",
+			"type": "tensor"
+		},
+		"time": {
+			"description": "Timestamp since start of measurement campaign, in seconds",
+			"type": "float32"
+		}
+	},
+	"frequency": 1272000000,
+	"identifier": "dichasus-ca0x",
+	"name": "Industrial Environment LoS Day 1",
+	"outdoor": false,
+	"shortDescription": "Line-of-Sight (LoS) area in the [Arena2036](https://www.arena2036.de/) research factory campus environment.",
+	"tfrecords": [
+		{
+			"description": "First part of the first robot round trip, with very slow robot movement speed and a pseudorandom trajectory inside the measurement area.",
+			"filename": "tfrecords/dichasus-ca01_part1.tfrecords"
+		},
+		{
+			"description": "Second part of the first robot round trip, with very slow robot movement speed and a pseudorandom trajectory inside the measurement area.",
+			"filename": "tfrecords/dichasus-ca01_part2.tfrecords"
+		},
+		{
+			"description": "Third part of the first robot round trip, with very slow robot movement speed and a pseudorandom trajectory inside the measurement area.",
+			"filename": "tfrecords/dichasus-ca01_part3.tfrecords"
+		},
+		{
+			"description": "Fourth part of the first robot round trip, with very slow robot movement speed and a pseudorandom trajectory inside the measurement area.",
+			"filename": "tfrecords/dichasus-ca01_part4.tfrecords"
+		},
+		{
+			"description": "Second robot round trip, with faster robot movement speed and a pseudorandom trajectory inside the measurement area.",
+			"filename": "tfrecords/dichasus-ca02.tfrecords"
+		}
+	],
+	"year": 2022
+}

@@ -1,0 +1,16 @@
+scope,operation,real_mul,real_add_sub,real_div,tanh
+common,Pilot complex LS product,768,384,0,0
+common,Three tap smoothing,1152,768,0,0
+common,Time interpolation,4608,2304,0,0
+common,Matched filter,4608,2304,0,0
+common,Precomputed signed LLR gain,2304,0,0,0
+extra,Pilot equalization,1152,768,384,0
+extra,Pilot tanh features,384,0,0,768
+extra,Form normal equations,2304,2684,0,0
+extra,Solve by two by two elimination,2,2,3,0
+extra,Data normalization,2304,2304,2304,0
+extra,Data tanh features,2304,0,0,4608
+extra,Readout and rescaled residual,6912,4608,0,0
+total,common,13440,5760,0,0
+total,extra,15362,10366,2691,5376
+total,combined,28802,16126,2691,5376
