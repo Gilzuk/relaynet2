@@ -99,6 +99,10 @@ still R2 in IEEEoj.
   counts and sources; relaynet2 for history, thesis code and the protocol commits.
 - **Found and fixed:** relaynet2-paper's first commit lacked main.bbl and supplementary.bbl because
   paper/ieee/.gitignore ignores *.bbl (relaynet2 force-added them). A fresh clone now builds.
+- Then (70b690d), reading the paper with the author: abstract opens with the problem and the three
+  destination criteria; introduction gains "Problem and scope" and a numbered contributions list.
+  No number changed. 16 + 31 pages. Not cited but in refs.bib: Bergel2023RelaysAsNeurons,
+  BergelICASSP2024, Akdemir2024DLRelaySelection (learned relay work a reviewer may raise).
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
