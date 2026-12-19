@@ -107,6 +107,21 @@ still R2 in IEEEoj.
   compared with highly cited abstracts, which carry 0-3 numerals vs our 18); one numeral, 249 words.
   Acronyms defined once then used (author's request), audit of main.tex body clean except names.
   Lesson: `build_site.py | tail` masked the guard failure; use `set -o pipefail`.
+- Then 38516fe, order of the impairments (author asked whether classical nonlinear equalizers can
+  learn, then noted that a transmitter amplifier comes BEFORE the channel). The composite model
+  (ISI -> Rapp -> noise; thesis ch07 composite uses the same order) is now stated as a stylized
+  benchmark, like a bent-pipe transponder with small uplink noise. Key facts: with the amplifier
+  ahead of the channel BPSK only sees gain g_A(1)=0.768 (channel stays linear, nothing to learn);
+  after the channel 61% of amplitude kept when paths add, 99% when they cancel; inverting g_A then
+  a conventional DFE gives coefficients (0.374, 0.247) = 0.88/0.83 of linear vs Prop 1's 0.57/0.58;
+  Prop 1 needs noise AFTER the amplifier (noise before -> inversion is ML). Abstract: networks
+  'learn a nonlinearity from data without modeling it' (old 'classical design ignores' was wrong).
+  Limitations added: transmitter order and fitted Volterra/Bayesian DFE not studied. Saleh-Salz
+  1983 cited; 'compression' -> 'saturation' x3. Macros from make_review_assets.py (asserts Prop 1
+  closed form = review_checks coefficients). No simulated number changed; 16 + 31 pages.
+  Author asked me not to agree with every proposal: I had recommended a receiver-front-end
+  'constructive interference' framing, then withdrew it (noise placement and A=1.2 do not fit a
+  receiver). Thesis ch07 carries the same caveat; not edited (needs author's word).
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
