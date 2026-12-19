@@ -488,3 +488,4 @@ reported three-seed numbers backed by single-seed data.
 **Current audit status** (regenerate; do not hand-edit): clean -- all declared outputs are committed and no data predates its script.
 
 Regenerate with `python provenance_audit.py --markdown`.
+- [x] 2026-12-19: clean private repository Gilzuk/relaynet2-paper (9f578d8): the IEEE paper, its study and web page, building standalone; audit passes.

@@ -81,6 +81,20 @@ _Last updated: 2026-12-19_
   TF_causal 92.68. This limits the "more parameters = slower tracking" reading (369-param BiLSTM beats 94-weight NN).
   Tuned mu interior except LSTM 20 Hz (3-way tie, BER rule -> 0.0125).
 
+### 2026-12-19: clean repository Gilzuk/relaynet2-paper (private) for the IEEE paper
+- User: "create a clean relaynet2-paper repo" (asked whether to add the paper to relaynet2-thesis: no). Created by
+  the user from the offer form; attached with add_repo; first commit 9f578d8 on main, 722 files, ~92 MB, no history.
+- Contents: paper/ieee/, supplementary/dfe_study/ and the docs/ page files, byte-identical to this branch at
+  6986d1b2, paths unchanged (the LaTeX reads ../../supplementary/...). New: README.md (layout, build, origin),
+  CLAUDE.md (rules), .gitignore; provenance_audit.py = this repo's, REGISTRY filtered to scripts present (293
+  outputs ok); build_site.py REPO = relaynet2-paper, REF = main (page rebuilt there; this branch's page unchanged).
+- Verified there: build_R2.sh-style pdflatex x3 with -recorder -> 17 + 34 pp, 0 undefined, no input outside the
+  repo, pdftotext identical to this branch's PDFs (committed PDFs are the original bytes); paper_assets.py
+  reproduces the five stream_* files byte for byte; build_site.py --check passes; audit exit 0.
+- Left as is: the paper's Data and Code Availability still cites relaynet2 (and its protocol commits, which exist
+  only in relaynet2's history); check_numbers.py and make_figures.py need a relaynet2 checkout. No licence file.
+- Changes to the paper should now go to relaynet2-paper; this branch keeps the history.
+
 ### 2026-12-19: "push all" and relaynet2-defense-notes
 - User: "Push all don't leave anything u pushed". Pushed to relaynet2-defense-notes (public): e575793 on main (538
   Google narration takes of the English talks, ~700 MB, defense/video/cache/) and archive/v29-contents-on-v28 (the
