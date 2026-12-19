@@ -609,6 +609,13 @@ REVIEWED_STALE.update({
         "rerun in a scratch copy after mobile_pack.py "
         "--restore. " + _BYTE_SAME
     for f in ("mobile_summary.csv", "mobile_summary_paired.csv", "replay_summary.csv")})
+REVIEWED_STALE.update({
+    ("paper/ieee/site/build_site.py", "docs/" + f):
+        "link-only change (2026-12-19): the REF constant sets the branch of the page's repository "
+        "links and clone command; it does not touch the figures or the copied PDFs. " + _BYTE_SAME
+    for f in ("figures/ber_bounds.png", "figures/coded.png", "figures/robot_route.png",
+              "figures/qos_front.png", "figures/stream_snr.png", "paper/main.pdf",
+              "paper/supplementary.pdf")})
 
 
 def audit():
