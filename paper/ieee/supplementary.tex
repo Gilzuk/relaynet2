@@ -46,6 +46,7 @@
 \newcommand{\seedrows}{\csname @@input\endcsname figures/seed_rows.tex }
 \newcommand{\satrows}{\csname @@input\endcsname figures/sat_rows.tex }
 \input{figures/secondary.tex}
+\input{figures/stream_values.tex}
 \usepackage{etoolbox}
 % Author manuscript. Omit empty publication metadata in the class.
 \makeatletter
@@ -67,7 +68,7 @@
 \markboth{Supplementary Material}{Zukerman: Compact Neural Receivers for Two-Hop Links}
 \maketitle\thispagestyle{review}
 
-\noindent\textbf{Guide to the results.} For the factory relay controls, NR timing and adaptive policies, see Section~\ref{sec:extended}. For the acquisition, coding and service results, see Section~\ref{sec:longonline}. For the paired DFE comparison, start with Sections~\ref{sec:validation}--\ref{sec:bounds}. For the independent two-hop experiments, see Sections~\ref{sec:cascade-check}--\ref{sec:partial}. Sections~\ref{sec:stress}--\ref{sec:mobile2} cover adaptation, CPU measurements and channel replay. The other sections provide the thesis controls \cite{Zukerman2026Thesis}, detector ablations, saturation and training details \cite{ZukermanDFE2026,relaynet2repo}. Numbers prefixed with S refer to this supplement. Other numbers refer to the article.
+\noindent\textbf{Guide to the results.} For the factory relay controls, NR timing and adaptive policies, see Section~\ref{sec:extended}. For the repeated streaming benchmark and the tuned and sequence-model receivers, see Section~\ref{sec:streaming}. For the acquisition, coding and service results, see Section~\ref{sec:longonline}. For the paired DFE comparison, start with Sections~\ref{sec:validation}--\ref{sec:bounds}. For the independent two-hop experiments, see Sections~\ref{sec:cascade-check}--\ref{sec:partial}. Sections~\ref{sec:stress}--\ref{sec:mobile2} cover adaptation, CPU measurements and channel replay. The other sections provide the thesis controls \cite{Zukerman2026Thesis}, detector ablations, saturation and training details \cite{ZukermanDFE2026,relaynet2repo}. Numbers prefixed with S refer to this supplement. Other numbers refer to the article.
 
 \section{The Memoryless Comparison in Full}\label{sec:s-canonical}
 \subsection{Relay functions}
@@ -1042,7 +1043,7 @@ Hz & Budget (ms)&Buffered & Streaming\\\midrule
 70&1.51&35.195 / 0&25.095 / 19.560\\\bottomrule
 \end{tabular}\end{table}
 
-We also overlay slot lengths $T=15/\Delta f$ ms for subcarrier spacing $\Delta f$ in kHz. We sweep gaps of 1, 2, 4 and 8 slots and margins of 0, 1 and 2 average symbol periods. For one slot and one period the whole-buffer limit is $2+T-T/14$ ms. At 70~Hz the DFE and NN2 respectively meet it in 190 and 137 of 200 blocks at 30~kHz (FR1), and 177 and 17 at 120~kHz (FR2). Allowing each outgoing frame to wait until its own transmit offset, with a preloaded preamble, raises the counts to 199 and 198, and 198 and 194. These are timing counts irrespective of errors. This exercise uses single-carrier samples and illustrative scheduling assumptions.
+We also overlay slot lengths $T=15/\Delta f$ ms for subcarrier spacing $\Delta f$ in kHz. We sweep gaps of 1, 2, 4 and 8 slots and margins of 0, 1 and 2 average symbol periods. For one slot and one period the whole-buffer limit is $2+T-T/14$ ms. At 70~Hz the DFE and NN2 respectively meet it in 190 and 137 of 200 blocks at 30~kHz (FR1), and 177 and 17 at 120~kHz (FR2). Allowing each outgoing frame to wait until its own transmit offset, with a preloaded preamble, raises the counts to 199 and 198, and 198 and 194. These are timing counts irrespective of errors. This exercise uses single-carrier samples and illustrative scheduling assumptions. Section~\ref{sec:streaming} repeats this benchmark on a second host and replaces measured time by counted operations.
 
 \subsection{OFDM with NR coding}
 We use the numerology, coding and payload selection conventions of 3GPP TS~38.211 (Secs.~4--5), TS~38.212 (Secs.~5.3.2, 5.4.2) and TS~38.214 (Sec.~5.1.3). We separately simulate QPSK at 3.5~GHz with 30~kHz spacing and 28~GHz with 120~kHz spacing. A 256-point transform carries 96 occupied tones and 14 symbols including full-band pilots at indices 2 and 11. The mobile access speed is 1.5~m/s. A static independent TDL-D link carries the second transmission. Nominal SNR is per occupied tone before compression. We use \texttt{py3gpp} 0.6.0, a 1032-bit payload, CRC16, base graph 2, lifting factor 112, 2304 rate-matched bits and eight normalized min-sum iterations. Custom pilots, perfect synchronization and omission of scheduling, beam tracking and retransmissions limit the interpretation. Carrier, sampling resolution and Doppler vary together.
@@ -1090,8 +1091,54 @@ Phase change&--&--&--&5.6&4.9\\
 
 At 70~Hz and $(.01,.8)$, the selected classical policy passes on 89.5\% of blocks. No neural candidate qualified in calibration. In 18 of the 19 joint successes in Table~\ref{tab:qoscells}, both families also clear separate one-sided 95\% limits using 3000 block resamples for mean BER and a Wilson lower bound for the pass rate. These limits have no simultaneous coverage guarantee.
 
+\section{Streaming relay trials}\label{sec:streaming}
+\paragraph*{Design} These exploratory trials reuse the streaming benchmark of Section~\ref{sec:extended}: the $120\times60$~m hall at 14~dB per hop unless stated, maximum Doppler 5, 20 and 70~Hz, and 4096 pilots and 38 coded frames per block. Every receiver $q=f_\theta(x)$ adapts by
+\[
+\theta\leftarrow\theta+\frac{\mu(c-q)\nabla_\theta q}{0.01+\|\nabla_\theta q\|^2},
+\]
+with $\mu=0.5$ and the pilot as target $c$ during pilots, and the hard decision as target afterwards. For the DFE this is NLMS. The decision-directed step is $\mu=0.05$ unless tuned. Disjoint trial ranges serve each purpose: 400--599 for the original run, 600--2599 for new trials, 2600--4599 for tuning and the input-count analysis, 4600--6599 for the tuned test and 6600--8599 for the SNR test. Intervals are paired percentile bootstrap intervals over trials with 20,000 resamples. The protocols of the detection trials were committed before their runs. The record is \texttt{VERIFY.md} in \path{supplementary/dfe_study/streaming}.
+
+\paragraph*{Host timing} Ten repetitions of the original run (trials 400--599 at each Doppler value) on a second host, a four-core 2.3~GHz Intel Xeon, gave identical decisions in every run. The DFE kept pace with the stream in every run (\stNsDFE~ns per 100~ns symbol). NN2 never did (\stNsNNlo--\stNsNNhi~ns). Its one-slot FR2 count varied from \stRepNNlo\% to \stRepNNhi\% of blocks with the speed of the run. The original run of Table~\ref{tab:readyR2} lies outside the ten repeats in every one-slot and per-symbol-time cell.
+
+\paragraph*{Counted operations} We count multiplications, additions, comparisons and multiply--accumulates in the C++ kernels as one slot each, and tanh and division as four. A model processor runs at $S$ slots per second and receives symbols at 10~Msymbol/s in the benchmark's chunks. Table~\ref{tab:streamtiming} gives the smallest $S$ that meets each deadline. Every trial has the same timeline, so a deadline is met by all trials or by none. With tanh and division at 1, 4 or 16 slots, the ratio stays between \stRatioLo{} and \stRatioHi.
+
+\begin{table}[!t]\centering
+\caption{Processor speed (G slots/s) needed by counted operations. The DFE needs 147 slots per symbol and NN2 264, and frame decoding adds 16 per payload symbol for both. tanh and division cost four slots.}\label{tab:streamtiming}
+\footnotesize\begin{tabular}{@{}lrrr@{}}\toprule
+Criterion & DFE & NN2 & Ratio\\\midrule
+\csname @@input\endcsname figures/stream_timing.tex 
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph*{New trials} Trials 600--2599 have channels, bits and noise that no earlier run used. NN2 minus DFE in correct frames was \stNewFive{} \stNewFiveCI{} points at 5~Hz (originally \stOrigFive), \stNewTwenty{} \stNewTwentyCI{} at 20~Hz (\stOrigTwenty) and \stNewSeventy{} \stNewSeventyCI{} at 70~Hz (\stOrigSeventy). NN2 was ahead in \stNewRunsFive, \stNewRunsTwenty{} and \stNewRunsSeventy{} of ten 200-trial runs. In a post hoc analysis, relay BER ($\times10^{-3}$) was \stNewBerNNFive{} versus \stNewBerDFEFive{} for the DFE, \stNewBerNNTwenty{} versus \stNewBerDFETwenty{} and \stNewBerNNSeventy{} versus \stNewBerDFESeventy.
+
+\paragraph*{Equal cost and input count} NN2-22 is a two-unit network on 22 inputs: the samples $y_{t-1},\ldots,y_{t+6}$ on both axes and six decisions. It has 46 weights and needs 144 operations per symbol, 0.98 of the DFE. Against the 46-input DFE it gives \stEqFive{} \stEqFiveCI, \stEqTwenty{} \stEqTwentyCI{} and \stEqSeventy{} \stEqSeventyCI{} points.
+
+The DFE itself improves with the same 22 inputs. On trials 2600--4599 at 70~Hz, DFE-22 gains \stInRep{} \stInRepCI{} points. Removing six decisions accounts for \stInDec{} \stInDecCI{} points and shortening the sample window for \stInWin{} \stInWinCI. Doubling the 46-input DFE's step closes a fraction \stInClose{} \stInCloseCI{} of the gap. The twelve decisions roughly double the input energy that divides each update, and so halve its effective step. With true symbols as feedback the gap remains \stInGenie{} \stInGenieCI, so decision errors do not explain it.
+
+\paragraph*{Tuned steps and sequence models} Each receiver's step was tuned per Doppler value over $\mu\in\{0.0125,0.025,0.05,0.1,0.2\}$. The rule took the most correct frames, then the lower BER, then the smaller step. The linear and two-unit receivers were tuned on trials 2600--4599. The sequence models, which are slower to simulate, were tuned on 2600--2799. All were tested on 4600--6599 (Table~\ref{M-tab:stream} and Table~\ref{tab:streamtests}).
+
+The transformer encoder reads 14 tokens, six past decisions and then the samples, with features (Re, Im, decision) and sinusoidal positions. It has $d_{\rm model}=4$, two heads of size two, one pre-norm layer, feed-forward width eight and a linear read-out of all token outputs initialized to zero (241 parameters). The causal variant masks later tokens. The LSTM has hidden size four per direction and resets its state at every symbol. It reads out all hidden states (185 parameters, or 369 for the bidirectional version). Gradients come from automatic differentiation in a batched PyTorch implementation. It reproduces the C++ DFE-22 and NN2-22 frame for frame on ten trials at each Doppler value. The operation counts of the sequence models take the backward pass as twice the forward multiply--accumulates.
+
+The tuned step sat at an edge of the grid in several cells. At 5 and 20~Hz both transformers chose the smallest step, and so did the one-directional LSTM at 20~Hz after a tie. A smaller step might narrow those gaps. At 70~Hz NN2, NN2-22 and the 46-input DFE chose the largest.
+
+\begin{table*}[!t]\centering
+\caption{Tuned streaming receivers minus DFE-22 at 14~dB: correct relay frames in percentage points of 38, with paired 95\% intervals over trials 4600--6599.}\label{tab:streamtests}
+\footnotesize\begin{tabular}{@{}lrrr@{}}\toprule
+Receiver & 5~Hz & 20~Hz & 70~Hz\\\midrule
+\csname @@input\endcsname figures/stream_tests.tex 
+\bottomrule\end{tabular}
+\end{table*}
+
+\paragraph*{SNR sweep} Trials 2600--3599 tuned the step of the four linear and two-unit receivers per SNR, Doppler value and receiver. Trials 6600--8599 tested them (Fig.~\ref{fig:streamsnr}). Each trial keeps its channel, data and noise at every SNR. At 14~dB the tuning trials reproduce the tuned comparison above for all 20 receiver--step variants. NN2's relay BER is higher than DFE-22's in \stSnrBerWorse{} of \stSnrCells{} SNR--Doppler cells and never lower. At 70~Hz the 22-input DFE has more correct frames than the 46-input DFE at every SNR. From 11~dB at 70~Hz both networks chose the largest step on the grid.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{figures/stream_snr.pdf}
+\caption{Tuned streaming receivers from 0 to 20~dB per hop on trials 6600--8599. Top: relay frames with at least one bit error. Bottom: NN2 minus DFE-22 in correct relay frames, with pointwise paired 95\% intervals. Vertical scales differ in the bottom row.}\label{fig:streamsnr}
+\end{figure*}
+
 \section{Experiment history}
-The repository \cite{relaynet2repo} contains the Study~T thesis sources at commit \texttt{d30bd82c} and the Study~D inputs at \texttt{ee3b7554} under \texttt{supplementary/dfe\_study}. The T1--T9 protocol and results are recorded at \texttt{446435a2} and \texttt{d7027cbf}, respectively. The accompanying \texttt{paper/ieee/secondary.py} generates the paired seed contrasts, absolute saturation results and distribution plots from the two committed block-level CSV files. The \texttt{transfer200} directory archives the SNR sweep, bounds, cascade and nonlinear Viterbi tests. See also \texttt{transfer/heldout.py} and \texttt{transfer200/sensitivity.py}. The original \texttt{transfer} subdirectory contains the protocol (commit \texttt{b7631e1d}), fitted weights, error counts and analysis scripts for Sections~\ref{M-sec:transfer} and~\ref{sec:dynamics}. The memory and mobility protocols are recorded at \texttt{36209465} and \texttt{a22f01a2}. Tracking and refitting protocols appear at \texttt{f54cd38c} and \texttt{5a51ba7c}. Follow-up protocols, results and plots are archived at \texttt{58f57a51}, \texttt{856bcc5a} and \texttt{529f4a20}, respectively.
+The repository \cite{relaynet2repo} contains the Study~T thesis sources at commit \texttt{d30bd82c} and the Study~D inputs at \texttt{ee3b7554} under \texttt{supplementary/dfe\_study}. The T1--T9 protocol and results are recorded at \texttt{446435a2} and \texttt{d7027cbf}, respectively. The accompanying \texttt{paper/ieee/secondary.py} generates the paired seed contrasts, absolute saturation results and distribution plots from the two committed block-level CSV files. The \texttt{transfer200} directory archives the SNR sweep, bounds, cascade and nonlinear Viterbi tests. See also \texttt{transfer/heldout.py} and \texttt{transfer200/sensitivity.py}. The original \texttt{transfer} subdirectory contains the protocol (commit \texttt{b7631e1d}), fitted weights, error counts and analysis scripts for Sections~\ref{M-sec:transfer} and~\ref{sec:dynamics}. The memory and mobility protocols are recorded at \texttt{36209465} and \texttt{a22f01a2}. Tracking and refitting protocols appear at \texttt{f54cd38c} and \texttt{5a51ba7c}. Follow-up protocols, results and plots are archived at \texttt{58f57a51}, \texttt{856bcc5a} and \texttt{529f4a20}, respectively. The streaming trials of Section~\ref{sec:streaming} are in \path{supplementary/dfe_study/streaming}.
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 

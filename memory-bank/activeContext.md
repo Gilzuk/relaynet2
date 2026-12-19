@@ -81,6 +81,20 @@ _Last updated: 2026-12-18_
   TF_causal 92.68. This limits the "more parameters = slower tracking" reading (369-param BiLSTM beats 94-weight NN).
   Tuned mu interior except LSTM 20 Hz (3-way tie, BER rule -> 0.0125).
 
+### 2026-12-19: streaming trials merged into the IEEE paper (author's R2)
+- User: "Merge it with the ire paper as another trails". The author's branch had moved on to R1 ca42e5e0 and R2
+  00431e08 (IEEE OJ, "Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links", 16 + 32 pp), which
+  already reports one host run of the streaming benchmark (Table S37, FR1/FR2 counts). Merge c24c566a takes R2 as
+  base (main/supplement/secondary.py/relay_comparison.pdf theirs; refs.bib both; our mobility font pin kept).
+- Added: main Section X-B "Streaming trials with counted operations" + Table 14 (8 tuned receivers, 14 dB),
+  conclusion sentence, AI disclosure (Claude wrote the streaming code), data availability (protocol commits);
+  supplement S25 with Tables S40 (G slots/s) and S41 (paired diffs vs DFE-22) and Fig. S22 (SNR sweep). All numbers
+  are macros from paper_assets.py (REGISTRY row). Build: bash paper/ieee/build_R2.sh -> 17 + 34 pp.
+- Corrections found while writing: at 5 Hz NN2-22 also beats DFE-22 (+0.08 [0.01, 0.15]) and the tuned BER
+  differences at 5 Hz are unresolved (VERIFY.md "Not supported" line fixed); the author's run is outside the ten
+  repeats in every one-slot and per-symbol-time cell, not every cell (one pipelined cell inside).
+- Abstract unchanged (author's call). PR 191 still open, not merged.
+
 ### 2026-12-18: feedback on the author's focused paper, second merge and fixes
 - Author uploaded RelayNet_IEEE_Mobility.pdf (= paper/ieee/main.pdf at origin/chatgpt/ieee-saturation-revision
   13b0bb41, 14 pp): focused rewrite plus 10 same-day commits (8fbdef0..13b0bb4) with 200 D2 training runs,

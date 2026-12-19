@@ -213,3 +213,23 @@ CSVs before merging (Viterbi 35.8% and its interval, 0.24 dB [0.209, 0.265], 22.
 Not done (author decisions): the framing of the Viterbi result in the introduction and
 contributions, a citation and licence check for the IIoT measurement data, moving Section VII-G to
 the supplement, and a responsibility sentence in the AI disclosure.
+
+## Third merge with `chatgpt/ieee-saturation-revision` and the streaming trials (2026-12-19)
+
+Merge `c24c566a` brings in the author's refocused IEEE OJ article (R1 `ca42e5e0`, R2 `00431e08`,
+"Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links") as the base, as in
+`c3c259e5`: its `main.tex`, `supplementary.tex`, `secondary.py` and `relay_comparison.pdf`; both
+sides' `refs.bib` entries; this branch's DejaVu Sans pin of the mobility figure. Build with
+`bash build_R2.sh` (pdflatex, three rounds, both documents).
+
+The streaming trials of `supplementary/dfe_study/streaming/` (record: `VERIFY.md`) are then added as
+another set of trials: main Section X-B "Streaming trials with counted operations" with Table 14
+(eight tuned receivers at 14 dB), one sentence in the conclusion, the AI disclosure and data
+availability; Supplementary Section S25 with Tables S40 (counted-operation processor speed) and S41
+(paired differences against DFE-22) and Fig. S22 (tuned SNR sweep). Every number of the new text is
+a macro of `figures/stream_values.tex`, which `supplementary/dfe_study/streaming/paper_assets.py`
+writes from the committed CSVs together with the table rows and the figure. R2's own streaming
+paragraph and Table S37 (one host run) are kept; the new section qualifies them with ten repeated
+runs on a second host and counted operations. The abstract is unchanged. 17 + 34 pages (R2: 16 + 32).
+`check_numbers.py` predates R2 and does not read the R1/R2 data, so it lists most R2 numbers as
+unmatched.

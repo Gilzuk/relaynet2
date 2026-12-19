@@ -75,7 +75,8 @@ author's value) and `repeat_timing_trials.csv.gz` (per trial).
   108.7 ns per symbol and the FR1 deadline up to 126.6. The learned receiver runs at 101–119 ns,
   across the FR2 threshold, so a few percent of CPU speed decides the outcome. The classical
   receiver is far below either threshold.
-- **The author's run lies outside all ten runs in every cell.** Learned FR2 passed 17–34 trials,
+- **The author's run lies outside all ten runs in every one-slot and per-symbol-time cell.** (Of the
+  pipelined cells, one is inside: the DFE at 70 Hz, FR1, 199 of 200.) Learned FR2 passed 17–34 trials,
   against a minimum of 72–77 here. Classical one-slot passed 177–193, against a minimum of 197. The
   author's host was systematically slower or busier during that run. One run on one machine cannot
   tell which.
@@ -556,8 +557,9 @@ Not supported:
   online setting (it was worse at every Doppler value; its smallest step was at the grid edge at
   5 and 20 Hz);
 - that the transformer or LSTM receivers detect as well as the 22-input DFE in this online setting
-  at 14 dB. They were worse at every Doppler value. Only the 94-weight network had more correct frames
-  than DFE22 (+0.14 at 5 Hz), and its BER was higher;
+  at 14 dB. They were worse at every Doppler value. Only the two-unit networks had more correct frames
+  than DFE22: at 5 Hz, the 94-weight network by +0.14 [0.06, 0.23] and the 46-weight one by +0.08
+  [0.01, 0.15]. Their BER differences there are unresolved;
 - that the parameter count alone explains how fast a receiver tracks (the 369-parameter
   bidirectional LSTM beats the 94-weight network at 70 Hz);
 - that the archive's 46-input DFE is the best linear baseline (a 22-input DFE is as good or better);

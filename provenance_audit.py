@@ -389,6 +389,10 @@ REGISTRY = {
         "supplementary/dfe_study/streaming/tiny_lstm.py",
         ["supplementary/dfe_study/streaming/tiny_lstm_tuning.csv", "supplementary/dfe_study/streaming/tiny_lstm_frames.npz", "supplementary/dfe_study/streaming/tiny_lstm_summary.csv", "supplementary/dfe_study/streaming/tiny_lstm_tests.csv"],
         ["exploratory; VERIFY.md"]),
+    "Streaming relay: IEEE paper tables, macros and figure": (
+        "supplementary/dfe_study/streaming/paper_assets.py",
+        ["paper/ieee/figures/stream_values.tex", "paper/ieee/figures/stream_table.tex", "paper/ieee/figures/stream_tests.tex", "paper/ieee/figures/stream_timing.tex", "paper/ieee/figures/stream_snr.pdf"],
+        ["IEEE paper R2: Section X-B, Table 14; Supplementary Section S25, Tables S40-S41, Fig. S22"]),
     "DFE study: secondary analyses of the first review checks": (
         "paper/ieee/secondary.py",
         ["paper/ieee/figures/secondary.tex", "paper/ieee/figures/seed_rows.tex",
