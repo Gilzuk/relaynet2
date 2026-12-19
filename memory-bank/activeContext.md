@@ -103,6 +103,10 @@ still R2 in IEEEoj.
   destination criteria; introduction gains "Problem and scope" and a numbered contributions list.
   No number changed. 16 + 31 pages. Not cited but in refs.bib: Bergel2023RelaysAsNeurons,
   BergelICASSP2024, Akdemir2024DLRelaySelection (learned relay work a reviewer may raise).
+- Then adbb721 + da86e59: abstract rewritten in the author's voice (author: "written like a machine";
+  compared with highly cited abstracts, which carry 0-3 numerals vs our 18); one numeral, 249 words.
+  Acronyms defined once then used (author's request), audit of main.tex body clean except names.
+  Lesson: `build_site.py | tail` masked the guard failure; use `set -o pipefail`.
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
