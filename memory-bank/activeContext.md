@@ -122,6 +122,17 @@ still R2 in IEEEoj.
   Author asked me not to agree with every proposal: I had recommended a receiver-front-end
   'constructive interference' framing, then withdrew it (noise placement and A=1.2 do not fit a
   receiver). Thesis ch07 carries the same caveat; not edited (needs author's word).
+- Then fdec0ad (author: "the model is filtering, then amplifying, then phase rotation and noise, so
+  why not"): composite model now read as a TRANSMITTER: band-limiting filter causes the ISI, then
+  its amplifier saturates, then flat channel (phase) and receiver noise. This is physical, and puts
+  the noise after the amplifier, so Prop 1 is the physical case. 38516fe's "stylized benchmark" and
+  "multipath followed by amplifier saturation" wording reverted (abstract/intro back to "saturating
+  amplifiers and multipath"; abstract 248 words). Stated stylized parts: symbol-rate filter as strong
+  as a first-order low-pass at 0.11 x symbol rate (taps 1, 0.5, 0.25), taps redrawn per block (device
+  spread, unknown to receiver), low-cost source without predistortion. Limitation: predistortion and
+  fitted Volterra/Bayesian DFE not compared. New macro rvRcBand. Under this reading thesis ch07's
+  "3-tap ISI, then a saturating power-amplifier nonlinearity, then phase, then noise" is consistent;
+  at most it needs "ISI from transmit filtering" (author's decision; not edited).
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
