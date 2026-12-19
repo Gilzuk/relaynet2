@@ -133,6 +133,10 @@ still R2 in IEEEoj.
   fitted Volterra/Bayesian DFE not compared. New macro rvRcBand. Under this reading thesis ch07's
   "3-tap ISI, then a saturating power-amplifier nonlinearity, then phase, then noise" is consistent;
   at most it needs "ISI from transmit filtering" (author's decision; not edited).
+- Author (2026-12-19): defense finished and thesis submitted, so the thesis is never edited again.
+  The IEEE paper may build on the thesis models or on new ones. Open candidates for new work: a
+  classical nonlinear equalizer fitted to the same data (LS Volterra DFE), transmitter predistortion,
+  an oversampled pulse-shaped transmitter model. None started.
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 

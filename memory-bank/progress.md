@@ -494,4 +494,4 @@ Regenerate with `python provenance_audit.py --markdown`.
 - [x] 2026-12-19: relaynet2-paper da86e59: abstract in the author's voice, acronyms defined at first use throughout main.tex.
 - [x] 2026-12-19: relaynet2-paper 38516fe: order of the impairments stated (benchmark framing), linearization vs Proposition 1, abstract first sentence fixed, two limitations; no simulated number changed.
 - [x] 2026-12-19: relaynet2-paper fdec0ad: composite model read as transmitter (filter, amplifier, flat channel, receiver noise); 38516fe's benchmark wording reverted; 16 + 31 pages.
-- [ ] Thesis ch07 composite channel: consistent under the transmitter reading; optionally say the ISI comes from transmit filtering (author to decide).
+- [x] Thesis ch07 composite channel: NOT edited. Author (2026-12-19): defense finished, thesis submitted; the paper stands on its own and may use the thesis models or new ones.
