@@ -81,6 +81,15 @@ _Last updated: 2026-12-19_
   TF_causal 92.68. This limits the "more parameters = slower tracking" reading (369-param BiLSTM beats 94-weight NN).
   Tuned mu interior except LSTM 20 Hz (3-way tie, BER rule -> 0.0125).
 
+### 2026-12-19: "push all" and relaynet2-defense-notes
+- User: "Push all don't leave anything u pushed". Pushed to relaynet2-defense-notes (public): e575793 on main (538
+  Google narration takes of the English talks, ~700 MB, defense/video/cache/) and archive/v29-contents-on-v28 (the
+  superseded first V29, 2c3cacd). The user then said the request was only about the IEEE paper; asked whether to undo,
+  they answered "No make it private". Visibility change is blocked by the proxy here (403); the user changes it in
+  GitHub: relaynet2-defense-notes -> Settings -> General -> Danger Zone -> Change visibility -> Make private.
+- Scope rule from now on: "push" requests in this thread mean the IEEE paper (relaynet2 branch) unless the user names
+  another repository.
+
 ### 2026-12-19: progress check of ChatGPT's parallel work
 - User: "In parallel ChatGPT works also can you check it progress". Fetched every branch: nothing newer than R2
   00431e08 (chatgpt/ieee-saturation-revision, 2026-12-19 00:00), already merged here in c24c566a; chatgpt/hybrid-dfe
