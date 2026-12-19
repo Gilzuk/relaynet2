@@ -352,7 +352,7 @@ footer p{max-width:52rem}
   <p class="eyebrow">Open materials</p>
   <h2>Reproduce the paper</h2>
   <p>The repository holds the simulation code, the committed results and count archives, and the LaTeX sources; the original CA02 recording remains with DaRUS. The two PDFs build without Python from the committed figures and bibliographies:</p>
-<pre><code>git clone https://github.com/Gilzuk/relaynet2.git
+<pre><code>git clone{{clone_branch}} https://github.com/Gilzuk/relaynet2.git
 cd relaynet2
 bash paper/ieee/build_R2.sh</code></pre>
   <p>Regenerate the streaming tables, macros and SNR figure from the committed results, check that each experiment's data is committed and newer than its script, and rebuild this page:</p>
@@ -360,12 +360,12 @@ bash paper/ieee/build_R2.sh</code></pre>
 python provenance_audit.py
 python paper/ieee/site/build_site.py</code></pre>
   <ul class="files">
-   <li><a href="https://github.com/Gilzuk/relaynet2/blob/main/paper/ieee/REPRODUCE.md">REPRODUCE.md</a> &mdash; replication guide</li>
-   <li><a href="https://github.com/Gilzuk/relaynet2/blob/main/paper/ieee/EXPERIMENTS.md">EXPERIMENTS.md</a> &mdash; experiment history</li>
-   <li><a href="https://github.com/Gilzuk/relaynet2/blob/main/supplementary/dfe_study/transfer200/FOCUSED.md">FOCUSED.md</a> &mdash; width, acquisition and coding experiments</li>
-   <li><a href="https://github.com/Gilzuk/relaynet2/blob/main/supplementary/dfe_study/transfer200/FIELD.md">FIELD.md</a> &mdash; CA02 data provenance and replay</li>
-   <li><a href="https://github.com/Gilzuk/relaynet2/blob/main/supplementary/dfe_study/streaming/VERIFY.md">VERIFY.md</a> &mdash; record of the streaming trials</li>
-   <li><a href="https://github.com/Gilzuk/relaynet2/blob/main/provenance_audit.py">provenance_audit.py</a> &mdash; script, data and commit for each experiment</li>
+   <li><a href="{{repo_blob}}paper/ieee/REPRODUCE.md">REPRODUCE.md</a> &mdash; replication guide</li>
+   <li><a href="{{repo_blob}}paper/ieee/EXPERIMENTS.md">EXPERIMENTS.md</a> &mdash; experiment history</li>
+   <li><a href="{{repo_blob}}supplementary/dfe_study/transfer200/FOCUSED.md">FOCUSED.md</a> &mdash; width, acquisition and coding experiments</li>
+   <li><a href="{{repo_blob}}supplementary/dfe_study/transfer200/FIELD.md">FIELD.md</a> &mdash; CA02 data provenance and replay</li>
+   <li><a href="{{repo_blob}}supplementary/dfe_study/streaming/VERIFY.md">VERIFY.md</a> &mdash; record of the streaming trials</li>
+   <li><a href="{{repo_blob}}provenance_audit.py">provenance_audit.py</a> &mdash; script, data and commit for each experiment</li>
   </ul>
   <p>The protocols of the streaming detection trials were committed before their runs (<code>c1362e51</code>, <code>68cbff93</code>, <code>c9638037</code>, <code>30ef7c33</code>, <code>8eca7ce4</code>, <code>9c67f485</code>, <code>d0dc6f70</code>).</p>
  </div>

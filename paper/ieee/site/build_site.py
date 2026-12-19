@@ -41,6 +41,10 @@ FIGURES = {  # served name -> source PDF (repository-relative)
 }
 PDFS = {"main.pdf": "paper/ieee/main.pdf", "supplementary.pdf": "paper/ieee/supplementary.pdf"}
 DPI = 220
+# Branch that the page's repository links and clone command point at. It must be the
+# branch GitHub Pages serves docs/ from; set it to "main" once the paper is merged there.
+REF = "claude/porting-md-file-l6xzsr"
+REPO = "https://github.com/Gilzuk/relaynet2"
 # Sources whose numbers the page text may quote.
 NUMBER_SOURCES = ["paper/ieee/main.tex", "paper/ieee/supplementary.tex",
                   "paper/ieee/figures/stream_values.tex", "paper/ieee/figures/stream_table.tex"]
@@ -168,7 +172,8 @@ def build(check):
     page = (SITE / "template.html").read_text()
     subs = {"title": title, "abstract": abstract, "keywords": keywords, "stream_rows": stream_rows(),
             "pages_main": str(pages(ROOT / PDFS["main.pdf"])),
-            "pages_supp": str(pages(ROOT / PDFS["supplementary.pdf"])), "sources": stamp}
+            "pages_supp": str(pages(ROOT / PDFS["supplementary.pdf"])), "sources": stamp,
+            "repo_blob": f"{REPO}/blob/{REF}/", "clone_branch": "" if REF == "main" else f" --branch {REF}"}
     for k, (w, h) in dims.items():
         subs[f"fig:{k}"] = f'src="figures/{k}.png" width="{w}" height="{h}"'
 

@@ -244,4 +244,6 @@ streaming numbers from `figures/stream_values.tex` and the rows of Table 14 from
 `supplementary.pdf` to `docs/paper/`. The build fails if the page text quotes a number that
 `main.tex`, `supplementary.tex` or the two generated files do not contain. After rebuilding the
 paper, rebuild the page in the same commit; `python paper/ieee/site/build_site.py --check` exits 1
-when `docs/` lags the paper, its figures or the template. Links to repository files point at `main`.
+when `docs/` lags the paper, its figures or the template. Links to repository files and the clone
+command point at the branch `REF` in `build_site.py` (now `claude/porting-md-file-l6xzsr`, which
+Pages serves); set it to `main` and rebuild once the paper is merged and Pages serves `main`.

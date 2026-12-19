@@ -87,9 +87,11 @@ _Last updated: 2026-12-19_
   from figures/stream_values.tex, Table 14 rows from figures/stream_table.tex, 5 figures rendered to docs/figures/*.png
   (pdftocairo 220 dpi), main.pdf + supplementary.pdf copied to docs/paper/. Build fails on any page number not in
   main.tex/supplementary.tex/the two generated files; --check exits 1 when docs/ lags the paper. REGISTRY row added.
-- Self-contained (no CDN, no external fonts), light/dark, mobile checked with Playwright. Repository links point at
-  main, so they resolve after PR 191 merges. GitHub Pages is not enabled (has_pages false; the pages API is blocked
-  here): the user enables it in Settings -> Pages, branch main (or this branch), folder /docs.
+- Self-contained (no CDN, no external fonts), light/dark, mobile checked with Playwright. User chose to go live
+  from this branch now: repository links and the clone command point at REF = claude/porting-md-file-l6xzsr in
+  build_site.py (5 of the 6 linked files are not on main yet). After PR 191 merges and Pages moves to main, set
+  REF = "main" and rebuild. GitHub Pages is not enabled (has_pages false; POST /pages is blocked by the proxy here):
+  the user enables it in Settings -> Pages -> Deploy from a branch -> claude/porting-md-file-l6xzsr, /docs.
 - Rule: after any rebuild of main.pdf/supplementary.pdf, rerun build_site.py in the same commit.
 
 ### 2026-12-19: streaming trials merged into the IEEE paper (author's R2)
