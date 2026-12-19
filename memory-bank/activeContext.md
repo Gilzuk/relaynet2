@@ -81,6 +81,27 @@ _Last updated: 2026-12-19_
   TF_causal 92.68. This limits the "more parameters = slower tracking" reading (369-param BiLSTM beats 94-weight NN).
   Tuned mu interior except LSTM 20 Hz (3-way tie, BER rule -> 0.0125).
 
+### 2026-12-19: R3 of the IEEE paper for TMLCN, in relaynet2-paper (0c78014)
+The author answered "Fix all" to four suggested paper changes (from another Claude chat, relayed with
+the author's Allow). All four were made in Gilzuk/relaynet2-paper, not here; this branch's paper is
+still R2 in IEEEoj.
+- **Format:** IEEEtran journal for IEEE TMLCN. The TMLCN guidelines
+  (comsoc.org/publications/journals/ieee-tmlcn/policies-guidelines) point to the IEEE Template
+  Selector article template, give no page limit, and say the journal is hybrid (APC only for open
+  access: US$2160 for 2026 submissions). 15 + 31 pages (R2 17 + 34). Question headings use
+  `\qheadend` because IEEEtran adds a colon to run-in headings. `build_R2.sh` is now `build.sh`.
+- **IIoT test dropped:** the six measured industrial CIRs (public GitHub data, never cited or
+  licence-checked) are removed from main text, Table S18 and the supplement, with replay.py,
+  replay.npz and replay_summary.csv. mobile_report.py rerun: CSVs and PNG byte-identical, PDF only
+  CreationDate. Only the IIoT numbers left the PDFs (checked by number-set diff of pdftotext).
+- **AI disclosure:** responsibility sentence added.
+- **Availability:** cites relaynet2-paper (new bib key `relaynet2paperrepo`) for the study code,
+  counts and sources; relaynet2 for history, thesis code and the protocol commits.
+- **Found and fixed:** relaynet2-paper's first commit lacked main.bbl and supplementary.bbl because
+  paper/ieee/.gitignore ignores *.bbl (relaynet2 force-added them). A fresh clone now builds.
+- Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
+  author makes it public; author biographies are not added (TMLCN page does not ask at submission).
+
 ### 2026-12-19: clean repository Gilzuk/relaynet2-paper (private) for the IEEE paper
 - User: "create a clean relaynet2-paper repo" (asked whether to add the paper to relaynet2-thesis: no). Created by
   the user from the offer form; attached with add_repo; first commit 9f578d8 on main, 722 files, ~92 MB, no history.

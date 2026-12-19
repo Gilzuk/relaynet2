@@ -489,3 +489,4 @@ reported three-seed numbers backed by single-seed data.
 
 Regenerate with `python provenance_audit.py --markdown`.
 - [x] 2026-12-19: clean private repository Gilzuk/relaynet2-paper (9f578d8): the IEEE paper, its study and web page, building standalone; audit passes.
+- [x] 2026-12-19: relaynet2-paper R3 (0c78014): IEEEtran for TMLCN (15 + 31 pages), IIoT replay dropped, AI responsibility sentence, relaynet2-paper cited; .bbl files now tracked; audit passes.
