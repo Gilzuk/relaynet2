@@ -233,3 +233,15 @@ paragraph and Table S37 (one host run) are kept; the new section qualifies them 
 runs on a second host and counted operations. The abstract is unchanged. 17 + 34 pages (R2: 16 + 32).
 `check_numbers.py` predates R2 and does not read the R1/R2 data, so it lists most R2 numbers as
 unmatched.
+
+## Research web page (2026-12-19)
+
+`docs/index.html` is a static page for this article, for GitHub Pages with the source set to the
+`docs/` folder. It is generated: edit `site/template.html` and run
+`python paper/ieee/site/build_site.py`, which copies the abstract and keywords from `main.tex`, the
+streaming numbers from `figures/stream_values.tex` and the rows of Table 14 from
+`figures/stream_table.tex`, renders five figures to PNG and copies `main.pdf` and
+`supplementary.pdf` to `docs/paper/`. The build fails if the page text quotes a number that
+`main.tex`, `supplementary.tex` or the two generated files do not contain. After rebuilding the
+paper, rebuild the page in the same commit; `python paper/ieee/site/build_site.py --check` exits 1
+when `docs/` lags the paper, its figures or the template. Links to repository files point at `main`.

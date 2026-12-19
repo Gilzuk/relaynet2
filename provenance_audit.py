@@ -393,6 +393,12 @@ REGISTRY = {
         "supplementary/dfe_study/streaming/paper_assets.py",
         ["paper/ieee/figures/stream_values.tex", "paper/ieee/figures/stream_table.tex", "paper/ieee/figures/stream_tests.tex", "paper/ieee/figures/stream_timing.tex", "paper/ieee/figures/stream_snr.pdf"],
         ["IEEE paper R2: Section X-B, Table 14; Supplementary Section S25, Tables S40-S41, Fig. S22"]),
+    "IEEE paper: research web page": (
+        "paper/ieee/site/build_site.py",
+        ["docs/index.html", "docs/figures/ber_bounds.png", "docs/figures/coded.png",
+         "docs/figures/robot_route.png", "docs/figures/qos_front.png", "docs/figures/stream_snr.png",
+         "docs/paper/main.pdf", "docs/paper/supplementary.pdf"],
+        ["docs/ (GitHub Pages); build_site.py --check detects a page older than the paper"]),
     "DFE study: secondary analyses of the first review checks": (
         "paper/ieee/secondary.py",
         ["paper/ieee/figures/secondary.tex", "paper/ieee/figures/seed_rows.tex",
