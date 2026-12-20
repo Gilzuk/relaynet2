@@ -497,4 +497,5 @@ Regenerate with `python provenance_audit.py --markdown`.
 - [x] Thesis ch07 composite channel: NOT edited. Author (2026-12-19): defense finished, thesis submitted; the paper stands on its own and may use the thesis models or new ones.
 - [x] 2026-12-20: relaynet2-paper 560009b: Section II adds learned relays, neural decoding, selective adaptation, fitted classical nonlinear equalizers (8 checked references); 16 + 31 pages.
 - [x] 2026-12-20: relaynet2-paper 895c3cc: contributions stated as four claims with few numbers (step control 'about 6%'); no new architecture claimed; 17 + 31 pages.
-- [ ] relaynet2-paper: read Section III (System Model) with the author; trim main text back to 16 pages.
+- [x] 2026-12-20: relaynet2-paper 44df033: Section III checked against the code and rewritten; exact family effective SNR (6.75 dB at A = 1.2, was the 50-block 6.71); 17 + 31 pages.
+- [ ] relaynet2-paper: read Section IV (Analytical Insights) with the author; trim main text back to 16 pages.

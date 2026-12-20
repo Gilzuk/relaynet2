@@ -155,8 +155,16 @@ still R2 in IEEEoj.
   the amplifier law helps more; where it is worth its cost: step control, 'about 6%' more arithmetic).
   At the author's request few numbers, sections referenced instead. Author declined, for now, to
   refocus the paper on replacing Volterra predistortion with a small NN (possible follow-up paper).
-  Main text 17 pages (refs [47]-[49] spill onto p.17) + 31. Next in the reading: Section III (System
-  Model); trim the page spill at the end.
+  Main text 17 pages (refs [47]-[49] spill onto p.17) + 31.
+- Then 44df033, Section III read with the author and checked against the code (all model facts
+  match). Fig. 1 h_1/h_2 clash with the taps fixed (hop 2 coefficient c_k, eq. (2)); III-A whole link,
+  III-B first hop; Rapp p = 1, input backoff 1.6 dB, constant block phase stylized, linear relay
+  transmitter, 19,790 scored bits per block; sigma^2 = 1/(2 gamma). Effective SNR: the paper quoted
+  the 50-block sweep's measured values (1.09/3.96/6.71/8.83 dB) for a quantity it defines as a family
+  average; make_review_assets.py now computes the exact averages 1.15/4.01/6.75/8.85 dB (asserted
+  within 1% of review_checks' sampled P_A), used in VII-A, the supplement text and tab_review_saturation
+  'Eff.' column; the sweep table keeps measured values, labelled. No BER changed. 17 + 31 pages.
+  Next in the reading: Section IV (Analytical Insights); trim the page spill at the end.
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
