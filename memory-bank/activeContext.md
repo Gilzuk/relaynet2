@@ -164,7 +164,17 @@ still R2 in IEEEoj.
   average; make_review_assets.py now computes the exact averages 1.15/4.01/6.75/8.85 dB (asserted
   within 1% of review_checks' sampled P_A), used in VII-A, the supplement text and tab_review_saturation
   'Eff.' column; the sweep table keeps measured values, labelled. No BER changed. 17 + 31 pages.
-  Next in the reading: Section IV (Analytical Insights); trim the page spill at the end.
+- Then bda0d58, Section IV re-derived with the author. Key finding: Proposition 1's coefficients are
+  the correlations E[z_k s_{k-l}] (Bussgang gains; Bussgang 1952, Demir & Bjornson 2021 cited), so the
+  ML one-sample decision is the conventional DFE with effective taps and a one-sample LS DFE converges
+  to it; damping is what any LS fit gives, so it does not explain why the network beats LS (that gain
+  must come from elsewhere, e.g. the 11-sample window; not claimed). Contribution 2 retitled 'Why
+  fitting the receiver to data helps'. Normalized damping 0.79/0.80 (ML) vs 1.21/1.14 (inversion).
+  ML uses the current sample only, no decision delay (Sections II, IV-B). Penalty bound moved to the
+  supplement (1.13 at the reference point, i.e. vacuous). Refs [41]-[51] now spill onto p.17.
+  For Section V: the info table needs a look-ahead column (analytic DFE sees z_k only; trained DFEs
+  see 5 future samples); check the fixed DFE's h0bar = 1/||(1,0.3,0.2)|| is defined in the text.
+  Next in the reading: Section V; trim the page spill at the end.
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
