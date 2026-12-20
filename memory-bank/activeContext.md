@@ -172,9 +172,10 @@ still R2 in IEEEoj.
   fitting the receiver to data helps'. Normalized damping 0.79/0.80 (ML) vs 1.21/1.14 (inversion).
   ML uses the current sample only, no decision delay (Sections II, IV-B). Penalty bound moved to the
   supplement (1.13 at the reference point, i.e. vacuous). Refs [41]-[51] now spill onto p.17.
-  For Section V: the info table needs a look-ahead column (analytic DFE sees z_k only; trained DFEs
-  see 5 future samples); check the fixed DFE's h0bar = 1/||(1,0.3,0.2)|| is defined in the text.
-  Next in the reading: Section V; trim the page spill at the end.
+- Then d2c7cf5, Section V checked against the code (all training/architecture facts match). Table I
+  'Ahead' column added (5/5/5/5/0/0/5/0/0/block); h0bar = 1/||(1,0.3,0.2)|| = 0.941 defined; unreported
+  first-order DFE removed from the text. For Section VI: say the exact-tap nonlinear DFE (0.03445)
+  decides from the current sample alone. Next in the reading: Section VI; trim the page spill at the end.
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
