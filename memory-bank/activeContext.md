@@ -186,7 +186,16 @@ still R2 in IEEEoj.
   over-cancellation. D2 duplicates of Section V trimmed. check_numbers.py now reads the thesis from
   THESIS_REPO (default ../relaynet2) and runs in relaynet2-paper (340 numbers, 108 not verbatim,
   thesis c0294832). 17 + 31 pages; refs [35]-[51] now spill onto p.17 (was [41]-[51]).
-  Next in the reading: Section VII (Limits of the comparison); trim the page spill at the end.
+- Then c8267af, Section VII checked against the data (all numbers matched: review_checks_2 Part T,
+  partial_csi.csv, stress_summary.csv, mobile_summary.csv, small_summary.csv, adapt.cpp). Fixed: the
+  dangling 'six industrial recordings' sentence (left over from the removed IIoT test) now describes
+  the CA02 replay; 300 Hz ranking names differential detection (0.16620) second; 0 dB reversal says
+  tracking trellis 0.44908 vs learned DFE 0.43629; strong-saturation sentence gives its conditions
+  (fixed 10 dB effective SNR, A = 0.45, 1,000 fresh blocks) and that the nonlinear DFE wins on mean at
+  A = 1.2, 2.4 and without saturation; 1/8 prior weight = best of four tried, about the nominal taps'
+  0.01404. 17 + 31 pages; refs [30]-[51] now spill onto p.17.
+  Next in the reading: Section VIII (Service targets for adaptive equalization and decoding); trim the
+  page spill at the end.
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
