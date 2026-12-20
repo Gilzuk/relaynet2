@@ -194,8 +194,16 @@ still R2 in IEEEoj.
   (fixed 10 dB effective SNR, A = 0.45, 1,000 fresh blocks) and that the nonlinear DFE wins on mean at
   A = 1.2, 2.4 and without saturation; 1/8 prior weight = best of four tried, about the nominal taps'
   0.01404. 17 + 31 pages; refs [30]-[51] now spill onto p.17.
-  Next in the reading: Section VIII (Service targets for adaptive equalization and decoding); trim the
-  page spill at the end.
+- Then dbd010f, Section VIII checked against the data (all numbers matched; Table VII's 24 entries
+  recomputed from codedgrid_*.npz inside experiments_teaching.zip). Table numbers in the built paper:
+  VII service targets, VIII one frozen hop, IX factories, X CA02; Figs 6 coded, 7 robot, 8 reacq.
+  Fixed: factory window test now states its answer from width_factory_summary.csv (paired, same 200
+  fresh trials, 14 dB: NN2 18-33 -> 0.12-13.6, DFE 0.71-18.9 -> 0.24-8.6, x1e-3, all intervals < 0);
+  coded-chain look-ahead (112 of 129 samples) applies to both receivers; defined gradual Echo64
+  (70 Hz both hops), sensor/gateway = hop 1/2, short adaptive DFE = 11 samples + 2 decisions.
+  provenance_audit.py: 15 Section VIII rows, 47 outputs, all ok (timing.py -> timing.csv still
+  unregistered; check with Section IX). 17 + 31 pages; refs [29]-[51] spill onto p.17.
+  Next in the reading: Section IX (Processing cost and receiver choice); trim the page spill at the end.
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
