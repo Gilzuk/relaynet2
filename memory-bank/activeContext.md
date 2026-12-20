@@ -137,6 +137,17 @@ still R2 in IEEEoj.
   The IEEE paper may build on the thesis models or on new ones. Open candidates for new work: a
   classical nonlinear equalizer fitted to the same data (LS Volterra DFE), transmitter predistortion,
   an oversampled pulse-shaped transmitter model. None started.
+- Author (2026-12-20): use the thesis as the baseline for submission. Verdict given: the thesis order
+  (ISI, then power amplifier, then phase, then noise) is physically justifiable as transmit filtering
+  before the PA (radial Rapp commutes with phase rotation, so only filter-before-PA and noise-after-PA
+  matter); stylized parts already stated in the paper.
+- Then 560009b, Section II read with the author: added 'Learning in relay links' (Bergel 2023/2024,
+  Akdemir 2024, Jin & Kim 2019 IEEE Access), neural decoders (Nachmani 2016, Gruber 2017, Kim 2018),
+  'Selective adaptation' (Gollamudi 1998 SM-NLMS, Diniz 2018; our skipping rule belongs to this family),
+  classical nonlinear equalizers fitted to data (Falconer 1978 Volterra, Biglieri 1984). Intro claim
+  now 'Most learned detectors ... single link'. Contribution 1 claims the closed form of the Bayesian
+  DFE decision. ViterbiNet given a reason as next comparison. All refs checked against bibliographic
+  records. 16 + 31 pages. Next in the reading: Section III (System Model).
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
