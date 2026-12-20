@@ -147,7 +147,16 @@ still R2 in IEEEoj.
   classical nonlinear equalizers fitted to data (Falconer 1978 Volterra, Biglieri 1984). Intro claim
   now 'Most learned detectors ... single link'. Contribution 1 claims the closed form of the Bayesian
   DFE decision. ViterbiNet given a reason as next comparison. All refs checked against bibliographic
-  records. 16 + 31 pages. Next in the reading: Section III (System Model).
+  records. 16 + 31 pages.
+- Then 895c3cc, contributions rewritten with the author: opens 'We propose no new receiver
+  architecture'; the contribution is a matched assessment at the destination of where a compact
+  network pays off, plus the analysis of where it helps. Four claims (destination evaluation with
+  matched baselines; why learning helps under saturation; how much, and that a short trellis with
+  the amplifier law helps more; where it is worth its cost: step control, 'about 6%' more arithmetic).
+  At the author's request few numbers, sections referenced instead. Author declined, for now, to
+  refocus the paper on replacing Volterra predistortion with a small NN (possible follow-up paper).
+  Main text 17 pages (refs [47]-[49] spill onto p.17) + 31. Next in the reading: Section III (System
+  Model); trim the page spill at the end.
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
