@@ -203,7 +203,14 @@ still R2 in IEEEoj.
   (70 Hz both hops), sensor/gateway = hop 1/2, short adaptive DFE = 11 samples + 2 decisions.
   provenance_audit.py: 15 Section VIII rows, 47 outputs, all ok (timing.py -> timing.csv still
   unregistered; check with Section IX). 17 + 31 pages; refs [29]-[51] spill onto p.17.
-  Next in the reading: Section IX (Processing cost and receiver choice); trim the page spill at the end.
+- Then 3a053b7, Section IX checked against the data (all numbers matched: 16/171 multiplications,
+  0.24 dB at BER 0.05, Table XI from adapt_summary.csv + adapt_time.csv, Table XII from
+  timing_medians.csv, ratio 1.57, svc int8 values, wide_*.npz). Fixed: 8-bit sentence gives the
+  floating-point baseline (Echo64 14 dB 0.000579 -> 0.000689); wider weight range costs Echo64
+  (0.000722) while fixing TDL-C (0.01677); Table XI caption = median ns/symbol over 50 blocks, BER
+  over 200. REGISTRY rows for timing.py and wider.py. 17 + 31 pages; refs [27]-[51] on p.17.
+  Next in the reading: Sections X (common budget) and XI (conclusion), pre-approved by the author
+  ("Yes to all other sections"); trim the page spill at the end, after asking.
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 

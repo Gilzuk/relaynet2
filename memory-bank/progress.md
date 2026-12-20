@@ -503,4 +503,5 @@ Regenerate with `python provenance_audit.py --markdown`.
 - [x] 2026-12-20: relaynet2-paper e3aebb1: Section VI, 'the learned/LS DFE' wording, ls_feedback.py (LS feedback 0.24-0.28/0.14-0.16, damped like Prop 1), look-ahead sentences, D2 trims, check_numbers.py runs via THESIS_REPO; 17 + 31 pages, refs [35]-[51] on p.17.
 - [x] 2026-12-20: relaynet2-paper c8267af: Section VII, CA02 sentence replaces the leftover six-recordings sentence, full 300 Hz ranking, saturation conditions, prior-weight context; 17 + 31 pages, refs [30]-[51] on p.17.
 - [x] 2026-12-20: relaynet2-paper dbd010f: Section VIII, factory window result stated, shared look-ahead, three terms defined, 15 REGISTRY rows; 17 + 31 pages, refs [29]-[51] on p.17.
+- [x] 2026-12-20: relaynet2-paper 3a053b7: Section IX, 8-bit baseline, wider-range cost on Echo64, Table XI caption, REGISTRY rows for timing.py and wider.py; 17 + 31 pages, refs [27]-[51] on p.17.
 - [ ] relaynet2-paper: read Section VI (results) with the author; trim main text back to 16 pages.
