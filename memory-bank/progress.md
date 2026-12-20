@@ -500,4 +500,5 @@ Regenerate with `python provenance_audit.py --markdown`.
 - [x] 2026-12-20: relaynet2-paper 44df033: Section III checked against the code and rewritten; exact family effective SNR (6.75 dB at A = 1.2, was the 50-block 6.71); 17 + 31 pages.
 - [x] 2026-12-20: relaynet2-paper bda0d58: Section IV, Proposition 1 = DFE with effective (Bussgang) taps; bound to supplement; Contribution 2 retitled; 17 + 31 pages.
 - [x] 2026-12-20: relaynet2-paper d2c7cf5: Section V, look-ahead column in Table I, h0bar defined, first-order DFE removed; 17 + 31 pages.
+- [x] 2026-12-20: relaynet2-paper e3aebb1: Section VI, 'the learned/LS DFE' wording, ls_feedback.py (LS feedback 0.24-0.28/0.14-0.16, damped like Prop 1), look-ahead sentences, D2 trims, check_numbers.py runs via THESIS_REPO; 17 + 31 pages, refs [35]-[51] on p.17.
 - [ ] relaynet2-paper: read Section VI (results) with the author; trim main text back to 16 pages.

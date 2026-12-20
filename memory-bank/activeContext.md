@@ -174,8 +174,19 @@ still R2 in IEEEoj.
   supplement (1.13 at the reference point, i.e. vacuous). Refs [41]-[51] now spill onto p.17.
 - Then d2c7cf5, Section V checked against the code (all training/architecture facts match). Table I
   'Ahead' column added (5/5/5/5/0/0/5/0/0/block); h0bar = 1/||(1,0.3,0.2)|| = 0.941 defined; unreported
-  first-order DFE removed from the text. For Section VI: say the exact-tap nonlinear DFE (0.03445)
-  decides from the current sample alone. Next in the reading: Section VI; trim the page spill at the end.
+  first-order DFE removed from the text.
+- Then e3aebb1, Section VI checked against the data (all numbers matched the CSVs). 'learned/LS
+  feedback' -> 'the learned DFE'/'the LS DFE' (same inputs, so 'feedback' named the wrong difference).
+  New supplementary/dfe_study/ls_feedback.py (REGISTRY row) retrains the Study D LS DFE (seeds
+  11/22/33, no test data) -> ls_feedback.csv: its feedback as thresholds on z_k is 0.24-0.28 and
+  0.14-0.16 (\rvLsFb macros), damped like Prop 1 (0.242, 0.172), far from physical (0.427, 0.299); so
+  the learned DFE's further gain is its nonlinear decision function (window use not isolated).
+  VI-A: analytic DFE 0.03817 trails LS 0.03738 (sees 5 future samples); exact-tap nonlinear DFE
+  0.03445 decides from the current sample alone, close to the learned DFE 0.03474; 0.10193 =
+  over-cancellation. D2 duplicates of Section V trimmed. check_numbers.py now reads the thesis from
+  THESIS_REPO (default ../relaynet2) and runs in relaynet2-paper (340 numbers, 108 not verbatim,
+  thesis c0294832). 17 + 31 pages; refs [35]-[51] now spill onto p.17 (was [41]-[51]).
+  Next in the reading: Section VII (Limits of the comparison); trim the page spill at the end.
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
