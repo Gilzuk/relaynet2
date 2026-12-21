@@ -258,6 +258,9 @@ still R2 in IEEEoj.
   main untouched. Still for the author: make `publication` the default branch (or remove main/thesis-code)
   before making the repo public; relaynet2 must be public too for the cited protocol commits. A separate
   branch `thesis-code` (dd6b616, another session) adds make_figures.py's two inputs; not folded in.
+  Default-branch switch: the user said yes, but this container's GitHub proxy refuses repository
+  settings writes (PATCH repos/... -> 403), so the default is still main; the author switches it in
+  GitHub (Settings -> General -> Default branch -> publication).
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
