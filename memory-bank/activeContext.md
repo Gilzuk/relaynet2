@@ -1,6 +1,6 @@
 # Active Context (update this file first, every session)
 
-_Last updated: 2026-12-19_
+_Last updated: 2026-12-21_
 
 ### 2026-12-18: streaming FR1/FR2 experiment verified (supplementary/dfe_study/streaming/)
 - Author ran a streaming relay benchmark with 5G NR slot deadlines (archive RelayNet_Streaming_FR1_FR2.zip, built on
@@ -231,6 +231,15 @@ still R2 in IEEEoj.
   submission'. 17 + 31 pages. The paper is ready to submit. Left to the author: corresponding-author
   e-mail in the author footnote (kept out of the repo by rule), make relaynet2-paper public (cited in
   Data and Code Availability), ORCID at submission, upload at ieee.atyponrex.com/journal/MLCN.
+- 2026-12-21, venue length check (assessment only, paper unchanged). ComSoc pages: TCOM and TWC cap
+  submissions at 13 double-column pages INCLUDING references (TCOM adds 10 pt, 1-inch margins; papers
+  'significantly exceeding' are returned before review); revisions capped at 16. Mandatory $220 per final
+  page beyond 10 (non-OA); OA APC $2,995 for 2027 submissions on top. So the 17-page paper cannot be
+  submitted there as is (voice-call '$1,540 for 17 pages' is not an option). With 1-inch margins the
+  paper measures 19 pages (scratch build). No IEEE OA agreement found for TAU (library lists other
+  publishers). Advice given: stay with TMLCN; if cost decides, a 13-page TWC version (move VII-B/C,
+  VIII industrial/pilot, Fig 9, coded check to the supplement) rather than 10 pages (~43% cut, loses
+  the limits section and most evidence for contributions 1 and 4).
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
