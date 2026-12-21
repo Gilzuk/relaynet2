@@ -261,6 +261,12 @@ still R2 in IEEEoj.
   Default-branch switch: the user said yes, but this container's GitHub proxy refuses repository
   settings writes (PATCH repos/... -> 403), so the default is still main; the author switches it in
   GitHub (Settings -> General -> Default branch -> publication).
+  GitHub Pages: not enabled on relaynet2-paper (API has_pages=false), so no site is live. The page
+  on `publication` (docs/, links and clone command point at publication) is current: build_site
+  --check ok, local links resolve. To serve it the author picks Settings -> Pages -> Deploy from a
+  branch -> publication, /docs (the Pages settings API is blocked from this container). GitHub docs:
+  Pages for private repos needs a paid plan (Free = public repos only), and such a site is public on
+  the internet even while the repo is private; private publishing needs an Enterprise Cloud org.
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
