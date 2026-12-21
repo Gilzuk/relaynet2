@@ -240,6 +240,24 @@ still R2 in IEEEoj.
   publishers). Advice given: stay with TMLCN; if cost decides, a 13-page TWC version (move VII-B/C,
   VIII industrial/pilot, Fig 9, coded check to the supplement) rather than 10 pages (~43% cut, loses
   the limits section and most evidence for contributions 1 and 4).
+- 2026-12-21, clean publication branch (user: 'a branch for a clean publication with the paper and the
+  experiments that appear in the paper, not the intermediate steps'): relaynet2-paper branch `publication`,
+  orphan root commit e5a3375 (no history), 658 of main's 719 files. Kept: paper/ieee (sources, PDFs, figures,
+  make_figures/secondary/qos_fig, site), docs, and every experiment the paper or supplement reports, each
+  folder whole (scripts, C++ kernels, protocols, checks, archived counts) so the cited paths and VERIFY.md
+  stay valid. Dropped: CLAUDE.md, provenance_audit.py, check_numbers.py, EXPERIMENTS.md and the old paper
+  README (revision history), deck figures and their scripts, the old DFE-supplement figures, validation_note/
+  (standalone note; its module stays, make_paper_assets imports it), the residual-pilot decomposition
+  (diagnose/split, not reported) and step_control/periodic + event (follow-ups, not reported). New root
+  README with a generated figure/table -> file -> script map; new paper/ieee/README; dfe_study README
+  rewritten without deck/draft history; REPRODUCE.md and the page template de-referenced; build_site REF
+  = publication, docs rebuilt (--check ok). Verified: both PDFs build from a clean export, 17 + 31 pages,
+  text identical to main's; 40 analysis/asset steps rerun on archived data in exports of publication and
+  of main: same outcomes, CSV/TeX outputs byte-identical to the archive, figures identical between the two
+  reruns apart from PDF dates (they differ from the archive only by this machine's font rendering).
+  main untouched. Still for the author: make `publication` the default branch (or remove main/thesis-code)
+  before making the repo public; relaynet2 must be public too for the cited protocol commits. A separate
+  branch `thesis-code` (dd6b616, another session) adds make_figures.py's two inputs; not folded in.
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
