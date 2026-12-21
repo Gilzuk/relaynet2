@@ -504,4 +504,6 @@ Regenerate with `python provenance_audit.py --markdown`.
 - [x] 2026-12-20: relaynet2-paper c8267af: Section VII, CA02 sentence replaces the leftover six-recordings sentence, full 300 Hz ranking, saturation conditions, prior-weight context; 17 + 31 pages, refs [30]-[51] on p.17.
 - [x] 2026-12-20: relaynet2-paper dbd010f: Section VIII, factory window result stated, shared look-ahead, three terms defined, 15 REGISTRY rows; 17 + 31 pages, refs [29]-[51] on p.17.
 - [x] 2026-12-20: relaynet2-paper 3a053b7: Section IX, 8-bit baseline, wider-range cost on Echo64, Table XI caption, REGISTRY rows for timing.py and wider.py; 17 + 31 pages, refs [27]-[51] on p.17.
-- [ ] relaynet2-paper: read Section VI (results) with the author; trim main text back to 16 pages.
+- [x] 2026-12-21: relaynet2-paper 742080d: Section X, Table XIII premise, interval qualifiers, VSS and every-symbol baselines added, 17 REGISTRY rows; 17 + 31 pages, refs [22]-[51] on p.17.
+- [x] 2026-12-21: relaynet2-paper b10b3aa: Section XI and data statement, untested baseline named precisely, internal 'R2 archive' name removed; 17 + 31 pages, refs [20]-[51] on p.17. Section-by-section reading complete.
+- [ ] relaynet2-paper: trim main text back to 16 pages (refs [20]-[51] spill onto p.17); ask the author first.

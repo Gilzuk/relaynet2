@@ -209,8 +209,21 @@ still R2 in IEEEoj.
   floating-point baseline (Echo64 14 dB 0.000579 -> 0.000689); wider weight range costs Echo64
   (0.000722) while fixing TDL-C (0.01677); Table XI caption = median ns/symbol over 50 blocks, BER
   over 200. REGISTRY rows for timing.py and wider.py. 17 + 31 pages; refs [27]-[51] on p.17.
-  Next in the reading: Sections X (common budget) and XI (conclusion), pre-approved by the author
-  ("Yes to all other sections"); trim the page spill at the end, after asking.
+- Then 742080d, Section X checked against the data (all numbers matched; streaming/paper_assets.py
+  reproduces its macros and tables byte-identically). Fixed: Table XIII's static LOS gateway added no
+  errors (dest BER = relay BER, now said); 70 Hz readiness counts are the 120 x 60 m hall; ns/symbol is
+  measured to the last ready frame (DFE 100.4 = within 0.5% of the arrival rate); 'only the two-unit
+  networks exceed DFE-22' -> 'with paired intervals above zero' (46-input DFE also leads on point
+  estimates at 5 Hz); 'leads all eight' -> 'the other seven'; step control also vs the classical VSS
+  rule (-134, [-373, 0.4] per million: not resolved); skipping alone raised BER vs every-symbol updates
+  ([11, 73]) and the neural gate's difference from every-symbol updates is unresolved ([-62, 18]).
+  17 REGISTRY rows for transfer200/{matched_relay, streaming_nr, residual_pilot, step_control,
+  adaptive_qos, pareto, nr_side, early_stop} and paper/ieee/qos_fig.py, all ok.
+- Then b10b3aa, Section XI + Acknowledgment + Data availability: untested baseline is 'a Volterra DFE
+  or the Bayesian DFE of Proposition 1 with estimated taps' (Section VI evaluates it at fixed midpoint
+  taps); closing paragraph notes the VSS result; 'R2 archive' (internal name) removed. The seven cited
+  protocol commits exist here. 17 + 31 pages; refs [20]-[51] now spill onto p.17.
+  The section-by-section reading is complete. Open: trim the page-17 spill (ask the author first).
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
