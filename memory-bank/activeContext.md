@@ -225,6 +225,12 @@ still R2 in IEEEoj.
   protocol commits exist here. 17 + 31 pages; refs [20]-[51] now spill onto p.17.
   The section-by-section reading is complete. Page length: no trim needed. The IEEE 2026 APC list gives
   TMLCN (fully OA, $2,160) no overlength charge or page allowance; the 16-page target was our own.
+- Then 2b78455, submission pass: contribution 4 qualified (recovers skipping's errors for ~6% more
+  arithmetic; gain over classical VSS not resolved); Study D/D2 defined at first use; headers and PDF
+  metadata say 'Manuscript submitted to IEEE TMLCN' (no internal 'R3'); site says 'prepared for
+  submission'. 17 + 31 pages. The paper is ready to submit. Left to the author: corresponding-author
+  e-mail in the author footnote (kept out of the repo by rule), make relaynet2-paper public (cited in
+  Data and Code Availability), ORCID at submission, upload at ieee.atyponrex.com/journal/MLCN.
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
