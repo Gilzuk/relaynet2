@@ -267,6 +267,9 @@ still R2 in IEEEoj.
   branch -> publication, /docs (the Pages settings API is blocked from this container). GitHub docs:
   Pages for private repos needs a paid plan (Free = public repos only), and such a site is public on
   the internet even while the repo is private; private publishing needs an Enterprise Cloud org.
+  Page fix on publication (ce7998a): dropped the draft labels 'Revision 2 addition' (streaming
+  section, now 'Streaming benchmark . exploratory') and 'revision 3' (BibTeX note, now 'Author
+  manuscript'); PDFs and figures unchanged, build_site --check ok. main's page still has them.
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
