@@ -270,6 +270,11 @@ still R2 in IEEEoj.
   Page fix on publication (ce7998a): dropped the draft labels 'Revision 2 addition' (streaming
   section, now 'Streaming benchmark . exploratory') and 'revision 3' (BibTeX note, now 'Author
   manuscript'); PDFs and figures unchanged, build_site --check ok. main's page still has them.
+  Page restructured on publication (a084829, user: 'summarize each section but keep its structure',
+  no PDF embed): one block per paper section I-XI under the paper's headings and subsection
+  headings, about 5,600 words (paper 14,700); 7 figures (paper Figs 2, 3, 4, 6, 7, 9 and S22; Figs 3
+  and 4 newly added to FIGURES in build_site.py) and Table XIV. Number guard passes; paper and
+  supplement unchanged. main's page is still the old short version.
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
