@@ -275,6 +275,9 @@ still R2 in IEEEoj.
   headings, about 5,600 words (paper 14,700); 7 figures (paper Figs 2, 3, 4, 6, 7, 9 and S22; Figs 3
   and 4 newly added to FIGURES in build_site.py) and Table XIV. Number guard passes; paper and
   supplement unchanged. main's page is still the old short version.
+  Alignment fix (81ec487, user: text and images not aligned): one centered 46rem column for text,
+  figures and tables (measured: every band spans x=272..1007 px at 1280 wide), stacked hero,
+  full-width question cards, figures open full size on click; no horizontal overflow on a phone.
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 
