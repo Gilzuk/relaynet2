@@ -223,7 +223,8 @@ still R2 in IEEEoj.
   or the Bayesian DFE of Proposition 1 with estimated taps' (Section VI evaluates it at fixed midpoint
   taps); closing paragraph notes the VSS result; 'R2 archive' (internal name) removed. The seven cited
   protocol commits exist here. 17 + 31 pages; refs [20]-[51] now spill onto p.17.
-  The section-by-section reading is complete. Open: trim the page-17 spill (ask the author first).
+  The section-by-section reading is complete. Page length: no trim needed. The IEEE 2026 APC list gives
+  TMLCN (fully OA, $2,160) no overlength charge or page allowance; the 16-page target was our own.
 - Open: relaynet2-paper is private, so the cited URL does not resolve for reviewers until the
   author makes it public; author biographies are not added (TMLCN page does not ask at submission).
 

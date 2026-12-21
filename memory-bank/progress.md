@@ -506,4 +506,4 @@ Regenerate with `python provenance_audit.py --markdown`.
 - [x] 2026-12-20: relaynet2-paper 3a053b7: Section IX, 8-bit baseline, wider-range cost on Echo64, Table XI caption, REGISTRY rows for timing.py and wider.py; 17 + 31 pages, refs [27]-[51] on p.17.
 - [x] 2026-12-21: relaynet2-paper 742080d: Section X, Table XIII premise, interval qualifiers, VSS and every-symbol baselines added, 17 REGISTRY rows; 17 + 31 pages, refs [22]-[51] on p.17.
 - [x] 2026-12-21: relaynet2-paper b10b3aa: Section XI and data statement, untested baseline named precisely, internal 'R2 archive' name removed; 17 + 31 pages, refs [20]-[51] on p.17. Section-by-section reading complete.
-- [ ] relaynet2-paper: trim main text back to 16 pages (refs [20]-[51] spill onto p.17); ask the author first.
+- [x] 2026-12-21: page length checked, no trim needed. IEEE 2026 APC list (updated 2026-07-30) lists TMLCN as fully open access, APC $2,160, with no overlength charge and no page allowance (TCOMM/TWC: hybrid, 10 free pages, $220/page). TMLCN's own policy page states no page limit. The 16-page target was our own, not the journal's.
