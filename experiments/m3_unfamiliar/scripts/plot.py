@@ -6,7 +6,7 @@ plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'pdf.fonttype':42
 TEAL,ORANGE,PLUM='#006c78','#bc4305','#7b3f8c'
 D={(r['cell'],int(r['pilots']),r['receiver']):float(r['destination_ber']) for r in csv.DictReader(open(ROOT3/'results'/'summary.csv')) if r['snr']=='10' and r['window']=='frame'}
 IT=[('N_broad','Learned DFE',ORANGE,'o',':'),('W_broad','ViterbiNet, online',PLUM,'D',':'),('T_broad','Trellis, stored averages',TEAL,'s',':'),('neural','Trellis, neural estimate',ORANGE,'o','-'),('rapp','Trellis, amplifier-law fit',TEAL,'^','-'),('genie','Trellis, channel known','#222222','x','-')]
-T=dict(familiar='(a) Familiar',covered='(b) Broad set',stronger='(c) Stronger echoes, saturation',otherlaw='(d) Other amplifier law')
+T=dict(familiar='(a) Familiar',covered='(b) Broad set',stronger='(c) Stronger distortion',otherlaw='(d) Other amplifier law')
 fig,ax=plt.subplots(1,4,figsize=(7.05,2.75),layout='constrained')
 for a,c in zip(ax,CELLS):
     for k,lab,col,mk,ls in IT: a.loglog(PILOTS,[D[c,P,k] for P in PILOTS],color=col,marker=mk,ls=ls,lw=1.2,ms=4,label=lab)
