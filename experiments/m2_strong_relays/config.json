@@ -1,0 +1,19 @@
+{
+  "experiment": "m2_strong_relays",
+  "inherits": "../m1_pilot_selector/config.json (families, frame, pilots, amplifier, look-ahead)",
+  "snr_db_uncoded": {"primary": 10, "secondary": [5, 15]},
+  "snr_db_coded": {"primary": 5, "all": [3, 4, 5, 6, 7]},
+  "receiver_training": {"blocks": 81, "examples": 162000, "mixture_db": [5, 10, 15], "network_restarts": 3, "note": "two sets of 81 frames: all at the operating SNR, or the paper's 5/10/15 dB mixture. Trellis and ViterbiNet use the first; the DFEs use whichever validates better"},
+  "step_grid": [0.0, 0.0025, 0.005, 0.01, 0.02, 0.04, 0.08],
+  "volterra_candidates": [[3, 2], [5, 6], [7, 6]],
+  "viterbinet": {"layers": "1-100-50-2^L", "epochs": 30, "batch": 1024, "lr": 0.003},
+  "viterbinet_online_modes": [[0, 0], [0.001, 100], [0.001, 300], [0.001, 1000]],
+  "viterbinet_snrs": [5, 10, 15],
+  "viterbinet_pilot_steps": 30, "viterbinet_steps_per_chunk": 10, "viterbinet_chunk": 200, "viterbinet_online_batch": 200, "viterbinet_replay_store": 20000,
+  "validation_blocks": 200, "coded_validation_blocks": 60,
+  "test_blocks_per_family": {"uncoded": 500, "coded": 300},
+  "turbo_iterations": 3,
+  "code": "rate 1/2, constraint length 7, generators (133,171) octal, terminated, 994 information bits, random interleaver",
+  "bootstrap_replicates": 10000, "workers": 4,
+  "seed_tags": {"interleaver": 72000, "train": 72001, "init": 72002, "val": 72003, "test": 72004, "ctest": 72005, "cval": 72006, "bootstrap": 72007, "dev": 72999}
+}

@@ -1,0 +1,5 @@
+trellis equals M1; resumable Viterbi equals the trellis for L = 3, 5, 7
+equalizer BCJR equals exhaustive marginals
+decoder BCJR equals exhaustive marginals; clean frame decodes
+Volterra DFE equals NumPy recursion
+ViterbiNet: batch equals single frames; decisions are causal beyond the look-ahead
