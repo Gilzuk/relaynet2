@@ -1,0 +1,8 @@
+scripts/*.so
+scripts/__pycache__/
+# secondary SNRs: 21 MB, rebuilt by train.py and calibrate.py; hashes in manifests/run.json
+checkpoints/*_snr3.npz
+checkpoints/*_snr4.npz
+checkpoints/*_snr6.npz
+checkpoints/*_snr7.npz
+checkpoints/*_snr15.npz
