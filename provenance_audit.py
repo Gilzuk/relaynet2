@@ -452,6 +452,21 @@ REGISTRY = {
         ["experiments/m1_pilot_selector/results/ber_summary.csv", "experiments/m1_pilot_selector/results/contrasts.csv",
          "experiments/m1_pilot_selector/results/per_family.csv"],
         ["experiments/m1_pilot_selector/README.md", "not in the thesis or the paper"]),
+    # M2 strong relay baselines (experiments/m2_strong_relays, 2026-12-25).
+    "M2: receivers per family and SNR": (
+        "experiments/m2_strong_relays/scripts/train.py",
+        ["experiments/m2_strong_relays/results/receiver_training_snr%d.csv" % s for s in (3, 4, 5, 6, 7, 10, 15)],
+        ["protocol committed in 68256490", "not in the thesis or the paper"]),
+    "M2: two-hop block counts, uncoded and coded": (
+        "experiments/m2_strong_relays/scripts/evaluate.py",
+        ["experiments/m2_strong_relays/counts/uncoded_test_snr%d.npz" % s for s in (5, 10, 15)]
+        + ["experiments/m2_strong_relays/counts/coded_test_snr%d.npz" % s for s in (3, 4, 5, 6, 7)],
+        ["protocol committed in 68256490", "not in the thesis or the paper"]),
+    "M2: network against strong relays": (
+        "experiments/m2_strong_relays/scripts/analyse.py",
+        ["experiments/m2_strong_relays/results/summary.csv", "experiments/m2_strong_relays/results/contrasts.csv",
+         "experiments/m2_strong_relays/results/per_family.csv"],
+        ["experiments/m2_strong_relays/README.md", "not in the thesis or the paper"]),
 }
 
 

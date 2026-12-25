@@ -2,6 +2,19 @@
 
 _Last updated: 2026-12-25_
 
+### 2026-12-25: M2 strong relay baselines (experiments/m2_strong_relays/)
+- Why: the author (after a Codex suggestion, whose text is not available) objects that the paper compares with simple
+  relays only and shows no real progress. Approved: three mandatory baselines. Protocol 68256490 before any test block.
+- Uncoded destination BER at 10 dB: linear DFE .0389, Volterra .0345, network .0308, ViterbiNet .0218, learned trellis
+  table .0197. Coded 5 dB block failures, same turbo destination: network forwarding symbols 99.8%, network + decoding
+  21%, trellis + decoding 7.7%, trellis + turbo 0.2%, perfect relay 0.1%.
+- Reading: the network beats symbol-by-symbol equalizers but loses to every trellis; decoding at the relay matters most.
+  The table (64 numbers at L=7) costs no more than the network, so a reduced-state trellis has little room here.
+  This withdraws the earlier recommendation to build one for these channels.
+- Traps met in development: ViterbiNet online training forgets unvisited states (fixed with stored examples); the network
+  trained at one SNR from one start is unfairly weak; its soft output is 2 atanh(q). Not in the paper. Open: few pilots,
+  unknown or mismatched family.
+
 ### 2026-12-25: M1 pilot-only receiver selection (experiments/m1_pilot_selector/)
 - Author's plan: train matched-family trellis and neural receivers, run TT/TN/NT/NN over two hops, train a pilot-only
   selector, compare with best fixed and oracle. Read as: 12 families = L 3/5/7 x T static/1000/50/2 of transfer/memory.py;

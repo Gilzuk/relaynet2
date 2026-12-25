@@ -1,0 +1,62 @@
+uncoded test 10 relay {'L': np.float64(0.020008), 'V': np.float64(0.017709), 'N': np.float64(0.015801), 'T': np.float64(0.0101), 'W': np.float64(0.011143)} dest {'L': np.float64(0.03894), 'V': np.float64(0.034452), 'N': np.float64(0.030833), 'T': np.float64(0.019741), 'W': np.float64(0.021771)}
+seconds 142
+uncoded test 5 relay {'L': np.float64(0.142211), 'V': np.float64(0.139055), 'N': np.float64(0.132453), 'T': np.float64(0.124922), 'W': np.float64(0.127868)} dest {'L': np.float64(0.24159), 'V': np.float64(0.236839), 'N': np.float64(0.227003), 'T': np.float64(0.215362), 'W': np.float64(0.219374)}
+seconds 160
+uncoded test 15 relay {'L': np.float64(0.00084), 'V': np.float64(0.000694), 'N': np.float64(0.000563), 'T': np.float64(0.000173), 'W': np.float64(0.00019)} dest {'L': np.float64(0.001647), 'V': np.float64(0.001372), 'N': np.float64(0.001098), 'T': np.float64(0.000338), 'W': np.float64(0.000363)}
+seconds 157
+coded test 5 L_dec/L      BER 0.005094  block failures 0.4200
+coded test 5 N_dec/N      BER 0.003903  block failures 0.3833
+coded test 5 N_hard/N     BER 0.207355  block failures 1.0000
+coded test 5 N_hard/T3    BER 0.157798  block failures 0.9978
+coded test 5 V_hard/T3    BER 0.177573  block failures 0.9992
+coded test 5 T_hard/T3    BER 0.136232  block failures 0.9947
+coded test 5 N_dec/T3     BER 0.001808  block failures 0.2142
+coded test 5 T_dec/T3     BER 0.000493  block failures 0.0767
+coded test 5 T3_dec/T3    BER 0.000006  block failures 0.0017
+coded test 5 perfect/T3   BER 0.000004  block failures 0.0008
+coded test 5 W_dec/T3     BER 0.000644  block failures 0.0961
+seconds 143
+coded test 3 L_dec/L      BER 0.112256  block failures 0.9956
+coded test 3 N_dec/N      BER 0.115602  block failures 0.9967
+coded test 3 N_hard/N     BER 0.441027  block failures 1.0000
+coded test 3 N_hard/T3    BER 0.428278  block failures 1.0000
+coded test 3 V_hard/T3    BER 0.431044  block failures 1.0000
+coded test 3 T_hard/T3    BER 0.424027  block failures 1.0000
+coded test 3 N_dec/T3     BER 0.064757  block failures 0.9697
+coded test 3 T_dec/T3     BER 0.035186  block failures 0.9144
+coded test 3 T3_dec/T3    BER 0.004176  block failures 0.4094
+coded test 3 perfect/T3   BER 0.002051  block failures 0.2264
+seconds 84
+coded test 4 L_dec/L      BER 0.029481  block failures 0.8669
+coded test 4 N_dec/N      BER 0.027317  block failures 0.8508
+coded test 4 N_hard/N     BER 0.355244  block failures 1.0000
+coded test 4 N_hard/T3    BER 0.328338  block failures 1.0000
+coded test 4 V_hard/T3    BER 0.338792  block failures 1.0000
+coded test 4 T_hard/T3    BER 0.315111  block failures 1.0000
+coded test 4 N_dec/T3     BER 0.013414  block failures 0.6544
+coded test 4 T_dec/T3     BER 0.005478  block failures 0.4333
+coded test 4 T3_dec/T3    BER 0.000200  block failures 0.0403
+coded test 4 perfect/T3   BER 0.000082  block failures 0.0194
+seconds 92
+coded test 6 L_dec/L      BER 0.000642  block failures 0.0922
+coded test 6 N_dec/N      BER 0.000397  block failures 0.0661
+coded test 6 N_hard/N     BER 0.067979  block failures 0.9644
+coded test 6 N_hard/T3    BER 0.029664  block failures 0.8517
+coded test 6 V_hard/T3    BER 0.041326  block failures 0.9081
+coded test 6 T_hard/T3    BER 0.020144  block failures 0.7878
+coded test 6 N_dec/T3     BER 0.000172  block failures 0.0333
+coded test 6 T_dec/T3     BER 0.000024  block failures 0.0058
+coded test 6 T3_dec/T3    BER 0.000000  block failures 0.0000
+coded test 6 perfect/T3   BER 0.000000  block failures 0.0000
+seconds 106
+coded test 7 L_dec/L      BER 0.000042  block failures 0.0100
+coded test 7 N_dec/N      BER 0.000032  block failures 0.0078
+coded test 7 N_hard/N     BER 0.011944  block failures 0.6478
+coded test 7 N_hard/T3    BER 0.002913  block failures 0.3194
+coded test 7 V_hard/T3    BER 0.004673  block failures 0.4175
+coded test 7 T_hard/T3    BER 0.001446  block failures 0.1956
+coded test 7 N_dec/T3     BER 0.000013  block failures 0.0031
+coded test 7 T_dec/T3     BER 0.000000  block failures 0.0000
+coded test 7 T3_dec/T3    BER 0.000000  block failures 0.0000
+coded test 7 perfect/T3   BER 0.000000  block failures 0.0000
+seconds 104
