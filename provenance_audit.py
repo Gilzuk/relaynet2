@@ -456,17 +456,30 @@ REGISTRY = {
     "M2: receivers per family and SNR": (
         "experiments/m2_strong_relays/scripts/train.py",
         ["experiments/m2_strong_relays/results/receiver_training_snr%d.csv" % s for s in (3, 4, 5, 6, 7, 10, 15)],
-        ["protocol committed in 68256490", "not in the thesis or the paper"]),
+        ["protocol committed in 68256490", "not in the thesis"]),
     "M2: two-hop block counts, uncoded and coded": (
         "experiments/m2_strong_relays/scripts/evaluate.py",
         ["experiments/m2_strong_relays/counts/uncoded_test_snr%d.npz" % s for s in (5, 10, 15)]
         + ["experiments/m2_strong_relays/counts/coded_test_snr%d.npz" % s for s in (3, 4, 5, 6, 7)],
-        ["protocol committed in 68256490", "not in the thesis or the paper"]),
+        ["protocol committed in 68256490", "not in the thesis"]),
     "M2: network against strong relays": (
         "experiments/m2_strong_relays/scripts/analyse.py",
         ["experiments/m2_strong_relays/results/summary.csv", "experiments/m2_strong_relays/results/contrasts.csv",
          "experiments/m2_strong_relays/results/per_family.csv"],
-        ["experiments/m2_strong_relays/README.md", "not in the thesis or the paper"]),
+        ["experiments/m2_strong_relays/README.md", "not in the thesis"]),
+    # M3 unfamiliar channels with few pilots (experiments/m3_unfamiliar, 2026-12-25).
+    "M3: receiver settings": (
+        "experiments/m3_unfamiliar/scripts/prepare.py",
+        ["experiments/m3_unfamiliar/results/preparation_snr%d.json" % s for s in (10, 15)],
+        ["protocol committed in 75c36831"]),
+    "M3: two-hop block counts": (
+        "experiments/m3_unfamiliar/scripts/evaluate.py",
+        ["experiments/m3_unfamiliar/counts/test_snr%d.npz" % s for s in (10, 15)],
+        ["protocol committed in 75c36831"]),
+    "M3: neural against classical channel estimates": (
+        "experiments/m3_unfamiliar/scripts/analyse.py",
+        ["experiments/m3_unfamiliar/results/" + f for f in ("summary.csv", "contrasts.csv", "verdict.json")],
+        ["experiments/m3_unfamiliar/README.md", "not in the thesis"]),
 }
 
 

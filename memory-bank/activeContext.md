@@ -2,11 +2,19 @@
 
 _Last updated: 2026-12-25_
 
+### 2026-12-25: M3 unfamiliar channels, few pilots (experiments/m3_unfamiliar/): STOP
+- Protocol 75c36831 with a stop rule. 10 dB, 10 and 25 pilots, three unfamiliar channel types: best classical trellis +33.1% above the known
+  channel, neural channel estimate +1.7% [0.7, 2.7] worse than the classical one. Rule says stop this direction.
+- 15 dB: neural -10.4% against the Rapp fit but +16.7% against plain LMMSE (comparison added after the test, labelled so).
+- Room exists only when the amplifier law is wrong; the network's gain there changes sign with the pilot length. Author approved adding it
+  to the paper (short paragraph and a supplement section).
+- Colab: hosted MCP at colaboratory.googleapis.com/mcp needs the author's own OAuth client; not connected, not needed after the stop.
+
 ### 2026-12-25: M2 is in the paper (relaynet2-paper, main and publication)
 New Section VI-E "Comparison with stronger relays" (Tables VII, VIII) and Supplementary Section S27 (Tables S42-S44, Fig. S23). Article 18
 pages, supplement 33. Study copied to `supplementary/dfe_study/strong_relays/` there; `paper_assets.py` generates tables, macros and
 figure. Message now: the learned DFE beats linear and Volterra DFEs, loses to ViterbiNet and to a trellis with averaged branch values that
-costs no more; decoding at the relay gains more than the equalizer. Open, not approved: unfamiliar channels with few pilots.
+costs no more; decoding at the relay gains more than the equalizer. Unfamiliar channels with few pilots: done, see M3 above.
 
 ### 2026-12-25: M2 strong relay baselines (experiments/m2_strong_relays/)
 - Why: the author (after a Codex suggestion, whose text is not available) objects that the paper compares with simple
