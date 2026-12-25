@@ -17,7 +17,7 @@ W0=np.array([.7,.5,.35,.25])
 def draw(g,cell,k):
     """k channels: normalized taps (k x 5) and a function that applies the amplifier to a (k x m) array."""
     if cell=='familiar': a=c1.MEAN[:4]+c1.HALF[:4]*g.uniform(-1,1,(k,4)); A=np.full(k,1.2)
-    elif cell=='stronger': a=W0*g.uniform(1,1.5,(k,4))*g.choice([-1.,1.],(k,4)); A=np.full(k,.5)
+    elif cell=='stronger': a=W0*g.uniform(.6,1,(k,4))*g.choice([-1.,1.],(k,4)); A=np.full(k,.6)
     else: a=W0*g.uniform(-1,1,(k,4)); A=np.exp(g.uniform(np.log(.8),np.log(3),k))
     h=np.c_[np.ones(k),a]; h/=np.linalg.norm(h,axis=1)[:,None]
     return h,(saleh if cell=='otherlaw' else lambda u:rapp(u,A[:,None]))

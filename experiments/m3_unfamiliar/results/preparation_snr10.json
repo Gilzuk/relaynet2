@@ -1,0 +1,270 @@
+{
+ "10": {
+  "mse": {
+   "lmmse": 0.03293612698852581,
+   "neural": 0.030204776850198966
+  },
+  "settings": {
+   "W_broad": {
+    "setting": [
+     0,
+     0
+    ],
+    "validation_ber": 0.10090666666666667
+   },
+   "N_broad": {
+    "setting": 0.32,
+    "validation_ber": 0.04757666666666667
+   },
+   "L_broad": {
+    "setting": 0.16,
+    "validation_ber": 0.016975
+   },
+   "T_broad": {
+    "setting": 0.32,
+    "validation_ber": 0.010625
+   },
+   "N_narrow": {
+    "setting": 0.16,
+    "validation_ber": 0.20789833333333332
+   },
+   "L_narrow": {
+    "setting": 0.16,
+    "validation_ber": 0.01944
+   },
+   "T_narrow": {
+    "setting": 0.32,
+    "validation_ber": 0.029348333333333334
+   },
+   "lmmse": {
+    "setting": [
+     2,
+     1e-05
+    ],
+    "validation_ber": 0.004901666666666667
+   },
+   "rapp": {
+    "setting": [
+     1,
+     1e-05
+    ],
+    "validation_ber": 0.004931666666666667
+   },
+   "mixture": {
+    "setting": [
+     4,
+     1e-05
+    ],
+    "validation_ber": 0.004618333333333334
+   },
+   "neural": {
+    "setting": [
+     1,
+     1e-05
+    ],
+    "validation_ber": 0.004845
+   }
+  }
+ },
+ "25": {
+  "mse": {
+   "lmmse": 0.012889798506048425,
+   "neural": 0.010485699548356299
+  },
+  "settings": {
+   "W_broad": {
+    "setting": [
+     0.03,
+     30
+    ],
+    "validation_ber": 0.03817333333333333
+   },
+   "N_broad": {
+    "setting": 0.32,
+    "validation_ber": 0.04138
+   },
+   "L_broad": {
+    "setting": 0.16,
+    "validation_ber": 0.014728333333333333
+   },
+   "T_broad": {
+    "setting": 0.32,
+    "validation_ber": 0.00769
+   },
+   "N_narrow": {
+    "setting": 0.32,
+    "validation_ber": 0.20834833333333333
+   },
+   "L_narrow": {
+    "setting": 0.16,
+    "validation_ber": 0.014825
+   },
+   "T_narrow": {
+    "setting": 0.32,
+    "validation_ber": 0.011866666666666666
+   },
+   "lmmse": {
+    "setting": [
+     1,
+     0
+    ],
+    "validation_ber": 0.003965
+   },
+   "rapp": {
+    "setting": [
+     2,
+     0
+    ],
+    "validation_ber": 0.0038883333333333335
+   },
+   "mixture": {
+    "setting": [
+     2,
+     0
+    ],
+    "validation_ber": 0.003865
+   },
+   "neural": {
+    "setting": [
+     2,
+     0
+    ],
+    "validation_ber": 0.003935
+   }
+  }
+ },
+ "50": {
+  "mse": {
+   "lmmse": 0.0069167037889190895,
+   "neural": 0.005109758774011422
+  },
+  "settings": {
+   "W_broad": {
+    "setting": [
+     0.01,
+     5
+    ],
+    "validation_ber": 0.007383333333333334
+   },
+   "N_broad": {
+    "setting": 0.32,
+    "validation_ber": 0.03618
+   },
+   "L_broad": {
+    "setting": 0.16,
+    "validation_ber": 0.011295
+   },
+   "T_broad": {
+    "setting": 0.16,
+    "validation_ber": 0.005655
+   },
+   "N_narrow": {
+    "setting": 0.32,
+    "validation_ber": 0.19050833333333334
+   },
+   "L_narrow": {
+    "setting": 0.16,
+    "validation_ber": 0.012415
+   },
+   "T_narrow": {
+    "setting": 0.32,
+    "validation_ber": 0.006803333333333333
+   },
+   "lmmse": {
+    "setting": [
+     1,
+     0
+    ],
+    "validation_ber": 0.0037066666666666667
+   },
+   "rapp": {
+    "setting": [
+     2,
+     0
+    ],
+    "validation_ber": 0.0035833333333333333
+   },
+   "mixture": {
+    "setting": [
+     2,
+     0
+    ],
+    "validation_ber": 0.0036133333333333334
+   },
+   "neural": {
+    "setting": [
+     1,
+     0
+    ],
+    "validation_ber": 0.0036366666666666665
+   }
+  }
+ },
+ "200": {
+  "mse": {
+   "lmmse": 0.002149796889677666,
+   "neural": 0.0013462968155203835
+  },
+  "settings": {
+   "W_broad": {
+    "setting": [
+     0.01,
+     5
+    ],
+    "validation_ber": 0.004855
+   },
+   "N_broad": {
+    "setting": 0.32,
+    "validation_ber": 0.028683333333333335
+   },
+   "L_broad": {
+    "setting": 0.08,
+    "validation_ber": 0.0074466666666666665
+   },
+   "T_broad": {
+    "setting": 0.08,
+    "validation_ber": 0.0037216666666666665
+   },
+   "N_narrow": {
+    "setting": 0.32,
+    "validation_ber": 0.1431
+   },
+   "L_narrow": {
+    "setting": 0.08,
+    "validation_ber": 0.007795
+   },
+   "T_narrow": {
+    "setting": 0.16,
+    "validation_ber": 0.0039016666666666666
+   },
+   "lmmse": {
+    "setting": [
+     1,
+     0
+    ],
+    "validation_ber": 0.0030716666666666666
+   },
+   "rapp": {
+    "setting": [
+     4,
+     0
+    ],
+    "validation_ber": 0.003075
+   },
+   "mixture": {
+    "setting": [
+     2,
+     0
+    ],
+    "validation_ber": 0.0031116666666666667
+   },
+   "neural": {
+    "setting": [
+     2,
+     0
+    ],
+    "validation_ber": 0.003085
+   }
+  }
+ }
+}

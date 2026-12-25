@@ -34,9 +34,9 @@ def tune(a):
     for name,r in fx.items():
         kinds={'L':lambda z,s,r=r:B2.run_V(z,{**r,'L':L},s,'L')[0],'T':lambda z,s,r=r:B2.rec_T(z,{**r,'L':L},s)[0]} if name[0]=='T' else {'N':lambda z,s,r=r:net_dfe(z,{**r,'L':L},s,P)} if name[0]=='N' else {}
         for k,f in kinds.items():
-            e=[score(lambda z:f(z,s)) for s in B2.GRID]; ch[k+name[1:]]=(B2.GRID[int(np.argmin(e))],min(e)/(N*len(Z)))
+            e=[score(lambda z:f(z,s)) for s in C3['step_grid']]; ch[k+name[1:]]=(C3['step_grid'][int(np.argmin(e))],min(e)/(N*len(Z)))
         if name[0]=='W':
-            e=[sum(errors(B2.run_W(Z[i:i+25],{**r,'L':L},q)[0],X[i:i+25],P)[:,0].sum() for i in range(0,len(Z),25)) for q in B2.MODES]; ch[name]=(B2.MODES[int(np.argmin(e))],min(e)/(N*len(Z)))
+            e=[sum(errors(B2.run_W(Z[i:i+25],{**r,'L':L},q)[0],X[i:i+25],P)[:,0].sum() for i in range(0,len(Z),25)) for q in C3['viterbinet_modes']]; ch[name]=(C3['viterbinet_modes'][int(np.argmin(e))],min(e)/(N*len(Z)))
     for kind in EST:
         m,C=start(kind,Z,P,pr,v); o=[]
         for fa in C3['kalman_grid']['noise_factor']:
@@ -45,7 +45,11 @@ def tune(a):
     return ch
 if __name__=='__main__':
     import pickle; t0=time.time(); build(); snr=int(sys.argv[1])
-    with Pool(C3['workers']) as p:
+    if 'tune' in sys.argv:      # settings only, for trained receivers
+        K=pickle.load(open(ROOT3/'checkpoints'/f'snr{snr}.pkl','rb')); fx,pr=K['fx'],K['pr']
+        with Pool(C3['workers']) as p: ch=dict(zip(PILOTS,p.map(tune,[(P,snr,fx,pr[P]) for P in PILOTS],chunksize=1)))
+    else:
+     with Pool(C3['workers']) as p:
         jobs=[(k,c,snr,i) for c in ('covered','familiar') for k,r in (('W',1),('N',C3['network_restarts']),('T',1)) for i in range(r) if not (k=='W' and c=='familiar')]
         a=p.map_async(prior,[(P,snr) for P in PILOTS],chunksize=1); o=p.map(fixed,jobs,chunksize=1); pr=dict(zip(PILOTS,a.get()))
         print('trained',round(time.time()-t0),{P:pr[P]['mse'] for P in PILOTS},flush=True)
@@ -56,7 +60,7 @@ if __name__=='__main__':
             for (k,cc,_,i),r in zip(jobs,o):
                 if cc!=c: continue
                 if k=='N':
-                    e=min(sum(errors(np.array([net_dfe(z,{**r,'L':L},s,TRAINP)]),X[[q]],TRAINP)[0,0] for q,z in enumerate(Z)) for s in (0.,.02))
+                    e=min(sum(errors(np.array([net_dfe(z,{**r,'L':L},s,TRAINP)]),X[[q]],TRAINP)[0,0] for q,z in enumerate(Z)) for s in (0.,.02,.16))
                     if 'N'+tagc not in fx or e<fx['N'+tagc]['e']: fx['N'+tagc]={**r,'e':e}
                 else: fx[k+tagc]=r
         ch=dict(zip(PILOTS,p.map(tune,[(P,snr,fx,pr[P]) for P in PILOTS],chunksize=1)))

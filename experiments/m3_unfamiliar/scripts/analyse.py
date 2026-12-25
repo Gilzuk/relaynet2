@@ -3,10 +3,10 @@ from m3 import *
 import csv
 name=sys.argv[1] if len(sys.argv)>1 else 'test'; R=C3['bootstrap_replicates']; UNF=['covered','stronger','otherlaw']; FEW=[10,25]; TRAINABLE=('neural','N_broad','W_broad','lmmse','rapp','mixture'); out=[]; con=[]; verdict={}
 def ratio(E,p,r,seed,a):
-    """relative BER change p against r; E: list of (block x receiver) arrays, one per cell-pilot condition, equal weight, blocks resampled within conditions"""
-    g=np.random.default_rng([TAG3['bootstrap'],seed]); x=np.array([e[:,[p,r]].mean(0) for e in E]).mean(0); w=0
-    for e in E: B=len(e); w=w+g.multinomial(B,np.full(B,1/B),R)@e[:,[p,r]].astype(float)/B/len(E)
-    q=w[:,0]/w[:,1]-1; return x[0]/x[1]-1,*np.quantile(q,[a/2,1-a/2]),x[0],x[1]
+    """geometric mean over conditions of the BER ratio p/r, minus 1; E: one (block x receiver) array per cell and pilot length; blocks resampled within conditions"""
+    g=np.random.default_rng([TAG3['bootstrap'],seed]); x=np.exp(np.mean([np.log(e[:,[p,r]].mean(0)) for e in E],0)); w=0
+    for e in E: B=len(e); w=w+np.log(np.maximum(g.multinomial(B,np.full(B,1/B),R)@e[:,[p,r]]/B,1e-12))/len(E)
+    q=np.exp(w[:,0]-w[:,1])-1; return x[0]/x[1]-1,*np.quantile(q,[a/2,1-a/2]),x[0],x[1]
 for snr in (10,15):
     f=ROOT3/'counts'/f'{name}_snr{snr}.npz'
     if not f.exists(): continue
@@ -18,7 +18,7 @@ for snr in (10,15):
                 for w,nm in ((0,'frame'),(1,'first200')): out.append(dict(snr=snr,cell=c,pilots=P,receiver=r,window=nm,relay_ber=e[i,j,:b,0,k,w].mean()/[N,NS][w],destination_ber=e[i,j,:b,1,k,w].mean()/[N,NS][w],blocks=b))
     def E(cells,ps,w,b=None): return [e[list(CELLS).index(c),PILOTS.index(P),:b,1,:,w]/[N,NS][w] for c in cells for P in ps]
     # the classical reference is fixed per SNR by the validation BER pooled over the few-pilot settings, not by the test
-    val={k:np.mean([prep[str(P)]['settings'][k]['validation_ber'] for P in FEW]) for k in ('lmmse','rapp')}; ref=min(val,key=val.get); seed=0
+    val={k:np.exp(np.mean([np.log(prep[str(P)]['settings'][k]['validation_ber']) for P in FEW])) for k in ('lmmse','rapp')}; ref=min(val,key=val.get); seed=0
     groups=[('unfamiliar, 10 and 25 pilots',UNF,FEW)]+[(f'{c}, {P} pilots',[c],[P]) for c in CELLS for P in PILOTS]
     for w,nm in ((0,'frame'),(1,'first200')):
         for lab,cs,ps in groups:

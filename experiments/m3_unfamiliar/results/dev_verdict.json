@@ -1,0 +1,23 @@
+{
+ "headroom": {
+  "policy": "rapp",
+  "reference": "genie",
+  "relative": 0.3491751005478678,
+  "interval": [
+   0.2973854710912034,
+   0.40056839716287923
+  ]
+ },
+ "neural_vs_classical": {
+  "policy": "neural",
+  "reference": "rapp",
+  "relative": 0.013795748213099923,
+  "interval": [
+   -0.010212285539020236,
+   0.03812402673265494
+  ]
+ },
+ "step1_headroom_at_least_10_percent": true,
+ "step2_neural_gain_at_least_5_percent": false,
+ "decision": "stop"
+}
