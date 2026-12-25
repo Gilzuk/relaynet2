@@ -7,7 +7,7 @@ _Last updated: 2026-12-25_
   channel, neural channel estimate +1.7% [0.7, 2.7] worse than the classical one. Rule says stop this direction.
 - 15 dB: neural -10.4% against the Rapp fit but +16.7% against plain LMMSE (comparison added after the test, labelled so).
 - Room exists only when the amplifier law is wrong; the network's gain there changes sign with the pilot length. In the paper on both
-  branches: paragraph in Section VI-E, Supplementary Section S28 (Tables S45-S46, Fig. S24); 18 + 34 pages.
+  branches: paragraph in Section VI-E, Supplementary Section S28 (Tables S45-S46, Fig. S24); 18 + 34 pages. Abstract and cover letter now carry the bounded message (classical receivers first); e-mail to the supervisors drafted, not sent.
 - Colab: hosted MCP at colaboratory.googleapis.com/mcp needs the author's own OAuth client; not connected, not needed after the stop.
 
 ### 2026-12-25: M2 is in the paper (relaynet2-paper, main and publication)
