@@ -70,3 +70,100 @@ test_snr10_fit0 BER {'TT': np.float64(0.019927), 'TN': np.float64(0.026915), 'NT
 seltrain_snr5_fit0 BER {'TT': np.float64(0.216627), 'TN': np.float64(0.224508), 'NT': np.float64(0.225518), 'NN': np.float64(0.233044)} oracle 0.215222 51 s
 selval_snr5_fit0 BER {'TT': np.float64(0.217001), 'TN': np.float64(0.224786), 'NT': np.float64(0.225645), 'NN': np.float64(0.233152)} oracle 0.215559 13 s
 test_snr5_fit0 BER {'TT': np.float64(0.216771), 'TN': np.float64(0.224662), 'NT': np.float64(0.225572), 'NN': np.float64(0.233149)} oracle 0.215352 171 s
+seltrain_snr15_fit0 BER {'TT': np.float64(0.000348), 'TN': np.float64(0.000952), 'NT': np.float64(0.000948), 'NN': np.float64(0.001547)} oracle 0.000312 48 s
+selval_snr15_fit0 BER {'TT': np.float64(0.000341), 'TN': np.float64(0.000925), 'NT': np.float64(0.000925), 'NN': np.float64(0.001508)} oracle 0.000306 13 s
+test_snr15_fit0 BER {'TT': np.float64(0.000342), 'TN': np.float64(0.000924), 'NT': np.float64(0.000935), 'NN': np.float64(0.001516)} oracle 0.000306 181 s
+seltrain_snr10_fit1 BER {'TT': np.float64(0.019919), 'TN': np.float64(0.02606), 'NT': np.float64(0.026084), 'NN': np.float64(0.032099)} oracle 0.019768 48 s
+selval_snr10_fit1 BER {'TT': np.float64(0.019941), 'TN': np.float64(0.026053), 'NT': np.float64(0.026172), 'NN': np.float64(0.032133)} oracle 0.019807 12 s
+test_snr10_fit1 BER {'TT': np.float64(0.01991), 'TN': np.float64(0.026096), 'NT': np.float64(0.026136), 'NN': np.float64(0.032173)} oracle 0.019769 56 s
+seltrain_snr10_fit2 BER {'TT': np.float64(0.019959), 'TN': np.float64(0.026313), 'NT': np.float64(0.026358), 'NN': np.float64(0.032582)} oracle 0.019789 59 s
+selval_snr10_fit2 BER {'TT': np.float64(0.019965), 'TN': np.float64(0.026246), 'NT': np.float64(0.026386), 'NN': np.float64(0.032539)} oracle 0.019796 14 s
+test_snr10_fit2 BER {'TT': np.float64(0.01996), 'TN': np.float64(0.026356), 'NT': np.float64(0.026415), 'NN': np.float64(0.032685)} oracle 0.019794 51 s
+seltrain_snr10_fit3 BER {'TT': np.float64(0.019918), 'TN': np.float64(0.026115), 'NT': np.float64(0.026122), 'NN': np.float64(0.032176)} oracle 0.019764 46 s
+selval_snr10_fit3 BER {'TT': np.float64(0.019935), 'TN': np.float64(0.026032), 'NT': np.float64(0.026191), 'NN': np.float64(0.03218)} oracle 0.019778 13 s
+test_snr10_fit3 BER {'TT': np.float64(0.019898), 'TN': np.float64(0.026156), 'NT': np.float64(0.026212), 'NN': np.float64(0.032322)} oracle 0.019756 51 s
+seltrain_snr10_fit4 BER {'TT': np.float64(0.019944), 'TN': np.float64(0.026543), 'NT': np.float64(0.026562), 'NN': np.float64(0.033)} oracle 0.019822 50 s
+selval_snr10_fit4 BER {'TT': np.float64(0.019948), 'TN': np.float64(0.026453), 'NT': np.float64(0.026594), 'NN': np.float64(0.032936)} oracle 0.019821 13 s
+test_snr10_fit4 BER {'TT': np.float64(0.01991), 'TN': np.float64(0.026562), 'NT': np.float64(0.0266), 'NN': np.float64(0.033115)} oracle 0.019794 55 s
+15 0 fixed TT per family ['TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT'] {'joint': 0.00037291666865348815, 'local': 0.00034058332443237304, 'joint_family': 0.00034058332443237304} val fixed 0.00034058333333333336 82 s
+10 1 fixed TT per family ['TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT'] {'joint': 0.019940916061401366, 'local': 0.019940916061401366, 'joint_family': 0.019940916061401366} val fixed 0.019940916666666666 82 s
+5 0 fixed TT per family ['TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT'] {'joint': 0.21700125122070313, 'local': 0.21700125122070313, 'joint_family': 0.21700125122070313} val fixed 0.21700125 86 s
+10 0 fixed TT per family ['TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT'] {'joint': 0.019939332962036132, 'local': 0.019939332962036132, 'joint_family': 0.019939332962036132} val fixed 0.019939333333333333 87 s
+10 3 fixed TT per family ['TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT'] {'joint': 0.019934917449951173, 'local': 0.019934917449951173, 'joint_family': 0.019934917449951173} val fixed 0.019934916666666667 62 s
+10 2 fixed TT per family ['TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT'] {'joint': 0.019965084075927734, 'local': 0.019965084075927734, 'joint_family': 0.019965084075927734} val fixed 0.01996508333333333 64 s
+10 4 fixed TT per family ['TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT', 'TT'] {'joint': 0.019948415756225586, 'local': 0.019948415756225586, 'joint_family': 0.019948415756225586} val fixed 0.019948416666666666 65 s
+10 0 selector_joint - best_fixed 0.019927 vs 0.019927 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 0 selector_joint - best_fixed_per_family 0.019927 vs 0.019927 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 0 selector_joint - oracle 0.019927 vs 0.019808 abs 1.19e-04 [1.12e-04, 1.26e-04] rel +0.60% [+0.57, +0.63] 0 1555
+10 0 selector_local - best_fixed 0.019927 vs 0.019927 abs 2.50e-07 [-1.67e-07, 7.92e-07] rel +0.00% [-0.00, +0.00] 1 2
+10 0 selector_local - best_fixed_per_family 0.019927 vs 0.019927 abs 2.50e-07 [-1.67e-07, 7.92e-07] rel +0.00% [-0.00, +0.00] 1 2
+10 0 selector_local - oracle 0.019927 vs 0.019808 abs 1.19e-04 [1.12e-04, 1.26e-04] rel +0.60% [+0.57, +0.64] 0 1556
+10 0 selector_joint_family - best_fixed 0.019927 vs 0.019927 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 0 selector_joint_family - best_fixed_per_family 0.019927 vs 0.019927 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 0 selector_joint_family - oracle 0.019927 vs 0.019808 abs 1.19e-04 [1.12e-04, 1.26e-04] rel +0.60% [+0.57, +0.63] 0 1555
+10 0 oracle - best_fixed 0.019808 vs 0.019927 abs -1.19e-04 [-1.26e-04, -1.12e-04] rel -0.60% [-0.63, -0.56] 1555 0
+10 0 channel_oracle - best_fixed 0.019939 vs 0.019927 abs 1.26e-05 [9.46e-06, 1.60e-05] rel +0.06% [+0.05, +0.08] 15 88
+5 0 selector_joint - best_fixed 0.216771 vs 0.216771 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+5 0 selector_joint - best_fixed_per_family 0.216771 vs 0.216771 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+5 0 selector_joint - oracle 0.216771 vs 0.215352 abs 1.42e-03 [1.38e-03, 1.46e-03] rel +0.66% [+0.64, +0.68] 0 6453
+5 0 selector_local - best_fixed 0.216771 vs 0.216771 abs 3.96e-07 [0.00e+00, 1.19e-06] rel +0.00% [+0.00, +0.00] 0 1
+5 0 selector_local - best_fixed_per_family 0.216771 vs 0.216771 abs 3.96e-07 [0.00e+00, 1.19e-06] rel +0.00% [+0.00, +0.00] 0 1
+5 0 selector_local - oracle 0.216771 vs 0.215352 abs 1.42e-03 [1.38e-03, 1.46e-03] rel +0.66% [+0.64, +0.68] 0 6454
+5 0 selector_joint_family - best_fixed 0.216771 vs 0.216771 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+5 0 selector_joint_family - best_fixed_per_family 0.216771 vs 0.216771 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+5 0 selector_joint_family - oracle 0.216771 vs 0.215352 abs 1.42e-03 [1.38e-03, 1.46e-03] rel +0.66% [+0.64, +0.68] 0 6453
+5 0 oracle - best_fixed 0.215352 vs 0.216771 abs -1.42e-03 [-1.46e-03, -1.38e-03] rel -0.65% [-0.67, -0.64] 6453 0
+5 0 channel_oracle - best_fixed 0.217174 vs 0.216771 abs 4.03e-04 [3.69e-04, 4.38e-04] rel +0.19% [+0.17, +0.20] 558 1428
+15 0 selector_joint - best_fixed 0.000375 vs 0.000342 abs 3.29e-05 [3.04e-05, 3.53e-05] rel +9.60% [+8.86, +10.36] 25 709
+15 0 selector_joint - best_fixed_per_family 0.000375 vs 0.000342 abs 3.29e-05 [3.04e-05, 3.53e-05] rel +9.60% [+8.86, +10.36] 25 709
+15 0 selector_joint - oracle 0.000375 vs 0.000306 abs 6.95e-05 [6.60e-05, 7.31e-05] rel +22.75% [+21.51, +24.04] 0 1499
+15 0 selector_local - best_fixed 0.000342 vs 0.000342 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+15 0 selector_local - best_fixed_per_family 0.000342 vs 0.000342 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+15 0 selector_local - oracle 0.000342 vs 0.000306 abs 3.67e-05 [3.41e-05, 3.93e-05] rel +12.00% [+11.15, +12.91] 0 815
+15 0 selector_joint_family - best_fixed 0.000342 vs 0.000342 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+15 0 selector_joint_family - best_fixed_per_family 0.000342 vs 0.000342 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+15 0 selector_joint_family - oracle 0.000342 vs 0.000306 abs 3.67e-05 [3.41e-05, 3.93e-05] rel +12.00% [+11.15, +12.91] 0 815
+15 0 oracle - best_fixed 0.000306 vs 0.000342 abs -3.67e-05 [-3.93e-05, -3.41e-05] rel -10.71% [-11.44, -10.03] 815 0
+15 0 channel_oracle - best_fixed 0.000354 vs 0.000342 abs 1.16e-05 [9.71e-06, 1.35e-05] rel +3.38% [+2.83, +3.96] 10 207
+10 1 selector_joint - best_fixed 0.019910 vs 0.019910 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 1 selector_joint - best_fixed_per_family 0.019910 vs 0.019910 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 1 selector_joint - oracle 0.019910 vs 0.019769 abs 1.40e-04 [1.33e-04, 1.48e-04] rel +0.71% [+0.67, +0.75] 0 1783
+10 1 selector_local - best_fixed 0.019910 vs 0.019910 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 1 selector_local - best_fixed_per_family 0.019910 vs 0.019910 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 1 selector_local - oracle 0.019910 vs 0.019769 abs 1.40e-04 [1.33e-04, 1.48e-04] rel +0.71% [+0.67, +0.75] 0 1783
+10 1 selector_joint_family - best_fixed 0.019910 vs 0.019910 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 1 selector_joint_family - best_fixed_per_family 0.019910 vs 0.019910 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 1 selector_joint_family - oracle 0.019910 vs 0.019769 abs 1.40e-04 [1.33e-04, 1.48e-04] rel +0.71% [+0.67, +0.75] 0 1783
+10 1 oracle - best_fixed 0.019769 vs 0.019910 abs -1.40e-04 [-1.48e-04, -1.33e-04] rel -0.71% [-0.74, -0.67] 1783 0
+10 2 selector_joint - best_fixed 0.019960 vs 0.019960 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 2 selector_joint - best_fixed_per_family 0.019960 vs 0.019960 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 2 selector_joint - oracle 0.019960 vs 0.019794 abs 1.66e-04 [1.58e-04, 1.75e-04] rel +0.84% [+0.80, +0.88] 0 2156
+10 2 selector_local - best_fixed 0.019960 vs 0.019960 abs 8.33e-08 [-1.25e-07, 3.75e-07] rel +0.00% [-0.00, +0.00] 1 1
+10 2 selector_local - best_fixed_per_family 0.019960 vs 0.019960 abs 8.33e-08 [-1.25e-07, 3.75e-07] rel +0.00% [-0.00, +0.00] 1 1
+10 2 selector_local - oracle 0.019960 vs 0.019794 abs 1.67e-04 [1.59e-04, 1.75e-04] rel +0.84% [+0.80, +0.88] 0 2156
+10 2 selector_joint_family - best_fixed 0.019960 vs 0.019960 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 2 selector_joint_family - best_fixed_per_family 0.019960 vs 0.019960 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 2 selector_joint_family - oracle 0.019960 vs 0.019794 abs 1.66e-04 [1.58e-04, 1.75e-04] rel +0.84% [+0.80, +0.88] 0 2156
+10 2 oracle - best_fixed 0.019794 vs 0.019960 abs -1.66e-04 [-1.75e-04, -1.58e-04] rel -0.83% [-0.87, -0.79] 2156 0
+10 3 selector_joint - best_fixed 0.019898 vs 0.019898 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 3 selector_joint - best_fixed_per_family 0.019898 vs 0.019898 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 3 selector_joint - oracle 0.019898 vs 0.019756 abs 1.43e-04 [1.35e-04, 1.50e-04] rel +0.72% [+0.69, +0.76] 0 1868
+10 3 selector_local - best_fixed 0.019898 vs 0.019898 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 3 selector_local - best_fixed_per_family 0.019898 vs 0.019898 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 3 selector_local - oracle 0.019898 vs 0.019756 abs 1.43e-04 [1.35e-04, 1.50e-04] rel +0.72% [+0.69, +0.76] 0 1868
+10 3 selector_joint_family - best_fixed 0.019898 vs 0.019898 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 3 selector_joint_family - best_fixed_per_family 0.019898 vs 0.019898 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 3 selector_joint_family - oracle 0.019898 vs 0.019756 abs 1.43e-04 [1.35e-04, 1.50e-04] rel +0.72% [+0.69, +0.76] 0 1868
+10 3 oracle - best_fixed 0.019756 vs 0.019898 abs -1.43e-04 [-1.50e-04, -1.35e-04] rel -0.72% [-0.75, -0.68] 1868 0
+10 4 selector_joint - best_fixed 0.019910 vs 0.019910 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 4 selector_joint - best_fixed_per_family 0.019910 vs 0.019910 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 4 selector_joint - oracle 0.019910 vs 0.019794 abs 1.17e-04 [1.10e-04, 1.24e-04] rel +0.59% [+0.56, +0.62] 0 1526
+10 4 selector_local - best_fixed 0.019910 vs 0.019910 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 4 selector_local - best_fixed_per_family 0.019910 vs 0.019910 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 4 selector_local - oracle 0.019910 vs 0.019794 abs 1.17e-04 [1.10e-04, 1.24e-04] rel +0.59% [+0.56, +0.62] 0 1526
+10 4 selector_joint_family - best_fixed 0.019910 vs 0.019910 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 4 selector_joint_family - best_fixed_per_family 0.019910 vs 0.019910 abs 0.00e+00 [0.00e+00, 0.00e+00] rel +0.00% [+0.00, +0.00] 0 0
+10 4 selector_joint_family - oracle 0.019910 vs 0.019794 abs 1.17e-04 [1.10e-04, 1.24e-04] rel +0.59% [+0.56, +0.62] 0 1526
+10 4 oracle - best_fixed 0.019794 vs 0.019910 abs -1.17e-04 [-1.24e-04, -1.10e-04] rel -0.59% [-0.62, -0.55] 1526 0
+{'control': 'labels exchanged in L=7 families', 'best_fixed': 'TT', 'ber_best_fixed': np.float64(0.025561958333333332), 'ber_selector': np.float64(0.019960354166666666), 'ber_family_lookup': np.float64(0.019926604166666667), 'ber_oracle': np.float64(0.0198078125), 'share_correct_group': 0.998}
+ALL DONE

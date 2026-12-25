@@ -437,6 +437,21 @@ REGISTRY = {
             "tab_tests.tex", "tab_saturation.tex", "tab_low_snr.tex", "tab_low_snr_tests.tex",
             "tab_complexity.tex", "values.tex", "paper_values.tex")],
         ["DFE paper Figures 2-6", "DFE paper Tables 2-10 and in-text numbers"]),
+    # M1 pilot-only receiver selection (experiments/m1_pilot_selector, 2026-12-25).
+    "M1: matched-family receivers (12 trellis + 12 neural DFE)": (
+        "experiments/m1_pilot_selector/scripts/train_receivers.py",
+        ["experiments/m1_pilot_selector/results/receiver_training_fit%d.csv" % f for f in range(5)],
+        ["protocol committed in d0ed29af", "not in the thesis or the paper"]),
+    "M1: paired two-hop block counts": (
+        "experiments/m1_pilot_selector/scripts/evaluate.py",
+        ["experiments/m1_pilot_selector/counts/test_snr10_fit%d.npz" % f for f in range(5)]
+        + ["experiments/m1_pilot_selector/counts/test_snr5_fit0.npz", "experiments/m1_pilot_selector/counts/test_snr15_fit0.npz"],
+        ["protocol committed in d0ed29af", "not in the thesis or the paper"]),
+    "M1: selector against best fixed and oracle": (
+        "experiments/m1_pilot_selector/scripts/final_eval.py",
+        ["experiments/m1_pilot_selector/results/ber_summary.csv", "experiments/m1_pilot_selector/results/contrasts.csv",
+         "experiments/m1_pilot_selector/results/per_family.csv"],
+        ["experiments/m1_pilot_selector/README.md", "not in the thesis or the paper"]),
 }
 
 

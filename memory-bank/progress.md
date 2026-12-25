@@ -2,6 +2,10 @@
 
 Branch: `copilot/fix-bug-in-data-processing`. Reference spec: `experiments-standalone/PORTING.md`.
 
+Session note (2026-12-25): M1 pilot-only receiver selection done (`experiments/m1_pilot_selector/`, three REGISTRY
+rows). Null result: trellis at both nodes is best in all 12 matched families; the selector always picks it at 10 dB.
+No thesis or paper number changed.
+
 Session note (2026-12-10): post-thesis hidden-activation ablation added
 (`hidden_activation_ablation.py`, `results/hidden_activation_ablation.json`,
 REGISTRY row). ReLU vs tanh hidden units, paired seeds, each chapter's own

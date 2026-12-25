@@ -1,0 +1,38 @@
+{
+ "run_id": "m1_blocks_seltrain_snr10_fit2_20261225T054331Z",
+ "stage": "blocks",
+ "command": "evaluate.py seltrain 10 2",
+ "git_commit": "d1d2846e81e26c465405d71524f9fc2bea41a828",
+ "uncommitted_source_changes": false,
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "gxx": "13.3.0",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39"
+ },
+ "seeds": {
+  "tag": 71004,
+  "replicate": 71007,
+  "snr": 10,
+  "blocks_per_family": 2000,
+  "fit": 2
+ },
+ "seconds": 58.7,
+ "source_sha256": {
+  "scripts/checks.py": "4d002f829816bae54987a693e1ef8cbf39a208ff897200d1b3975595fb933652",
+  "scripts/common.py": "0bc8aa41754417c30dd98cdb46d746265e980e0204ccf66f29e2d3e9419e0b3d",
+  "scripts/evaluate.py": "3489894560adc7ab7dede51254a7beed957698091469fd871fb0dc136f6a42e4",
+  "scripts/final_eval.py": "25cb032990a69f60b6eb1aad1193c86a704fc6039ac8ac8e338456bd41e83074",
+  "scripts/plot.py": "bbf25ac05703d00571ac62e6f2853dbeb61f5f22067edf7a5cb7517342277c0e",
+  "scripts/positive_control.py": "1d9f6fa2ccb0683b99165537f247e993fe280c3004946be5f22c9ce01d881684",
+  "scripts/receivers.cpp": "3fbdb07782e6773efafd3b5f110ce4ff1513c9b30e7934059d2ab76138c06d62",
+  "scripts/train_receivers.py": "eba6b794ec9bd3f84fab63447fc9c6b88e9d00d5b0912b7c5523300501f05461",
+  "scripts/train_selector.py": "ed8406495b7a10bd219431f41cdc856118aad0cdff6c8bbf5a8e87e2ba6e0303",
+  "config.json": "dc14ae5676d75b25f4f93c80e44e757eb843e8bedb01d7604f32e3a9ce9de973"
+ },
+ "output_sha256": {
+  "counts/seltrain_snr10_fit2.npz": "4c5fcc613834e63896d423c1b521cf317cddc3ef9bae0500b51112279f9d53e1",
+  "features/seltrain_snr10_fit2.npz": "002268f0e8732218f5275b444c17fe93fe4589c56aa3d8b832a3b20e8aabb521"
+ }
+}

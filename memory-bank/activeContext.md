@@ -1,6 +1,17 @@
 # Active Context (update this file first, every session)
 
-_Last updated: 2026-12-21_
+_Last updated: 2026-12-25_
+
+### 2026-12-25: M1 pilot-only receiver selection (experiments/m1_pilot_selector/)
+- Author's plan: train matched-family trellis and neural receivers, run TT/TN/NT/NN over two hops, train a pilot-only
+  selector, compare with best fixed and oracle. Read as: 12 families = L 3/5/7 x T static/1000/50/2 of transfer/memory.py;
+  the plan had no step five, taken as "train the selector". Protocol d0ed29af before any test block.
+- Primary (10 dB, 48M bits): selector = TT in all 24,000 blocks, BER 0.019927, difference 0; per-block oracle 0.019808
+  (-0.60%); channel oracle (4 other frames, no noise luck) +0.06% worse than TT. TT best in all 12 families at 5/10/15 dB.
+  TN .026915, NT .026989, NN .033829. Same with 4 more receiver fits.
+- 15 dB joint selector +9.6% worse than TT: training failure (softmax policy loss saturates in L=3), kept and explained.
+  Positive control works (99.8% correct group). Not in the thesis or the paper. relaynet2-thesis not touched.
+- Untested and more promising for a selector: unknown or mismatched family, where the trellis table is wrong.
 
 ### 2026-12-18: streaming FR1/FR2 experiment verified (supplementary/dfe_study/streaming/)
 - Author ran a streaming relay benchmark with 5G NR slot deadlines (archive RelayNet_Streaming_FR1_FR2.zip, built on

@@ -1,0 +1,9 @@
+{
+ "control": "labels exchanged in L=7 families",
+ "best_fixed": "TT",
+ "ber_best_fixed": 0.025561958333333332,
+ "ber_selector": 0.019960354166666666,
+ "ber_family_lookup": 0.019926604166666667,
+ "ber_oracle": 0.0198078125,
+ "share_correct_group": 0.998
+}
