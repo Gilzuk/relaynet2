@@ -1,0 +1,6 @@
+generator: taps and ISI equal transfer/memory.py for all 12 families
+noise: mean power x gamma = 1.0002
+trellis: 60 exhaustive searches matched
+neural DFE: matches NumPy recursion for L = 3, 5, 7
+features: unchanged when payload bits and payload noise change
+cascade: with a clean second hop the destination repeats the relay errors

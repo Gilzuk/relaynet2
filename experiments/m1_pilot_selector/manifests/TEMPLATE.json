@@ -1,0 +1,12 @@
+{
+ "run_id": "m1_<stage>_<name>_<UTC time>",
+ "stage": "<receivers | blocks | selector | final>",
+ "command": "<script and arguments>",
+ "git_commit": "<HEAD when the stage ran>",
+ "uncommitted_source_changes": "<true if scripts or config differed from that commit>",
+ "environment": {"python": "", "numpy": "", "scipy": "", "torch": "", "gxx": "", "platform": ""},
+ "seeds": "<seed tags and index ranges used>",
+ "seconds": 0,
+ "source_sha256": {},
+ "output_sha256": {}
+}

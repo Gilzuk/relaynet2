@@ -1,0 +1,23 @@
+{
+  "experiment": "m1_pilot_selector",
+  "families": {"L": [3, 5, 7], "T": [0, 1000, 50, 2], "note": "T=0 is static; definitions from supplementary/dfe_study/transfer/memory.py"},
+  "amplifier_A": 1.2,
+  "snr_db_primary": 10,
+  "snr_db_secondary": [5, 15],
+  "snr_convention": "gamma = 10^(SNR_dB/10); noise variance 1/(2 gamma) per real dimension, nominal per hop",
+  "pilot_length": 200,
+  "payload_bits": 2000,
+  "guard_symbols": 8,
+  "lookahead": 5,
+  "receiver_training": {"snr_db": [5, 10, 15], "blocks_per_snr": 27, "examples": 162000, "epochs": 30, "batch": 1024, "lr": 0.003, "hidden": 12, "adam_steps": 4770},
+  "step_grid": [0.0, 0.01, 0.02, 0.04, 0.08],
+  "step_validation_blocks": 300,
+  "blocks_per_family": {"seltrain": 2000, "selval": 500, "test": 2000},
+  "replicates_for_channel_oracle": 4,
+  "fits_primary": [0],
+  "fits_secondary": [1, 2, 3, 4],
+  "seed_tags": {"pilot": 71000, "rxtrain": 71001, "rxinit": 71002, "rxval": 71003, "seltrain": 71004, "selval": 71005, "test": 71006, "replicate": 71007, "selinit": 71008, "bootstrap": 71009, "dev": 71999},
+  "bootstrap_replicates": 10000,
+  "workers": 4,
+  "paths": {"checkpoints": "checkpoints", "features": "features", "counts": "counts", "results": "results", "logs": "logs", "manifests": "manifests"}
+}
