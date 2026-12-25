@@ -27,7 +27,7 @@ lo=min(100*float(r['rel_lo']) for r in con); hi=max(100*float(r['rel_hi']) for r
 for ax,s in zip(axs,snrs):
     for v,k in zip((2,1,0),lab):
         r=next(q for q in con if int(q['snr'])==s and q['policy']==k); a,b,c=[100*float(r[u]) for u in('relative','rel_lo','rel_hi')]
-        ax.plot([b,c],[v,v],color=BLUE,lw=2,solid_capstyle='round',zorder=2); ax.scatter([a],[v],s=34,color=BLUE,zorder=3); ax.text(a,v+.2,f'{a:+.2f}%'.replace('-','\u2212') if abs(a)>0 else '0',ha='center',fontsize=8)
+        ax.plot([b,c],[v,v],color=BLUE,lw=2,solid_capstyle='round',zorder=2); ax.scatter([a],[v],s=34,color=BLUE,zorder=3); ax.text(a,v+.24,f'{a:+.2f}%'.replace('-','\u2212') if abs(a)>0 else '0',ha='center',fontsize=8,bbox=dict(facecolor='white',edgecolor='none',pad=1),zorder=4)
     ax.axvline(0,color='#666666',lw=.8,zorder=1); ax.set_title(f'{s} dB per hop',fontsize=9,loc='left'); ax.grid(axis='x',color='#e7e7e7',lw=.7); ax.set_axisbelow(True); ax.tick_params(length=0)
 axs[0].set_yticks((2,1,0),lab.values()); axs[0].set_ylim(-.5,2.6); axs[0].set_xlim(lo-.12*w,hi+.12*w); axs[1].set_xlabel('BER relative to the best fixed combination, % (95% interval)')
 save(fig,'fig_selector_vs_fixed'); manifest('final','figures',files,{},t0)

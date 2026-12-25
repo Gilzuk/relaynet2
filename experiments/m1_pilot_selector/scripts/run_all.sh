@@ -10,4 +10,6 @@ for fit in 1 2 3 4; do for s in seltrain selval test; do REPLICATES=0 python3 ev
 printf '%s\n' "10 0" "5 0" "15 0" "10 1" "10 2" "10 3" "10 4" | xargs -P 4 -L 1 python3 train_selector.py
 python3 final_eval.py
 python3 positive_control.py
+python3 posthoc_15db.py > ../logs/posthoc_15db.txt
+python3 plot.py
 echo ALL DONE
