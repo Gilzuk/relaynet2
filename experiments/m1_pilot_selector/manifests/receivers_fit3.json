@@ -1,0 +1,61 @@
+{
+ "run_id": "m1_receivers_fit3_20261225T052812Z",
+ "stage": "receivers",
+ "command": "train_receivers.py 0 1 2 3 4",
+ "git_commit": "d0ed29af468579c5884ff751f1b6d77ec47f254d",
+ "uncommitted_source_changes": true,
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "gxx": "13.3.0",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39"
+ },
+ "seeds": {
+  "pilot": 71000,
+  "rxtrain": 71001,
+  "rxinit": 71002,
+  "rxval": 71003,
+  "fit": 3
+ },
+ "seconds": 64.1,
+ "source_sha256": {
+  "scripts/checks.py": "4d002f829816bae54987a693e1ef8cbf39a208ff897200d1b3975595fb933652",
+  "scripts/common.py": "0bc8aa41754417c30dd98cdb46d746265e980e0204ccf66f29e2d3e9419e0b3d",
+  "scripts/evaluate.py": "3489894560adc7ab7dede51254a7beed957698091469fd871fb0dc136f6a42e4",
+  "scripts/final_eval.py": "25cb032990a69f60b6eb1aad1193c86a704fc6039ac8ac8e338456bd41e83074",
+  "scripts/plot.py": "bbf25ac05703d00571ac62e6f2853dbeb61f5f22067edf7a5cb7517342277c0e",
+  "scripts/positive_control.py": "1d9f6fa2ccb0683b99165537f247e993fe280c3004946be5f22c9ce01d881684",
+  "scripts/receivers.cpp": "3fbdb07782e6773efafd3b5f110ce4ff1513c9b30e7934059d2ab76138c06d62",
+  "scripts/train_receivers.py": "eba6b794ec9bd3f84fab63447fc9c6b88e9d00d5b0912b7c5523300501f05461",
+  "scripts/train_selector.py": "ed8406495b7a10bd219431f41cdc856118aad0cdff6c8bbf5a8e87e2ba6e0303",
+  "config.json": "dc14ae5676d75b25f4f93c80e44e757eb843e8bedb01d7604f32e3a9ce9de973"
+ },
+ "output_sha256": {
+  "checkpoints/trellis_L3_T0_fit3.npz": "cc928ce6321491572a663d28113a7abd51f0ff547c78374bc1a0c93a28ac13e3",
+  "checkpoints/trellis_L3_T1000_fit3.npz": "bc4c27e8230afb9e5a8e49707332c8145473caa1caa4e7b2a9dfa15eae4f4039",
+  "checkpoints/trellis_L3_T50_fit3.npz": "5e30e56b049578a95dcd55f3700a46419cee9d974de9e9f79b07fc5e497c780a",
+  "checkpoints/trellis_L3_T2_fit3.npz": "49ec48cf0ebd26b4176499672a65b5a2f872bd958e72d43c43705e586986c602",
+  "checkpoints/trellis_L5_T0_fit3.npz": "d81061f8a668a756d3bf8f92c066078268cf9cc6b893867ed1c1deef0ca43891",
+  "checkpoints/trellis_L5_T1000_fit3.npz": "2d9291d484dc894201b3d88f8df07a8e9dbfe08c502656fe144f74a85756762e",
+  "checkpoints/trellis_L5_T50_fit3.npz": "ae2c0fa52682dc22358d48b6ab3e86f0d43bf04c7a5b5e99ee2fa10bc066e7ba",
+  "checkpoints/trellis_L5_T2_fit3.npz": "eb2191c4ece8cf72d4ff41f29339c7850ba665516faa85395ce555aad78a19b1",
+  "checkpoints/trellis_L7_T0_fit3.npz": "eaef2ec15ebd473be6d1a912dc2a2ca997a5a4f1efc16656e327a2db7244dae7",
+  "checkpoints/trellis_L7_T1000_fit3.npz": "8c159539f96be1b3c8ba35b9156e3426c7208a5381454234c979caa0155cd90e",
+  "checkpoints/trellis_L7_T50_fit3.npz": "69abc0bf7c2e13fb71c768047f7116da4bbbea2e6c2e6e0bf4f91c4d07fb366e",
+  "checkpoints/trellis_L7_T2_fit3.npz": "c6955cd227a8258759211c27ed9a15b6cdc1c24c45cf1d3802d0a3d61bd9f40e",
+  "checkpoints/ndfe_L3_T0_fit3.npz": "95e6a01fd607d54009037ff95b07d1002d307355c2524ed874e8941673671dc2",
+  "checkpoints/ndfe_L3_T1000_fit3.npz": "e856d0bebc3700c0a4530e990b15f39c85122b6f534f72d3c578ff3a26174d2e",
+  "checkpoints/ndfe_L3_T50_fit3.npz": "a02e1ee1c45b2b18fd619ad2b9f38f83972c2670f4cc710827845c5811375e7d",
+  "checkpoints/ndfe_L3_T2_fit3.npz": "630f23ebb6aab8348ae1c31ca4c07974307c76ba0e73525033ffca267a8619f1",
+  "checkpoints/ndfe_L5_T0_fit3.npz": "648790320db413f6a57fb5bf9a1e34f055f355248ebb1277d2927ef45678c353",
+  "checkpoints/ndfe_L5_T1000_fit3.npz": "f2a376c794be9e839b847e9638b72d84cf0f8fa7a54e2f5173387acb4e82b556",
+  "checkpoints/ndfe_L5_T50_fit3.npz": "c50f0e2564b7cf0eaaa28dc4d5e0b95d1c6954616cba5241352cd2212fcd65ae",
+  "checkpoints/ndfe_L5_T2_fit3.npz": "f127c012ca4da8c8e826460accc270da227030f28c2431a1c9f8a1d3854d5423",
+  "checkpoints/ndfe_L7_T0_fit3.npz": "98167b4e533eba6b3eac75f95f997f7c222a5fff4e4e341d5b0f0a41d8dc8281",
+  "checkpoints/ndfe_L7_T1000_fit3.npz": "af1350020ace8b28660f2533547a5bec8b9cda5a72dd7611465f331ad9e131e7",
+  "checkpoints/ndfe_L7_T50_fit3.npz": "7b05e87296ee5844e7254cabbc2b34d1a0edd6a2a3e126fbde0717108ef2a76f",
+  "checkpoints/ndfe_L7_T2_fit3.npz": "f0f8d5f6cc4710860ccc1dbf047a9f1ac90706848557a8ab97201c3ef5b46280"
+ },
+ "checks": "dimensions, finiteness, antisymmetry, examples and Adam steps all passed"
+}

@@ -1,0 +1,60 @@
+{
+ "run_id": "m1_receivers_fit0_20261225T052723Z",
+ "stage": "receivers",
+ "command": "train_receivers.py 0 1 2 3 4",
+ "git_commit": "d0ed29af468579c5884ff751f1b6d77ec47f254d",
+ "uncommitted_source_changes": false,
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "gxx": "13.3.0",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39"
+ },
+ "seeds": {
+  "pilot": 71000,
+  "rxtrain": 71001,
+  "rxinit": 71002,
+  "rxval": 71003,
+  "fit": 0
+ },
+ "seconds": 15.8,
+ "source_sha256": {
+  "scripts/checks.py": "4d002f829816bae54987a693e1ef8cbf39a208ff897200d1b3975595fb933652",
+  "scripts/common.py": "0bc8aa41754417c30dd98cdb46d746265e980e0204ccf66f29e2d3e9419e0b3d",
+  "scripts/evaluate.py": "3489894560adc7ab7dede51254a7beed957698091469fd871fb0dc136f6a42e4",
+  "scripts/final_eval.py": "25cb032990a69f60b6eb1aad1193c86a704fc6039ac8ac8e338456bd41e83074",
+  "scripts/positive_control.py": "1d9f6fa2ccb0683b99165537f247e993fe280c3004946be5f22c9ce01d881684",
+  "scripts/receivers.cpp": "3fbdb07782e6773efafd3b5f110ce4ff1513c9b30e7934059d2ab76138c06d62",
+  "scripts/train_receivers.py": "eba6b794ec9bd3f84fab63447fc9c6b88e9d00d5b0912b7c5523300501f05461",
+  "scripts/train_selector.py": "ed8406495b7a10bd219431f41cdc856118aad0cdff6c8bbf5a8e87e2ba6e0303",
+  "config.json": "dc14ae5676d75b25f4f93c80e44e757eb843e8bedb01d7604f32e3a9ce9de973"
+ },
+ "output_sha256": {
+  "checkpoints/trellis_L3_T0_fit0.npz": "ff84e05702d180df287b77f981dbfd4b7ce39db41c469a0e184f03b7a74e8c70",
+  "checkpoints/trellis_L3_T1000_fit0.npz": "b69f5e2d67dd09755054180b80f238ac1e6c07266019f2a154233f67e309ee43",
+  "checkpoints/trellis_L3_T50_fit0.npz": "a3515c856f6a5a0a282b4d8a1bdd870eef8e8f759424f10b731e906a451fe8cf",
+  "checkpoints/trellis_L3_T2_fit0.npz": "7115f6934f8317542e3a93c8617277e97d2c3753f4bc4ee89f4a5a6519afa4dc",
+  "checkpoints/trellis_L5_T0_fit0.npz": "02f3bad5c814db4e65fe1079b46bd605c65d95d61f72c10f6a0c5eb34c0efd53",
+  "checkpoints/trellis_L5_T1000_fit0.npz": "61f6aa0a57a8fff49494ea8c2f3a29c6b74d303c8900c2e442a5e42ab08940a3",
+  "checkpoints/trellis_L5_T50_fit0.npz": "28274f5109b392b32755685cea3e71da6441d83b70d60fe7782379eb639fc47b",
+  "checkpoints/trellis_L5_T2_fit0.npz": "29610e7e6c438083efaa2f028d7205adea426b99b7a991ba5ddb501a86bd43b4",
+  "checkpoints/trellis_L7_T0_fit0.npz": "a3d37b99bc119ef5b99fe261e3540242d165ee1d5733df98ad3599c8e861c525",
+  "checkpoints/trellis_L7_T1000_fit0.npz": "f4fd1915b5b822d0df155a80012dd8a47c3d1d0bb9e10ad12c093da19722d274",
+  "checkpoints/trellis_L7_T50_fit0.npz": "36d64cfd813a175ca0a6ab694d23d4ebd57256adedd3484905071efa99639da0",
+  "checkpoints/trellis_L7_T2_fit0.npz": "7ac964a39972877426dcf9a5bd88873967b99f6d440d310375c778013856e754",
+  "checkpoints/ndfe_L3_T0_fit0.npz": "3b21461967e35af5d1419ea01bdafeddfddf6532657b52f948090249f7063b6b",
+  "checkpoints/ndfe_L3_T1000_fit0.npz": "ec20e5b5ab3d95f82467fb9a20ceffde3fb2d9d6901d5c49b3ff4cfa85a2176d",
+  "checkpoints/ndfe_L3_T50_fit0.npz": "e91ee7b6f55d91cb1f043f304c03ff29a0deb7fa321a124a6e98a07e40f7f186",
+  "checkpoints/ndfe_L3_T2_fit0.npz": "02edb9a2be530ddd36817130b7e0b85fe9fa73398199862983cb67dae8a976cc",
+  "checkpoints/ndfe_L5_T0_fit0.npz": "f6b2f73041e6df5c68e6e6ebd3b5da6a68726ef5140a6094877a6166c0098f29",
+  "checkpoints/ndfe_L5_T1000_fit0.npz": "6d4c8accdbb8d2d72b5be3dac7915264b3051a995a7382faa8a8f7497673939c",
+  "checkpoints/ndfe_L5_T50_fit0.npz": "89502282fd829314a184672726a18cf8d41f19542db2ae12e21fd77313a37705",
+  "checkpoints/ndfe_L5_T2_fit0.npz": "1217d55fcb4faad1998842eb238371a977f03b21be9c629283d84726b085e7ae",
+  "checkpoints/ndfe_L7_T0_fit0.npz": "cf96913bdd719ba4c6809ff35c965bfb6f592196eff12a24ae489a8bfa8e4658",
+  "checkpoints/ndfe_L7_T1000_fit0.npz": "ab347fb4ea21830efcd2023bc1b137961440b3767159b1edf203dc50ee1beb13",
+  "checkpoints/ndfe_L7_T50_fit0.npz": "7687bbc83daa45d80ebf32c41a40764c6662cc5a66189032372ebe4e6ec815e3",
+  "checkpoints/ndfe_L7_T2_fit0.npz": "d797909d9f7091600010b0621f531272f978001c95f088dea42d20918ddfda41"
+ },
+ "checks": "dimensions, finiteness, antisymmetry, examples and Adam steps all passed"
+}
