@@ -2,7 +2,10 @@
 
 Branch: `copilot/fix-bug-in-data-processing`. Reference spec: `experiments-standalone/PORTING.md`.
 
-Session note (2026-12-25, latest): M2 added to the paper on both branches of relaynet2-paper (Section VI-E, S27; 18 + 33 pages).
+Session note (2026-12-25, latest): M3 unfamiliar channels with few pilots done (`experiments/m3_unfamiliar/`, three REGISTRY rows). Stop rule:
+stop. Added to the paper (Section VI-E, S28; 18 + 34 pages). Thesis unchanged.
+
+Session note (2026-12-25): M2 added to the paper on both branches of relaynet2-paper (Section VI-E, S27; 18 + 33 pages).
 
 Session note (2026-12-25, later): M2 strong relay baselines done (`experiments/m2_strong_relays/`, three REGISTRY
 rows): ViterbiNet, Volterra DFE, coded soft relay. The network beats Volterra, loses to ViterbiNet and to the learned

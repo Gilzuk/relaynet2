@@ -23,6 +23,7 @@ BER at the destination, 10 dB per hop, same receiver at both nodes, 2,000 blocks
 - Static channels, BPSK, uncoded, memory of five symbols known to every receiver.
 - The training range of amplifiers is ours; one other law was tested.
 - The direction was known from development runs, see the protocol.
+- In the paper (Section VI-E, Supplementary Section S28), not in the thesis.
 
 ## Checks
 `scripts/checks.py`: Kalman update equals closed-form LMMSE; frozen trellis equals M2; the noiseless channel gives the table; the mixture has the right limit; the Rapp fit recovers its channel; every receiver respects the pilot length. The headline BERs were recounted from `counts/`.
