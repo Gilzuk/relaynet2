@@ -2,6 +2,8 @@
 
 Branch: `copilot/fix-bug-in-data-processing`. Reference spec: `experiments-standalone/PORTING.md`.
 
+Session note (2026-12-25, latest): M2 added to the paper on both branches of relaynet2-paper (Section VI-E, S27; 18 + 33 pages).
+
 Session note (2026-12-25, later): M2 strong relay baselines done (`experiments/m2_strong_relays/`, three REGISTRY
 rows): ViterbiNet, Volterra DFE, coded soft relay. The network beats Volterra, loses to ViterbiNet and to the learned
 trellis table; decoding at the relay is the largest gain. No thesis or paper number changed.

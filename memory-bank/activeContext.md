@@ -2,6 +2,12 @@
 
 _Last updated: 2026-12-25_
 
+### 2026-12-25: M2 is in the paper (relaynet2-paper, main and publication)
+New Section VI-E "Comparison with stronger relays" (Tables VII, VIII) and Supplementary Section S27 (Tables S42-S44, Fig. S23). Article 18
+pages, supplement 33. Study copied to `supplementary/dfe_study/strong_relays/` there; `paper_assets.py` generates tables, macros and
+figure. Message now: the learned DFE beats linear and Volterra DFEs, loses to ViterbiNet and to a trellis with averaged branch values that
+costs no more; decoding at the relay gains more than the equalizer. Open, not approved: unfamiliar channels with few pilots.
+
 ### 2026-12-25: M2 strong relay baselines (experiments/m2_strong_relays/)
 - Why: the author (after a Codex suggestion, whose text is not available) objects that the paper compares with simple
   relays only and shows no real progress. Approved: three mandatory baselines. Protocol 68256490 before any test block.

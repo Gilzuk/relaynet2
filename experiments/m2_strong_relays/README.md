@@ -39,7 +39,7 @@ The learned table is a classical idea and no more expensive than the network eve
 - Families are matched: each receiver was trained on the family it is tested on. Unknown or mismatched channels, and very few pilots, are untested.
 - A decoding relay waits for a whole frame. The BER does not show that delay.
 - ViterbiNet's online training was adapted here (stored examples, sign symmetry); it is not the authors' code. Validation chose the frozen network in 8 of 12 families at 10 dB.
-- Simulation with BPSK, L up to 7, one amplifier setting and one code. Not in the paper or the thesis.
+- Simulation with BPSK, L up to 7, one amplifier setting and one code. In the paper (Section VI-E, Supplementary Section S27), not in the thesis.
 
 ## Checks
 `scripts/checks.py`: trellis identical to M1; both BCJR routines equal exhaustive sums; Volterra DFE equals a NumPy recursion; ViterbiNet causal and independent of batching. On a plain noise channel the code gives BER 2.7e-4 at 3 dB and 1.4e-5 at 4 dB Eb/N0, as expected for this code. The headline BERs were recounted from `counts/`.
