@@ -1,0 +1,4 @@
+scripts/*.so
+scripts/__pycache__/
+# rebuilt by prepare.py
+checkpoints/

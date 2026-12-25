@@ -1,0 +1,18 @@
+{
+ "experiment": "m3_unfamiliar",
+ "receiver_memory": 5, "lookahead": 5, "payload": 2000, "tail": 8, "short_packet": 200,
+ "snr_db": {"primary": 10, "secondary": [15]},
+ "pilots": [10, 25, 50, 200],
+ "cells": {
+  "familiar": "taps of the paper's five-tap static family, Rapp A = 1.2",
+  "covered": "taps a_l = w_l U[-1,1], w = (0.7,0.5,0.35,0.25), Rapp A log-uniform in [0.8,3] (the broad training set)",
+  "stronger": "taps a_l = +-w_l U[1,1.5], Rapp A = 0.5: outside the broad training set",
+  "otherlaw": "taps as covered, Saleh amplifier 2.1587v/(1+1.1517v^2): a law no receiver was told or trained on"},
+ "train_channels": 1620, "symbols_per_channel": 100, "network_restarts": 3,
+ "prior_samples": 20000, "kernel": 0.05,
+ "kalman_grid": {"noise_factor": [1, 2, 4, 8, 16], "drift": [0, 1e-5, 1e-4]},
+ "estimator_net": {"layers": "32-128-128-16", "steps": 8000, "batch": 1024, "lr": 0.001},
+ "validation_frames": 300, "test_blocks": 2000, "test_blocks_viterbinet": 400,
+ "bootstrap_replicates": 10000, "workers": 4,
+ "seed_tags": {"pilot": 73000, "train": 73001, "init": 73002, "prior": 73003, "val": 73004, "test": 73005, "bootstrap": 73006, "calib": 73007, "dev": 73999}
+}
